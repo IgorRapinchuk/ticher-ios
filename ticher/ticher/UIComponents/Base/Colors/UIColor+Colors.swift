@@ -16,7 +16,7 @@ extension UIColor {
     static let violetDisabled = UIColor("A671FF")
     
     /// Green
-    static let green = UIColor("B8FF81")
+    static let customGreen = UIColor("B8FF81")
     static let greenPressed = UIColor("94FB43")
     static let greenDesabled = UIColor("D1FFAC")
     
@@ -30,4 +30,6 @@ extension UIColor {
 
     /// Other
     static let red = UIColor("FF5454")
+    static let disableButtonColor = UIColor("BDBEBC")
+    static let textColor = UIColor("16191C")
 }

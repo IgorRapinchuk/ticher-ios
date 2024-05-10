@@ -51,7 +51,7 @@ final class MainNavigationController: UINavigationController {
     
     @objc private func logout() {
         TokenKeychainStorage.clearTokens()
-        let viewController = UIViewController()
+        let viewController = StartViewController()
         setViewControllers([viewController], animated: true)
     }
 }
@@ -66,8 +66,8 @@ extension MainNavigationController: UINavigationControllerDelegate {
     ) {
         let backButton = BackBarButtonItem(title: "", style: UIBarButtonItem.Style.plain, target: nil, action: nil)
         viewController.navigationItem.backBarButtonItem = backButton
-        UINavigationBar.appearance().backIndicatorImage = UIImage(named: "navigationBarArrow")
-        UINavigationBar.appearance().backIndicatorTransitionMaskImage = UIImage(named: "navigationBarArrow")
+        UINavigationBar.appearance().backIndicatorImage = UIImage(named: "arrowLeft")
+        UINavigationBar.appearance().backIndicatorTransitionMaskImage = UIImage(named: "arrowRight")
     }
     
 }

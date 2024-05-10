@@ -48,9 +48,69 @@ struct MainButtonStyle: ShadowButtonStyle {
     static var cornerRadius: CGFloat? { 25 }
     static var backgroundStyle: ButtonBackgroundStyle {
         .init(
-            normalColor: .black,
-            highlightedColor: .black.withAlphaComponent(0.8),
-            disabledColor: .lightGray
+            normalColor: .textColor,
+            highlightedColor: .textColor.withAlphaComponent(0.8),
+            disabledColor: .disableButtonColor
+        )
+    }
+}
+
+struct GreenButtonStyle: ShadowButtonStyle {
+    static var font: UIFont {
+        FontFamily.Geologica.body ?? UIFont()
+    }
+    
+    static var height: CGFloat? {
+        50
+    }
+    
+    static var contentInsets: UIEdgeInsets {
+        .init(top: 16, left: 28, bottom: 16, right: 28)
+    }
+    
+    static var textColor: ButtonTextColorStyle {
+        .init(
+            normalColor: .dark,
+            highlightedColor: .dark,
+            disabledColor: .dark
+        )
+    }
+    static var cornerRadius: CGFloat? { 25 }
+    static var backgroundStyle: ButtonBackgroundStyle {
+        .init(
+            normalColor: .customGreen,
+            highlightedColor: .customGreen,
+            disabledColor: .customGreen
+        )
+    }
+}
+
+struct ClearButtonStyle: ShadowButtonStyle {
+    static var font: UIFont {
+        FontFamily.Geologica.body ?? UIFont()
+    }
+    
+    static var height: CGFloat? {
+        50
+    }
+    
+    static var contentInsets: UIEdgeInsets {
+        .init(top: 16, left: 28, bottom: 16, right: 28)
+    }
+    
+    static var textColor: ButtonTextColorStyle {
+        .init(
+            normalColor: .white,
+            highlightedColor: .white,
+            disabledColor: .white
+        )
+    }
+    static var cornerRadius: CGFloat? { 25 }
+    static var backgroundStyle: ButtonBackgroundStyle {
+        .init(
+            normalColor: .clear,
+            highlightedColor: .clear,
+            disabledColor: .clear
         )
     }
 }

@@ -36,6 +36,10 @@
 		BB3739242BEE1C500097B92D /* Geologica_Cursive-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739092BEE1C500097B92D /* Geologica_Cursive-ExtraBold.ttf */; };
 		BB3739252BEE1C500097B92D /* Geologica_Cursive-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB37390A2BEE1C500097B92D /* Geologica_Cursive-ExtraLight.ttf */; };
 		BB3739292BEE1D4B0097B92D /* UIFont+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */; };
+		BB3739342BEE29E70097B92D /* StartViewControllerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739302BEE29E70097B92D /* StartViewControllerProtocol.swift */; };
+		BB3739352BEE29E70097B92D /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739312BEE29E70097B92D /* StartView.swift */; };
+		BB3739362BEE29E70097B92D /* StartViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739322BEE29E70097B92D /* StartViewController.swift */; };
+		BB37393B2BEE3DDD0097B92D /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB37393A2BEE3DDD0097B92D /* SplashScreenViewController.swift */; };
 		FFC226972BEBB2AB006D1F0B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFC226962BEBB2AB006D1F0B /* AppDelegate.swift */; };
 		FFC226A02BEBB2AC006D1F0B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FFC2269F2BEBB2AC006D1F0B /* Assets.xcassets */; };
 		FFC226A32BEBB2AC006D1F0B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FFC226A12BEBB2AC006D1F0B /* LaunchScreen.storyboard */; };
@@ -167,6 +171,10 @@
 		BB3739092BEE1C500097B92D /* Geologica_Cursive-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-ExtraBold.ttf"; sourceTree = "<group>"; };
 		BB37390A2BEE1C500097B92D /* Geologica_Cursive-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-ExtraLight.ttf"; sourceTree = "<group>"; };
 		BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFont+Extension.swift"; sourceTree = "<group>"; };
+		BB3739302BEE29E70097B92D /* StartViewControllerProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StartViewControllerProtocol.swift; sourceTree = "<group>"; };
+		BB3739312BEE29E70097B92D /* StartView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
+		BB3739322BEE29E70097B92D /* StartViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StartViewController.swift; sourceTree = "<group>"; };
+		BB37393A2BEE3DDD0097B92D /* SplashScreenViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
 		FFC226932BEBB2AB006D1F0B /* ticher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ticher.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FFC226962BEBB2AB006D1F0B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FFC2269F2BEBB2AC006D1F0B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -367,8 +375,19 @@
 		BB37392E2BEE21F50097B92D /* Start */ = {
 			isa = PBXGroup;
 			children = (
+				BB3739312BEE29E70097B92D /* StartView.swift */,
+				BB3739322BEE29E70097B92D /* StartViewController.swift */,
+				BB3739302BEE29E70097B92D /* StartViewControllerProtocol.swift */,
 			);
 			path = Start;
+			sourceTree = "<group>";
+		};
+		BB3739392BEE3DCF0097B92D /* Splach */ = {
+			isa = PBXGroup;
+			children = (
+				BB37393A2BEE3DDD0097B92D /* SplashScreenViewController.swift */,
+			);
+			path = Splach;
 			sourceTree = "<group>";
 		};
 		D09A9259F1EC8E9474A4A0ED /* Frameworks */ = {
@@ -422,6 +441,7 @@
 		FFC226AB2BEBB5FA006D1F0B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				BB3739392BEE3DCF0097B92D /* Splach */,
 				BB37392D2BEE21B20097B92D /* Registration&Authorization */,
 			);
 			path = Modules;
@@ -934,6 +954,8 @@
 				FFC228642BEBB80C006D1F0B /* DashedView.swift in Sources */,
 				FFC228712BEBB80C006D1F0B /* NVActivityIndicatorAnimationDelegate.swift in Sources */,
 				FFC227552BEBB720006D1F0B /* Collection+Extensions.swift in Sources */,
+				BB3739362BEE29E70097B92D /* StartViewController.swift in Sources */,
+				BB3739352BEE29E70097B92D /* StartView.swift in Sources */,
 				FFC2271D2BEBB720006D1F0B /* TokenKeychainStorage.swift in Sources */,
 				FFC227402BEBB720006D1F0B /* UIViewController+Navigation.swift in Sources */,
 				FFC2285D2BEBB80C006D1F0B /* LinkPreviewViewController.swift in Sources */,
@@ -965,6 +987,8 @@
 				FFC227682BEBB720006D1F0B /* Grid.swift in Sources */,
 				FFC2284E2BEBB80C006D1F0B /* BaseButton.swift in Sources */,
 				FFC2273F2BEBB720006D1F0B /* UIDevice+Extensions.swift in Sources */,
+				BB37393B2BEE3DDD0097B92D /* SplashScreenViewController.swift in Sources */,
+				BB3739342BEE29E70097B92D /* StartViewControllerProtocol.swift in Sources */,
 				FFC227362BEBB720006D1F0B /* MainError.swift in Sources */,
 				FFC2274E2BEBB720006D1F0B /* String+HTML.swift in Sources */,
 				FFC228652BEBB80C006D1F0B /* PlaceholderTextView.swift in Sources */,
