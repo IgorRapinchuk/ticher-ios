@@ -7,7 +7,7 @@ import AuthenticationServices
 private extension Appearance {
     var navigationBarConfiguration: UIViewController.NavigationBarConfiguration {
         .init(
-            tintColor: .violet,
+            tintColor: .white,
             barTintColor: .violet,
             textColor: .clear,
             isTranslucent: false,
@@ -30,16 +30,13 @@ final class RegistrationRoleViewController: UIViewController {
         view = contentView
     }
     
+    override func viewDidLoad() {
+        super.viewDidLoad()
+    }
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        navigationController?.setNavigationBarHidden(false, animated: true)
-        navigationController?.navigationItem.rightBarButtonItem = UIBarButtonItem(
-            image: UIImage(named: "close"),
-            style: .plain,
-            target: self,
-            action: #selector(tapCloseButton)
-        )
-        setNavigationBarTint(with: appearance.navigationBarConfiguration, coordinatedTransition: false)
+        configureNavigation()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -47,6 +44,18 @@ final class RegistrationRoleViewController: UIViewController {
     }
     
     // MARK: - Private func
+    
+    private func configureNavigation() {
+        navigationController?.setNavigationBarHidden(false, animated: true)
+        navigationController?.topViewController?.navigationItem.hidesBackButton = true
+        navigationController?.topViewController?.navigationItem.rightBarButtonItem = UIBarButtonItem(
+            image: UIImage(named: "close"),
+            style: .plain,
+            target: self,
+            action: #selector(tapCloseButton)
+        )
+        setNavigationBarTint(with: appearance.navigationBarConfiguration, coordinatedTransition: false)
+    }
     
     @objc private func tapCloseButton() {
         dismiss(animated: true)

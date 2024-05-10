@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		826ECB676ABF8CDEB0AA84F3 /* Pods_ticher.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 803B03C7BF9D51434505BB8B /* Pods_ticher.framework */; };
-		BB37390B2BEE1C500097B92D /* Geologica-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F02BEE1C500097B92D /* Geologica-Bold.ttf */; };
 		BB37390C2BEE1C500097B92D /* Geologica_Cursive-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F12BEE1C500097B92D /* Geologica_Cursive-Bold.ttf */; };
 		BB37390D2BEE1C500097B92D /* Geologica_Cursive-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F22BEE1C500097B92D /* Geologica_Cursive-Regular.ttf */; };
 		BB37390E2BEE1C500097B92D /* Geologica_Cursive-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F32BEE1C500097B92D /* Geologica_Cursive-SemiBold.ttf */; };
@@ -42,6 +41,7 @@
 		BB37393B2BEE3DDD0097B92D /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB37393A2BEE3DDD0097B92D /* SplashScreenViewController.swift */; };
 		BB3739412BEE41F20097B92D /* RegistrationRoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB37393F2BEE41F20097B92D /* RegistrationRoleView.swift */; };
 		BB3739422BEE41F20097B92D /* RegistrationRoleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739402BEE41F20097B92D /* RegistrationRoleViewController.swift */; };
+		BB9E6E1F2BEE905700A7C8F2 /* Geologica-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB9E6E1E2BEE905700A7C8F2 /* Geologica-Bold.ttf */; };
 		FFC226972BEBB2AB006D1F0B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFC226962BEBB2AB006D1F0B /* AppDelegate.swift */; };
 		FFC226A02BEBB2AC006D1F0B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FFC2269F2BEBB2AC006D1F0B /* Assets.xcassets */; };
 		FFC226A32BEBB2AC006D1F0B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FFC226A12BEBB2AC006D1F0B /* LaunchScreen.storyboard */; };
@@ -145,7 +145,6 @@
 		6A0F8C13037FEBA15D40C1DB /* Pods-ticher.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ticher.debug.xcconfig"; path = "Target Support Files/Pods-ticher/Pods-ticher.debug.xcconfig"; sourceTree = "<group>"; };
 		803B03C7BF9D51434505BB8B /* Pods_ticher.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ticher.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A968938F06975E1A7E91D74A /* Pods-ticher.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ticher.release.xcconfig"; path = "Target Support Files/Pods-ticher/Pods-ticher.release.xcconfig"; sourceTree = "<group>"; };
-		BB3738F02BEE1C500097B92D /* Geologica-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Bold.ttf"; sourceTree = "<group>"; };
 		BB3738F12BEE1C500097B92D /* Geologica_Cursive-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Bold.ttf"; sourceTree = "<group>"; };
 		BB3738F22BEE1C500097B92D /* Geologica_Cursive-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Regular.ttf"; sourceTree = "<group>"; };
 		BB3738F32BEE1C500097B92D /* Geologica_Cursive-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-SemiBold.ttf"; sourceTree = "<group>"; };
@@ -179,6 +178,7 @@
 		BB37393A2BEE3DDD0097B92D /* SplashScreenViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
 		BB37393F2BEE41F20097B92D /* RegistrationRoleView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationRoleView.swift; sourceTree = "<group>"; };
 		BB3739402BEE41F20097B92D /* RegistrationRoleViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationRoleViewController.swift; sourceTree = "<group>"; };
+		BB9E6E1E2BEE905700A7C8F2 /* Geologica-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Bold.ttf"; sourceTree = "<group>"; };
 		FFC226932BEBB2AB006D1F0B /* ticher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ticher.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FFC226962BEBB2AB006D1F0B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FFC2269F2BEBB2AC006D1F0B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -313,6 +313,7 @@
 		BB3738EF2BEE1BBD0097B92D /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
+				BB9E6E1E2BEE905700A7C8F2 /* Geologica-Bold.ttf */,
 				BB3738FF2BEE1C500097B92D /* Geologica_Auto-Black.ttf */,
 				BB3739042BEE1C500097B92D /* Geologica_Auto-Bold.ttf */,
 				BB3738FB2BEE1C500097B92D /* Geologica_Auto-ExtraBold.ttf */,
@@ -332,7 +333,6 @@
 				BB3738F32BEE1C500097B92D /* Geologica_Cursive-SemiBold.ttf */,
 				BB3738FA2BEE1C500097B92D /* Geologica_Cursive-Thin.ttf */,
 				BB3739082BEE1C500097B92D /* Geologica-Black.ttf */,
-				BB3738F02BEE1C500097B92D /* Geologica-Bold.ttf */,
 				BB3738FD2BEE1C500097B92D /* Geologica-ExtraBold.ttf */,
 				BB3738F52BEE1C500097B92D /* Geologica-ExtraLight.ttf */,
 				BB3739002BEE1C500097B92D /* Geologica-Light.ttf */,
@@ -881,7 +881,6 @@
 				BB37391B2BEE1C500097B92D /* Geologica-Light.ttf in Resources */,
 				BB37391F2BEE1C500097B92D /* Geologica_Auto-Bold.ttf in Resources */,
 				BB3739202BEE1C500097B92D /* Geologica_Auto-Medium.ttf in Resources */,
-				BB37390B2BEE1C500097B92D /* Geologica-Bold.ttf in Resources */,
 				FFC226A32BEBB2AC006D1F0B /* LaunchScreen.storyboard in Resources */,
 				BB37390C2BEE1C500097B92D /* Geologica_Cursive-Bold.ttf in Resources */,
 				BB3739142BEE1C500097B92D /* Geologica_Auto-ExtraLight.ttf in Resources */,
@@ -899,6 +898,7 @@
 				BB3739122BEE1C500097B92D /* Geologica-Medium.ttf in Resources */,
 				BB3739192BEE1C500097B92D /* Geologica_Auto-SemiBold.ttf in Resources */,
 				BB3739112BEE1C500097B92D /* Geologica_Auto-Thin.ttf in Resources */,
+				BB9E6E1F2BEE905700A7C8F2 /* Geologica-Bold.ttf in Resources */,
 				FFC226A02BEBB2AC006D1F0B /* Assets.xcassets in Resources */,
 				BB3739102BEE1C500097B92D /* Geologica-ExtraLight.ttf in Resources */,
 				BB3739232BEE1C500097B92D /* Geologica-Black.ttf in Resources */,

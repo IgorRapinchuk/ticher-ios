@@ -37,13 +37,13 @@ final class RegistrationRoleView: UIView {
     }
     
     private lazy var titleLabel = UILabel().then {
-        $0.font = .systemFont(ofSize: 28)
+        $0.font = UIFont(name: "Geologica-Bold", size: 28)
         $0.text = "Регистрация"
         $0.textColor = .white
     }
     
     private lazy var descriptionLabel = UILabel().then {
-        $0.font = .systemFont(ofSize: 16)
+        $0.font = FontFamily.Geologica.body
         $0.text = "Пожалуйста, выберите роль"
         $0.textColor = .white.withAlphaComponent(0.6)
     }
@@ -62,6 +62,7 @@ final class RegistrationRoleView: UIView {
         $0.setTitle("Далее", for: .normal)
         $0.addTarget(self, action: #selector(onContinueButtonTap), for: .touchUpInside)
         $0.isEnabled = false
+        $0.titleLabel?.font = FontFamily.Geologica.body
     }
     
     private lazy var singInStackView = UIStackView().then {
@@ -72,7 +73,7 @@ final class RegistrationRoleView: UIView {
     private let signInLabel = UILabel().then {
         $0.text = "Уже есть аккаунт?"
         $0.textColor = .light
-        $0.font = .systemFont(ofSize: 13)
+        $0.font = FontFamily.Geologica.mini
     }
     
     private lazy var singInButton = UIButton().then {
@@ -99,6 +100,11 @@ final class RegistrationRoleView: UIView {
     }
     
     required init?(coder: NSCoder) { nil }
+    
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        scrollView.isScrollEnabled = self.bounds.height > UIScreen.main.bounds.height
+    }
     
     // MARK: - Private Methods
     

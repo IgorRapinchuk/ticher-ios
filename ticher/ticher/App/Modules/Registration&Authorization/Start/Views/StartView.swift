@@ -17,6 +17,12 @@ protocol StartViewDelegate: AnyObject {
 final class StartView: UIView {
     weak var delegate: StartViewDelegate?
     
+    private lazy var scrollView = UIScrollView().then {
+        $0.showsVerticalScrollIndicator = false
+    }
+    
+    private lazy var containerView = UIView()
+    
     private lazy var imageView = UIImageView().then {
         $0.image = UIImage(named: "start")
     }
@@ -24,15 +30,17 @@ final class StartView: UIView {
     private lazy var hasAccountButton = BaseButton<ClearButtonStyle>().then {
         $0.addTarget(self, action: #selector(onHasAccountTapped), for: .touchUpInside)
         $0.setTitle("Вход", for: .normal)
+        $0.titleLabel?.font = FontFamily.Geologica.body
     }
     
     private lazy var createAccountButton = BaseButton<GreenButtonStyle>().then {
         $0.addTarget(self, action: #selector(onCreateAccountTapped), for: .touchUpInside)
         $0.setTitle("Регистрация", for: .normal)
+        $0.titleLabel?.font = FontFamily.Geologica.body
     }
     
     private lazy var titleLabel = UILabel().then {
-        $0.font = FontFamily.Geologica.h0
+        $0.font = .systemFont(ofSize: 16)
         $0.textAlignment = .center
         $0.textColor = .white
         $0.numberOfLines = .zero
@@ -54,6 +62,11 @@ final class StartView: UIView {
     
     required init?(coder: NSCoder) { nil }
     
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        scrollView.isScrollEnabled = self.hasAccountButton.frame.maxY > UIScreen.main.bounds.height
+    }
+    
     private func commonInit() {
         backgroundColor = .violet
         addSubviews()
@@ -61,18 +74,28 @@ final class StartView: UIView {
     }
     
     private func addSubviews() {
-        add {
-            imageView
-            titleLabel
-            descriptionLabel
-            createAccountButton
-            hasAccountButton
+        add(insets: .zero) {
+            scrollView.add {
+                containerView.add {
+                    imageView
+                    titleLabel
+                    descriptionLabel
+                    createAccountButton
+                    hasAccountButton
+                }
+            }
         }
     }
     
     private func makeConstraints() {
+        containerView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
+            make.width.equalTo(self)
+            make.height.greaterThanOrEqualToSuperview()
+        }
+        
         imageView.snp.makeConstraints { make in
-            make.top.equalTo(safeAreaLayoutGuide)
+            make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview()
         }
         
@@ -93,7 +116,7 @@ final class StartView: UIView {
         
         hasAccountButton.snp.makeConstraints {
             $0.top.equalTo(createAccountButton.snp.bottom).offset(grid.space16)
-            $0.bottom.equalTo(safeAreaLayoutGuide).inset(grid.space24)
+            $0.bottom.equalToSuperview().inset(grid.space48)
             $0.leading.trailing.equalToSuperview().inset(grid.space16)
         }
     }
