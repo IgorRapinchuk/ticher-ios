@@ -8,6 +8,34 @@
 
 /* Begin PBXBuildFile section */
 		826ECB676ABF8CDEB0AA84F3 /* Pods_ticher.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 803B03C7BF9D51434505BB8B /* Pods_ticher.framework */; };
+		BB37390B2BEE1C500097B92D /* Geologica-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F02BEE1C500097B92D /* Geologica-Bold.ttf */; };
+		BB37390C2BEE1C500097B92D /* Geologica_Cursive-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F12BEE1C500097B92D /* Geologica_Cursive-Bold.ttf */; };
+		BB37390D2BEE1C500097B92D /* Geologica_Cursive-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F22BEE1C500097B92D /* Geologica_Cursive-Regular.ttf */; };
+		BB37390E2BEE1C500097B92D /* Geologica_Cursive-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F32BEE1C500097B92D /* Geologica_Cursive-SemiBold.ttf */; };
+		BB37390F2BEE1C500097B92D /* Geologica-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F42BEE1C500097B92D /* Geologica-Thin.ttf */; };
+		BB3739102BEE1C500097B92D /* Geologica-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F52BEE1C500097B92D /* Geologica-ExtraLight.ttf */; };
+		BB3739112BEE1C500097B92D /* Geologica_Auto-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F62BEE1C500097B92D /* Geologica_Auto-Thin.ttf */; };
+		BB3739122BEE1C500097B92D /* Geologica-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F72BEE1C500097B92D /* Geologica-Medium.ttf */; };
+		BB3739132BEE1C500097B92D /* Geologica_Auto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F82BEE1C500097B92D /* Geologica_Auto-Regular.ttf */; };
+		BB3739142BEE1C500097B92D /* Geologica_Auto-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738F92BEE1C500097B92D /* Geologica_Auto-ExtraLight.ttf */; };
+		BB3739152BEE1C500097B92D /* Geologica_Cursive-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738FA2BEE1C500097B92D /* Geologica_Cursive-Thin.ttf */; };
+		BB3739162BEE1C500097B92D /* Geologica_Auto-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738FB2BEE1C500097B92D /* Geologica_Auto-ExtraBold.ttf */; };
+		BB3739172BEE1C500097B92D /* Geologica_Cursive-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738FC2BEE1C500097B92D /* Geologica_Cursive-Medium.ttf */; };
+		BB3739182BEE1C500097B92D /* Geologica-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738FD2BEE1C500097B92D /* Geologica-ExtraBold.ttf */; };
+		BB3739192BEE1C500097B92D /* Geologica_Auto-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738FE2BEE1C500097B92D /* Geologica_Auto-SemiBold.ttf */; };
+		BB37391A2BEE1C500097B92D /* Geologica_Auto-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3738FF2BEE1C500097B92D /* Geologica_Auto-Black.ttf */; };
+		BB37391B2BEE1C500097B92D /* Geologica-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739002BEE1C500097B92D /* Geologica-Light.ttf */; };
+		BB37391C2BEE1C500097B92D /* Geologica_Cursive-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739012BEE1C500097B92D /* Geologica_Cursive-Black.ttf */; };
+		BB37391D2BEE1C500097B92D /* Geologica-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739022BEE1C500097B92D /* Geologica-SemiBold.ttf */; };
+		BB37391E2BEE1C500097B92D /* Geologica_Cursive-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739032BEE1C500097B92D /* Geologica_Cursive-Light.ttf */; };
+		BB37391F2BEE1C500097B92D /* Geologica_Auto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739042BEE1C500097B92D /* Geologica_Auto-Bold.ttf */; };
+		BB3739202BEE1C500097B92D /* Geologica_Auto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739052BEE1C500097B92D /* Geologica_Auto-Medium.ttf */; };
+		BB3739212BEE1C500097B92D /* Geologica_Auto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739062BEE1C500097B92D /* Geologica_Auto-Light.ttf */; };
+		BB3739222BEE1C500097B92D /* Geologica-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739072BEE1C500097B92D /* Geologica-Regular.ttf */; };
+		BB3739232BEE1C500097B92D /* Geologica-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739082BEE1C500097B92D /* Geologica-Black.ttf */; };
+		BB3739242BEE1C500097B92D /* Geologica_Cursive-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB3739092BEE1C500097B92D /* Geologica_Cursive-ExtraBold.ttf */; };
+		BB3739252BEE1C500097B92D /* Geologica_Cursive-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB37390A2BEE1C500097B92D /* Geologica_Cursive-ExtraLight.ttf */; };
+		BB3739292BEE1D4B0097B92D /* UIFont+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */; };
 		FFC226972BEBB2AB006D1F0B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFC226962BEBB2AB006D1F0B /* AppDelegate.swift */; };
 		FFC226A02BEBB2AC006D1F0B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FFC2269F2BEBB2AC006D1F0B /* Assets.xcassets */; };
 		FFC226A32BEBB2AC006D1F0B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FFC226A12BEBB2AC006D1F0B /* LaunchScreen.storyboard */; };
@@ -111,6 +139,34 @@
 		6A0F8C13037FEBA15D40C1DB /* Pods-ticher.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ticher.debug.xcconfig"; path = "Target Support Files/Pods-ticher/Pods-ticher.debug.xcconfig"; sourceTree = "<group>"; };
 		803B03C7BF9D51434505BB8B /* Pods_ticher.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ticher.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A968938F06975E1A7E91D74A /* Pods-ticher.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ticher.release.xcconfig"; path = "Target Support Files/Pods-ticher/Pods-ticher.release.xcconfig"; sourceTree = "<group>"; };
+		BB3738F02BEE1C500097B92D /* Geologica-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Bold.ttf"; sourceTree = "<group>"; };
+		BB3738F12BEE1C500097B92D /* Geologica_Cursive-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Bold.ttf"; sourceTree = "<group>"; };
+		BB3738F22BEE1C500097B92D /* Geologica_Cursive-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Regular.ttf"; sourceTree = "<group>"; };
+		BB3738F32BEE1C500097B92D /* Geologica_Cursive-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-SemiBold.ttf"; sourceTree = "<group>"; };
+		BB3738F42BEE1C500097B92D /* Geologica-Thin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Thin.ttf"; sourceTree = "<group>"; };
+		BB3738F52BEE1C500097B92D /* Geologica-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-ExtraLight.ttf"; sourceTree = "<group>"; };
+		BB3738F62BEE1C500097B92D /* Geologica_Auto-Thin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Auto-Thin.ttf"; sourceTree = "<group>"; };
+		BB3738F72BEE1C500097B92D /* Geologica-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Medium.ttf"; sourceTree = "<group>"; };
+		BB3738F82BEE1C500097B92D /* Geologica_Auto-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Auto-Regular.ttf"; sourceTree = "<group>"; };
+		BB3738F92BEE1C500097B92D /* Geologica_Auto-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Auto-ExtraLight.ttf"; sourceTree = "<group>"; };
+		BB3738FA2BEE1C500097B92D /* Geologica_Cursive-Thin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Thin.ttf"; sourceTree = "<group>"; };
+		BB3738FB2BEE1C500097B92D /* Geologica_Auto-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Auto-ExtraBold.ttf"; sourceTree = "<group>"; };
+		BB3738FC2BEE1C500097B92D /* Geologica_Cursive-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Medium.ttf"; sourceTree = "<group>"; };
+		BB3738FD2BEE1C500097B92D /* Geologica-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-ExtraBold.ttf"; sourceTree = "<group>"; };
+		BB3738FE2BEE1C500097B92D /* Geologica_Auto-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Auto-SemiBold.ttf"; sourceTree = "<group>"; };
+		BB3738FF2BEE1C500097B92D /* Geologica_Auto-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Auto-Black.ttf"; sourceTree = "<group>"; };
+		BB3739002BEE1C500097B92D /* Geologica-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Light.ttf"; sourceTree = "<group>"; };
+		BB3739012BEE1C500097B92D /* Geologica_Cursive-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Black.ttf"; sourceTree = "<group>"; };
+		BB3739022BEE1C500097B92D /* Geologica-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-SemiBold.ttf"; sourceTree = "<group>"; };
+		BB3739032BEE1C500097B92D /* Geologica_Cursive-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Light.ttf"; sourceTree = "<group>"; };
+		BB3739042BEE1C500097B92D /* Geologica_Auto-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Auto-Bold.ttf"; sourceTree = "<group>"; };
+		BB3739052BEE1C500097B92D /* Geologica_Auto-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Auto-Medium.ttf"; sourceTree = "<group>"; };
+		BB3739062BEE1C500097B92D /* Geologica_Auto-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Auto-Light.ttf"; sourceTree = "<group>"; };
+		BB3739072BEE1C500097B92D /* Geologica-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Regular.ttf"; sourceTree = "<group>"; };
+		BB3739082BEE1C500097B92D /* Geologica-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Black.ttf"; sourceTree = "<group>"; };
+		BB3739092BEE1C500097B92D /* Geologica_Cursive-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-ExtraBold.ttf"; sourceTree = "<group>"; };
+		BB37390A2BEE1C500097B92D /* Geologica_Cursive-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-ExtraLight.ttf"; sourceTree = "<group>"; };
+		BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFont+Extension.swift"; sourceTree = "<group>"; };
 		FFC226932BEBB2AB006D1F0B /* ticher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ticher.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FFC226962BEBB2AB006D1F0B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FFC2269F2BEBB2AC006D1F0B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -234,6 +290,87 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		BB3738EE2BEE1BAE0097B92D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BB3738EF2BEE1BBD0097B92D /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		BB3738EF2BEE1BBD0097B92D /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				BB3738FF2BEE1C500097B92D /* Geologica_Auto-Black.ttf */,
+				BB3739042BEE1C500097B92D /* Geologica_Auto-Bold.ttf */,
+				BB3738FB2BEE1C500097B92D /* Geologica_Auto-ExtraBold.ttf */,
+				BB3738F92BEE1C500097B92D /* Geologica_Auto-ExtraLight.ttf */,
+				BB3739062BEE1C500097B92D /* Geologica_Auto-Light.ttf */,
+				BB3739052BEE1C500097B92D /* Geologica_Auto-Medium.ttf */,
+				BB3738F82BEE1C500097B92D /* Geologica_Auto-Regular.ttf */,
+				BB3738FE2BEE1C500097B92D /* Geologica_Auto-SemiBold.ttf */,
+				BB3738F62BEE1C500097B92D /* Geologica_Auto-Thin.ttf */,
+				BB3739012BEE1C500097B92D /* Geologica_Cursive-Black.ttf */,
+				BB3738F12BEE1C500097B92D /* Geologica_Cursive-Bold.ttf */,
+				BB3739092BEE1C500097B92D /* Geologica_Cursive-ExtraBold.ttf */,
+				BB37390A2BEE1C500097B92D /* Geologica_Cursive-ExtraLight.ttf */,
+				BB3739032BEE1C500097B92D /* Geologica_Cursive-Light.ttf */,
+				BB3738FC2BEE1C500097B92D /* Geologica_Cursive-Medium.ttf */,
+				BB3738F22BEE1C500097B92D /* Geologica_Cursive-Regular.ttf */,
+				BB3738F32BEE1C500097B92D /* Geologica_Cursive-SemiBold.ttf */,
+				BB3738FA2BEE1C500097B92D /* Geologica_Cursive-Thin.ttf */,
+				BB3739082BEE1C500097B92D /* Geologica-Black.ttf */,
+				BB3738F02BEE1C500097B92D /* Geologica-Bold.ttf */,
+				BB3738FD2BEE1C500097B92D /* Geologica-ExtraBold.ttf */,
+				BB3738F52BEE1C500097B92D /* Geologica-ExtraLight.ttf */,
+				BB3739002BEE1C500097B92D /* Geologica-Light.ttf */,
+				BB3738F72BEE1C500097B92D /* Geologica-Medium.ttf */,
+				BB3739072BEE1C500097B92D /* Geologica-Regular.ttf */,
+				BB3739022BEE1C500097B92D /* Geologica-SemiBold.ttf */,
+				BB3738F42BEE1C500097B92D /* Geologica-Thin.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		BB37392A2BEE219B0097B92D /* DTO */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = DTO;
+			sourceTree = "<group>";
+		};
+		BB37392B2BEE21A60097B92D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		BB37392C2BEE21AD0097B92D /* Service */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Service;
+			sourceTree = "<group>";
+		};
+		BB37392D2BEE21B20097B92D /* Registration&Authorization */ = {
+			isa = PBXGroup;
+			children = (
+				BB37392E2BEE21F50097B92D /* Start */,
+				BB37392A2BEE219B0097B92D /* DTO */,
+				BB37392B2BEE21A60097B92D /* Models */,
+				BB37392C2BEE21AD0097B92D /* Service */,
+			);
+			path = "Registration&Authorization";
+			sourceTree = "<group>";
+		};
+		BB37392E2BEE21F50097B92D /* Start */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Start;
+			sourceTree = "<group>";
+		};
 		D09A9259F1EC8E9474A4A0ED /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -285,6 +422,7 @@
 		FFC226AB2BEBB5FA006D1F0B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				BB37392D2BEE21B20097B92D /* Registration&Authorization */,
 			);
 			path = Modules;
 			sourceTree = "<group>";
@@ -292,6 +430,7 @@
 		FFC226BF2BEBB720006D1F0B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				BB3738EE2BEE1BAE0097B92D /* Resources */,
 				FFC226C02BEBB720006D1F0B /* Storages */,
 				FFC226C92BEBB720006D1F0B /* Classes */,
 				FFC226DB2BEBB720006D1F0B /* Managers */,
@@ -385,6 +524,7 @@
 				FFC226FE2BEBB720006D1F0B /* Float+Extensions.swift */,
 				FFC226FF2BEBB720006D1F0B /* Collection+Extensions.swift */,
 				FFC227002BEBB720006D1F0B /* UIView+Mask.swift */,
+				BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -668,8 +808,35 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BB3739162BEE1C500097B92D /* Geologica_Auto-ExtraBold.ttf in Resources */,
+				BB37390E2BEE1C500097B92D /* Geologica_Cursive-SemiBold.ttf in Resources */,
+				BB37391A2BEE1C500097B92D /* Geologica_Auto-Black.ttf in Resources */,
+				BB3739242BEE1C500097B92D /* Geologica_Cursive-ExtraBold.ttf in Resources */,
+				BB37391B2BEE1C500097B92D /* Geologica-Light.ttf in Resources */,
+				BB37391F2BEE1C500097B92D /* Geologica_Auto-Bold.ttf in Resources */,
+				BB3739202BEE1C500097B92D /* Geologica_Auto-Medium.ttf in Resources */,
+				BB37390B2BEE1C500097B92D /* Geologica-Bold.ttf in Resources */,
 				FFC226A32BEBB2AC006D1F0B /* LaunchScreen.storyboard in Resources */,
+				BB37390C2BEE1C500097B92D /* Geologica_Cursive-Bold.ttf in Resources */,
+				BB3739142BEE1C500097B92D /* Geologica_Auto-ExtraLight.ttf in Resources */,
+				BB37390F2BEE1C500097B92D /* Geologica-Thin.ttf in Resources */,
+				BB3739152BEE1C500097B92D /* Geologica_Cursive-Thin.ttf in Resources */,
+				BB37390D2BEE1C500097B92D /* Geologica_Cursive-Regular.ttf in Resources */,
+				BB3739212BEE1C500097B92D /* Geologica_Auto-Light.ttf in Resources */,
+				BB37391C2BEE1C500097B92D /* Geologica_Cursive-Black.ttf in Resources */,
+				BB37391E2BEE1C500097B92D /* Geologica_Cursive-Light.ttf in Resources */,
+				BB3739172BEE1C500097B92D /* Geologica_Cursive-Medium.ttf in Resources */,
+				BB3739252BEE1C500097B92D /* Geologica_Cursive-ExtraLight.ttf in Resources */,
+				BB3739132BEE1C500097B92D /* Geologica_Auto-Regular.ttf in Resources */,
+				BB3739222BEE1C500097B92D /* Geologica-Regular.ttf in Resources */,
+				BB37391D2BEE1C500097B92D /* Geologica-SemiBold.ttf in Resources */,
+				BB3739122BEE1C500097B92D /* Geologica-Medium.ttf in Resources */,
+				BB3739192BEE1C500097B92D /* Geologica_Auto-SemiBold.ttf in Resources */,
+				BB3739112BEE1C500097B92D /* Geologica_Auto-Thin.ttf in Resources */,
 				FFC226A02BEBB2AC006D1F0B /* Assets.xcassets in Resources */,
+				BB3739102BEE1C500097B92D /* Geologica-ExtraLight.ttf in Resources */,
+				BB3739232BEE1C500097B92D /* Geologica-Black.ttf in Resources */,
+				BB3739182BEE1C500097B92D /* Geologica-ExtraBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -736,6 +903,7 @@
 				FFC2287A2BEBB80C006D1F0B /* EmptyView.swift in Sources */,
 				FFC227322BEBB720006D1F0B /* Weak.swift in Sources */,
 				FFC227472BEBB720006D1F0B /* NSMutableAttributedString.swift in Sources */,
+				BB3739292BEE1D4B0097B92D /* UIFont+Extension.swift in Sources */,
 				FFC227502BEBB720006D1F0B /* UISegmentControl+Extensions.swift in Sources */,
 				FFC227652BEBB720006D1F0B /* Then.swift in Sources */,
 				FFC2276A2BEBB720006D1F0B /* FloatingPannelFactory.swift in Sources */,

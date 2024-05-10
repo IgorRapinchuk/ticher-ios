@@ -10,19 +10,24 @@ import UIKit
 // Design system
 
 extension UIColor {
-    // Primary
+    /// Violet
+    static let violet = UIColor("8A44FF")
+    static let violetPressed = UIColor("840FF9")
+    static let violetDisabled = UIColor("A671FF")
     
+    /// Green
+    static let green = UIColor("B8FF81")
+    static let greenPressed = UIColor("94FB43")
+    static let greenDesabled = UIColor("D1FFAC")
     
-    // Gray
-//    static let gray0Color = UIColor("F1F1F1")
-//    static let gray1Color = UIColor("ECECEC")
-//    static let gray2Color = UIColor("CECFCD")
-//    static let gray3Color = UIColor("AAAAAA")
-//    static let gray4Color = UIColor("686868")
-//    static let gray5Color = UIColor("4B4C44")
-    
-    // Secondary
-    
-    
-    // Tertiary
+    /// Gray
+    static let dark = UIColor("262626")
+    static let light = UIColor("9CA4AC")
+    static let textDisabled = UIColor("565656")
+    static let chat = UIColor("DFE6ED")
+    static let stroke = UIColor("E9ECEF")
+    static let bg = UIColor("F1F3F5")
+
+    /// Other
+    static let red = UIColor("FF5454")
 }
