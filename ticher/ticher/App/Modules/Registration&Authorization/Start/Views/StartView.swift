@@ -1,6 +1,8 @@
 
 import UIKit
 
+// MARK: - Grid
+
 private extension Grid {
     var space18: CGFloat { 18 }
     var space40: CGFloat { 40 }
@@ -17,7 +19,6 @@ final class StartView: UIView {
     
     private lazy var imageView = UIImageView().then {
         $0.image = UIImage(named: "start")
-        $0.contentMode = .scaleToFill
     }
     
     private lazy var hasAccountButton = BaseButton<ClearButtonStyle>().then {
@@ -33,7 +34,9 @@ final class StartView: UIView {
     private lazy var titleLabel = UILabel().then {
         $0.font = FontFamily.Geologica.h0
         $0.textAlignment = .center
+        $0.textColor = .white
         $0.numberOfLines = .zero
+        $0.text = "Cоветы от профессиональных консультантов "
     }
     
     private lazy var descriptionLabel = UILabel().then {
@@ -41,6 +44,7 @@ final class StartView: UIView {
         $0.textAlignment = .center
         $0.textColor = UIColor.white.withAlphaComponent(0.6)
         $0.numberOfLines = .zero
+        $0.text = "Получай полезные советы от кураторов каждый день"
     }
     
     override init(frame: CGRect) {
@@ -68,12 +72,12 @@ final class StartView: UIView {
     
     private func makeConstraints() {
         imageView.snp.makeConstraints { make in
-            make.top.equalToSuperview()
+            make.top.equalTo(safeAreaLayoutGuide)
             make.leading.trailing.equalToSuperview()
         }
         
         titleLabel.snp.makeConstraints { make in
-            make.top.equalTo(imageView.snp.bottom)
+            make.top.greaterThanOrEqualTo(imageView.snp.bottom)
             make.leading.trailing.equalToSuperview()
         }
         

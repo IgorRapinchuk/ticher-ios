@@ -67,7 +67,7 @@ extension MainNavigationController: UINavigationControllerDelegate {
         let backButton = BackBarButtonItem(title: "", style: UIBarButtonItem.Style.plain, target: nil, action: nil)
         viewController.navigationItem.backBarButtonItem = backButton
         UINavigationBar.appearance().backIndicatorImage = UIImage(named: "arrowLeft")
-        UINavigationBar.appearance().backIndicatorTransitionMaskImage = UIImage(named: "arrowRight")
+        UINavigationBar.appearance().backIndicatorTransitionMaskImage = UIImage(named: "arrowLeft")
     }
     
 }

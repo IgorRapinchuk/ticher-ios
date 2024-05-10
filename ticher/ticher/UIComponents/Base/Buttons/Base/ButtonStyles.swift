@@ -55,9 +55,9 @@ struct MainButtonStyle: ShadowButtonStyle {
     }
 }
 
-struct GreenButtonStyle: ShadowButtonStyle {
+struct GreenButtonStyle: ButtonStyle {
     static var font: UIFont {
-        FontFamily.Geologica.body ?? UIFont()
+        .systemFont(ofSize: 16)
     }
     
     static var height: CGFloat? {
@@ -80,14 +80,14 @@ struct GreenButtonStyle: ShadowButtonStyle {
         .init(
             normalColor: .customGreen,
             highlightedColor: .customGreen,
-            disabledColor: .customGreen
+            disabledColor: .greenDesabled
         )
     }
 }
 
-struct ClearButtonStyle: ShadowButtonStyle {
+struct ClearButtonStyle: ButtonStyle {
     static var font: UIFont {
-        FontFamily.Geologica.body ?? UIFont()
+        .systemFont(ofSize: 16)
     }
     
     static var height: CGFloat? {
@@ -106,6 +106,7 @@ struct ClearButtonStyle: ShadowButtonStyle {
         )
     }
     static var cornerRadius: CGFloat? { 25 }
+    static var borderStyle: BorderStyle? { BorderStyle(color: .white, width: 2) }
     static var backgroundStyle: ButtonBackgroundStyle {
         .init(
             normalColor: .clear,
