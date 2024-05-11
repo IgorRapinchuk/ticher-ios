@@ -10,13 +10,9 @@ import Foundation
 
 enum FontFamily {
   enum Geologica {
-    static let h0 = UIFont(font: FontConvertible(name: "Geologica-Medium", family: "Geologica", path: "Geologica-Medium.ttf"), size: 28)
-    static let h1 = UIFont(font: FontConvertible(name: "Geologica-Bold", family: "Geologica", path: "Geologica-Bold.ttf"), size: 24)
-    static let h2 = UIFont(font: FontConvertible(name: "Geologica-Bold", family: "Geologica", path: "Geologica-Bold.ttf"), size: 22)
-    static let h3 = UIFont(font: FontConvertible(name: "Geologica-Bold", family: "Geologica", path: "Geologica-Bold.ttf"), size: 20)
-    static let body = UIFont(font: FontConvertible(name: "Geologica-ExtraLight", family: "Geologica", path: "Geologica-ExtraLight.ttf"), size: 16)
-    static let body15 = UIFont(font: FontConvertible(name: "Geologica-ExtraLight", family: "Geologica", path: "Geologica-ExtraLight.ttf"), size: 15)
-    static let mini = UIFont(font: FontConvertible(name: "Geologica-Medium", family: "Geologica", path: "Geologica-Medium.ttf"), size: 13)
+    static let medium = FontConvertible(name: "Geologica-Medium", family: "Geologica", path: "Geologica-Medium.ttf")
+    static let bold = FontConvertible(name: "Geologica-Bold", family: "Geologica", path: "Geologica-Bold.ttf")
+    static let extraLight = FontConvertible(name: "Geologica-ExtraLight", family: "Geologica", path: "Geologica-ExtraLight.ttf")
   }
 
 }

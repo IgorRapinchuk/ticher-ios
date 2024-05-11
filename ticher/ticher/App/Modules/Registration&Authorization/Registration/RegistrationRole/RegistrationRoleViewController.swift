@@ -18,6 +18,12 @@ private extension Appearance {
 }
 
 final class RegistrationRoleViewController: UIViewController {
+    // MARK: - Types
+    
+    enum Role: Int {
+        case curator
+        case client
+    }
     
     // MARK: - Subview Properties
     
@@ -71,6 +77,10 @@ private extension RegistrationRoleViewController {
 // MARK: - RegistrationRoleViewEventsRespondable
 
 extension RegistrationRoleViewController: RegistrationRoleViewEventsRespondable {
+    func setRole(_ role: Role) {
+        
+    }
+    
     func onSignInButtonTap() {
     }
     

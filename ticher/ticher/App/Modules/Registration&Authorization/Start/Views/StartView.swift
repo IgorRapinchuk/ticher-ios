@@ -30,13 +30,13 @@ final class StartView: UIView {
     private lazy var hasAccountButton = BaseButton<ClearButtonStyle>().then {
         $0.addTarget(self, action: #selector(onHasAccountTapped), for: .touchUpInside)
         $0.setTitle("Вход", for: .normal)
-        $0.titleLabel?.font = FontFamily.Geologica.body
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
     }
     
     private lazy var createAccountButton = BaseButton<GreenButtonStyle>().then {
         $0.addTarget(self, action: #selector(onCreateAccountTapped), for: .touchUpInside)
         $0.setTitle("Регистрация", for: .normal)
-        $0.titleLabel?.font = FontFamily.Geologica.body
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
     }
     
     private lazy var titleLabel = UILabel().then {
@@ -48,7 +48,7 @@ final class StartView: UIView {
     }
     
     private lazy var descriptionLabel = UILabel().then {
-        $0.font = FontFamily.Geologica.body
+        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
         $0.textAlignment = .center
         $0.textColor = UIColor.white.withAlphaComponent(0.6)
         $0.numberOfLines = .zero

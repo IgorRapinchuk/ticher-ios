@@ -17,6 +17,7 @@ private extension Appearance {
 private extension Constants {}
 
 protocol RegistrationRoleViewEventsRespondable {
+    func setRole(_ role: RegistrationRoleViewController.Role)
     func onContinueButtonTap()
     func onSignInButtonTap()
 }
@@ -37,13 +38,13 @@ final class RegistrationRoleView: UIView {
     }
     
     private lazy var titleLabel = UILabel().then {
-        $0.font = UIFont(name: "Geologica-Bold", size: 28)
+        $0.font = UIFont(font: FontFamily.Geologica.bold, size: 28)
         $0.text = "Регистрация"
         $0.textColor = .white
     }
     
     private lazy var descriptionLabel = UILabel().then {
-        $0.font = FontFamily.Geologica.body
+        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
         $0.text = "Пожалуйста, выберите роль"
         $0.textColor = .white.withAlphaComponent(0.6)
     }
@@ -57,12 +58,34 @@ final class RegistrationRoleView: UIView {
         $0.layer.maskedCorners = [.layerMaxXMinYCorner, .layerMinXMinYCorner]
         $0.backgroundColor = .white
     }
+    
+    private lazy var clientView = RegistrationSelectableView().then {
+        $0.configure(with: RegistrationSelectableView.ViewModel(
+            id: RegistrationRoleViewController.Role.curator.rawValue,
+            title: "Клиент",
+            description: "Консультируется с куратором о подборе питания и тренировок.",
+            image: UIImage(named: "сlient") ?? UIImage()
+        ))
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapClientView))
+        $0.addGestureRecognizer(tapGesture)
+    }
+    
+    private lazy var curatorView = RegistrationSelectableView().then {
+        $0.configure(with: RegistrationSelectableView.ViewModel(
+            id: RegistrationRoleViewController.Role.curator.rawValue,
+            title: "Куратор",
+            description: "Помогает клиентам с подбором правильных методик и диет. ",
+            image: UIImage(named: "curator") ?? UIImage()
+        ))
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapCuratorView))
+        $0.addGestureRecognizer(tapGesture)
+    }
 
     private lazy var continueButton = BaseButton<GreenButtonStyle>().then {
         $0.setTitle("Далее", for: .normal)
         $0.addTarget(self, action: #selector(onContinueButtonTap), for: .touchUpInside)
         $0.isEnabled = false
-        $0.titleLabel?.font = FontFamily.Geologica.body
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
     }
     
     private lazy var singInStackView = UIStackView().then {
@@ -73,7 +96,7 @@ final class RegistrationRoleView: UIView {
     private let signInLabel = UILabel().then {
         $0.text = "Уже есть аккаунт?"
         $0.textColor = .light
-        $0.font = FontFamily.Geologica.mini
+        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 13)
     }
     
     private lazy var singInButton = UIButton().then {
@@ -103,7 +126,7 @@ final class RegistrationRoleView: UIView {
     
     override func layoutSubviews() {
         super.layoutSubviews()
-        scrollView.isScrollEnabled = self.bounds.height > UIScreen.main.bounds.height
+        scrollView.isScrollEnabled = self.scrollView.contentSize.height != UIScreen.main.bounds.height
     }
     
     // MARK: - Private Methods
@@ -124,6 +147,8 @@ final class RegistrationRoleView: UIView {
                     }
                     roleView.add(insets: .zero) {
                         roleCornerView.add {
+                            curatorView
+                            clientView
                             continueButton
                             singInStackView.add {
                                 signInLabel
@@ -163,8 +188,17 @@ final class RegistrationRoleView: UIView {
             make.bottom.leading.trailing.equalToSuperview()
         }
         
+        curatorView.snp.makeConstraints { make in
+            make.top.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        clientView.snp.makeConstraints { make in
+            make.top.equalTo(curatorView.snp.bottom).offset(grid.space8)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
         continueButton.snp.makeConstraints { make in
-            make.top.greaterThanOrEqualToSuperview()
+            make.top.greaterThanOrEqualTo(clientView.snp.bottom)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
 
@@ -173,6 +207,18 @@ final class RegistrationRoleView: UIView {
             make.bottom.equalToSuperview().inset(grid.space40)
             make.centerX.equalToSuperview()
         }
+    }
+    
+    @objc private func tapClientView() {
+        clientView.setSelected(isSelected: true)
+        curatorView.setSelected(isSelected: false)
+        responder.object?.setRole(.client)
+    }
+    
+    @objc private func tapCuratorView() {
+        clientView.setSelected(isSelected: false)
+        curatorView.setSelected(isSelected: true)
+        responder.object?.setRole(.curator)
     }
     
     @objc private func onContinueButtonTap() {
