@@ -47,6 +47,7 @@ extension StartViewController: StartViewDelegate {
     
     func onCreateAccountTapped() {
         let viewController = RegistrationRoleViewController()
-        navigationController?.pushViewController(viewController, animated: true)
+        let navigationController = MainNavigationController(rootViewController: viewController)
+        present(navigationController, animated: true)
     }
 }

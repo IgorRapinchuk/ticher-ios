@@ -17,7 +17,7 @@ private extension Appearance {
 private extension Constants {}
 
 protocol RegistrationRoleViewEventsRespondable {
-    func setRole(_ role: RegistrationRoleViewController.Role)
+    func setRole(_ role: Role)
     func onContinueButtonTap()
     func onSignInButtonTap()
 }
@@ -61,7 +61,7 @@ final class RegistrationRoleView: UIView {
     
     private lazy var clientView = RegistrationSelectableView().then {
         $0.configure(with: RegistrationSelectableView.ViewModel(
-            id: RegistrationRoleViewController.Role.curator.rawValue,
+            id: Role.curator.rawValue,
             title: "Клиент",
             description: "Консультируется с куратором о подборе питания и тренировок.",
             image: UIImage(named: "сlient") ?? UIImage()
@@ -72,7 +72,7 @@ final class RegistrationRoleView: UIView {
     
     private lazy var curatorView = RegistrationSelectableView().then {
         $0.configure(with: RegistrationSelectableView.ViewModel(
-            id: RegistrationRoleViewController.Role.curator.rawValue,
+            id: Role.curator.rawValue,
             title: "Куратор",
             description: "Помогает клиентам с подбором правильных методик и диет. ",
             image: UIImage(named: "curator") ?? UIImage()
@@ -212,12 +212,14 @@ final class RegistrationRoleView: UIView {
     @objc private func tapClientView() {
         clientView.setSelected(isSelected: true)
         curatorView.setSelected(isSelected: false)
+        continueButton.isEnabled = true
         responder.object?.setRole(.client)
     }
     
     @objc private func tapCuratorView() {
         clientView.setSelected(isSelected: false)
         curatorView.setSelected(isSelected: true)
+        continueButton.isEnabled = true
         responder.object?.setRole(.curator)
     }
     
@@ -233,17 +235,5 @@ final class RegistrationRoleView: UIView {
 extension RegistrationRoleView: UIScrollViewDelegate {
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         backgroundColor = scrollView.contentOffset.y <= .zero ? .violet : .white
-    }
-}
-
-extension RegistrationRoleView: Configurable {
-    struct ViewModel {
-        let title: String
-        let description: String
-    }
-    
-    func configure(with viewModel: ViewModel) {
-        titleLabel.text = viewModel.title
-        descriptionLabel.text = viewModel.description
     }
 }

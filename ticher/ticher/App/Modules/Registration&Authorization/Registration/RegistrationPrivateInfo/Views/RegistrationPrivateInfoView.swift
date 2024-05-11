@@ -1,0 +1,196 @@
+
+import UIKit
+import SnapKit
+
+private extension Grid {
+    var space22: CGFloat { 22 }
+    var space40: CGFloat { 40 }
+    var space46: CGFloat { 46 }
+}
+
+// MARK: - Appearance
+
+private extension Appearance {
+    var cornerRadius: CGFloat { 24 }
+    var imageEdgeInsets: UIEdgeInsets { UIEdgeInsets(top: .zero, left: .zero, bottom: .zero, right: 12) }
+}
+
+private extension Constants {}
+
+protocol RegistrationPrivateInfoViewEventsRespondable {
+    func onContinueButtonTap()
+    func onSignInButtonTap()
+}
+
+final class RegistrationPrivateInfoView: UIView {
+    
+    // MARK: - Subview Properties
+    
+    private lazy var scrollView = UIScrollView().then {
+        $0.showsVerticalScrollIndicator = false
+        $0.delegate = self
+    }
+    
+    private lazy var containerView = UIView()
+    
+    private lazy var headerView = UIView().then {
+        $0.backgroundColor = .violet
+    }
+    
+    private lazy var titleLabel = UILabel().then {
+        $0.font = UIFont(font: FontFamily.Geologica.bold, size: 28)
+        $0.text = "Регистрация"
+        $0.textColor = .white
+    }
+    
+    private lazy var descriptionLabel = UILabel().then {
+        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
+        $0.text = "Пожалуйста, заполните информацию"
+        $0.textColor = .white.withAlphaComponent(0.6)
+    }
+    
+    private lazy var roleView = UIView().then {
+        $0.backgroundColor = .clear
+    }
+    
+    private lazy var roleCornerView = UIView().then {
+        $0.layer.cornerRadius = appearance.cornerRadius
+        $0.layer.maskedCorners = [.layerMaxXMinYCorner, .layerMinXMinYCorner]
+        $0.backgroundColor = .white
+    }
+
+    private lazy var continueButton = BaseButton<GreenButtonStyle>().then {
+        $0.setTitle("Создать аккаунт", for: .normal)
+        $0.setImage(UIImage(named: "starDisabled"), for: .disabled)
+        $0.setImage(UIImage(named: "starEnabled"), for: .normal)
+        $0.imageEdgeInsets = appearance.imageEdgeInsets
+        $0.addTarget(self, action: #selector(onContinueButtonTap), for: .touchUpInside)
+        $0.isEnabled = false
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
+    }
+    
+    private lazy var singInStackView = UIStackView().then {
+        $0.axis = .horizontal
+        $0.spacing = grid.space4
+    }
+    
+    private let signInLabel = UILabel().then {
+        $0.text = "Уже есть аккаунт?"
+        $0.textColor = .light
+        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 13)
+    }
+    
+    private lazy var singInButton = UIButton().then {
+        let attributeString = NSMutableAttributedString(
+                string: "Войти в систему",
+                attributes: customAttributes
+             )
+        $0.setAttributedTitle(attributeString, for: .normal)
+        $0.addTarget(self, action: #selector(onSignInButtonTap), for: .touchUpInside)
+    }
+    
+    private let customAttributes: [NSAttributedString.Key: Any] = [
+        .font: UIFont.systemFont(ofSize: 13),
+        .foregroundColor: UIColor.dark
+    ]
+
+    // MARK: - Private Properties
+    
+    private lazy var responder = Weak(firstResponder(of: RegistrationRoleViewEventsRespondable.self))
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        commonInit()
+    }
+    
+    required init?(coder: NSCoder) { nil }
+    
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        scrollView.isScrollEnabled = self.scrollView.contentSize.height != UIScreen.main.bounds.height
+    }
+    
+    // MARK: - Private Methods
+    
+    private func commonInit() {
+        backgroundColor = .violet
+        addSubviews()
+        makeConstraints()
+    }
+    
+    private func addSubviews() {
+        add(insets: .zero) {
+            scrollView.add {
+                containerView.add {
+                    headerView.add {
+                        titleLabel
+                        descriptionLabel
+                    }
+                    roleView.add(insets: .zero) {
+                        roleCornerView.add {
+
+                            continueButton
+                            singInStackView.add {
+                                signInLabel
+                                singInButton
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    private func makeConstraints() {
+        containerView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
+            make.width.equalTo(self)
+            make.height.greaterThanOrEqualToSuperview()
+        }
+        
+        headerView.snp.makeConstraints { make in
+            make.top.leading.trailing.equalToSuperview()
+        }
+        
+        titleLabel.snp.makeConstraints { make in
+            make.top.equalToSuperview().inset(grid.space40)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        descriptionLabel.snp.makeConstraints { make in
+            make.top.equalTo(titleLabel.snp.bottom).offset(grid.space16)
+            make.bottom.equalToSuperview().inset(grid.space22)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        roleView.snp.makeConstraints { make in
+            make.top.equalTo(headerView.snp.bottom)
+            make.bottom.leading.trailing.equalToSuperview()
+        }
+        
+        continueButton.snp.makeConstraints { make in
+            make.top.greaterThanOrEqualToSuperview()
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+
+        singInStackView.snp.makeConstraints { make in
+            make.top.equalTo(continueButton.snp.bottom).offset(grid.space22)
+            make.bottom.equalToSuperview().inset(grid.space40)
+            make.centerX.equalToSuperview()
+        }
+    }
+    
+    @objc private func onContinueButtonTap() {
+        responder.object?.onContinueButtonTap()
+    }
+    
+    @objc private func onSignInButtonTap() {
+        responder.object?.onSignInButtonTap()
+    }
+}
+
+extension RegistrationPrivateInfoView: UIScrollViewDelegate {
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        backgroundColor = scrollView.contentOffset.y <= .zero ? .violet : .white
+    }
+}

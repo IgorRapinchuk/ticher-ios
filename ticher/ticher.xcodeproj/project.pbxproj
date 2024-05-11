@@ -43,6 +43,9 @@
 		BB3739422BEE41F20097B92D /* RegistrationRoleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739402BEE41F20097B92D /* RegistrationRoleViewController.swift */; };
 		BB9E6E1F2BEE905700A7C8F2 /* Geologica-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB9E6E1E2BEE905700A7C8F2 /* Geologica-Bold.ttf */; };
 		BBB34B802BEF9BAC00ECF9EE /* RegistrationSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */; };
+		BBB34B832BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */; };
+		BBB34B852BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */; };
+		BBB34B8B2BEFAD6E00ECF9EE /* Role.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B8A2BEFAD6E00ECF9EE /* Role.swift */; };
 		FFC226972BEBB2AB006D1F0B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFC226962BEBB2AB006D1F0B /* AppDelegate.swift */; };
 		FFC226A02BEBB2AC006D1F0B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FFC2269F2BEBB2AC006D1F0B /* Assets.xcassets */; };
 		FFC226A32BEBB2AC006D1F0B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FFC226A12BEBB2AC006D1F0B /* LaunchScreen.storyboard */; };
@@ -181,6 +184,9 @@
 		BB3739402BEE41F20097B92D /* RegistrationRoleViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationRoleViewController.swift; sourceTree = "<group>"; };
 		BB9E6E1E2BEE905700A7C8F2 /* Geologica-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Bold.ttf"; sourceTree = "<group>"; };
 		BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationSelectableView.swift; sourceTree = "<group>"; };
+		BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoView.swift; sourceTree = "<group>"; };
+		BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoViewController.swift; sourceTree = "<group>"; };
+		BBB34B8A2BEFAD6E00ECF9EE /* Role.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Role.swift; sourceTree = "<group>"; };
 		FFC226932BEBB2AB006D1F0B /* ticher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ticher.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FFC226962BEBB2AB006D1F0B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FFC2269F2BEBB2AC006D1F0B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -435,8 +441,26 @@
 		BB3739442BEE439C0097B92D /* RegistrationPrivateInfo */ = {
 			isa = PBXGroup;
 			children = (
+				BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */,
+				BBB34B812BEFAB0A00ECF9EE /* Views */,
 			);
 			path = RegistrationPrivateInfo;
+			sourceTree = "<group>";
+		};
+		BBB34B812BEFAB0A00ECF9EE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BBB34B892BEFAD5400ECF9EE /* Types */ = {
+			isa = PBXGroup;
+			children = (
+				BBB34B8A2BEFAD6E00ECF9EE /* Role.swift */,
+			);
+			path = Types;
 			sourceTree = "<group>";
 		};
 		D09A9259F1EC8E9474A4A0ED /* Frameworks */ = {
@@ -499,6 +523,7 @@
 		FFC226BF2BEBB720006D1F0B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				BBB34B892BEFAD5400ECF9EE /* Types */,
 				BB3738EE2BEE1BAE0097B92D /* Resources */,
 				FFC226C02BEBB720006D1F0B /* Storages */,
 				FFC226C92BEBB720006D1F0B /* Classes */,
@@ -983,6 +1008,7 @@
 				FFC228452BEBB80C006D1F0B /* CollectionViewDirector.swift in Sources */,
 				FFC227272BEBB720006D1F0B /* Validator.swift in Sources */,
 				BB3739422BEE41F20097B92D /* RegistrationRoleViewController.swift in Sources */,
+				BBB34B8B2BEFAD6E00ECF9EE /* Role.swift in Sources */,
 				FFC2274F2BEBB720006D1F0B /* UIButton+Font.swift in Sources */,
 				FFC227252BEBB720006D1F0B /* CodableExplicitNull.swift in Sources */,
 				FFC227242BEBB720006D1F0B /* Throttler.swift in Sources */,
@@ -1033,6 +1059,8 @@
 				FFC227442BEBB720006D1F0B /* NSAttributedString+Extensions.swift in Sources */,
 				FFC2285E2BEBB80C006D1F0B /* DividerView.swift in Sources */,
 				FFC227662BEBB720006D1F0B /* BaseAPIService.swift in Sources */,
+				BBB34B832BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift in Sources */,
+				BBB34B852BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift in Sources */,
 				FFC228592BEBB80C006D1F0B /* PagingCollectionViewLayout.swift in Sources */,
 				FFC228732BEBB80C006D1F0B /* NVActivityIndicatorShape.swift in Sources */,
 				FFC227682BEBB720006D1F0B /* Grid.swift in Sources */,

@@ -72,7 +72,7 @@ struct GreenButtonStyle: ButtonStyle {
         .init(
             normalColor: .dark,
             highlightedColor: .dark,
-            disabledColor: .dark
+            disabledColor: .textDisabled
         )
     }
     static var cornerRadius: CGFloat? { 25 }

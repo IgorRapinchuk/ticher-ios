@@ -18,12 +18,6 @@ private extension Appearance {
 }
 
 final class RegistrationRoleViewController: UIViewController {
-    // MARK: - Types
-    
-    enum Role: Int {
-        case curator
-        case client
-    }
     
     // MARK: - Subview Properties
     
@@ -31,10 +25,14 @@ final class RegistrationRoleViewController: UIViewController {
     
     // MARK: - Private Properties
     
+    private var role: Role?
+    
     override func loadView() {
         super.loadView()
         view = contentView
     }
+    
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -68,22 +66,18 @@ final class RegistrationRoleViewController: UIViewController {
     }
 }
 
-// MARK: - Network
-
-private extension RegistrationRoleViewController {
-
-}
-
 // MARK: - RegistrationRoleViewEventsRespondable
 
 extension RegistrationRoleViewController: RegistrationRoleViewEventsRespondable {
     func setRole(_ role: Role) {
-        
+        self.role = role
     }
     
     func onSignInButtonTap() {
     }
     
     func onContinueButtonTap() {
+        let viewController = RegistrationPrivateInfoViewController(role: role ?? .client)
+        navigationController?.pushViewController(viewController, animated: true)
     }
 }
