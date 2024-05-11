@@ -64,7 +64,7 @@ final class StartView: UIView {
     
     override func layoutSubviews() {
         super.layoutSubviews()
-        scrollView.isScrollEnabled = self.hasAccountButton.frame.maxY >= UIScreen.main.bounds.height
+        scrollView.isScrollEnabled = self.scrollView.contentSize.height != UIScreen.main.bounds.height
     }
     
     private func commonInit() {
@@ -100,7 +100,7 @@ final class StartView: UIView {
         }
         
         titleLabel.snp.makeConstraints { make in
-            make.top.greaterThanOrEqualTo(imageView.snp.bottom)
+            make.top.equalTo(imageView.snp.bottom).offset(grid.space40).priority(.high)
             make.leading.trailing.equalToSuperview()
         }
         
@@ -116,7 +116,7 @@ final class StartView: UIView {
         
         hasAccountButton.snp.makeConstraints {
             $0.top.equalTo(createAccountButton.snp.bottom).offset(grid.space16)
-            $0.bottom.equalTo(safeAreaLayoutGuide)
+            $0.bottom.equalToSuperview().inset(grid.space48).priority(.low)
             $0.leading.trailing.equalToSuperview().inset(grid.space16)
         }
     }
