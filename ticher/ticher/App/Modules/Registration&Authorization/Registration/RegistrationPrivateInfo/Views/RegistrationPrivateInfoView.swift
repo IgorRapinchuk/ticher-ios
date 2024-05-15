@@ -52,13 +52,13 @@ final class RegistrationPrivateInfoView: UIView {
     }
     
     private lazy var roleView = UIView().then {
-        $0.backgroundColor = .clear
+        $0.backgroundColor = .violet
     }
     
     private lazy var roleCornerView = UIView().then {
+        $0.backgroundColor = .white
         $0.layer.cornerRadius = appearance.cornerRadius
         $0.layer.maskedCorners = [.layerMaxXMinYCorner, .layerMinXMinYCorner]
-        $0.backgroundColor = .white
     }
     
     private lazy var inputStackView = UIStackView().then {
@@ -305,6 +305,8 @@ extension RegistrationPrivateInfoView: InputViewDelegate {
             validateFields()
             emailTextView.setupValidation(isValid: isEmailValid)
             canValidateEmail = true
+        case .name:
+            nameTextView.setupCustomBorderColor(borderColor: .bg)
         case .password:
             isPasswordValid = user.password.count >= constants.minPasswordCount
             validateFields()

@@ -52,7 +52,7 @@ final class SignInView: UIView {
     }
     
     private lazy var roleView = UIView().then {
-        $0.backgroundColor = .clear
+        $0.backgroundColor = .violet
     }
     
     private lazy var roleCornerView = UIView().then {
