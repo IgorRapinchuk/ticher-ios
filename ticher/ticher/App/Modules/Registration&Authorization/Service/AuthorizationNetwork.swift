@@ -21,4 +21,10 @@ final class AuthorizationNetwork: BaseNetwork {
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
+    
+    func login(email: String, password: String, completion: @escaping (Result<UserDTO, Error>) -> Void) {
+        provider.request(.login(email: email, password: password)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
 }

@@ -97,7 +97,6 @@ final class RegistrationPrivateInfoView: UIView {
             title: "Придумайте пароль",
             placeholder: ". . .",
             validationText: "Пароль должен содержать не менее 8 символов",
-            rightViewType: .image(image: UIImage(named: "hidden")),
             delegate: self,
             isSensitiveInfo: true,
             onCheckValidation: { [weak self] (password: String) in
@@ -275,6 +274,19 @@ extension RegistrationPrivateInfoView: UIScrollViewDelegate {
 // MARK: - InputViewDelegate
 
 extension RegistrationPrivateInfoView: InputViewDelegate {
+    func textFieldDidBeginEditing(id: Int) {
+        switch RegistrationInputType(rawValue: id) {
+        case .email:
+            emailTextView.setupCustomBorderColor(borderWidth: grid.space2, borderColor: .violet)
+        case .name:
+            nameTextView.setupCustomBorderColor(borderWidth: grid.space2, borderColor: .violet)
+        case .password:
+            passwordTextView.setupCustomBorderColor(borderWidth: grid.space2, borderColor: .violet)
+        default:
+            break
+        }
+    }
+    
     func onEditingChanged(with text: String, id: Int) {
         switch RegistrationInputType(rawValue: id) {
         case .email:
@@ -292,17 +304,22 @@ extension RegistrationPrivateInfoView: InputViewDelegate {
     }
     
     func textFieldDidEndEditing(id: Int) {
+        emailTextView.setupCustomBorderColor(borderColor: .violet)
         switch RegistrationInputType(rawValue: id) {
         case .email:
             isEmailValid = Validator.isValid(email: emailTextView.textField.text ?? "")
             validateFields()
             emailTextView.setupValidation(isValid: isEmailValid)
             canValidateEmail = true
+            emailTextView.setupCustomBorderColor(borderColor: .bg)
+        case .name:
+            nameTextView.setupCustomBorderColor(borderColor: .bg)
         case .password:
             isPasswordValid = user.password.count > constants.minPasswordCount
             validateFields()
             passwordTextView.setupValidation(isValid: isPasswordValid)
             canValidatePassword = true
+            passwordTextView.setupCustomBorderColor(borderColor: .bg)
         default:
             break
         }

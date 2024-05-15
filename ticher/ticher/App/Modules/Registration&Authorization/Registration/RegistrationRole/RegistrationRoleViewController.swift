@@ -74,6 +74,7 @@ extension RegistrationRoleViewController: RegistrationRoleViewEventsRespondable 
     }
     
     func onSignInButtonTap() {
+        dismiss(animated: true)
     }
     
     func onContinueButtonTap() {

@@ -42,7 +42,9 @@ final class StartViewController: UIViewController, StartViewControllerProtocol {
 
 extension StartViewController: StartViewDelegate {
     func onHasAccountTapped() {
-//        navigationController?.pushViewController(viewController, animated: true)
+        let viewController = SignInViewController()
+        let navigationController = MainNavigationController(rootViewController: viewController)
+        present(navigationController, animated: true)
     }
     
     func onCreateAccountTapped() {

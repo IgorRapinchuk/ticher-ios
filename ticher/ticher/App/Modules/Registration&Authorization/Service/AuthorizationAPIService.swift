@@ -9,6 +9,7 @@ import Moya
 
 enum AuthorizationAPIService {
     case register(user: User)
+    case login(email: String, password: String)
 }
 
 extension AuthorizationAPIService: BaseAPIService, AccessTokenAuthorizable {
@@ -17,12 +18,15 @@ extension AuthorizationAPIService: BaseAPIService, AccessTokenAuthorizable {
         switch self {
         case .register:
             return baseEndPoint + "registration"
+        case .login:
+            return baseEndPoint + "login"
+
         }
     }
     
     var authorizationType: AuthorizationType? {
         switch self {
-        case .register:
+        case .register, .login:
             return .bearer
         default: return .none
         }
@@ -30,7 +34,7 @@ extension AuthorizationAPIService: BaseAPIService, AccessTokenAuthorizable {
     
     var method: Moya.Method {
         switch self {
-        case .register:
+        case .register, .login:
             return .post
         }
     }
@@ -44,6 +48,12 @@ extension AuthorizationAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "email": user.email,
                 "name": user.name,
                 "password" : user.password
+            ]
+            return .requestParameters(parameters: parameters, encoding: parameterEncoding)
+        case .login(let email, let password):
+            let parameters: [String : Any] = [
+                "email": email,
+                "password" : password
             ]
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
         }

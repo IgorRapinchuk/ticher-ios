@@ -61,9 +61,9 @@ final class InputView: UIView {
     }
     
     private lazy var lookButton = UIButton().then {
-        $0.setImage(UIImage(named: "eyeOn")?.withRenderingMode(.alwaysTemplate), for: .selected)
-        $0.setImage(UIImage(named: "eyeOff")?.withRenderingMode(.alwaysTemplate), for: .normal)
-        $0.tintColor = .disableButtonColor
+        $0.setImage(UIImage(named: "show")?.withRenderingMode(.alwaysTemplate), for: .selected)
+        $0.setImage(UIImage(named: "hidden")?.withRenderingMode(.alwaysTemplate), for: .normal)
+        $0.tintColor = .dark
         $0.addTarget(self, action: #selector(onLookTapped), for: .touchUpInside)
         $0.isHidden = true
     }
@@ -100,6 +100,11 @@ final class InputView: UIView {
     
     func setDisabled() {
         textField.isEnabled = false
+    }
+    
+    func setupCustomBorderColor(borderWidth: CGFloat = .zero, borderColor: UIColor) {
+        contentView.layer.borderColor = borderColor.cgColor
+        contentView.layer.borderWidth = borderWidth
     }
     
     func setupValidation(isValid: Bool, errorText: String? = nil) {

@@ -80,19 +80,8 @@ final class RegistrationPrivateInfoViewController: UIViewController {
 // MARK: - Network
 
 private extension RegistrationPrivateInfoViewController {
-
-}
-
-// MARK: - RegistrationPrivateInfoViewEventsRespondable
-
-extension RegistrationPrivateInfoViewController: RegistrationPrivateInfoViewEventsRespondable {
-    
-    func onSignInButtonTap() {
-    }
-    
-    func onContinueButtonTap(user: User) {
-        self.user = user
-        self.user?.role = role
+    private func obtainRegister() {
+        guard let user = user else { return }
         showSpinner()
         authorizationNetwork.registration(user: user) { [weak self] result in
             self?.hideSpinner()
@@ -105,5 +94,20 @@ extension RegistrationPrivateInfoViewController: RegistrationPrivateInfoViewEven
                 self?.alert(error: error)
             }
         }
+    }
+}
+
+// MARK: - RegistrationPrivateInfoViewEventsRespondable
+
+extension RegistrationPrivateInfoViewController: RegistrationPrivateInfoViewEventsRespondable {
+    
+    func onSignInButtonTap() {
+        dismiss(animated: true)
+    }
+    
+    func onContinueButtonTap(user: User) {
+        self.user = user
+        self.user?.role = role
+        obtainRegister()
     }
 }
