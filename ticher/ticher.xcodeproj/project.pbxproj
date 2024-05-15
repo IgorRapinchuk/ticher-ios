@@ -45,6 +45,9 @@
 		BB3ECFD22BF4B06F00AACC08 /* InputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFD12BF4B06F00AACC08 /* InputView.swift */; };
 		BB3ECFD42BF4B3D300AACC08 /* RegistrationInputType.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFD32BF4B3D300AACC08 /* RegistrationInputType.swift */; };
 		BB3ECFD62BF4B41E00AACC08 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFD52BF4B41E00AACC08 /* User.swift */; };
+		BB3ECFD92BF4BDF700AACC08 /* AuthorizationAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFD72BF4BDF700AACC08 /* AuthorizationAPIService.swift */; };
+		BB3ECFDA2BF4BDF700AACC08 /* AuthorizationNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFD82BF4BDF700AACC08 /* AuthorizationNetwork.swift */; };
+		BB3ECFDC2BF4BF4B00AACC08 /* UserDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFDB2BF4BF4B00AACC08 /* UserDTO.swift */; };
 		BB9E6E1F2BEE905700A7C8F2 /* Geologica-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB9E6E1E2BEE905700A7C8F2 /* Geologica-Bold.ttf */; };
 		BBB34B802BEF9BAC00ECF9EE /* RegistrationSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */; };
 		BBB34B832BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */; };
@@ -189,6 +192,9 @@
 		BB3ECFD12BF4B06F00AACC08 /* InputView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InputView.swift; sourceTree = "<group>"; };
 		BB3ECFD32BF4B3D300AACC08 /* RegistrationInputType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationInputType.swift; sourceTree = "<group>"; };
 		BB3ECFD52BF4B41E00AACC08 /* User.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		BB3ECFD72BF4BDF700AACC08 /* AuthorizationAPIService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AuthorizationAPIService.swift; sourceTree = "<group>"; };
+		BB3ECFD82BF4BDF700AACC08 /* AuthorizationNetwork.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AuthorizationNetwork.swift; sourceTree = "<group>"; };
+		BB3ECFDB2BF4BF4B00AACC08 /* UserDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserDTO.swift; sourceTree = "<group>"; };
 		BB9E6E1E2BEE905700A7C8F2 /* Geologica-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Bold.ttf"; sourceTree = "<group>"; };
 		BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationSelectableView.swift; sourceTree = "<group>"; };
 		BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoView.swift; sourceTree = "<group>"; };
@@ -361,6 +367,7 @@
 		BB37392A2BEE219B0097B92D /* DTO */ = {
 			isa = PBXGroup;
 			children = (
+				BB3ECFDB2BF4BF4B00AACC08 /* UserDTO.swift */,
 			);
 			path = DTO;
 			sourceTree = "<group>";
@@ -377,6 +384,8 @@
 		BB37392C2BEE21AD0097B92D /* Service */ = {
 			isa = PBXGroup;
 			children = (
+				BB3ECFD72BF4BDF700AACC08 /* AuthorizationAPIService.swift */,
+				BB3ECFD82BF4BDF700AACC08 /* AuthorizationNetwork.swift */,
 			);
 			path = Service;
 			sourceTree = "<group>";
@@ -384,6 +393,7 @@
 		BB37392D2BEE21B20097B92D /* Registration&Authorization */ = {
 			isa = PBXGroup;
 			children = (
+				BB3ECFDD2BF4C38C00AACC08 /* Authorization */,
 				BB37393C2BEE41910097B92D /* Registration */,
 				BB37392E2BEE21F50097B92D /* Start */,
 				BB37392A2BEE219B0097B92D /* DTO */,
@@ -462,6 +472,21 @@
 				BB3ECFCD2BF4A8F000AACC08 /* InputViewWrapper.swift */,
 			);
 			path = Input;
+			sourceTree = "<group>";
+		};
+		BB3ECFDD2BF4C38C00AACC08 /* Authorization */ = {
+			isa = PBXGroup;
+			children = (
+				BB3ECFDE2BF4C39B00AACC08 /* SignIn */,
+			);
+			path = Authorization;
+			sourceTree = "<group>";
+		};
+		BB3ECFDE2BF4C39B00AACC08 /* SignIn */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = SignIn;
 			sourceTree = "<group>";
 		};
 		BBB34B812BEFAB0A00ECF9EE /* Views */ = {
@@ -1006,6 +1031,7 @@
 				FFC2284C2BEBB80C006D1F0B /* ButtonStyles.swift in Sources */,
 				FFC2287A2BEBB80C006D1F0B /* EmptyView.swift in Sources */,
 				FFC227322BEBB720006D1F0B /* Weak.swift in Sources */,
+				BB3ECFD92BF4BDF700AACC08 /* AuthorizationAPIService.swift in Sources */,
 				FFC227472BEBB720006D1F0B /* NSMutableAttributedString.swift in Sources */,
 				BB3739292BEE1D4B0097B92D /* UIFont+Extension.swift in Sources */,
 				FFC227502BEBB720006D1F0B /* UISegmentControl+Extensions.swift in Sources */,
@@ -1083,6 +1109,7 @@
 				FFC2274E2BEBB720006D1F0B /* String+HTML.swift in Sources */,
 				FFC228652BEBB80C006D1F0B /* PlaceholderTextView.swift in Sources */,
 				FFC227512BEBB720006D1F0B /* UILabel+Extensions.swift in Sources */,
+				BB3ECFDA2BF4BDF700AACC08 /* AuthorizationNetwork.swift in Sources */,
 				FFC228702BEBB80C006D1F0B /* RefreshControl.swift in Sources */,
 				FFC228442BEBB80C006D1F0B /* SelfSizingCollectionView.swift in Sources */,
 				BBB34B802BEF9BAC00ECF9EE /* RegistrationSelectableView.swift in Sources */,
@@ -1100,6 +1127,7 @@
 				FFC228772BEBB80C006D1F0B /* NVActivityIndicatorAnimationLineSpinFadeLoader.swift in Sources */,
 				FFC2286D2BEBB80C006D1F0B /* LinkActionTextView.swift in Sources */,
 				FFC227302BEBB720006D1F0B /* BaseNetwork.swift in Sources */,
+				BB3ECFDC2BF4BF4B00AACC08 /* UserDTO.swift in Sources */,
 				FFC227622BEBB720006D1F0B /* Constants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

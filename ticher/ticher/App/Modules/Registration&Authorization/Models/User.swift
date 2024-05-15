@@ -12,10 +12,6 @@ struct User {
     var email = ""
     var password = ""
     var role: Role = .curator
-    
-    var isRegisterValid: Bool {
-        !name.isEmpty && !email.isEmpty && Validator.isValid(email: email) && password.removeSpaces().count > 7
-    }
 }
 
 enum Role: Int {

@@ -37,6 +37,7 @@ final class RegistrationPrivateInfoViewController: UIViewController {
     
     private var user: User?
     private let role: Role
+    private let authorizationNetwork = AuthorizationNetwork()
     
     override func loadView() {
         super.loadView()
@@ -92,5 +93,17 @@ extension RegistrationPrivateInfoViewController: RegistrationPrivateInfoViewEven
     func onContinueButtonTap(user: User) {
         self.user = user
         self.user?.role = role
+        showSpinner()
+        authorizationNetwork.registration(user: user) { [weak self] result in
+            self?.hideSpinner()
+            switch result {
+            case .success(let user):
+                let user = user
+                TokenKeychainStorage.accessToken = user.accessToken
+                self?.navigationController?.dismiss(animated: true)
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
     }
 }

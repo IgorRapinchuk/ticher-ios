@@ -32,7 +32,7 @@ final class InputView: UIView {
     }
     
     private lazy var titleLabel = UILabel().then {
-        $0.font = .systemFont(ofSize: 16)
+        $0.font = .systemFont(ofSize: 13)
         $0.textAlignment = .left
     }
     
@@ -42,7 +42,8 @@ final class InputView: UIView {
     }
     
     private lazy var validationTextLabel = UILabel().then {
-        $0.font = .systemFont(ofSize: 14)
+        $0.font = .systemFont(ofSize: 12)
+        $0.textColor = .red
         $0.isHidden = true
         $0.numberOfLines = .zero
     }
