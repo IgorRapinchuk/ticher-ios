@@ -163,7 +163,7 @@ final class RegistrationPrivateInfoView: UIView {
     
     override func layoutSubviews() {
         super.layoutSubviews()
-        scrollView.isScrollEnabled = self.scrollView.contentSize.height != UIScreen.main.bounds.height
+        scrollView.isScrollEnabled = self.scrollView.contentSize.height >= UIScreen.main.bounds.height
     }
     
     // MARK: - Private Methods
