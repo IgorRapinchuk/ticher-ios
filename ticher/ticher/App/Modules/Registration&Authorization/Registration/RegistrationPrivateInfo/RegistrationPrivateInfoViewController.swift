@@ -102,7 +102,9 @@ private extension RegistrationPrivateInfoViewController {
 extension RegistrationPrivateInfoViewController: RegistrationPrivateInfoViewEventsRespondable {
     
     func onSignInButtonTap() {
-        dismiss(animated: true)
+        let viewController = SignInViewController()
+        let navigationController = MainNavigationController(rootViewController: viewController)
+        present(navigationController, animated: true)
     }
     
     func onContinueButtonTap(user: User) {

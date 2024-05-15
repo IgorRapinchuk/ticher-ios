@@ -75,7 +75,9 @@ extension RegistrationRoleViewController: RegistrationRoleViewEventsRespondable 
     }
     
     func onSignInButtonTap() {
-        dismiss(animated: true)
+        let viewController = SignInViewController()
+        let navigationController = MainNavigationController(rootViewController: viewController)
+        present(navigationController, animated: true)
     }
     
     func onContinueButtonTap() {

@@ -252,6 +252,17 @@ final class SignInView: UIView {
     private func validateFields() {
         continueButton.isEnabled = isLoginValid && !user.password.isEmpty
     }
+    
+    // MARK: - Public Methods
+    
+    func setupCustomBorderColor(type: AuthorizationInputType, borderWidth: CGFloat = .zero, borderColor: UIColor) {
+        switch type {
+        case .login:
+            loginTextView.setupCustomBorderColor(borderWidth: borderWidth, borderColor: borderColor)
+        case .password:
+            passwordTextView.setupCustomBorderColor(borderWidth: borderWidth, borderColor: borderColor)
+        }
+    }
 }
 
 extension SignInView: UIScrollViewDelegate {
@@ -263,16 +274,6 @@ extension SignInView: UIScrollViewDelegate {
 // MARK: - InputViewDelegate
 
 extension SignInView: InputViewDelegate {
-    func textFieldDidBeginEditing(id: Int) {
-        switch AuthorizationInputType(rawValue: id) {
-        case .login:
-            loginTextView.setupCustomBorderColor(borderWidth: grid.space2, borderColor: .violet)
-        case .password:
-            passwordTextView.setupCustomBorderColor(borderWidth: grid.space2, borderColor: .violet)
-        default:
-            break
-        }
-    }
     
     func onEditingChanged(with text: String, id: Int) {
         switch AuthorizationInputType(rawValue: id) {
@@ -294,9 +295,6 @@ extension SignInView: InputViewDelegate {
             validateFields()
             loginTextView.setupValidation(isValid: isLoginValid, errorText: "Некорректный e-mail")
             canValidateLogin = true
-            loginTextView.setupCustomBorderColor(borderColor: .bg)
-        case .password:
-            loginTextView.setupCustomBorderColor(borderColor: .bg)
         default:
             break
         }

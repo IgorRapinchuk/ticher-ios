@@ -148,7 +148,6 @@ final class RegistrationPrivateInfoView: UIView {
     private var user = User()
     private var isEmailValid = false
     private var isPasswordValid = false
-    private var isPasswordSame = false
     private var canValidateEmail = false
     private var canValidatePassword = false
     
@@ -320,7 +319,6 @@ extension RegistrationPrivateInfoView: InputViewDelegate {
             validateFields()
             emailTextView.setupValidation(isValid: isEmailValid)
             canValidateEmail = true
-            emailTextView.setupCustomBorderColor(borderColor: .bg)
         case .name:
             nameTextView.setupCustomBorderColor(borderColor: .bg)
         case .password:
@@ -328,7 +326,6 @@ extension RegistrationPrivateInfoView: InputViewDelegate {
             validateFields()
             passwordTextView.setupValidation(isValid: isPasswordValid)
             canValidatePassword = true
-            passwordTextView.setupCustomBorderColor(borderColor: .bg)
         default:
             break
         }

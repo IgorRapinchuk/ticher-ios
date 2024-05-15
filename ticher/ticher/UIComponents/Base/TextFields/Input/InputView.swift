@@ -118,7 +118,7 @@ final class InputView: UIView {
             animations:  { [weak self] in
                 self?.validationTextLabel.setHidden(isValid ? true : false, animated: true)
                 self?.contentView.layer.borderWidth = isValid ? 0 : 2
-                self?.contentView.layer.borderColor = UIColor.red.cgColor
+                self?.contentView.layer.borderColor = isValid ? UIColor.violet.cgColor : UIColor.red.cgColor
             }
         )
         delegate?.onHeightUpdated()
@@ -154,19 +154,27 @@ final class InputView: UIView {
     }
     
     @objc private func onEditingChanged() {
-        guard let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
+        guard let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines) else {
+            contentView.layer.borderWidth = 2
+            contentView.layer.borderColor = UIColor.violet.cgColor
+            return
+        }
         delegate?.onEditingChanged(with: text, id: id)
         // for cases when validation needed
         
-        guard let onCheckValidation else { return }
+        guard let onCheckValidation else {
+            contentView.layer.borderWidth = 2
+            contentView.layer.borderColor = UIColor.violet.cgColor
+            return
+        }
         UIView.animate(
             withDuration: 0.18,
             delay: .zero,
             options: onCheckValidation(text)  ? .curveEaseIn : .curveEaseOut
         ) { [weak self] in
             self?.validationTextLabel.setHidden(onCheckValidation(text) ? true : false, animated: true) 
-            self?.contentView.layer.borderWidth = onCheckValidation(text) ? 0 : 2
-            self?.contentView.layer.borderColor = UIColor.red.cgColor
+            self?.contentView.layer.borderWidth = 2
+            self?.contentView.layer.borderColor = onCheckValidation(text) ? UIColor.violet.cgColor : UIColor.red.cgColor
         }
         delegate?.onHeightUpdated()
     }
@@ -308,8 +316,6 @@ extension InputView: Configurable {
         if let customBorder = viewModel.customBorder {
             contentView.layer.borderWidth = 2
             contentView.layer.borderColor = customBorder.cgColor
-        } else {
-            contentView.layer.borderWidth = .zero
         }
         
         if viewModel.isDoneButtonNeeded {
