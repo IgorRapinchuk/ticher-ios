@@ -2,9 +2,38 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>ATSApplicationFontsPath</key>
+	<string></string>
 	<key>UIAppFonts</key>
 	<array>
+		<string>Geologica-Medium.ttf</string>
+		<string>Geologica-Thin.ttf</string>
+		<string>Geologica-SemiBold.ttf</string>
+		<string>Geologica-Light.ttf</string>
+		<string>Geologica-ExtraLight.ttf</string>
+		<string>Geologica-Black.ttf</string>
+		<string>Geologica-ExtraBold.ttf</string>
+		<string>Geologica_Cursive-Thin.ttf</string>
+		<string>Geologica_Cursive-Regular.ttf</string>
+		<string>Geologica_Cursive-SemiBold.ttf</string>
+		<string>Geologica_Cursive-Medium.ttf</string>
+		<string>Geologica_Cursive-ExtraLight.ttf</string>
+		<string>Geologica_Cursive-Light.ttf</string>
+		<string>Geologica_Cursive-Black.ttf</string>
+		<string>Geologica_Cursive-ExtraBold.ttf</string>
+		<string>Geologica_Cursive-Bold.ttf</string>
+		<string>Geologica_Auto-Medium.ttf</string>
+		<string>Geologica_Auto-Thin.ttf</string>
+		<string>Geologica_Auto-Regular.ttf</string>
+		<string>Geologica_Auto-SemiBold.ttf</string>
+		<string>Geologica_Auto-Light.ttf</string>
+		<string>Geologica_Auto-ExtraLight.ttf</string>
+		<string>Geologica_Auto-Bold.ttf</string>
+		<string>Geologica_Auto-ExtraBold.ttf</string>
+		<string>Geologica_Auto-Black.ttg</string>
+		<string>Geologica-Regular.ttf</string>
 		<string>Geologica-Bold.ttf</string>
+		<string>Geologica-Medium.ttf</string>
 	</array>
 </dict>
 </plist>
