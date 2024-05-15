@@ -35,6 +35,7 @@ final class RegistrationPrivateInfoViewController: UIViewController {
     
     // MARK: - Private Properties
     
+    private var user: User?
     private let role: Role
     
     override func loadView() {
@@ -88,6 +89,8 @@ extension RegistrationPrivateInfoViewController: RegistrationPrivateInfoViewEven
     func onSignInButtonTap() {
     }
     
-    func onContinueButtonTap() {
+    func onContinueButtonTap(user: User) {
+        self.user = user
+        self.user?.role = role
     }
 }

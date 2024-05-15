@@ -34,30 +34,25 @@ final class InputView: UIView {
     private lazy var titleLabel = UILabel().then {
         $0.font = .systemFont(ofSize: 16)
         $0.textAlignment = .left
-        $0.textColor = .gray5Color
     }
     
     private lazy var hintTextLabel = UILabel().then {
         $0.font = .systemFont(ofSize: 14)
-        $0.textColor = .gray3Color
         $0.isHidden = true
     }
     
     private lazy var validationTextLabel = UILabel().then {
         $0.font = .systemFont(ofSize: 14)
-        $0.textColor = .secondaryRed
         $0.isHidden = true
         $0.numberOfLines = .zero
     }
     
     private lazy var contentView = UIView().then {
-        $0.backgroundColor = .gray0Color
-        $0.layer.cornerRadius =  grid.space8
+        $0.backgroundColor = .bg
+        $0.layer.cornerRadius =  grid.space24
     }
     
     private(set) lazy var textField = UITextField().then {
-        $0.textColor = .primaryDarkBlueColor
-        $0.tintColor = .primaryOrangeColor
         $0.autocorrectionType = .no
         $0.addTarget(self, action: #selector(onEditingChanged), for: .editingChanged)
         $0.addTarget(self, action: #selector(onEditingDidEndOnExit), for: .editingDidEndOnExit)
@@ -99,13 +94,11 @@ final class InputView: UIView {
     
     func disableEditingState() {
         validationTextLabel.isHidden = true
-        textField.tintColor = .primaryOrangeColor
         contentView.layer.borderWidth = 0
     }
     
     func setDisabled() {
         textField.isEnabled = false
-        textField.textColor = .gray4Color
     }
     
     func setupValidation(isValid: Bool, errorText: String? = nil) {
@@ -118,9 +111,8 @@ final class InputView: UIView {
             options: isValid ? .curveEaseIn : .curveEaseOut,
             animations:  { [weak self] in
                 self?.validationTextLabel.setHidden(isValid ? true : false, animated: true)
-                self?.textField.tintColor = isValid ? .primaryOrangeColor : .tertiaryLightRed
-                self?.contentView.layer.borderWidth = isValid ? 0 : 1
-                self?.contentView.layer.borderColor = UIColor.secondaryRed.cgColor
+                self?.contentView.layer.borderWidth = isValid ? 0 : 2
+                self?.contentView.layer.borderColor = UIColor.red.cgColor
             }
         )
         delegate?.onHeightUpdated()
@@ -167,9 +159,8 @@ final class InputView: UIView {
             options: onCheckValidation(text)  ? .curveEaseIn : .curveEaseOut
         ) { [weak self] in
             self?.validationTextLabel.setHidden(onCheckValidation(text) ? true : false, animated: true) 
-            self?.textField.tintColor = onCheckValidation(text) ? .primaryOrangeColor  : .tertiaryLightRed
-            self?.contentView.layer.borderWidth = onCheckValidation(text) ? 0 : 1
-            self?.contentView.layer.borderColor = UIColor.secondaryRed.cgColor
+            self?.contentView.layer.borderWidth = onCheckValidation(text) ? 0 : 2
+            self?.contentView.layer.borderColor = UIColor.red.cgColor
         }
         delegate?.onHeightUpdated()
     }
@@ -275,7 +266,6 @@ extension InputView: Configurable {
         textField.attributedPlaceholder = NSAttributedString(
             string: viewModel.placeholder,
             attributes: [
-                NSAttributedString.Key.foregroundColor: UIColor.gray3Color,
                 NSAttributedString.Key.font: UIFont.systemFont(ofSize: 16)
             ]
         )
@@ -310,7 +300,7 @@ extension InputView: Configurable {
         }
         
         if let customBorder = viewModel.customBorder {
-            contentView.layer.borderWidth = 1
+            contentView.layer.borderWidth = 2
             contentView.layer.borderColor = customBorder.cgColor
         } else {
             contentView.layer.borderWidth = .zero
@@ -360,7 +350,6 @@ extension InputView: Configurable {
             case let .text(text):
                 let label = UILabel()
                 label.text = text
-                label.textColor = .gray3Color
                 label.font = .systemFont(ofSize: 16)
                 textField.rightView = label
                 textField.rightViewMode = .always

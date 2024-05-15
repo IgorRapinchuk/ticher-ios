@@ -15,10 +15,12 @@ private extension Appearance {
     var imageEdgeInsets: UIEdgeInsets { UIEdgeInsets(top: .zero, left: .zero, bottom: .zero, right: 12) }
 }
 
-private extension Constants {}
+private extension Constants {
+    var minPasswordCount: Int { 8 }
+}
 
 protocol RegistrationPrivateInfoViewEventsRespondable {
-    func onContinueButtonTap()
+    func onContinueButtonTap(user: User)
     func onSignInButtonTap()
 }
 
@@ -58,6 +60,52 @@ final class RegistrationPrivateInfoView: UIView {
         $0.layer.maskedCorners = [.layerMaxXMinYCorner, .layerMinXMinYCorner]
         $0.backgroundColor = .white
     }
+    
+    private lazy var inputStackView = UIStackView().then {
+        $0.axis = .vertical
+        $0.spacing = 20
+    }
+    
+    private lazy var emailTextView = InputView().then {
+        $0.configure(with: InputView.ViewModel(
+            id: RegistrationInputType.email.rawValue,
+            keyboardType: .emailAddress,
+            title: "Ваш Email",
+            placeholder: ". . .",
+            validationText: "Некорректный e-mail",
+            delegate: self,
+            onCheckValidation: { [weak self] email in
+                guard self?.canValidateEmail == true else { return true }
+                return Validator.isValid(email: email)
+            }
+        ))
+    }
+                     
+    private lazy var nameTextView = InputView().then {
+        $0.configure(with: InputView.ViewModel(
+            id: RegistrationInputType.name.rawValue,
+            keyboardType: .namePhonePad,
+            title: "Как можно к вам обращаться?",
+            placeholder: ". . .",
+            delegate: self
+        ))
+    }
+                     
+    private lazy var passwordTextView = InputView().then {
+        $0.configure(with: InputView.ViewModel(
+            id: RegistrationInputType.password.rawValue,
+            title: "Придумайте пароль",
+            placeholder: ". . .",
+            validationText: "Пароль должен содержать не менее 8 символов",
+            rightViewType: .image(image: UIImage(named: "hidden")),
+            delegate: self,
+            isSensitiveInfo: true,
+            onCheckValidation: { [weak self] (password: String) in
+                guard self?.canValidatePassword == true else { return true }
+                return password.count > self?.constants.minPasswordCount ?? 8
+            }
+        ))
+    }
 
     private lazy var continueButton = BaseButton<GreenButtonStyle>().then {
         $0.setTitle("Создать аккаунт", for: .normal)
@@ -96,7 +144,15 @@ final class RegistrationPrivateInfoView: UIView {
 
     // MARK: - Private Properties
     
-    private lazy var responder = Weak(firstResponder(of: RegistrationRoleViewEventsRespondable.self))
+    private var user = User()
+    private var isEmailValid = false
+    private var isPasswordValid = false
+    private var isPasswordSame = false
+    private var canValidateEmail = false
+    private var canValidatePassword = false
+    
+    private lazy var responder = Weak(firstResponder(of: RegistrationPrivateInfoViewEventsRespondable.self))
+    private var keyboardHelper: KeyboardHelper?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -116,6 +172,7 @@ final class RegistrationPrivateInfoView: UIView {
         backgroundColor = .violet
         addSubviews()
         makeConstraints()
+        configureKeyboardHelper()
     }
     
     private func addSubviews() {
@@ -128,7 +185,11 @@ final class RegistrationPrivateInfoView: UIView {
                     }
                     roleView.add(insets: .zero) {
                         roleCornerView.add {
-
+                            inputStackView.add {
+                                emailTextView
+                                nameTextView
+                                passwordTextView
+                            }
                             continueButton
                             singInStackView.add {
                                 signInLabel
@@ -168,8 +229,12 @@ final class RegistrationPrivateInfoView: UIView {
             make.bottom.leading.trailing.equalToSuperview()
         }
         
+        inputStackView.snp.makeConstraints { make in
+            make.top.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
         continueButton.snp.makeConstraints { make in
-            make.top.greaterThanOrEqualToSuperview()
+            make.top.greaterThanOrEqualTo(inputStackView.snp.bottom).offset(grid.space40)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
 
@@ -180,12 +245,24 @@ final class RegistrationPrivateInfoView: UIView {
         }
     }
     
+    private func configureKeyboardHelper() {
+        keyboardHelper = KeyboardHelper { [weak self] size, _, _ in
+            guard let self  = self else { return }
+            self.scrollView.isScrollEnabled = size.height > .zero
+            self.scrollView.contentInset.bottom = size.height > .zero ? size.height + self.grid.space32 : .zero
+        }
+    }
+    
     @objc private func onContinueButtonTap() {
-        responder.object?.onContinueButtonTap()
+        responder.object?.onContinueButtonTap(user: user)
     }
     
     @objc private func onSignInButtonTap() {
         responder.object?.onSignInButtonTap()
+    }
+    
+    private func validateFields() {
+        continueButton.isEnabled = isEmailValid && isPasswordValid && !user.name.isEmpty
     }
 }
 
@@ -193,4 +270,42 @@ extension RegistrationPrivateInfoView: UIScrollViewDelegate {
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         backgroundColor = scrollView.contentOffset.y <= .zero ? .violet : .white
     }
+}
+
+// MARK: - InputViewDelegate
+
+extension RegistrationPrivateInfoView: InputViewDelegate {
+    func onEditingChanged(with text: String, id: Int) {
+        switch RegistrationInputType(rawValue: id) {
+        case .email:
+            user.email = text
+            isEmailValid = Validator.isValid(email: user.email)
+        case .name:
+            user.name = text
+        case .password:
+            user.password = text.removeSpaces()
+            isPasswordValid = user.password.count > constants.minPasswordCount
+        default:
+            break
+        }
+        validateFields()
+    }
+    
+    func textFieldDidEndEditing(id: Int) {
+        switch RegistrationInputType(rawValue: id) {
+        case .email:
+            isEmailValid = Validator.isValid(email: emailTextView.textField.text ?? "")
+            validateFields()
+            emailTextView.setupValidation(isValid: isEmailValid)
+            canValidateEmail = true
+        case .password:
+            isPasswordValid = user.password.count > constants.minPasswordCount
+            validateFields()
+            passwordTextView.setupValidation(isValid: isPasswordValid)
+            canValidatePassword = true
+        default:
+            break
+        }
+    }
+
 }
