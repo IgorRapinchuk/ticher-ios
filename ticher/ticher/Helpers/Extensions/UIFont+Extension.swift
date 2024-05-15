@@ -11,8 +11,8 @@ import Foundation
 enum FontFamily {
   enum Geologica {
     static let medium = FontConvertible(name: "Geologica-Medium", family: "Geologica", path: "Geologica-Medium.ttf")
-    static let bold = FontConvertible(name: "Geologica-Bold", family: "Geologica", path: "Geologica-Bold.ttf")
-    static let extraLight = FontConvertible(name: "Geologica-ExtraLight", family: "Geologica", path: "Geologica-ExtraLight.ttf")
+    static let semibold = FontConvertible(name: "Geologica-Semibold", family: "Geologica", path: "Geologica-Semibold.ttf")
+    static let regular = FontConvertible(name: "Geologica-Regular", family: "Geologica", path: "Geologica-Regular.ttf")
   }
 
 }

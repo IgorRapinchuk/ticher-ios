@@ -30,12 +30,12 @@ final class RegistrationSelectableView: UIView {
     }
     
     private let titleLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.bold, size: 18)
+        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 18)
         $0.numberOfLines = .zero
     }
     
     private let descriptionLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 13)
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 13)
         $0.textColor = .dark.withAlphaComponent(0.5)
         $0.numberOfLines = .zero
     }

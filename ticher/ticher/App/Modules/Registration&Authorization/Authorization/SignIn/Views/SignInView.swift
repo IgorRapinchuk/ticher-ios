@@ -40,13 +40,13 @@ final class SignInView: UIView {
     }
     
     private lazy var titleLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.bold, size: 28)
+        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 28)
         $0.text = "Вход"
         $0.textColor = .white
     }
     
     private lazy var descriptionLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
         $0.text = "Пожалуйста, заполните информацию"
         $0.textColor = .white.withAlphaComponent(0.6)
     }
@@ -99,7 +99,7 @@ final class SignInView: UIView {
         $0.imageEdgeInsets = appearance.imageEdgeInsets
         $0.addTarget(self, action: #selector(onSignInButtonTap), for: .touchUpInside)
         $0.isEnabled = false
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
     }
     
     private lazy var singInStackView = UIStackView().then {
@@ -110,7 +110,7 @@ final class SignInView: UIView {
     private let signInLabel = UILabel().then {
         $0.text = "Нет аккаунта?"
         $0.textColor = .light
-        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 13)
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 13)
     }
     
     private lazy var singInButton = UIButton().then {
@@ -123,7 +123,7 @@ final class SignInView: UIView {
     }
     
     private let customAttributes: [NSAttributedString.Key: Any] = [
-        .font: UIFont.systemFont(ofSize: 13),
+        .font: UIFont(font: FontFamily.Geologica.semibold, size: 14),
         .foregroundColor: UIColor.dark
     ]
 
@@ -213,7 +213,8 @@ final class SignInView: UIView {
         }
         
         inputStackView.snp.makeConstraints { make in
-            make.top.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.top.equalToSuperview().inset(grid.space20)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
         continueButton.snp.makeConstraints { make in

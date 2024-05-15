@@ -38,13 +38,13 @@ final class RegistrationRoleView: UIView {
     }
     
     private lazy var titleLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.bold, size: 28)
+        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 28)
         $0.text = "Регистрация"
         $0.textColor = .white
     }
     
     private lazy var descriptionLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
         $0.text = "Пожалуйста, выберите роль"
         $0.textColor = .white.withAlphaComponent(0.6)
     }
@@ -85,7 +85,7 @@ final class RegistrationRoleView: UIView {
         $0.setTitle("Далее", for: .normal)
         $0.addTarget(self, action: #selector(onContinueButtonTap), for: .touchUpInside)
         $0.isEnabled = false
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
     }
     
     private lazy var singInStackView = UIStackView().then {
@@ -96,7 +96,7 @@ final class RegistrationRoleView: UIView {
     private let signInLabel = UILabel().then {
         $0.text = "Уже есть аккаунт?"
         $0.textColor = .light
-        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 13)
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 13)
     }
     
     private lazy var singInButton = UIButton().then {
@@ -109,7 +109,7 @@ final class RegistrationRoleView: UIView {
     }
     
     private let customAttributes: [NSAttributedString.Key: Any] = [
-        .font: UIFont.systemFont(ofSize: 13),
+        .font: UIFont(font: FontFamily.Geologica.semibold, size: 14) ?? UIFont(),
         .foregroundColor: UIColor.dark
     ]
 
@@ -147,8 +147,8 @@ final class RegistrationRoleView: UIView {
                     }
                     roleView.add(insets: .zero) {
                         roleCornerView.add {
-                            curatorView
                             clientView
+                            curatorView
                             continueButton
                             singInStackView.add {
                                 signInLabel
@@ -188,12 +188,12 @@ final class RegistrationRoleView: UIView {
             make.bottom.leading.trailing.equalToSuperview()
         }
         
-        curatorView.snp.makeConstraints { make in
+        clientView.snp.makeConstraints { make in
             make.top.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
-        clientView.snp.makeConstraints { make in
-            make.top.equalTo(curatorView.snp.bottom).offset(grid.space8)
+        curatorView.snp.makeConstraints { make in
+            make.top.equalTo(clientView.snp.bottom).offset(grid.space8)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
@@ -229,6 +229,18 @@ final class RegistrationRoleView: UIView {
     
     @objc private func onSignInButtonTap() {
         responder.object?.onSignInButtonTap()
+    }
+    
+    // MARK: - Public Methods
+    
+    func setSelected(role: Role, isSelected: Bool) {
+        switch role {
+        case .client:
+            clientView.setSelected(isSelected: isSelected)
+        case .curator:
+            curatorView.setSelected(isSelected: isSelected)
+        }
+        continueButton.isEnabled = true
     }
 }
 

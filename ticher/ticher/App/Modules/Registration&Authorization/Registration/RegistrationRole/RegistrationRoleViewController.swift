@@ -36,6 +36,7 @@ final class RegistrationRoleViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        contentView.setSelected(role: .client, isSelected: true)
     }
     
     override func viewWillAppear(_ animated: Bool) {

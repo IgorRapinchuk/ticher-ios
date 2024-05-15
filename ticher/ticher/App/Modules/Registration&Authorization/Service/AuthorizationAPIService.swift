@@ -44,7 +44,7 @@ extension AuthorizationAPIService: BaseAPIService, AccessTokenAuthorizable {
         switch self {
         case .register(let user):
             let parameters: [String : Any] = [
-                "role": "client",
+                "role": user.role.getRoleString(),
                 "email": user.email,
                 "name": user.name,
                 "password" : user.password

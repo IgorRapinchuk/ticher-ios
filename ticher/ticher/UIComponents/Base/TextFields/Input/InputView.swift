@@ -32,17 +32,17 @@ final class InputView: UIView {
     }
     
     private lazy var titleLabel = UILabel().then {
-        $0.font = .systemFont(ofSize: 13)
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 13)
         $0.textAlignment = .left
     }
     
     private lazy var hintTextLabel = UILabel().then {
-        $0.font = .systemFont(ofSize: 14)
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 14)
         $0.isHidden = true
     }
     
     private lazy var validationTextLabel = UILabel().then {
-        $0.font = .systemFont(ofSize: 12)
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 12)
         $0.textColor = .red
         $0.isHidden = true
         $0.numberOfLines = .zero
@@ -272,7 +272,7 @@ extension InputView: Configurable {
         textField.attributedPlaceholder = NSAttributedString(
             string: viewModel.placeholder,
             attributes: [
-                NSAttributedString.Key.font: UIFont.systemFont(ofSize: 16)
+                NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.semibold, size: 16)
             ]
         )
         textField.keyboardType = viewModel.keyboardType
@@ -356,7 +356,7 @@ extension InputView: Configurable {
             case let .text(text):
                 let label = UILabel()
                 label.text = text
-                label.font = .systemFont(ofSize: 16)
+                label.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
                 textField.rightView = label
                 textField.rightViewMode = .always
             case .none:

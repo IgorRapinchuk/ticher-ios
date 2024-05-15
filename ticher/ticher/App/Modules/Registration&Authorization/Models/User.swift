@@ -17,4 +17,13 @@ struct User {
 enum Role: Int {
     case curator
     case client
+    
+    func getRoleString() -> String {
+        switch self {
+        case .curator:
+            return "curator"
+        case .client:
+            return "client"
+        }
+    }
 }
