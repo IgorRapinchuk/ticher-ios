@@ -1,0 +1,383 @@
+//
+//  InputView.swift
+//  FKN
+//
+//  Created by Valeria Pivchik on 04/10/2023.
+//
+
+import UIKit
+
+protocol InputViewDelegate: AnyObject {
+    func onEditingChanged(with text: String, id: Int)
+    func onEditingDidEndOnExit()
+    func textFieldDidEndEditing(id: Int)
+    func textFieldDidBeginEditing(id: Int)
+    func onHeightUpdated()
+}
+
+extension InputViewDelegate {
+    func textFieldDidEndEditing(id: Int) {}
+    func textFieldDidBeginEditing(id: Int) {}
+    func onHeightUpdated() {}
+    func onEditingDidEndOnExit() {}
+}
+
+final class InputView: UIView {
+    
+    // MARK: - Subview Properties
+    
+    private lazy var stackView = UIStackView().then {
+        $0.axis = .vertical
+        $0.spacing = grid.space12
+    }
+    
+    private lazy var titleLabel = UILabel().then {
+        $0.font = .systemFont(ofSize: 16)
+        $0.textAlignment = .left
+        $0.textColor = .gray5Color
+    }
+    
+    private lazy var hintTextLabel = UILabel().then {
+        $0.font = .systemFont(ofSize: 14)
+        $0.textColor = .gray3Color
+        $0.isHidden = true
+    }
+    
+    private lazy var validationTextLabel = UILabel().then {
+        $0.font = .systemFont(ofSize: 14)
+        $0.textColor = .secondaryRed
+        $0.isHidden = true
+        $0.numberOfLines = .zero
+    }
+    
+    private lazy var contentView = UIView().then {
+        $0.backgroundColor = .gray0Color
+        $0.layer.cornerRadius =  grid.space8
+    }
+    
+    private(set) lazy var textField = UITextField().then {
+        $0.textColor = .primaryDarkBlueColor
+        $0.tintColor = .primaryOrangeColor
+        $0.autocorrectionType = .no
+        $0.addTarget(self, action: #selector(onEditingChanged), for: .editingChanged)
+        $0.addTarget(self, action: #selector(onEditingDidEndOnExit), for: .editingDidEndOnExit)
+        $0.delegate = self
+    }
+    
+    private lazy var lookButton = UIButton().then {
+        $0.setImage(UIImage(named: "eyeOn")?.withRenderingMode(.alwaysTemplate), for: .selected)
+        $0.setImage(UIImage(named: "eyeOff")?.withRenderingMode(.alwaysTemplate), for: .normal)
+        $0.tintColor = .disableButtonColor
+        $0.addTarget(self, action: #selector(onLookTapped), for: .touchUpInside)
+        $0.isHidden = true
+    }
+    
+    private weak var delegate: InputViewDelegate?
+    private var customAction: VoidBlock?
+    private var customRightViewAction: VoidBlock?
+    var onCheckValidation: ((String) -> Bool)?
+    private var whiteSpaceCheckingNeeded: Bool = false
+    private var maxCharacters: Int?
+    
+    var id: Int = .zero
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        addSubviews()
+        makeConstraints()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        nil
+    }
+    
+    // MARK: - Public Methods
+    
+    func updateText(with text: String) {
+        textField.text = text
+    }
+    
+    func disableEditingState() {
+        validationTextLabel.isHidden = true
+        textField.tintColor = .primaryOrangeColor
+        contentView.layer.borderWidth = 0
+    }
+    
+    func setDisabled() {
+        textField.isEnabled = false
+        textField.textColor = .gray4Color
+    }
+    
+    func setupValidation(isValid: Bool, errorText: String? = nil) {
+        if let errorText {
+            validationTextLabel.text = errorText
+        }
+        UIView.animate(
+            withDuration: 0.18,
+            delay: .zero,
+            options: isValid ? .curveEaseIn : .curveEaseOut,
+            animations:  { [weak self] in
+                self?.validationTextLabel.setHidden(isValid ? true : false, animated: true)
+                self?.textField.tintColor = isValid ? .primaryOrangeColor : .tertiaryLightRed
+                self?.contentView.layer.borderWidth = isValid ? 0 : 1
+                self?.contentView.layer.borderColor = UIColor.secondaryRed.cgColor
+            }
+        )
+        delegate?.onHeightUpdated()
+    }
+    
+    // MARK: - Private Methods
+    
+    private func addSubviews() {
+        add {
+            stackView.add {
+                titleLabel
+                contentView.add {
+                    textField
+                }
+                hintTextLabel
+                validationTextLabel
+            }
+        }
+    }
+    
+    private func makeConstraints() {
+        stackView.snp.makeConstraints {
+            $0.edges.equalToSuperview()
+        }
+        textField.snp.makeConstraints {
+            $0.height.equalTo(50)
+            $0.top.bottom.equalToSuperview()
+            $0.leading.equalToSuperview().inset(grid.space16)
+            $0.trailing.equalToSuperview().inset(grid.space16)
+        }
+        stackView.setCustomSpacing(grid.space8, after: contentView)
+        stackView.setCustomSpacing(grid.space4, after: hintTextLabel)
+    }
+    
+    @objc private func onEditingChanged() {
+        guard let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
+        delegate?.onEditingChanged(with: text, id: id)
+        // for cases when validation needed
+        
+        guard let onCheckValidation else { return }
+        UIView.animate(
+            withDuration: 0.18,
+            delay: .zero,
+            options: onCheckValidation(text)  ? .curveEaseIn : .curveEaseOut
+        ) { [weak self] in
+            self?.validationTextLabel.setHidden(onCheckValidation(text) ? true : false, animated: true) 
+            self?.textField.tintColor = onCheckValidation(text) ? .primaryOrangeColor  : .tertiaryLightRed
+            self?.contentView.layer.borderWidth = onCheckValidation(text) ? 0 : 1
+            self?.contentView.layer.borderColor = UIColor.secondaryRed.cgColor
+        }
+        delegate?.onHeightUpdated()
+    }
+    
+    @objc private func onEditingDidEndOnExit() {
+        delegate?.onEditingDidEndOnExit()
+    }
+    
+    @objc private func onLookTapped() {
+        textField.isSecureTextEntry = lookButton.isSelected
+        lookButton.isSelected.toggle()
+    }
+    
+    private func addCustomInputGesture(withAction action: @escaping VoidBlock) {
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(customTapHandle))
+        textField.addGestureRecognizer(tapGesture)
+    }
+    
+    @objc private func customTapHandle() {
+        customAction?()
+    }
+    
+    @objc private func customRightViewTapHandle() {
+        if customRightViewAction == nil {
+            customAction?()
+        } else {
+            customRightViewAction?()
+        }
+    }
+    
+    @objc func doneButtonAction(){
+        textField.resignFirstResponder()
+    }
+}
+
+// MARK: - UITextFieldDelegate
+
+extension InputView: UITextFieldDelegate {
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        delegate?.textFieldDidBeginEditing(id: id)
+    }
+    func textFieldDidEndEditing(_ textField: UITextField) {
+        delegate?.textFieldDidEndEditing(id: id)
+    }
+    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        if let maxCharacters = maxCharacters {
+            let currentText = textField.text ?? ""
+            guard let stringRange = Range(range, in: currentText) else { return false }
+            let updatedText = currentText.replacingCharacters(in: stringRange, with: string)
+            return updatedText.count <= maxCharacters
+        } else {
+            if whiteSpaceCheckingNeeded {
+                if string.contains(" ") {
+                    return false
+                } else {
+                    return true
+                }
+            } else {
+                return true
+            }
+        }
+    }
+}
+
+// MARK: - Configurable
+
+extension InputView: Configurable {
+    enum TextFieldRightViewType {
+        case image(image: UIImage?)
+        case text(text: String)
+    }
+    
+    struct ViewModel {
+        var id: Int = .zero
+        var keyboardType: UIKeyboardType = .default
+        let title: String
+        var text: String? = nil
+        let placeholder: String
+        var hintText: String? = nil
+        var validationText: String? = nil
+        var rightViewType: TextFieldRightViewType? = nil
+        var isClearButtonNeeded: Bool = false
+        var leftViewImage: UIImage? = nil
+        var delegate: InputViewDelegate? = nil
+        var isSensitiveInfo: Bool = false
+        var onSelect: VoidBlock? = nil
+        var onSelectRightView: VoidBlock? = nil
+        var onCheckValidation: ((String) -> Bool)? = nil
+        var isEditingEnabled: Bool = true
+        var isDoneButtonNeeded: Bool = false
+        var whiteSpaceCheckingNeeded: Bool = false
+        var customTint: UIColor? = nil
+        var customBorder: UIColor? = nil
+        var maxCharacters: Int? = nil
+    }
+    
+    func configure(with viewModel: ViewModel) {
+        id = viewModel.id
+        delegate = viewModel.delegate
+        titleLabel.text = viewModel.title
+        textField.text = viewModel.text
+        textField.attributedPlaceholder = NSAttributedString(
+            string: viewModel.placeholder,
+            attributes: [
+                NSAttributedString.Key.foregroundColor: UIColor.gray3Color,
+                NSAttributedString.Key.font: UIFont.systemFont(ofSize: 16)
+            ]
+        )
+        textField.keyboardType = viewModel.keyboardType
+        textField.isSecureTextEntry = viewModel.isSensitiveInfo
+        configureAdditionalViews(with: viewModel)
+        validationTextLabel.text = viewModel.validationText
+        onCheckValidation = viewModel.onCheckValidation
+        
+        if let onSelect = viewModel.onSelect {
+            customAction = onSelect
+            addCustomInputGesture(withAction: onSelect)
+        }
+        
+        if let hintText = viewModel.hintText {
+            hintTextLabel.text = hintText
+            hintTextLabel.isHidden = false 
+        } else {
+            hintTextLabel.isHidden = true
+        }
+        
+        if !viewModel.isEditingEnabled {
+            textField.isEnabled = false
+        }
+        
+        if let maxCharacters = viewModel.maxCharacters {
+            self.maxCharacters = maxCharacters
+        }
+        
+        if let customTint = viewModel.customTint {
+            textField.textColor = customTint
+        }
+        
+        if let customBorder = viewModel.customBorder {
+            contentView.layer.borderWidth = 1
+            contentView.layer.borderColor = customBorder.cgColor
+        } else {
+            contentView.layer.borderWidth = .zero
+        }
+        
+        if viewModel.isDoneButtonNeeded {
+            let doneToolbar: UIToolbar = UIToolbar(frame: CGRect.init(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 50))
+            doneToolbar.barStyle = .default
+
+            let flexSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+            let done: UIBarButtonItem = UIBarButtonItem(title: "Done", style: .done, target: self, action: #selector(self.doneButtonAction))
+
+            let items = [flexSpace, done]
+            doneToolbar.items = items
+            doneToolbar.sizeToFit()
+
+            textField.inputAccessoryView = doneToolbar
+            
+            if viewModel.title.isEmpty {
+                titleLabel.isHidden = true 
+            }
+        }
+        whiteSpaceCheckingNeeded = viewModel.whiteSpaceCheckingNeeded
+    }
+    
+    private func configureAdditionalViews(with viewModel: ViewModel) {
+        if viewModel.isSensitiveInfo {
+            lookButton.isHidden = false
+            textField.rightView = lookButton
+            textField.rightViewMode = .always
+        } else if viewModel.isClearButtonNeeded {
+            textField.clearButtonMode = .whileEditing
+        } else {
+            switch viewModel.rightViewType {
+            case let .image(image):
+                let imageView = UIImageView(image: image)
+                imageView.isUserInteractionEnabled = false
+                let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 20, height: 20))
+                paddingView.add { imageView }
+                if let onSelectRightView = viewModel.onSelectRightView {
+                    customRightViewAction = onSelectRightView
+                }
+                imageView.frame = .init(origin: .zero, size: .init(width: 20, height: 20))
+                textField.rightView = paddingView
+                textField.rightView?.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(customRightViewTapHandle)))
+                textField.rightViewMode = .always
+            case let .text(text):
+                let label = UILabel()
+                label.text = text
+                label.textColor = .gray3Color
+                label.font = .systemFont(ofSize: 16)
+                textField.rightView = label
+                textField.rightViewMode = .always
+            case .none:
+                break
+            }
+        }
+        
+        if let image = viewModel.leftViewImage {
+            let imageView = UIImageView(image: image)
+            let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 28, height: 20))
+            paddingView.add { imageView }
+            imageView.frame = CGRect(x: 0, y: 0, width: 20, height: 20)
+            textField.leftView = paddingView
+            textField.leftViewMode = .always
+        }
+        guard viewModel.keyboardType == .emailAddress else { return }
+        textField.autocapitalizationType = .none
+    }
+}

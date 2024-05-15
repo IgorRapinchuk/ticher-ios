@@ -41,6 +41,8 @@
 		BB37393B2BEE3DDD0097B92D /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB37393A2BEE3DDD0097B92D /* SplashScreenViewController.swift */; };
 		BB3739412BEE41F20097B92D /* RegistrationRoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB37393F2BEE41F20097B92D /* RegistrationRoleView.swift */; };
 		BB3739422BEE41F20097B92D /* RegistrationRoleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739402BEE41F20097B92D /* RegistrationRoleViewController.swift */; };
+		BB3ECFCF2BF4A8F000AACC08 /* InputViewWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFCD2BF4A8F000AACC08 /* InputViewWrapper.swift */; };
+		BB3ECFD22BF4B06F00AACC08 /* InputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFD12BF4B06F00AACC08 /* InputView.swift */; };
 		BB9E6E1F2BEE905700A7C8F2 /* Geologica-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB9E6E1E2BEE905700A7C8F2 /* Geologica-Bold.ttf */; };
 		BBB34B802BEF9BAC00ECF9EE /* RegistrationSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */; };
 		BBB34B832BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */; };
@@ -182,6 +184,8 @@
 		BB37393A2BEE3DDD0097B92D /* SplashScreenViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
 		BB37393F2BEE41F20097B92D /* RegistrationRoleView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationRoleView.swift; sourceTree = "<group>"; };
 		BB3739402BEE41F20097B92D /* RegistrationRoleViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationRoleViewController.swift; sourceTree = "<group>"; };
+		BB3ECFCD2BF4A8F000AACC08 /* InputViewWrapper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InputViewWrapper.swift; sourceTree = "<group>"; };
+		BB3ECFD12BF4B06F00AACC08 /* InputView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InputView.swift; sourceTree = "<group>"; };
 		BB9E6E1E2BEE905700A7C8F2 /* Geologica-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Bold.ttf"; sourceTree = "<group>"; };
 		BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationSelectableView.swift; sourceTree = "<group>"; };
 		BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoView.swift; sourceTree = "<group>"; };
@@ -445,6 +449,15 @@
 				BBB34B812BEFAB0A00ECF9EE /* Views */,
 			);
 			path = RegistrationPrivateInfo;
+			sourceTree = "<group>";
+		};
+		BB3ECFCC2BF4A8AF00AACC08 /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				BB3ECFD12BF4B06F00AACC08 /* InputView.swift */,
+				BB3ECFCD2BF4A8F000AACC08 /* InputViewWrapper.swift */,
+			);
+			path = Input;
 			sourceTree = "<group>";
 		};
 		BBB34B812BEFAB0A00ECF9EE /* Views */ = {
@@ -734,6 +747,7 @@
 		FFC227C92BEBB80C006D1F0B /* TextFields */ = {
 			isa = PBXGroup;
 			children = (
+				BB3ECFCC2BF4A8AF00AACC08 /* Input */,
 			);
 			path = TextFields;
 			sourceTree = "<group>";
@@ -1048,9 +1062,11 @@
 				FFC2273B2BEBB720006D1F0B /* UITextView+Extensions.swift in Sources */,
 				FFC2273C2BEBB720006D1F0B /* Double+Time.swift in Sources */,
 				FFC228792BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallSpinFadeLoader.swift in Sources */,
+				BB3ECFCF2BF4A8F000AACC08 /* InputViewWrapper.swift in Sources */,
 				FFC2287B2BEBB80C006D1F0B /* ImpassableWindow.swift in Sources */,
 				FFC2274C2BEBB720006D1F0B /* Double+UserFriendly.swift in Sources */,
 				FFC2273E2BEBB720006D1F0B /* String+Numbers.swift in Sources */,
+				BB3ECFD22BF4B06F00AACC08 /* InputView.swift in Sources */,
 				FFC2272B2BEBB720006D1F0B /* ApplicationKeyWindowGetter.swift in Sources */,
 				FFC2274D2BEBB720006D1F0B /* String+Phone.swift in Sources */,
 				FFC227462BEBB720006D1F0B /* UIResponder+KeyboardCache.swift in Sources */,
