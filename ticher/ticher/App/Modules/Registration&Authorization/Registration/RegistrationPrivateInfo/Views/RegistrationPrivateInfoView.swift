@@ -169,6 +169,8 @@ final class RegistrationPrivateInfoView: UIView {
     
     private func commonInit() {
         backgroundColor = .violet
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
+        addGestureRecognizer(tapGesture)
         addSubviews()
         makeConstraints()
         configureKeyboardHelper()
@@ -258,6 +260,10 @@ final class RegistrationPrivateInfoView: UIView {
     
     @objc private func onSignInButtonTap() {
         responder.object?.onSignInButtonTap()
+    }
+    
+    @objc private func tapContentView() {
+        endEditing(true)
     }
     
     private func validateFields() {

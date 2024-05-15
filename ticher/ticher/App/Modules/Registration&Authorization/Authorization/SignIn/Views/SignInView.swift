@@ -152,6 +152,8 @@ final class SignInView: UIView {
     
     private func commonInit() {
         backgroundColor = .violet
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
+        addGestureRecognizer(tapGesture)
         addSubviews()
         makeConstraints()
         configureKeyboardHelper()
@@ -240,6 +242,10 @@ final class SignInView: UIView {
     
     @objc private func onRegisterButtonTap() {
         responder.object?.onRegisterButtonTap()
+    }
+    
+    @objc private func tapContentView() {
+        endEditing(true)
     }
     
     private func validateFields() {
