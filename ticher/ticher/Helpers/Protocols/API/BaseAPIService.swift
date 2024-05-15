@@ -13,14 +13,14 @@ protocol BaseAPIService: TargetType {
 extension BaseAPIService {
     var baseURL: URL {
         if IsProd.isProd {
-            return URL(string: "https://ticher.com/api/")!
+            return URL(string: "https://ticher.ru/api/")!
         } else {
-            return URL(string: "https://stage.ticher.com/api/")!
+            return URL(string: "https://stage.ticher.ru/api/")!
         }
     }
 
     var headers: [String : String]? {
-        ["Content-type" : "application/json; charset=UTF-8", "Timezone" : TimeZone.current.identifier, "Client-Platform" : "ios", "Accept" : "application/json"]
+        ["Content-type" : "application/json; charset=UTF-8", "Timezone" : TimeZone.current.identifier, "Accept" : "application/json"]
     }
     
     var sampleData: Data { Data() }

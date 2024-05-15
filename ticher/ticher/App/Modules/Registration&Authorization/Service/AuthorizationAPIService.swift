@@ -27,8 +27,8 @@ extension AuthorizationAPIService: BaseAPIService, AccessTokenAuthorizable {
     var authorizationType: AuthorizationType? {
         switch self {
         case .register, .login:
-            return .bearer
-        default: return .none
+            return .none
+        default: return .bearer
         }
     }
     
@@ -44,7 +44,7 @@ extension AuthorizationAPIService: BaseAPIService, AccessTokenAuthorizable {
         switch self {
         case .register(let user):
             let parameters: [String : Any] = [
-                "role": user.role,
+                "role": "client",
                 "email": user.email,
                 "name": user.name,
                 "password" : user.password
