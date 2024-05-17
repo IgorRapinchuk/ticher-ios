@@ -77,9 +77,10 @@ final class RecoveryPasswordController: UIViewController {
 // MARK: - Network
 
 private extension RecoveryPasswordController {
-    private func sendOtp() {
+    private func sendOtp(email: String) {
 //        showSpinner()
-        // TODO
+        let viewController = OtpPasswordController(email: email)
+        navigationController?.pushViewController(viewController, animated: true)
     }
 }
 
@@ -87,7 +88,7 @@ private extension RecoveryPasswordController {
 
 extension RecoveryPasswordController: RecoveryPasswordViewEventsRespondable {
     func onConfirmButtonTap(email: String) {
-        sendOtp()
+        sendOtp(email: email)
     }
 
 }

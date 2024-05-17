@@ -38,7 +38,7 @@ final class RecoveryPasswordView: UIView {
     }
     
     private lazy var titleLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 28)
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 28)
         $0.text = "Восстановить пароль"
         $0.textColor = .white
     }
@@ -46,6 +46,7 @@ final class RecoveryPasswordView: UIView {
     private lazy var descriptionLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
         $0.text = "Введите email, указанный при регистрации"
+        $0.numberOfLines = .zero
         $0.textColor = .white.withAlphaComponent(0.6)
     }
     
@@ -119,7 +120,6 @@ final class RecoveryPasswordView: UIView {
         addGestureRecognizer(tapGesture)
         addSubviews()
         makeConstraints()
-        configureKeyboardHelper()
     }
     
     private func addSubviews() {
@@ -179,14 +179,6 @@ final class RecoveryPasswordView: UIView {
             make.top.greaterThanOrEqualTo(inputStackView.snp.bottom).offset(grid.space40)
             make.bottom.equalToSuperview().inset(grid.space40)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
-        }
-    }
-    
-    private func configureKeyboardHelper() {
-        keyboardHelper = KeyboardHelper { [weak self] size, _, _ in
-            guard let self  = self else { return }
-            self.scrollView.isScrollEnabled = size.height > .zero
-            self.scrollView.contentInset.bottom = size.height > .zero ? size.height + self.grid.space32 : .zero
         }
     }
     

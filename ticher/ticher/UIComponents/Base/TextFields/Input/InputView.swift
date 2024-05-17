@@ -41,7 +41,7 @@ final class InputView: UIView {
     }
     
     private lazy var hintTextLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 12)
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 12)
         $0.textColor = .light
         $0.numberOfLines = .zero
         $0.isHidden = true
