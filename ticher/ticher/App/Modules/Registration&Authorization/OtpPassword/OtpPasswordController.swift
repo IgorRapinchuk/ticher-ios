@@ -33,10 +33,17 @@ final class OtpPasswordController: UIViewController {
     
     required init?(coder: NSCoder) { nil }
     
+    deinit {
+        resendCodeTimer.invalidate()
+    }
+    
     // MARK: - Private Properties
     
     private let email: String
     private let authorizationNetwork = AuthorizationNetwork()
+    
+    private var resendCodeCounter = 30
+    private var resendCodeTimer = Timer()
     
     override func loadView() {
         super.loadView()
@@ -47,7 +54,12 @@ final class OtpPasswordController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        contentView.configure(with: OtpPasswordView.ViewModel(email: email))
+        contentView.configure(with: OtpPasswordView.ViewModel(
+            email: email,
+            backgroundDivider: UIColor.white.withAlphaComponent(0.6),
+            isErrorTitleHidden: true
+        ))
+        startTimer()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -65,21 +77,51 @@ final class OtpPasswordController: UIViewController {
         navigationController?.setNavigationBarHidden(false, animated: true)
         setNavigationBarTint(with: appearance.navigationBarConfiguration, coordinatedTransition: false)
     }
+    
+    func startTimer() {
+        self.resendCodeTimer = Timer.scheduledTimer(
+            timeInterval: 1,
+            target: self,
+            selector: #selector(self.updateTimerLabel),
+            userInfo: nil,
+            repeats: true
+        )
+    }
+        
+    @objc func updateTimerLabel() {
+        resendCodeCounter -= 1
+        contentView.configureOtpTimer(text: "Отправить через \(resendCodeCounter)", isEnabledButton: false)
+        if resendCodeCounter == 0 {
+            contentView.configureOtpTimer(text: "Отправить еще раз", isEnabledButton: true)
+            resendCodeTimer.invalidate()
+        }
+    }
 }
 
 // MARK: - Network
 
 private extension OtpPasswordController {
-    private func sendOtp() {
+    private func checkOtp(code: String) {
 //        showSpinner()
-        // TODO
+        // Неверный отп
+        contentView.configure(with: OtpPasswordView.ViewModel(email: email, backgroundDivider: .red, isErrorTitleHidden: false))
+    }
+    
+    private func sendOtp() {
+        
     }
 }
 
 // MARK: - OtpPasswordViewEventsRespondable
 
 extension OtpPasswordController: OtpPasswordViewEventsRespondable {
+    func onSendOtpButtonTap() {
+        resendCodeCounter = 31
+        startTimer()
+        sendOtp()
+    }
+    
     func onContinueButtonTap(code: String) {
-        
+        checkOtp(code: code)
     }
 }
