@@ -31,14 +31,27 @@ final class InputView: UIView {
         $0.spacing = grid.space12
     }
     
+    private lazy var titleStackView = UIStackView().then {
+        $0.axis = .horizontal
+    }
+    
     private lazy var titleLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 13)
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 13)
         $0.textAlignment = .left
     }
     
     private lazy var hintTextLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 14)
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 12)
+        $0.textColor = .light
+        $0.numberOfLines = .zero
         $0.isHidden = true
+    }
+    
+    private lazy var rightTextButton = UIButton().then {
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 13)
+        $0.setTitleColor(.violet, for: .normal)
+        $0.titleLabel?.textAlignment = .right
+        $0.addTarget(self, action: #selector(onRightTextButtonTapped), for: .touchUpInside)
     }
     
     private lazy var validationTextLabel = UILabel().then {
@@ -71,6 +84,7 @@ final class InputView: UIView {
     private weak var delegate: InputViewDelegate?
     private var customAction: VoidBlock?
     private var customRightViewAction: VoidBlock?
+    private var rightTextButtonAction: VoidBlock?
     var onCheckValidation: ((String) -> Bool)?
     private var whiteSpaceCheckingNeeded: Bool = false
     private var maxCharacters: Int?
@@ -102,6 +116,11 @@ final class InputView: UIView {
         textField.isEnabled = false
     }
     
+    func setupHintText(text: String?) {
+        hintTextLabel.isHidden = text == nil
+        hintTextLabel.text = text
+    }
+    
     func setupCustomBorderColor(borderWidth: CGFloat = .zero, borderColor: UIColor) {
         contentView.layer.borderColor = borderColor.cgColor
         contentView.layer.borderWidth = borderWidth
@@ -129,7 +148,10 @@ final class InputView: UIView {
     private func addSubviews() {
         add {
             stackView.add {
-                titleLabel
+                titleStackView.add {
+                    titleLabel
+                    rightTextButton
+                }
                 contentView.add {
                     textField
                 }
@@ -186,6 +208,10 @@ final class InputView: UIView {
     @objc private func onLookTapped() {
         textField.isSecureTextEntry = lookButton.isSelected
         lookButton.isSelected.toggle()
+    }
+    
+    @objc private func onRightTextButtonTapped() {
+        rightTextButtonAction?()
     }
     
     private func addCustomInputGesture(withAction action: @escaping VoidBlock) {
@@ -252,6 +278,8 @@ extension InputView: Configurable {
         var id: Int = .zero
         var keyboardType: UIKeyboardType = .default
         let title: String
+        var rightText: String? = nil
+        var rightTextButtonAction: VoidBlock? = nil
         var text: String? = nil
         let placeholder: String
         var hintText: String? = nil
@@ -299,6 +327,12 @@ extension InputView: Configurable {
             hintTextLabel.isHidden = false 
         } else {
             hintTextLabel.isHidden = true
+        }
+        
+        rightTextButtonAction = viewModel.rightTextButtonAction
+        
+        if let rightText = viewModel.rightText {
+            rightTextButton.setTitle(rightText, for: .normal)
         }
         
         if !viewModel.isEditingEnabled {

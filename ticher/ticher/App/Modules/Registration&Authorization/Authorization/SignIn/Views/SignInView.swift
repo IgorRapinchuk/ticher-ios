@@ -22,6 +22,7 @@ private extension Constants {
 protocol SignInViewEventsRespondable {
     func onSignInButtonTap(user: User)
     func onRegisterButtonTap()
+    func onTapRemindPassword()
 }
 
 final class SignInView: UIView {
@@ -85,6 +86,10 @@ final class SignInView: UIView {
         $0.configure(with: InputView.ViewModel(
             id: AuthorizationInputType.password.rawValue,
             title: "Пароль",
+            rightText: "Напомнить",
+            rightTextButtonAction: { [weak self] in
+                self?.responder.object?.onTapRemindPassword()
+            },
             placeholder: ". . .",
             validationText: "Неверный пароль",
             delegate: self,

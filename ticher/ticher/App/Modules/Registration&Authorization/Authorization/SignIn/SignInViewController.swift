@@ -98,14 +98,21 @@ private extension SignInViewController {
 // MARK: - SignInViewEventsRespondable
 
 extension SignInViewController: SignInViewEventsRespondable {
+    func onTapRemindPassword() {
+        let viewController = RecoveryPasswordController()
+        self.navigationController?.pushViewController(viewController, animated: true)
+    }
+    
     func onSignInButtonTap(user: User) {
         self.user = user
         obtainAuthorization()
     }
     
     func onRegisterButtonTap() {
-        let viewController = RegistrationRoleViewController()
-        let navigationController = MainNavigationController(rootViewController: viewController)
-        present(navigationController, animated: true)
+        self.dismiss(animated: true) {
+            let viewController = RegistrationRoleViewController()
+//            let navigationController = MainNavigationController(rootViewController: viewController)
+            self.navigationController?.topViewController?.present(viewController, animated: true)
+        }
     }
 }

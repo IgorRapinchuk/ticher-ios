@@ -25,6 +25,8 @@
 		BB3ECFE12BF4C45100AACC08 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE02BF4C45100AACC08 /* SignInView.swift */; };
 		BB3ECFE32BF4C45600AACC08 /* SignInViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE22BF4C45600AACC08 /* SignInViewController.swift */; };
 		BB3ECFE52BF4C7CB00AACC08 /* AuthorizationInputType.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE42BF4C7CB00AACC08 /* AuthorizationInputType.swift */; };
+		BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */; };
+		BB6484F02BF7638900B47078 /* RecoveryPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */; };
 		BBB34B802BEF9BAC00ECF9EE /* RegistrationSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */; };
 		BBB34B832BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */; };
 		BBB34B852BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */; };
@@ -175,6 +177,8 @@
 		BB3ECFE02BF4C45100AACC08 /* SignInView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 		BB3ECFE22BF4C45600AACC08 /* SignInViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignInViewController.swift; sourceTree = "<group>"; };
 		BB3ECFE42BF4C7CB00AACC08 /* AuthorizationInputType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AuthorizationInputType.swift; sourceTree = "<group>"; };
+		BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordController.swift; sourceTree = "<group>"; };
+		BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordView.swift; sourceTree = "<group>"; };
 		BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationSelectableView.swift; sourceTree = "<group>"; };
 		BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoView.swift; sourceTree = "<group>"; };
 		BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoViewController.swift; sourceTree = "<group>"; };
@@ -400,6 +404,7 @@
 		BB37392D2BEE21B20097B92D /* Registration&Authorization */ = {
 			isa = PBXGroup;
 			children = (
+				BB6484EA2BF762ED00B47078 /* RecoveryPassword */,
 				BB3ECFDD2BF4C38C00AACC08 /* Authorization */,
 				BB37393C2BEE41910097B92D /* Registration */,
 				BB37392E2BEE21F50097B92D /* Start */,
@@ -502,6 +507,23 @@
 			isa = PBXGroup;
 			children = (
 				BB3ECFE02BF4C45100AACC08 /* SignInView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BB6484EA2BF762ED00B47078 /* RecoveryPassword */ = {
+			isa = PBXGroup;
+			children = (
+				BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */,
+				BB6484EC2BF7633600B47078 /* Views */,
+			);
+			path = RecoveryPassword;
+			sourceTree = "<group>";
+		};
+		BB6484EC2BF7633600B47078 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1042,6 +1064,7 @@
 				FFC227492BEBB720006D1F0B /* UIStackView+Extension.swift in Sources */,
 				BB3739412BEE41F20097B92D /* RegistrationRoleView.swift in Sources */,
 				FFC2272E2BEBB720006D1F0B /* ScreenShotable.swift in Sources */,
+				BB6484F02BF7638900B47078 /* RecoveryPasswordView.swift in Sources */,
 				FFC227292BEBB720006D1F0B /* MainDateFormatter.swift in Sources */,
 				FFC227542BEBB720006D1F0B /* Float+Extensions.swift in Sources */,
 				FFC227392BEBB720006D1F0B /* Error+Extension.swift in Sources */,
@@ -1108,6 +1131,7 @@
 				FFC2273E2BEBB720006D1F0B /* String+Numbers.swift in Sources */,
 				BB3ECFD22BF4B06F00AACC08 /* InputView.swift in Sources */,
 				FFC2272B2BEBB720006D1F0B /* ApplicationKeyWindowGetter.swift in Sources */,
+				BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */,
 				FFC2274D2BEBB720006D1F0B /* String+Phone.swift in Sources */,
 				FFC227462BEBB720006D1F0B /* UIResponder+KeyboardCache.swift in Sources */,
 				FFC227422BEBB720006D1F0B /* UIApplication+Extensions.swift in Sources */,
