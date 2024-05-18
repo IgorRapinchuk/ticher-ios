@@ -25,6 +25,7 @@ final class StartView: UIView {
     
     private lazy var imageView = UIImageView().then {
         $0.image = UIImage(named: "start")
+        $0.contentMode = .scaleAspectFill
     }
     
     private lazy var hasAccountButton = BaseButton<ClearButtonStyle>().then {

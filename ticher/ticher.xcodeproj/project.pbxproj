@@ -31,6 +31,8 @@
 		BB50D1912BF8EC8A001A9F33 /* NewPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50D1902BF8EC8A001A9F33 /* NewPasswordViewController.swift */; };
 		BB50D1932BF8EC90001A9F33 /* NewPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50D1922BF8EC90001A9F33 /* NewPasswordView.swift */; };
 		BB50D1952BF8F28F001A9F33 /* NewPasswordInputType.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50D1942BF8F28F001A9F33 /* NewPasswordInputType.swift */; };
+		BB50D1992BF8F710001A9F33 /* AccountCreatedViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50D1982BF8F710001A9F33 /* AccountCreatedViewController.swift */; };
+		BB50D19B2BF8F716001A9F33 /* AccountCreatedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50D19A2BF8F716001A9F33 /* AccountCreatedView.swift */; };
 		BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */; };
 		BB6484F02BF7638900B47078 /* RecoveryPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */; };
 		BBB34B802BEF9BAC00ECF9EE /* RegistrationSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */; };
@@ -189,6 +191,8 @@
 		BB50D1902BF8EC8A001A9F33 /* NewPasswordViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NewPasswordViewController.swift; sourceTree = "<group>"; };
 		BB50D1922BF8EC90001A9F33 /* NewPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NewPasswordView.swift; sourceTree = "<group>"; };
 		BB50D1942BF8F28F001A9F33 /* NewPasswordInputType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NewPasswordInputType.swift; sourceTree = "<group>"; };
+		BB50D1982BF8F710001A9F33 /* AccountCreatedViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AccountCreatedViewController.swift; sourceTree = "<group>"; };
+		BB50D19A2BF8F716001A9F33 /* AccountCreatedView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AccountCreatedView.swift; sourceTree = "<group>"; };
 		BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordController.swift; sourceTree = "<group>"; };
 		BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordView.swift; sourceTree = "<group>"; };
 		BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationSelectableView.swift; sourceTree = "<group>"; };
@@ -417,6 +421,7 @@
 		BB37392D2BEE21B20097B92D /* Registration&Authorization */ = {
 			isa = PBXGroup;
 			children = (
+				BB50D1962BF8F6AB001A9F33 /* AccountCreated */,
 				BB50D18E2BF8E967001A9F33 /* NewPassword */,
 				BB6484F12BF76F2700B47078 /* OtpPassword */,
 				BB6484EA2BF762ED00B47078 /* RecoveryPassword */,
@@ -539,6 +544,23 @@
 			isa = PBXGroup;
 			children = (
 				BB50D1922BF8EC90001A9F33 /* NewPasswordView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BB50D1962BF8F6AB001A9F33 /* AccountCreated */ = {
+			isa = PBXGroup;
+			children = (
+				BB50D1982BF8F710001A9F33 /* AccountCreatedViewController.swift */,
+				BB50D1972BF8F6B4001A9F33 /* Views */,
+			);
+			path = AccountCreated;
+			sourceTree = "<group>";
+		};
+		BB50D1972BF8F6B4001A9F33 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB50D19A2BF8F716001A9F33 /* AccountCreatedView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1111,6 +1133,7 @@
 				FFC228582BEBB80C006D1F0B /* TableViewDirector.swift in Sources */,
 				FFC227222BEBB720006D1F0B /* SessionStorage.swift in Sources */,
 				FFC227412BEBB720006D1F0B /* UIResponder+Extensions.swift in Sources */,
+				BB50D1992BF8F710001A9F33 /* AccountCreatedViewController.swift in Sources */,
 				FFC227492BEBB720006D1F0B /* UIStackView+Extension.swift in Sources */,
 				BB3739412BEE41F20097B92D /* RegistrationRoleView.swift in Sources */,
 				FFC2272E2BEBB720006D1F0B /* ScreenShotable.swift in Sources */,
@@ -1225,6 +1248,7 @@
 				FFC2287C2BEBB80C006D1F0B /* ShadowAppearance.swift in Sources */,
 				FFC226972BEBB2AB006D1F0B /* AppDelegate.swift in Sources */,
 				FFC228772BEBB80C006D1F0B /* NVActivityIndicatorAnimationLineSpinFadeLoader.swift in Sources */,
+				BB50D19B2BF8F716001A9F33 /* AccountCreatedView.swift in Sources */,
 				FFC2286D2BEBB80C006D1F0B /* LinkActionTextView.swift in Sources */,
 				FFC227302BEBB720006D1F0B /* BaseNetwork.swift in Sources */,
 				BB3ECFDC2BF4BF4B00AACC08 /* UserDTO.swift in Sources */,

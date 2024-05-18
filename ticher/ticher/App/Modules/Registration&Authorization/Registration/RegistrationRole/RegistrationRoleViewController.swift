@@ -75,6 +75,11 @@ extension RegistrationRoleViewController: RegistrationRoleViewEventsRespondable 
     }
     
     func onSignInButtonTap() {
+        dismiss(animated: false) { [weak self] in
+            guard let viewController = (UIApplication.shared.keyWindow?.rootViewController as? MainNavigationController)?.viewControllers.first else { return }
+            let navigationController = MainNavigationController(rootViewController: SignInViewController())
+            viewController.present(navigationController, animated: true)
+        }
         let viewController = SignInViewController()
         let navigationController = MainNavigationController(rootViewController: viewController)
         present(navigationController, animated: true)

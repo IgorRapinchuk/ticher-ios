@@ -96,14 +96,17 @@ final class RegistrationPrivateInfoView: UIView {
             id: RegistrationInputType.password.rawValue,
             title: "Придумайте пароль",
             placeholder: ". . .",
-            validationText: "Пароль должен содержать не менее 8 символов",
+            validationText: "Пароль должен содержать не менее 8 символов, минимум одну заглавную букву и цифру",
             delegate: self,
             isSensitiveInfo: true,
             onCheckValidation: { [weak self] (password: String) in
                 guard 
                     let self = self,
                     self.canValidatePassword == true else { return true }
-                return password.count >= self.constants.minPasswordCount
+                return 
+                    password.count >= self.constants.minPasswordCount &&
+                    password.filter { $0.isUppercase }.count > .zero &&
+                    password.filter { $0.isNumber }.count > .zero
             }
         ))
     }
@@ -291,7 +294,10 @@ extension RegistrationPrivateInfoView: InputViewDelegate {
             user.name = text
         case .password:
             user.password = text.removeSpaces()
-            isPasswordValid = user.password.count >= constants.minPasswordCount
+            isPasswordValid = 
+            user.password.count >= constants.minPasswordCount &&
+            user.password.filter { $0.isUppercase }.count > .zero &&
+            user.password.filter { $0.isNumber }.count > .zero
         default:
             break
         }
@@ -308,7 +314,10 @@ extension RegistrationPrivateInfoView: InputViewDelegate {
         case .name:
             nameTextView.setupCustomBorderColor(borderColor: .bg)
         case .password:
-            isPasswordValid = user.password.count >= constants.minPasswordCount
+            isPasswordValid = 
+            user.password.count >= constants.minPasswordCount &&
+            user.password.filter { $0.isUppercase }.count > .zero &&
+            user.password.filter { $0.isNumber }.count > .zero
             validateFields()
             passwordTextView.setupValidation(isValid: isPasswordValid)
             canValidatePassword = true

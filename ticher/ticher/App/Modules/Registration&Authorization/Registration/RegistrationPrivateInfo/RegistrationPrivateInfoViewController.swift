@@ -89,7 +89,8 @@ private extension RegistrationPrivateInfoViewController {
             case .success(let user):
                 let user = user
                 TokenKeychainStorage.accessToken = user.accessToken
-                self?.navigationController?.dismiss(animated: true)
+                let viewController = AccountCreatedViewController()
+                self?.navigationController?.pushViewController(viewController, animated: true)
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -102,9 +103,11 @@ private extension RegistrationPrivateInfoViewController {
 extension RegistrationPrivateInfoViewController: RegistrationPrivateInfoViewEventsRespondable {
     
     func onSignInButtonTap() {
-        let viewController = SignInViewController()
-        let navigationController = MainNavigationController(rootViewController: viewController)
-        present(navigationController, animated: true)
+        dismiss(animated: false) { [weak self] in
+            guard let viewController = (UIApplication.shared.keyWindow?.rootViewController as? MainNavigationController)?.viewControllers.first else { return }
+            let navigationController = MainNavigationController(rootViewController: SignInViewController())
+            viewController.present(navigationController, animated: true)
+        }
     }
     
     func onContinueButtonTap(user: User) {
