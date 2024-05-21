@@ -35,6 +35,13 @@
 		BB50D19B2BF8F716001A9F33 /* AccountCreatedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50D19A2BF8F716001A9F33 /* AccountCreatedView.swift */; };
 		BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */; };
 		BB6484F02BF7638900B47078 /* RecoveryPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */; };
+		BB6C08882BFD2891006932A2 /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C08872BFD2891006932A2 /* OnboardingViewController.swift */; };
+		BB6C088A2BFD289E006932A2 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C08892BFD289E006932A2 /* OnboardingView.swift */; };
+		BB6C088D2BFD294C006932A2 /* OnboardingNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C088B2BFD294C006932A2 /* OnboardingNetwork.swift */; };
+		BB6C088E2BFD294C006932A2 /* OnboardingAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C088C2BFD294C006932A2 /* OnboardingAPIService.swift */; };
+		BB6C08902BFD2A07006932A2 /* UserOnboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C088F2BFD2A07006932A2 /* UserOnboarding.swift */; };
+		BB6C08922BFD2A0D006932A2 /* UserOnboardingDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C08912BFD2A0D006932A2 /* UserOnboardingDTO.swift */; };
+		BB6C08942BFD3A39006932A2 /* OnboardingFirstStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C08932BFD3A39006932A2 /* OnboardingFirstStep.swift */; };
 		BBB34B802BEF9BAC00ECF9EE /* RegistrationSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */; };
 		BBB34B832BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */; };
 		BBB34B852BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */; };
@@ -195,6 +202,13 @@
 		BB50D19A2BF8F716001A9F33 /* AccountCreatedView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AccountCreatedView.swift; sourceTree = "<group>"; };
 		BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordController.swift; sourceTree = "<group>"; };
 		BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordView.swift; sourceTree = "<group>"; };
+		BB6C08872BFD2891006932A2 /* OnboardingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
+		BB6C08892BFD289E006932A2 /* OnboardingView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		BB6C088B2BFD294C006932A2 /* OnboardingNetwork.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingNetwork.swift; sourceTree = "<group>"; };
+		BB6C088C2BFD294C006932A2 /* OnboardingAPIService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingAPIService.swift; sourceTree = "<group>"; };
+		BB6C088F2BFD2A07006932A2 /* UserOnboarding.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserOnboarding.swift; sourceTree = "<group>"; };
+		BB6C08912BFD2A0D006932A2 /* UserOnboardingDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserOnboardingDTO.swift; sourceTree = "<group>"; };
+		BB6C08932BFD3A39006932A2 /* OnboardingFirstStep.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingFirstStep.swift; sourceTree = "<group>"; };
 		BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationSelectableView.swift; sourceTree = "<group>"; };
 		BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoView.swift; sourceTree = "<group>"; };
 		BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoViewController.swift; sourceTree = "<group>"; };
@@ -599,6 +613,68 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		BB6C087C2BFD1CC0006932A2 /* OnboardingFlow */ = {
+			isa = PBXGroup;
+			children = (
+				BB6C08852BFD285C006932A2 /* Service */,
+				BB6C08842BFD2857006932A2 /* Models */,
+				BB6C08832BFD2839006932A2 /* Onboarding */,
+				BB6C08822BFD281C006932A2 /* DTO */,
+				BB6C087D2BFD1CCD006932A2 /* Views */,
+			);
+			path = OnboardingFlow;
+			sourceTree = "<group>";
+		};
+		BB6C087D2BFD1CCD006932A2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BB6C08822BFD281C006932A2 /* DTO */ = {
+			isa = PBXGroup;
+			children = (
+				BB6C08912BFD2A0D006932A2 /* UserOnboardingDTO.swift */,
+			);
+			path = DTO;
+			sourceTree = "<group>";
+		};
+		BB6C08832BFD2839006932A2 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				BB6C08872BFD2891006932A2 /* OnboardingViewController.swift */,
+				BB6C08862BFD2888006932A2 /* Views */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		BB6C08842BFD2857006932A2 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BB6C08932BFD3A39006932A2 /* OnboardingFirstStep.swift */,
+				BB6C088F2BFD2A07006932A2 /* UserOnboarding.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		BB6C08852BFD285C006932A2 /* Service */ = {
+			isa = PBXGroup;
+			children = (
+				BB6C088C2BFD294C006932A2 /* OnboardingAPIService.swift */,
+				BB6C088B2BFD294C006932A2 /* OnboardingNetwork.swift */,
+			);
+			path = Service;
+			sourceTree = "<group>";
+		};
+		BB6C08862BFD2888006932A2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB6C08892BFD289E006932A2 /* OnboardingView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		BBB34B812BEFAB0A00ECF9EE /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -658,6 +734,7 @@
 		FFC226AB2BEBB5FA006D1F0B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				BB6C087C2BFD1CC0006932A2 /* OnboardingFlow */,
 				BB3739392BEE3DCF0097B92D /* Splach */,
 				BB37392D2BEE21B20097B92D /* Registration&Authorization */,
 			);
@@ -1140,6 +1217,7 @@
 				BB6484F02BF7638900B47078 /* RecoveryPasswordView.swift in Sources */,
 				FFC227292BEBB720006D1F0B /* MainDateFormatter.swift in Sources */,
 				FFC227542BEBB720006D1F0B /* Float+Extensions.swift in Sources */,
+				BB6C088A2BFD289E006932A2 /* OnboardingView.swift in Sources */,
 				FFC227392BEBB720006D1F0B /* Error+Extension.swift in Sources */,
 				FFC2284C2BEBB80C006D1F0B /* ButtonStyles.swift in Sources */,
 				FFC2287A2BEBB80C006D1F0B /* EmptyView.swift in Sources */,
@@ -1177,15 +1255,19 @@
 				FFC2273D2BEBB720006D1F0B /* UIImageView+Color.swift in Sources */,
 				FFC227562BEBB720006D1F0B /* UIView+Mask.swift in Sources */,
 				FFC2285A2BEBB80C006D1F0B /* IntrinsicTableView.swift in Sources */,
+				BB6C08922BFD2A0D006932A2 /* UserOnboardingDTO.swift in Sources */,
 				FFC228762BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallClipRotate.swift in Sources */,
 				FFC228642BEBB80C006D1F0B /* DashedView.swift in Sources */,
 				FFC228712BEBB80C006D1F0B /* NVActivityIndicatorAnimationDelegate.swift in Sources */,
 				FFC227552BEBB720006D1F0B /* Collection+Extensions.swift in Sources */,
+				BB6C08882BFD2891006932A2 /* OnboardingViewController.swift in Sources */,
 				BB3739362BEE29E70097B92D /* StartViewController.swift in Sources */,
+				BB6C08902BFD2A07006932A2 /* UserOnboarding.swift in Sources */,
 				BB3739352BEE29E70097B92D /* StartView.swift in Sources */,
 				BB4AB48F2BF7788C00292A40 /* OtpPasswordController.swift in Sources */,
 				BB3ECFE12BF4C45100AACC08 /* SignInView.swift in Sources */,
 				FFC2271D2BEBB720006D1F0B /* TokenKeychainStorage.swift in Sources */,
+				BB6C088E2BFD294C006932A2 /* OnboardingAPIService.swift in Sources */,
 				FFC227402BEBB720006D1F0B /* UIViewController+Navigation.swift in Sources */,
 				FFC2285D2BEBB80C006D1F0B /* LinkPreviewViewController.swift in Sources */,
 				FFC2285C2BEBB80C006D1F0B /* UIColor+Colors.swift in Sources */,
@@ -1210,6 +1292,7 @@
 				BB3ECFD22BF4B06F00AACC08 /* InputView.swift in Sources */,
 				FFC2272B2BEBB720006D1F0B /* ApplicationKeyWindowGetter.swift in Sources */,
 				BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */,
+				BB6C08942BFD3A39006932A2 /* OnboardingFirstStep.swift in Sources */,
 				BB50D1952BF8F28F001A9F33 /* NewPasswordInputType.swift in Sources */,
 				FFC2274D2BEBB720006D1F0B /* String+Phone.swift in Sources */,
 				FFC227462BEBB720006D1F0B /* UIResponder+KeyboardCache.swift in Sources */,
@@ -1237,6 +1320,7 @@
 				BBB34B802BEF9BAC00ECF9EE /* RegistrationSelectableView.swift in Sources */,
 				FFC227432BEBB720006D1F0B /* Notifacation+Extensions.swift in Sources */,
 				FFC227312BEBB720006D1F0B /* KeyboardHelper.swift in Sources */,
+				BB6C088D2BFD294C006932A2 /* OnboardingNetwork.swift in Sources */,
 				FFC228752BEBB80C006D1F0B /* NVActivityIndicatorViewable.swift in Sources */,
 				BB3ECFD62BF4B41E00AACC08 /* User.swift in Sources */,
 				FFC2272C2BEBB720006D1F0B /* ApiResponse.swift in Sources */,

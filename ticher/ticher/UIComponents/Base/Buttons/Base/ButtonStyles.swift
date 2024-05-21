@@ -85,6 +85,67 @@ struct GreenButtonStyle: ButtonStyle {
     }
 }
 
+struct VioletButtonStyle: ButtonStyle {
+    static var font: UIFont {
+        .systemFont(ofSize: 16)
+    }
+    
+    static var height: CGFloat? {
+        50
+    }
+    
+    static var contentInsets: UIEdgeInsets {
+        .init(top: 16, left: 28, bottom: 16, right: 28)
+    }
+    
+    static var textColor: ButtonTextColorStyle {
+        .init(
+            normalColor: .dark,
+            highlightedColor: .dark,
+            disabledColor: .textDisabled
+        )
+    }
+    static var cornerRadius: CGFloat? { 25 }
+    static var backgroundStyle: ButtonBackgroundStyle {
+        .init(
+            normalColor: .violet,
+            highlightedColor: .violet,
+            disabledColor: .violetDisabled
+        )
+    }
+}
+
+struct VioletBorderButtonStyle: ButtonStyle {
+    static var font: UIFont {
+        .systemFont(ofSize: 16)
+    }
+    
+    static var height: CGFloat? {
+        50
+    }
+    
+    static var contentInsets: UIEdgeInsets {
+        .init(top: 16, left: 28, bottom: 16, right: 28)
+    }
+    
+    static var textColor: ButtonTextColorStyle {
+        .init(
+            normalColor: .white,
+            highlightedColor: .white,
+            disabledColor: .white
+        )
+    }
+    static var cornerRadius: CGFloat? { 25 }
+    static var borderStyle: BorderStyle? { BorderStyle(color: .violet, width: 2) }
+    static var backgroundStyle: ButtonBackgroundStyle {
+        .init(
+            normalColor: .clear,
+            highlightedColor: .clear,
+            disabledColor: .clear
+        )
+    }
+}
+
 struct ClearButtonStyle: ButtonStyle {
     static var font: UIFont {
         .systemFont(ofSize: 16)
