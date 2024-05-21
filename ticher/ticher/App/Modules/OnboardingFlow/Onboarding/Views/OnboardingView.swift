@@ -28,12 +28,15 @@ final class OnboardingView: UIView {
     
     private lazy var scrollView = UIScrollView().then {
         $0.showsVerticalScrollIndicator = false
+        $0.isScrollEnabled = true
     }
     
-    private lazy var containerView = UIView()
+    private lazy var containerView = UIView().then {
+        $0.backgroundColor = .white
+    }
     
-    private lazy var headerView = UIView().then {
-        $0.backgroundColor = .violet
+    private lazy var headerView = UIImageView().then {
+        $0.image = UIImage(named: "onboardingStep1")
     }
     
     private lazy var titleLabel = UILabel().then {
@@ -104,13 +107,13 @@ final class OnboardingView: UIView {
     
     private lazy var buttonStackView = UIStackView().then {
         $0.axis = .horizontal
+        $0.distribution = .fillEqually
         $0.spacing = 16
     }
     
     private lazy var previousButton = BaseButton<VioletBorderButtonStyle>().then {
         $0.setImage(UIImage(named: "onboardingArrowLeft"), for: .normal)
         $0.addTarget(self, action: #selector(onPreviousButtonTap), for: .touchUpInside)
-        $0.isEnabled = false
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
     }
 
@@ -146,7 +149,7 @@ final class OnboardingView: UIView {
     // MARK: - Private Methods
     
     private func commonInit() {
-        backgroundColor = .violet
+        backgroundColor = .white
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
         addGestureRecognizer(tapGesture)
         addSubviews()
@@ -155,7 +158,7 @@ final class OnboardingView: UIView {
     }
     
     private func addSubviews() {
-        add(insets: .zero) {
+        add {
             scrollView.add {
                 containerView.add {
                     headerView.add {
@@ -179,8 +182,13 @@ final class OnboardingView: UIView {
     }
     
     private func makeConstraints() {
+        scrollView.snp.makeConstraints { make in
+            make.top.equalTo(snp.top)
+            make.bottom.leading.trailing.equalToSuperview()
+        }
+        
         containerView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
+            make.top.bottom.leading.trailing.equalToSuperview()
             make.width.equalTo(self)
             make.height.greaterThanOrEqualToSuperview()
         }
@@ -191,7 +199,6 @@ final class OnboardingView: UIView {
         
         titleLabel.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space40)
-            make.bottom.equalToSuperview().inset(grid.space22)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
@@ -206,8 +213,7 @@ final class OnboardingView: UIView {
         }
         
         buttonStackView.snp.makeConstraints { make in
-            make.top.greaterThanOrEqualTo(inputStackView.snp.bottom).offset(grid.space40)
-            make.bottom.equalToSuperview().inset(grid.space40)
+            make.top.equalTo(inputStackView.snp.bottom).offset(grid.space40)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
     }
@@ -215,7 +221,6 @@ final class OnboardingView: UIView {
     private func configureKeyboardHelper() {
         keyboardHelper = KeyboardHelper { [weak self] size, _, _ in
             guard let self  = self else { return }
-            self.scrollView.isScrollEnabled = size.height > .zero
             self.scrollView.contentInset.bottom = size.height > .zero ? size.height + self.grid.space32 : .zero
         }
     }
@@ -233,6 +238,7 @@ final class OnboardingView: UIView {
     }
     
     private func validateFields() {
+        continueButton.isEnabled = isGenderEntered && isAgeEntered && isWeightEntered && isHeightEntered
     }
 }
 

@@ -49,7 +49,7 @@ final class OnboardingViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-//        configureNavigation()
+        configureNavigation()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -59,14 +59,14 @@ final class OnboardingViewController: UIViewController {
     // MARK: - Private func
     
     private func configureNavigation() {
-        navigationController?.setNavigationBarHidden(false, animated: true)
-        navigationController?.topViewController?.navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: "Пропустить",
-            style: .plain,
-            target: self,
-            action: #selector(tapSkipButton)
-        )
-        setNavigationBarTint(with: appearance.navigationBarConfiguration, coordinatedTransition: false)
+        navigationController?.setNavigationBarHidden(true, animated: true)
+//        navigationController?.topViewController?.navigationItem.rightBarButtonItem = UIBarButtonItem(
+//            title: "Пропустить",
+//            style: .plain,
+//            target: self,
+//            action: #selector(tapSkipButton)
+//        )
+//        setNavigationBarTint(with: appearance.navigationBarConfiguration, coordinatedTransition: false)
     }
     
     @objc private func tapSkipButton() {
@@ -85,6 +85,7 @@ private extension RegistrationPrivateInfoViewController {
 
 extension OnboardingViewController: OnboardingViewEventsRespondable {
     func onPreviousButtonTap() {
+        navigationController?.popViewController(animated: true)
     }
     
     func onContinueButtonTap(user: UserOnboarding) {
