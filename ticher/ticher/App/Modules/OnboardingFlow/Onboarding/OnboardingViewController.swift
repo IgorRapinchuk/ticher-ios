@@ -37,6 +37,10 @@ final class OnboardingViewController: UIViewController {
     
     private let onboardingNetwork = OnboardingNetwork()
     private var userOnboarding = UserOnboarding()
+    private var isGenderEntered = false
+    private var isAgeEntered = false
+    private var isWeightEntered = false
+    private var isHeightEntered = false
     
     override func loadView() {
         super.loadView()
@@ -47,6 +51,7 @@ final class OnboardingViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        contentView.configure(with: OnboardingView.ViewModel(tabCount: 7, page: .zero))
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -122,14 +127,35 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
         }
     }
     
-    func tapGender() {
-        showGenderView()
-    }
-    
     func onPreviousButtonTap() {
         navigationController?.popViewController(animated: true)
     }
+}
 
+// MARK: - OnboardingFirstStepViewEventsRespondable
+
+extension OnboardingViewController: OnboardingFirstStepViewEventsRespondable {
+    
+    func selectedPosition(id: Int, text: String) {
+        switch OnboardingFirstStep(rawValue: id) {
+        case .weight:
+            isWeightEntered = true
+            userOnboarding.weight = Int(text) ?? .zero
+        case .age:
+            isAgeEntered = true
+            userOnboarding.age = Int(text) ?? .zero
+        case .height:
+            isHeightEntered = true
+            userOnboarding.height = Int(text) ?? .zero
+        default:
+            break
+        }
+        contentView.setContinueButtonEnabled(isGenderEntered && isAgeEntered && isWeightEntered && isHeightEntered)
+    }
+    
+    func tapGenderView() {
+        showGenderView()
+    }
 }
 
 // MARK: - OnboardingSelectableViewControllerDelegate
@@ -137,6 +163,8 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
 extension OnboardingViewController: OnboardingSelectableViewControllerDelegate {
     func onSelectButtonTap(id: Int) {
         userOnboarding.gender = id
+        isGenderEntered = true
         contentView.setGender(OnboardingGender(rawValue: id) ?? .female)
+        contentView.setContinueButtonEnabled(isGenderEntered && isAgeEntered && isWeightEntered && isHeightEntered)
     }
 }

@@ -20,7 +20,6 @@ private extension Constants {
 protocol OnboardingViewEventsRespondable {
     func onPreviousButtonTap()
     func onContinueButtonTap()
-    func selectedPosition(_ position: OnboardingFirstStep, text: String)
 }
 
 final class OnboardingView: UIView {
@@ -53,6 +52,20 @@ final class OnboardingView: UIView {
         $0.layer.maskedCorners = [.layerMaxXMinYCorner, .layerMinXMinYCorner]
     }
     
+    private lazy var contentScrollView = UIScrollView().then {
+        $0.isPagingEnabled = true
+        $0.showsHorizontalScrollIndicator = false
+        $0.showsVerticalScrollIndicator = false
+        $0.alwaysBounceHorizontal = true
+        $0.alwaysBounceVertical = false
+        $0.delaysContentTouches = false
+    }
+    
+    private lazy var contentStackView = UIStackView().then {
+        $0.axis = .horizontal
+        $0.distribution = .fillEqually
+    }
+    
     private lazy var firstStepView = OnboardingFirstStepView()
     
     private lazy var buttonStackView = UIStackView().then {
@@ -78,11 +91,8 @@ final class OnboardingView: UIView {
         
     private lazy var responder = Weak(firstResponder(of: OnboardingViewEventsRespondable.self))
     private var keyboardHelper: KeyboardHelper?
-    private var userOnboarding = UserOnboarding()
-    private var isGenderEntered = false
-    private var isAgeEntered = false
-    private var isWeightEntered = false
-    private var isHeightEntered = false
+    private var tabCount = Int()
+    private var page = Int()
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -95,15 +105,7 @@ final class OnboardingView: UIView {
         super.layoutSubviews()
         scrollView.isScrollEnabled = self.scrollView.contentSize.height >= UIScreen.main.bounds.height
     }
-    
-    // MARK: - Public Methods
-    
-    func setGender(_ gender: OnboardingGender) {
-        firstStepView.setGender(gender)
-        isGenderEntered = true
-        validateFields()
-    }
-    
+        
     // MARK: - Private Methods
     
     private func commonInit() {
@@ -123,7 +125,9 @@ final class OnboardingView: UIView {
                         titleLabel
                     }
                     contentCornerView.add {
-                        firstStepView
+                        contentScrollView.add {
+                            contentStackView
+                        }
                         buttonStackView.add {
                             previousButton
                             continueButton
@@ -155,13 +159,18 @@ final class OnboardingView: UIView {
             make.bottom.leading.trailing.equalToSuperview()
         }
         
-        firstStepView.snp.makeConstraints { make in
+        contentScrollView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space20)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
+        contentStackView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
+            make.height.equalToSuperview()
+        }
+        
         buttonStackView.snp.makeConstraints { make in
-            make.top.equalTo(firstStepView.snp.bottom).offset(grid.space40)
+            make.top.equalTo(contentScrollView.snp.bottom).offset(grid.space40)
             make.bottom.equalToSuperview().inset(grid.space40)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
@@ -175,45 +184,42 @@ final class OnboardingView: UIView {
     }
     
     @objc private func onContinueButtonTap() {
-        responder.object?.onContinueButtonTap()
+        if page == 7 {
+            responder.object?.onContinueButtonTap()
+        } else {
+            page += 1
+            let point = CGPoint(x: contentScrollView.contentOffset.x + bounds.width - 32, y: contentStackView.bounds.minX)
+            contentScrollView.setContentOffset(point, animated: true)
+        }
     }
     
     @objc private func onPreviousButtonTap() {
-        responder.object?.onPreviousButtonTap()
+        if page == 0 {
+            responder.object?.onPreviousButtonTap()
+        } else {
+            page -= 1
+            let point = CGPoint(x: contentScrollView.contentOffset.x - bounds.width + 32, y: contentStackView.bounds.minX)
+            contentScrollView.setContentOffset(point, animated: true)
+        }
     }
     
     @objc private func tapContentView() {
         endEditing(true)
     }
     
-    private func validateFields() {
-        continueButton.isEnabled = isGenderEntered && isAgeEntered && isWeightEntered && isHeightEntered
-    }
-}
-
-// MARK: - OnboardingFirstStepViewEventsRespondable
-
-extension OnboardingView: OnboardingFirstStepViewEventsRespondable {
-    
-    func selectedPosition(id: Int, text: String) {
-        switch OnboardingFirstStep(rawValue: id) {
-        case .weight:
-            isWeightEntered = true
-            responder.object?.selectedPosition(.weight, text: text)
-        case .age:
-            isAgeEntered = true
-            responder.object?.selectedPosition(.age, text: text)
-        case .height:
-            isHeightEntered = true
-            responder.object?.selectedPosition(.height, text: text)
-        default:
-            break
+    private func configureContentView() {
+        contentStackView.removeAllArrangedViews()
+        let view = UIView()
+        view.snp.makeConstraints { make in
+            make.width.equalTo(UIScreen.main.bounds.width - 32)
         }
-        validateFields()
-    }
-    
-    func tapGenderView() {
-        responder.object?.selectedPosition(.gender, text: String())
+        firstStepView.snp.makeConstraints { make in
+            make.width.equalTo(UIScreen.main.bounds.width - 32)
+        }
+        contentStackView.add {
+            firstStepView
+            view
+        }
     }
 }
 
@@ -221,10 +227,22 @@ extension OnboardingView: OnboardingFirstStepViewEventsRespondable {
 
 extension OnboardingView: Configurable {
     struct ViewModel {
-
+        let tabCount: Int
+        let page: Int
     }
     
     func configure(with viewModel: ViewModel) {
+        tabCount = viewModel.tabCount
+        page = viewModel.page
+        configureContentView()
+    }
+    
+    func setGender(_ gender: OnboardingGender) {
+        firstStepView.setGender(gender)
+    }
+    
+    func setContinueButtonEnabled(_ isEnabled: Bool) {
+        continueButton.isEnabled = isEnabled
     }
 }
 
