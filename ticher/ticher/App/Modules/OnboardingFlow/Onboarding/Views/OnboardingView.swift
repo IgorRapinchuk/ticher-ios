@@ -37,6 +37,7 @@ final class OnboardingView: UIView {
     
     private lazy var headerView = UIImageView().then {
         $0.image = UIImage(named: "onboardingStep1")
+        $0.contentMode = .scaleAspectFill
     }
     
     private lazy var titleLabel = UILabel().then {
@@ -74,7 +75,7 @@ final class OnboardingView: UIView {
                      
     private lazy var weightTextView = InputView().then {
         $0.configure(with: InputView.ViewModel(
-            id: RegistrationInputType.name.rawValue,
+            id: OnboardingFirstStep.weight.rawValue,
             keyboardType: .numberPad,
             title: "Ваш вес, кг",
             placeholder: ". . .",
@@ -85,7 +86,7 @@ final class OnboardingView: UIView {
     
     private lazy var ageTextView = InputView().then {
         $0.configure(with: InputView.ViewModel(
-            id: RegistrationInputType.name.rawValue,
+            id: OnboardingFirstStep.age.rawValue,
             keyboardType: .numberPad,
             title: "Ваш возраст, лет",
             placeholder: ". . .",
@@ -96,7 +97,7 @@ final class OnboardingView: UIView {
     
     private lazy var heightTextView = InputView().then {
         $0.configure(with: InputView.ViewModel(
-            id: RegistrationInputType.name.rawValue,
+            id: OnboardingFirstStep.height.rawValue,
             keyboardType: .numberPad,
             title: "Ваш рост, см",
             placeholder: ". . .",
@@ -158,7 +159,7 @@ final class OnboardingView: UIView {
     }
     
     private func addSubviews() {
-        add {
+        add(insets: .zero) {
             scrollView.add {
                 containerView.add {
                     headerView.add {
@@ -182,11 +183,6 @@ final class OnboardingView: UIView {
     }
     
     private func makeConstraints() {
-        scrollView.snp.makeConstraints { make in
-            make.top.equalTo(snp.top)
-            make.bottom.leading.trailing.equalToSuperview()
-        }
-        
         containerView.snp.makeConstraints { make in
             make.top.bottom.leading.trailing.equalToSuperview()
             make.width.equalTo(self)
@@ -214,6 +210,7 @@ final class OnboardingView: UIView {
         
         buttonStackView.snp.makeConstraints { make in
             make.top.equalTo(inputStackView.snp.bottom).offset(grid.space40)
+            make.bottom.equalToSuperview().inset(grid.space40)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
     }
@@ -256,6 +253,20 @@ extension OnboardingView: InputViewDelegate {
         case .height:
             isHeightEntered = true
             userOnboarding.height = Int(text) ?? .zero
+        default:
+            break
+        }
+        validateFields()
+    }
+    
+    func textFieldDidEndEditing(id: Int) {
+        switch OnboardingFirstStep(rawValue: id) {
+        case .weight:
+            weightTextView.setupValidation(isValid: isWeightEntered)
+        case .age:
+            ageTextView.setupValidation(isValid: isAgeEntered)
+        case .height:
+            heightTextView.setupValidation(isValid: isHeightEntered)
         default:
             break
         }
