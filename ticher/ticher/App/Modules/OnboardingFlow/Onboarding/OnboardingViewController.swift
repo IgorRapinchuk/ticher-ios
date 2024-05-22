@@ -37,7 +37,6 @@ final class OnboardingViewController: UIViewController {
     
     private let onboardingNetwork = OnboardingNetwork()
     private var userOnboarding = UserOnboarding()
-    private var gender = Int()
     
     override func loadView() {
         super.loadView()
@@ -106,6 +105,23 @@ private extension OnboardingViewController {
 // MARK: - OnboardingViewEventsRespondable
 
 extension OnboardingViewController: OnboardingViewEventsRespondable {
+    func onContinueButtonTap() {
+        
+    }
+    
+    func selectedPosition(_ position: OnboardingFirstStep, text: String) {
+        switch position {
+        case .gender:
+            showGenderView()
+        case .weight:
+            userOnboarding.weight = Int(text) ?? .zero
+        case .age:
+            userOnboarding.age = Int(text) ?? .zero
+        case .height:
+            userOnboarding.height = Int(text) ?? .zero
+        }
+    }
+    
     func tapGender() {
         showGenderView()
     }
@@ -113,18 +129,14 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
     func onPreviousButtonTap() {
         navigationController?.popViewController(animated: true)
     }
-    
-    func onContinueButtonTap(user: UserOnboarding) {
-        userOnboarding = user
-        userOnboarding.gender = gender
-    }
+
 }
 
 // MARK: - OnboardingSelectableViewControllerDelegate
 
 extension OnboardingViewController: OnboardingSelectableViewControllerDelegate {
     func onSelectButtonTap(id: Int) {
-        gender = id
+        userOnboarding.gender = id
         contentView.setGender(OnboardingGender(rawValue: id) ?? .female)
     }
 }

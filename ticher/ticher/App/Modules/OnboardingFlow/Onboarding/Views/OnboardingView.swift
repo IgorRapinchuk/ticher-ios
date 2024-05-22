@@ -19,8 +19,8 @@ private extension Constants {
 
 protocol OnboardingViewEventsRespondable {
     func onPreviousButtonTap()
-    func onContinueButtonTap(user: UserOnboarding)
-    func tapGender()
+    func onContinueButtonTap()
+    func selectedPosition(_ position: OnboardingFirstStep, text: String)
 }
 
 final class OnboardingView: UIView {
@@ -53,59 +53,7 @@ final class OnboardingView: UIView {
         $0.layer.maskedCorners = [.layerMaxXMinYCorner, .layerMinXMinYCorner]
     }
     
-    private lazy var inputStackView = UIStackView().then {
-        $0.axis = .vertical
-        $0.spacing = 20
-    }
-    
-    private lazy var genderTextView = InputView().then {
-        $0.configure(with: InputView.ViewModel(
-            id: OnboardingFirstStep.gender.rawValue,
-            keyboardType: .default,
-            title: "Ваш пол",
-            placeholder: ". . .",
-            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
-            delegate: self,
-            onSelect: { [weak self] in
-            },
-            onSelectRightView: { [weak self] in
-            },
-            isEditingEnabled: false
-        ))
-    }
-                     
-    private lazy var weightTextView = InputView().then {
-        $0.configure(with: InputView.ViewModel(
-            id: OnboardingFirstStep.weight.rawValue,
-            keyboardType: .numberPad,
-            title: "Ваш вес, кг",
-            placeholder: ". . .",
-            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
-            delegate: self
-        ))
-    }
-    
-    private lazy var ageTextView = InputView().then {
-        $0.configure(with: InputView.ViewModel(
-            id: OnboardingFirstStep.age.rawValue,
-            keyboardType: .numberPad,
-            title: "Ваш возраст, лет",
-            placeholder: ". . .",
-            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
-            delegate: self
-        ))
-    }
-    
-    private lazy var heightTextView = InputView().then {
-        $0.configure(with: InputView.ViewModel(
-            id: OnboardingFirstStep.height.rawValue,
-            keyboardType: .numberPad,
-            title: "Ваш рост, см",
-            placeholder: ". . .",
-            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
-            delegate: self
-        ))
-    }
+    private lazy var firstStepView = OnboardingFirstStepView()
     
     private lazy var buttonStackView = UIStackView().then {
         $0.axis = .horizontal
@@ -151,7 +99,7 @@ final class OnboardingView: UIView {
     // MARK: - Public Methods
     
     func setGender(_ gender: OnboardingGender) {
-        genderTextView.textField.text = gender.getGenderString()
+        firstStepView.setGender(gender)
         isGenderEntered = true
         validateFields()
     }
@@ -162,8 +110,6 @@ final class OnboardingView: UIView {
         backgroundColor = .white
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
         addGestureRecognizer(tapGesture)
-        let genderTapGesture = UITapGestureRecognizer(target: self, action: #selector(tapGenderView))
-        genderTextView.addGestureRecognizer(genderTapGesture)
         addSubviews()
         makeConstraints()
         configureKeyboardHelper()
@@ -177,12 +123,7 @@ final class OnboardingView: UIView {
                         titleLabel
                     }
                     contentCornerView.add {
-                        inputStackView.add {
-                            genderTextView
-                            weightTextView
-                            ageTextView
-                            heightTextView
-                        }
+                        firstStepView
                         buttonStackView.add {
                             previousButton
                             continueButton
@@ -214,13 +155,13 @@ final class OnboardingView: UIView {
             make.bottom.leading.trailing.equalToSuperview()
         }
         
-        inputStackView.snp.makeConstraints { make in
+        firstStepView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space20)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
         buttonStackView.snp.makeConstraints { make in
-            make.top.equalTo(inputStackView.snp.bottom).offset(grid.space40)
+            make.top.equalTo(firstStepView.snp.bottom).offset(grid.space40)
             make.bottom.equalToSuperview().inset(grid.space40)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
@@ -234,11 +175,7 @@ final class OnboardingView: UIView {
     }
     
     @objc private func onContinueButtonTap() {
-        responder.object?.onContinueButtonTap(user: userOnboarding)
-    }
-    
-    @objc private func tapGenderView() {
-        responder.object?.tapGender()
+        responder.object?.onContinueButtonTap()
     }
     
     @objc private func onPreviousButtonTap() {
@@ -254,38 +191,40 @@ final class OnboardingView: UIView {
     }
 }
 
-// MARK: - InputViewDelegate
+// MARK: - OnboardingFirstStepViewEventsRespondable
 
-extension OnboardingView: InputViewDelegate {
-    func onEditingChanged(with text: String, id: Int) {
+extension OnboardingView: OnboardingFirstStepViewEventsRespondable {
+    
+    func selectedPosition(id: Int, text: String) {
         switch OnboardingFirstStep(rawValue: id) {
         case .weight:
             isWeightEntered = true
-            userOnboarding.weight = Int(text) ?? .zero
+            responder.object?.selectedPosition(.weight, text: text)
         case .age:
             isAgeEntered = true
-            userOnboarding.age = Int(text) ?? .zero
+            responder.object?.selectedPosition(.age, text: text)
         case .height:
             isHeightEntered = true
-            userOnboarding.height = Int(text) ?? .zero
+            responder.object?.selectedPosition(.height, text: text)
         default:
             break
         }
         validateFields()
     }
     
-    func textFieldDidEndEditing(id: Int) {
-        switch OnboardingFirstStep(rawValue: id) {
-        case .weight:
-            weightTextView.setupValidation(isValid: isWeightEntered)
-        case .age:
-            ageTextView.setupValidation(isValid: isAgeEntered)
-        case .height:
-            heightTextView.setupValidation(isValid: isHeightEntered)
-        default:
-            break
-        }
-        validateFields()
+    func tapGenderView() {
+        responder.object?.selectedPosition(.gender, text: String())
+    }
+}
+
+// MARK: - Configurable
+
+extension OnboardingView: Configurable {
+    struct ViewModel {
+
+    }
+    
+    func configure(with viewModel: ViewModel) {
     }
 }
 

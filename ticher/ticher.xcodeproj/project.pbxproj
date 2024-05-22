@@ -44,6 +44,8 @@
 		BB6C08942BFD3A39006932A2 /* OnboardingFirstStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C08932BFD3A39006932A2 /* OnboardingFirstStep.swift */; };
 		BB855ADF2BFE698200DDDC79 /* OnboardingSelectableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855ADE2BFE698200DDDC79 /* OnboardingSelectableViewController.swift */; };
 		BB855AE12BFE698900DDDC79 /* OnboardingSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855AE02BFE698900DDDC79 /* OnboardingSelectableView.swift */; };
+		BB855AE32BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */; };
+		BB855AE52BFE8A9000DDDC79 /* OnboardingFirstStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */; };
 		BBB34B802BEF9BAC00ECF9EE /* RegistrationSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */; };
 		BBB34B832BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */; };
 		BBB34B852BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */; };
@@ -213,6 +215,8 @@
 		BB6C08932BFD3A39006932A2 /* OnboardingFirstStep.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingFirstStep.swift; sourceTree = "<group>"; };
 		BB855ADE2BFE698200DDDC79 /* OnboardingSelectableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingSelectableViewController.swift; sourceTree = "<group>"; };
 		BB855AE02BFE698900DDDC79 /* OnboardingSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingSelectableView.swift; sourceTree = "<group>"; };
+		BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingNavigationBarView.swift; sourceTree = "<group>"; };
+		BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingFirstStepView.swift; sourceTree = "<group>"; };
 		BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationSelectableView.swift; sourceTree = "<group>"; };
 		BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoView.swift; sourceTree = "<group>"; };
 		BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoViewController.swift; sourceTree = "<group>"; };
@@ -624,16 +628,8 @@
 				BB6C08842BFD2857006932A2 /* Models */,
 				BB6C08832BFD2839006932A2 /* Onboarding */,
 				BB6C08822BFD281C006932A2 /* DTO */,
-				BB6C087D2BFD1CCD006932A2 /* Views */,
 			);
 			path = OnboardingFlow;
-			sourceTree = "<group>";
-		};
-		BB6C087D2BFD1CCD006932A2 /* Views */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Views;
 			sourceTree = "<group>";
 		};
 		BB6C08822BFD281C006932A2 /* DTO */ = {
@@ -675,6 +671,8 @@
 		BB6C08862BFD2888006932A2 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */,
+				BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */,
 				BB855AE02BFE698900DDDC79 /* OnboardingSelectableView.swift */,
 				BB6C08892BFD289E006932A2 /* OnboardingView.swift */,
 			);
@@ -1232,6 +1230,7 @@
 				FFC227472BEBB720006D1F0B /* NSMutableAttributedString.swift in Sources */,
 				BB3739292BEE1D4B0097B92D /* UIFont+Extension.swift in Sources */,
 				FFC227502BEBB720006D1F0B /* UISegmentControl+Extensions.swift in Sources */,
+				BB855AE32BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift in Sources */,
 				FFC227652BEBB720006D1F0B /* Then.swift in Sources */,
 				BB4AB4912BF7789600292A40 /* OtpPasswordView.swift in Sources */,
 				FFC2276A2BEBB720006D1F0B /* FloatingPannelFactory.swift in Sources */,
@@ -1252,6 +1251,7 @@
 				FFC227372BEBB720006D1F0B /* UIView+BackgroundImage.swift in Sources */,
 				FFC227522BEBB720006D1F0B /* UIView+Add.swift in Sources */,
 				BB3ECFD42BF4B3D300AACC08 /* RegistrationInputType.swift in Sources */,
+				BB855AE52BFE8A9000DDDC79 /* OnboardingFirstStepView.swift in Sources */,
 				BB855AE12BFE698900DDDC79 /* OnboardingSelectableView.swift in Sources */,
 				FFC228552BEBB80C006D1F0B /* MainNavigationController.swift in Sources */,
 				FFC2285B2BEBB80C006D1F0B /* UIColor+HEX.swift in Sources */,
