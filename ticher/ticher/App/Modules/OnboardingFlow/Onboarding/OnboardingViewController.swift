@@ -2,6 +2,7 @@
 import UIKit
 import Moya
 import AuthenticationServices
+import FloatingPanel
 
 
 private extension Appearance {
@@ -35,6 +36,8 @@ final class OnboardingViewController: UIViewController {
     // MARK: - Private Properties
     
     private let onboardingNetwork = OnboardingNetwork()
+    private var userOnboarding = UserOnboarding()
+    private var gender = Int()
     
     override func loadView() {
         super.loadView()
@@ -72,11 +75,30 @@ final class OnboardingViewController: UIViewController {
     @objc private func tapSkipButton() {
         dismiss(animated: true)
     }
+    
+    private func showGenderView() {
+        let viewController = OnboardingSelectableViewController().then {
+            $0.delegate = self
+            $0.configure(with: OnboardingSelectableViewController.ViewModel(
+                title: "Ваш пол",
+                checkboxViewModels: [
+                    OnboardingSelectableView.ViewModel(id: .zero, title: "Женщина"),
+                    OnboardingSelectableView.ViewModel(id: 1, title: "Мужчина")
+                ]
+            ))
+        }
+        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .grayShadowColor }
+        )
+        floatingPanel.set(contentViewController: viewController)
+        navigationController?.present(floatingPanel, animated: true, completion: nil)
+    }
 }
 
 // MARK: - Network
 
-private extension RegistrationPrivateInfoViewController {
+private extension OnboardingViewController {
     private func obtainOnboarding() {
     }
 }
@@ -84,10 +106,25 @@ private extension RegistrationPrivateInfoViewController {
 // MARK: - OnboardingViewEventsRespondable
 
 extension OnboardingViewController: OnboardingViewEventsRespondable {
+    func tapGender() {
+        showGenderView()
+    }
+    
     func onPreviousButtonTap() {
         navigationController?.popViewController(animated: true)
     }
     
     func onContinueButtonTap(user: UserOnboarding) {
+        userOnboarding = user
+        userOnboarding.gender = gender
+    }
+}
+
+// MARK: - OnboardingSelectableViewControllerDelegate
+
+extension OnboardingViewController: OnboardingSelectableViewControllerDelegate {
+    func onSelectButtonTap(id: Int) {
+        gender = id
+        contentView.setGender(OnboardingGender(rawValue: id) ?? .female)
     }
 }

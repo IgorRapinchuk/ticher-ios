@@ -100,9 +100,9 @@ struct VioletButtonStyle: ButtonStyle {
     
     static var textColor: ButtonTextColorStyle {
         .init(
-            normalColor: .dark,
-            highlightedColor: .dark,
-            disabledColor: .textDisabled
+            normalColor: .white,
+            highlightedColor: .white,
+            disabledColor: .white
         )
     }
     static var cornerRadius: CGFloat? { 25 }

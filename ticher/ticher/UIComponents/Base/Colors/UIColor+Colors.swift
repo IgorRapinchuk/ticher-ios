@@ -27,6 +27,7 @@ extension UIColor {
     static let chat = UIColor("DFE6ED")
     static let stroke = UIColor("E9ECEF")
     static let bg = UIColor("F1F3F5")
+    static let grayShadowColor = UIColor("FAFAFA")
 
     /// Other
     static let red = UIColor("FF5454")

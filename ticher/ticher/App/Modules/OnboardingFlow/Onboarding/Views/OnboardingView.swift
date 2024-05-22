@@ -20,6 +20,7 @@ private extension Constants {
 protocol OnboardingViewEventsRespondable {
     func onPreviousButtonTap()
     func onContinueButtonTap(user: UserOnboarding)
+    func tapGender()
 }
 
 final class OnboardingView: UIView {
@@ -147,12 +148,22 @@ final class OnboardingView: UIView {
         scrollView.isScrollEnabled = self.scrollView.contentSize.height >= UIScreen.main.bounds.height
     }
     
+    // MARK: - Public Methods
+    
+    func setGender(_ gender: OnboardingGender) {
+        genderTextView.textField.text = gender.getGenderString()
+        isGenderEntered = true
+        validateFields()
+    }
+    
     // MARK: - Private Methods
     
     private func commonInit() {
         backgroundColor = .white
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
         addGestureRecognizer(tapGesture)
+        let genderTapGesture = UITapGestureRecognizer(target: self, action: #selector(tapGenderView))
+        genderTextView.addGestureRecognizer(genderTapGesture)
         addSubviews()
         makeConstraints()
         configureKeyboardHelper()
@@ -224,6 +235,10 @@ final class OnboardingView: UIView {
     
     @objc private func onContinueButtonTap() {
         responder.object?.onContinueButtonTap(user: userOnboarding)
+    }
+    
+    @objc private func tapGenderView() {
+        responder.object?.tapGender()
     }
     
     @objc private func onPreviousButtonTap() {

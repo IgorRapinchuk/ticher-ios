@@ -13,3 +13,17 @@ enum OnboardingFirstStep: Int {
     case age
     case height
 }
+
+enum OnboardingGender: Int {
+    case female
+    case male
+    
+    func getGenderString() -> String {
+        switch self {
+        case .female:
+            return "Женщина"
+        case .male:
+            return "Мужчина"
+        }
+    }
+}
