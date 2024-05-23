@@ -29,6 +29,7 @@ final class OnboardingFirstStepView: UIView {
     private lazy var titleLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 20)
         $0.text = "Основные метрики:"
+        $0.numberOfLines = .zero
     }
     
     private lazy var inputStackView = UIStackView().then {

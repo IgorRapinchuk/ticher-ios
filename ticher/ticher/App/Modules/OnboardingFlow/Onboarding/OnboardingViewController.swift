@@ -114,6 +114,19 @@ final class OnboardingViewController: UIViewController {
 
 private extension OnboardingViewController {
     private func obtainOnboarding() {
+        showSpinner()
+        onboardingNetwork.sendOnboardingData(userOnboarding: userOnboarding) { [weak self] result in
+            self?.hideSpinner()
+            switch result {
+            case .success(let user):
+                let user = user
+                // TODO: - Добавить сохранение токена по порхождению онбординга
+                let viewController = AccountCreatedViewController()
+                self?.navigationController?.pushViewController(viewController, animated: true)
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
     }
 }
 

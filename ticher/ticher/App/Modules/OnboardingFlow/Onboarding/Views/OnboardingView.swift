@@ -237,7 +237,7 @@ extension OnboardingView: Configurable {
     func setContentOffset(page: Int) {
         let point = CGPoint(
             x: bounds.width * CGFloat(page - 1),
-            y: contentScrollView.frame.minY
+            y: .zero
         )
         contentScrollView.setContentOffset(point, animated: true)
         continueButton.isEnabled = false

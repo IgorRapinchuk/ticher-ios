@@ -89,7 +89,7 @@ private extension RegistrationPrivateInfoViewController {
             case .success(let user):
                 let user = user
                 TokenKeychainStorage.accessToken = user.accessToken
-                let viewController = AccountCreatedViewController()
+                let viewController = OnboardingViewController()
                 self?.navigationController?.pushViewController(viewController, animated: true)
             case .failure(let error):
                 self?.alert(error: error)
