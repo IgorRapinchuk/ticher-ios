@@ -77,7 +77,7 @@ final class OnboardingSelectableView: UIView {
         }
         
         checkboxTitle.snp.makeConstraints { make in
-            make.top.bottom.equalToSuperview().inset(grid.space16).priority(.required)
+            make.top.bottom.equalToSuperview().inset(grid.space16)
             make.centerY.equalToSuperview()
             make.leading.equalTo(checkboxImageView.snp.trailing).offset(grid.space8)
             make.trailing.equalToSuperview().inset(grid.space16)

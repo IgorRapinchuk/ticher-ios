@@ -138,7 +138,7 @@ private extension OnboardingViewController {
 extension OnboardingViewController: OnboardingViewEventsRespondable {
     func onContinueButtonTap() {
         if page == 8 {
-            
+            obtainOnboarding()
         } else {
             page += 1
             contentView.configureProgressBar(

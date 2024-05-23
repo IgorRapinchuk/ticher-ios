@@ -165,7 +165,7 @@ final class OnboardingView: UIView {
         }
         
         buttonStackView.snp.makeConstraints { make in
-            make.top.greaterThanOrEqualTo(contentScrollView.snp.bottom).offset(grid.space40)
+            make.top.equalTo(contentScrollView.snp.bottom).offset(grid.space40)
             make.bottom.equalToSuperview().inset(grid.space40)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
