@@ -69,20 +69,18 @@ final class OnboardingSelectableView: UIView {
     }
     
     private func makeConstraints() {
-        snp.makeConstraints { make in
-            make.height.equalTo(grid.space48)
-        }
         
         checkboxImageView.snp.makeConstraints {
-            $0.leading.equalToSuperview().inset(grid.space8)
             $0.centerY.equalToSuperview()
+            $0.leading.equalToSuperview().inset(grid.space8)
             $0.size.equalTo(grid.space18)
         }
         
         checkboxTitle.snp.makeConstraints { make in
+            make.top.bottom.equalToSuperview().inset(grid.space16).priority(.required)
+            make.centerY.equalToSuperview()
             make.leading.equalTo(checkboxImageView.snp.trailing).offset(grid.space8)
             make.trailing.equalToSuperview().inset(grid.space16)
-            make.centerY.equalTo(checkboxImageView)
         }
     }
     

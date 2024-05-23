@@ -165,7 +165,7 @@ final class OnboardingView: UIView {
         }
         
         buttonStackView.snp.makeConstraints { make in
-            make.top.equalTo(contentScrollView.snp.bottom).offset(grid.space40)
+            make.top.greaterThanOrEqualTo(contentScrollView.snp.bottom).offset(grid.space40)
             make.bottom.equalToSuperview().inset(grid.space40)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
@@ -230,17 +230,18 @@ extension OnboardingView: Configurable {
         continueButton.isEnabled = isEnabled
     }
     
-    func configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel) {
+    func configureProgressBar(headerImage: UIImage, viewModel: OnboardingNavigationBarView.ViewModel) {
+        headerView.image = headerImage
         progressBar.configure(with: viewModel)
     }
     
-    func setContentOffset(page: Int) {
+    func setContentOffset(isNext: Bool, page: Int) {
         let point = CGPoint(
             x: bounds.width * CGFloat(page - 1),
             y: .zero
         )
         contentScrollView.setContentOffset(point, animated: true)
-        continueButton.isEnabled = false
+        continueButton.isEnabled = !isNext
         previousButton.isEnabled = false
     }
 }
@@ -249,7 +250,6 @@ extension OnboardingView: Configurable {
 
 extension OnboardingView: UIScrollViewDelegate {
     func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) {
-        continueButton.isEnabled = true
         previousButton.isEnabled = true
     }
 }

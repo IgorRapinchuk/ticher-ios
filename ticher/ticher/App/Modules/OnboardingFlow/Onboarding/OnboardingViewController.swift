@@ -56,12 +56,15 @@ final class OnboardingViewController: UIViewController {
         contentView.configure(with: OnboardingView.ViewModel(
             selectableViewModel: OnboardingType.getSelectableAll()
         ))
-        contentView.configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel(
-            title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
-            tabCountText: "\(page)/\(tabCount)",
-            tabCount: tabCount,
-            page: page
-        ))
+        contentView.configureProgressBar(
+            headerImage: UIImage(named: "onboardingStep\(page)") ?? UIImage(),
+            viewModel: OnboardingNavigationBarView.ViewModel(
+                title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
+                tabCountText: "\(page)/\(tabCount)",
+                tabCount: tabCount,
+                page: page
+            )
+        )
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -138,13 +141,16 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
             
         } else {
             page += 1
-            contentView.configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel(
-                title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
-                tabCountText: "\(page)/\(tabCount)",
-                tabCount: tabCount,
-                page: page
-            ))
-            contentView.setContentOffset(page: page)
+            contentView.configureProgressBar(
+                headerImage: UIImage(named: "onboardingStep\(page)") ?? UIImage(),
+                viewModel: OnboardingNavigationBarView.ViewModel(
+                    title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
+                    tabCountText: "\(page)/\(tabCount)",
+                    tabCount: tabCount,
+                    page: page
+                )
+            )
+            contentView.setContentOffset(isNext: true, page: page)
         }
     }
     
@@ -166,13 +172,16 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
             navigationController?.popViewController(animated: true)
         } else {
             page -= 1
-            contentView.configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel(
-                title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
-                tabCountText: "\(page)/\(tabCount)",
-                tabCount: tabCount,
-                page: page
-            ))
-            contentView.setContentOffset(page: page)
+            contentView.configureProgressBar(
+                headerImage: UIImage(named: "onboardingStep\(page)") ?? UIImage(),
+                viewModel: OnboardingNavigationBarView.ViewModel(
+                    title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
+                    tabCountText: "\(page)/\(tabCount)",
+                    tabCount: tabCount,
+                    page: page
+                )
+            )
+            contentView.setContentOffset(isNext: false, page: page)
         }
     }
 }
@@ -184,13 +193,13 @@ extension OnboardingViewController: OnboardingFirstStepViewEventsRespondable {
     func selectedPosition(id: Int, text: String) {
         switch OnboardingFirstStep(rawValue: id) {
         case .weight:
-            isWeightEntered = true
+            isWeightEntered = text != ""
             userOnboarding.weight = Int(text) ?? .zero
         case .age:
-            isAgeEntered = true
+            isAgeEntered = text != ""
             userOnboarding.age = Int(text) ?? .zero
         case .height:
-            isHeightEntered = true
+            isHeightEntered = text != ""
             userOnboarding.height = Int(text) ?? .zero
         default:
             break

@@ -32,6 +32,7 @@ final class OnboardingSelectableStepView: UIView {
     
     private lazy var titleLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 20)
+        $0.numberOfLines = .zero
     }
 
     // MARK: - Private Properties
@@ -72,8 +73,8 @@ final class OnboardingSelectableStepView: UIView {
         
         selectStackView.snp.makeConstraints { make in
             make.top.equalTo(titleLabel.snp.bottom).offset(grid.space22)
-            make.leading.trailing.equalToSuperview().inset(grid.space16)
             make.bottom.equalToSuperview()
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
     }
     
