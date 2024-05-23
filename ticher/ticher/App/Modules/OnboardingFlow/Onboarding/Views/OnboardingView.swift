@@ -53,12 +53,10 @@ final class OnboardingView: UIView {
     }
     
     private lazy var contentScrollView = UIScrollView().then {
+        $0.isScrollEnabled = false
         $0.isPagingEnabled = true
         $0.showsHorizontalScrollIndicator = false
         $0.showsVerticalScrollIndicator = false
-        $0.alwaysBounceHorizontal = true
-        $0.alwaysBounceVertical = false
-        $0.delaysContentTouches = false
     }
     
     private lazy var contentStackView = UIStackView().then {
