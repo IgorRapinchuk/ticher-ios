@@ -37,13 +37,14 @@ final class OnboardingNavigationBarView: UIView {
     
     private lazy var titleLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 24)
+        $0.textColor = .white
     }
     
     private lazy var progressView = UIProgressView().then {
         $0.progressTintColor = .customGreen
-        $0.trackTintColor = .white
+        $0.trackTintColor = .white.withAlphaComponent(0.12)
         $0.layer.masksToBounds = true
-        $0.layer.cornerRadius = grid.space10
+        $0.layer.cornerRadius = grid.space6
     }
 
     private let tabCountLabel = UILabel().then {
@@ -68,14 +69,15 @@ final class OnboardingNavigationBarView: UIView {
 
     required init?(coder: NSCoder) { nil }
 
-    // MARK: - Public Methods
+    // MARK: - Private Methods
 
-    func commonInit() {
+    private func commonInit() {
         addSubviews()
         makeConstraints()
+        roundedProgress()
     }
 
-    func addSubviews() {
+    private func addSubviews() {
         add {
             stackView.add {
                 titleLabel
@@ -85,7 +87,7 @@ final class OnboardingNavigationBarView: UIView {
         }
     }
 
-    func makeConstraints() {
+    private func makeConstraints() {
         stackView.snp.makeConstraints { make in
             make.top.leading.trailing.equalToSuperview()
         }
@@ -93,10 +95,11 @@ final class OnboardingNavigationBarView: UIView {
         progressView.snp.makeConstraints { make in
             make.top.equalTo(stackView.snp.bottom).offset(grid.space10)
             make.bottom.leading.trailing.equalToSuperview()
+            make.height.equalTo(grid.space10)
         }
     }
-
-    func updateProgress(page: Int) {
+    
+    private func updateProgress(page: Int) {
         guard page != .zero else {
             progressView.setProgress(Float(1) / Float(tabCount), animated: true)
             return
@@ -107,13 +110,13 @@ final class OnboardingNavigationBarView: UIView {
 
     // MARK: - Private Methods
 
-//    private func roundedProgress() {
-//        let progressLineLayer = progressView.layer.sublayers?[safe: constants.secondIndex]
-//        progressLineLayer?.cornerRadius = grid.space4
-//
-//        let progressLineView = progressView.subviews[safe: constants.secondIndex]
-//        progressLineView?.clipsToBounds = true
-//    }
+    private func roundedProgress() {
+        let progressLineLayer = progressView.layer.sublayers?[safe: constants.secondIndex]
+        progressLineLayer?.cornerRadius = grid.space6
+
+        let progressLineView = progressView.subviews[safe: constants.secondIndex]
+        progressLineView?.clipsToBounds = true
+    }
     
 //    @objc private func didCloseTapped() {
 //        callThrottler.throttle { [weak self] in
@@ -135,7 +138,7 @@ extension OnboardingNavigationBarView: Configurable {
     }
 
     func configure(with viewModel: ViewModel) {
-        let pageToCheck = viewModel.page - 1 < .zero ? .zero : viewModel.page - 1
+//        let pageToCheck = viewModel.page - 1 < .zero ? .zero : viewModel.page - 1
         tabCount = viewModel.tabCount
 //        roundedProgress()
 

@@ -5,7 +5,7 @@ import SnapKit
 private extension Grid {
     var space22: CGFloat { 22 }
     var space40: CGFloat { 40 }
-    var space46: CGFloat { 46 }
+    var space60: CGFloat { 60 }
 }
 
 // MARK: - Appearance
@@ -29,6 +29,7 @@ final class OnboardingView: UIView {
     private lazy var scrollView = UIScrollView().then {
         $0.showsVerticalScrollIndicator = false
         $0.isScrollEnabled = true
+        $0.delegate = self
     }
     
     private lazy var containerView = UIView().then {
@@ -40,11 +41,7 @@ final class OnboardingView: UIView {
         $0.contentMode = .scaleAspectFill
     }
     
-    private lazy var titleLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 28)
-        $0.text = "Онбординг"
-        $0.textColor = .white
-    }
+    private lazy var progressBar = OnboardingNavigationBarView()
     
     private lazy var contentCornerView = UIView().then {
         $0.backgroundColor = .white
@@ -57,6 +54,7 @@ final class OnboardingView: UIView {
         $0.isPagingEnabled = true
         $0.showsHorizontalScrollIndicator = false
         $0.showsVerticalScrollIndicator = false
+        $0.delegate = self
     }
     
     private lazy var contentStackView = UIStackView().then {
@@ -89,8 +87,6 @@ final class OnboardingView: UIView {
         
     private lazy var responder = Weak(firstResponder(of: OnboardingViewEventsRespondable.self))
     private var keyboardHelper: KeyboardHelper?
-    private var tabCount = Int()
-    private var page = Int()
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -120,7 +116,7 @@ final class OnboardingView: UIView {
             scrollView.add {
                 containerView.add {
                     headerView.add {
-                        titleLabel
+                        progressBar
                     }
                     contentCornerView.add {
                         contentScrollView.add {
@@ -147,8 +143,9 @@ final class OnboardingView: UIView {
             make.top.leading.trailing.equalToSuperview()
         }
         
-        titleLabel.snp.makeConstraints { make in
-            make.top.equalToSuperview().inset(grid.space40)
+        progressBar.snp.makeConstraints { make in
+            make.top.greaterThanOrEqualToSuperview()
+            make.bottom.equalToSuperview().inset(grid.space60)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
@@ -159,7 +156,7 @@ final class OnboardingView: UIView {
         
         contentScrollView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space20)
-            make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.leading.trailing.equalToSuperview()
         }
         
         contentStackView.snp.makeConstraints { make in
@@ -182,23 +179,11 @@ final class OnboardingView: UIView {
     }
     
     @objc private func onContinueButtonTap() {
-        if page == 7 {
-            responder.object?.onContinueButtonTap()
-        } else {
-            page += 1
-            let point = CGPoint(x: contentScrollView.contentOffset.x + bounds.width - 32, y: contentStackView.bounds.minX)
-            contentScrollView.setContentOffset(point, animated: true)
-        }
+        responder.object?.onContinueButtonTap()
     }
     
     @objc private func onPreviousButtonTap() {
-        if page == 0 {
-            responder.object?.onPreviousButtonTap()
-        } else {
-            page -= 1
-            let point = CGPoint(x: contentScrollView.contentOffset.x - bounds.width + 32, y: contentStackView.bounds.minX)
-            contentScrollView.setContentOffset(point, animated: true)
-        }
+        responder.object?.onPreviousButtonTap()
     }
     
     @objc private func tapContentView() {
@@ -209,10 +194,10 @@ final class OnboardingView: UIView {
         contentStackView.removeAllArrangedViews()
         let view = UIView()
         view.snp.makeConstraints { make in
-            make.width.equalTo(UIScreen.main.bounds.width - 32)
+            make.width.equalTo(UIScreen.main.bounds.width)
         }
         firstStepView.snp.makeConstraints { make in
-            make.width.equalTo(UIScreen.main.bounds.width - 32)
+            make.width.equalTo(UIScreen.main.bounds.width)
         }
         contentStackView.add {
             firstStepView
@@ -225,13 +210,9 @@ final class OnboardingView: UIView {
 
 extension OnboardingView: Configurable {
     struct ViewModel {
-        let tabCount: Int
-        let page: Int
     }
     
     func configure(with viewModel: ViewModel) {
-        tabCount = viewModel.tabCount
-        page = viewModel.page
         configureContentView()
     }
     
@@ -242,5 +223,30 @@ extension OnboardingView: Configurable {
     func setContinueButtonEnabled(_ isEnabled: Bool) {
         continueButton.isEnabled = isEnabled
     }
+    
+    func configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel) {
+        progressBar.configure(with: viewModel)
+    }
+    
+    func setContentOffset(page: Int) {
+        let point = CGPoint(
+            x: bounds.width * CGFloat(page - 1),
+            y: contentScrollView.frame.minY
+        )
+        contentScrollView.setContentOffset(point, animated: true)
+        continueButton.isEnabled = false
+        previousButton.isEnabled = false
+    }
 }
+
+// MARK: - UIScrollViewDelegate
+
+extension OnboardingView: UIScrollViewDelegate {
+    func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) {
+        continueButton.isEnabled = true
+        previousButton.isEnabled = true
+    }
+}
+
+
 

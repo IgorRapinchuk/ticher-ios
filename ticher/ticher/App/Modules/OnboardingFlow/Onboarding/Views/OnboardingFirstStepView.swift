@@ -110,7 +110,7 @@ final class OnboardingFirstStepView: UIView {
     }
     
     private func addSubviews() {
-        add(insets: .zero) {
+        add(insets: UIEdgeInsets(top: .zero, left: grid.space16, bottom: .zero, right: grid.space16)) {
             inputStackView.add {
                 genderTextView
                 weightTextView

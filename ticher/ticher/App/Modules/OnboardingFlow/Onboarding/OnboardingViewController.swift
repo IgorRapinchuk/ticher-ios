@@ -11,7 +11,7 @@ private extension Appearance {
             tintColor: .white,
             barTintColor: .clear,
             textColor: .clear,
-            isTranslucent: false,
+            isTranslucent: true,
             backgroundImage: nil,
             shadowImage: nil
         )
@@ -41,6 +41,8 @@ final class OnboardingViewController: UIViewController {
     private var isAgeEntered = false
     private var isWeightEntered = false
     private var isHeightEntered = false
+    private var tabCount = 8
+    private var page = 1
     
     override func loadView() {
         super.loadView()
@@ -51,7 +53,13 @@ final class OnboardingViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        contentView.configure(with: OnboardingView.ViewModel(tabCount: 7, page: .zero))
+        contentView.configure(with: OnboardingView.ViewModel())
+        contentView.configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel(
+            title: OnboardingTitle(rawValue: page)?.getTitleString() ?? String(),
+            tabCountText: "\(page)/\(tabCount)",
+            tabCount: tabCount,
+            page: page
+        ))
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -111,7 +119,18 @@ private extension OnboardingViewController {
 
 extension OnboardingViewController: OnboardingViewEventsRespondable {
     func onContinueButtonTap() {
-        
+        if page == 8 {
+            
+        } else {
+            page += 1
+            contentView.configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel(
+                title: OnboardingTitle(rawValue: page)?.getTitleString() ?? String(),
+                tabCountText: "\(page)/\(tabCount)",
+                tabCount: tabCount,
+                page: page
+            ))
+            contentView.setContentOffset(page: page)
+        }
     }
     
     func selectedPosition(_ position: OnboardingFirstStep, text: String) {
@@ -128,7 +147,18 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
     }
     
     func onPreviousButtonTap() {
-        navigationController?.popViewController(animated: true)
+        if page == 1 {
+            navigationController?.popViewController(animated: true)
+        } else {
+            page -= 1
+            contentView.configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel(
+                title: OnboardingTitle(rawValue: page)?.getTitleString() ?? String(),
+                tabCountText: "\(page)/\(tabCount)",
+                tabCount: tabCount,
+                page: page
+            ))
+            contentView.setContentOffset(page: page)
+        }
     }
 }
 
