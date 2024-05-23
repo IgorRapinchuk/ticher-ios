@@ -26,6 +26,11 @@ final class OnboardingFirstStepView: UIView {
     
     // MARK: - Subview Properties
     
+    private lazy var titleLabel = UILabel().then {
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 20)
+        $0.text = "Основные метрики:"
+    }
+    
     private lazy var inputStackView = UIStackView().then {
         $0.axis = .vertical
         $0.spacing = 20
@@ -110,7 +115,8 @@ final class OnboardingFirstStepView: UIView {
     }
     
     private func addSubviews() {
-        add(insets: UIEdgeInsets(top: .zero, left: grid.space16, bottom: .zero, right: grid.space16)) {
+        add() {
+            titleLabel
             inputStackView.add {
                 genderTextView
                 weightTextView
@@ -121,6 +127,16 @@ final class OnboardingFirstStepView: UIView {
     }
     
     private func makeConstraints() {
+        titleLabel.snp.makeConstraints { make in
+            make.top.equalToSuperview()
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        inputStackView.snp.makeConstraints { make in
+            make.top.equalTo(titleLabel.snp.bottom).offset(grid.space22)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.bottom.equalToSuperview()
+        }
     }
     
     @objc private func tapGenderView() {

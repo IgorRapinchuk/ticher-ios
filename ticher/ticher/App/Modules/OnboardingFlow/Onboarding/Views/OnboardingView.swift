@@ -190,18 +190,23 @@ final class OnboardingView: UIView {
         endEditing(true)
     }
     
-    private func configureContentView() {
+    private func configureContentView(viewModel: [OnboardingSelectableStepView.ViewModel]) {
         contentStackView.removeAllArrangedViews()
-        let view = UIView()
-        view.snp.makeConstraints { make in
-            make.width.equalTo(UIScreen.main.bounds.width)
+        contentStackView.add {
+            firstStepView
         }
         firstStepView.snp.makeConstraints { make in
             make.width.equalTo(UIScreen.main.bounds.width)
         }
-        contentStackView.add {
-            firstStepView
-            view
+        viewModel.forEach { model in
+            let view = OnboardingSelectableStepView()
+            contentStackView.add {
+                view
+            }
+            view.snp.makeConstraints { make in
+                make.width.equalTo(UIScreen.main.bounds.width)
+            }
+            view.configure(with: model)
         }
     }
 }
@@ -210,10 +215,11 @@ final class OnboardingView: UIView {
 
 extension OnboardingView: Configurable {
     struct ViewModel {
+        let selectableViewModel: [OnboardingSelectableStepView.ViewModel]
     }
     
     func configure(with viewModel: ViewModel) {
-        configureContentView()
+        configureContentView(viewModel: viewModel.selectableViewModel)
     }
     
     func setGender(_ gender: OnboardingGender) {

@@ -53,9 +53,11 @@ final class OnboardingViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        contentView.configure(with: OnboardingView.ViewModel())
+        contentView.configure(with: OnboardingView.ViewModel(
+            selectableViewModel: OnboardingType.getSelectableAll()
+        ))
         contentView.configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel(
-            title: OnboardingTitle(rawValue: page)?.getTitleString() ?? String(),
+            title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
             tabCountText: "\(page)/\(tabCount)",
             tabCount: tabCount,
             page: page
@@ -124,7 +126,7 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
         } else {
             page += 1
             contentView.configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel(
-                title: OnboardingTitle(rawValue: page)?.getTitleString() ?? String(),
+                title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
                 tabCountText: "\(page)/\(tabCount)",
                 tabCount: tabCount,
                 page: page
@@ -152,7 +154,7 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
         } else {
             page -= 1
             contentView.configureProgressBar(viewModel: OnboardingNavigationBarView.ViewModel(
-                title: OnboardingTitle(rawValue: page)?.getTitleString() ?? String(),
+                title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
                 tabCountText: "\(page)/\(tabCount)",
                 tabCount: tabCount,
                 page: page
@@ -196,5 +198,31 @@ extension OnboardingViewController: OnboardingSelectableViewControllerDelegate {
         isGenderEntered = true
         contentView.setGender(OnboardingGender(rawValue: id) ?? .female)
         contentView.setContinueButtonEnabled(isGenderEntered && isAgeEntered && isWeightEntered && isHeightEntered)
+    }
+}
+
+// MARK: - OnboardingSelectableStepViewEventsRespondable
+
+extension OnboardingViewController: OnboardingSelectableStepViewEventsRespondable {
+    func selectedPosition(type: OnboardingType?, selectedVariant: Int?) {
+        switch type {
+        case .activity:
+            userOnboarding.activity = selectedVariant ?? .zero
+        case .want:
+            userOnboarding.steps = selectedVariant ?? .zero
+        case .sport:
+            userOnboarding.sport = selectedVariant ?? .zero
+        case .sleep:
+            userOnboarding.sleep = selectedVariant ?? .zero
+        case .health:
+            userOnboarding.healthProblems = false
+        case .stress:
+            userOnboarding.stress = selectedVariant ?? .zero
+        case .goal:
+            userOnboarding.goal = selectedVariant ?? .zero
+        default:
+            break
+        }
+        contentView.setContinueButtonEnabled(true)
     }
 }

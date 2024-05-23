@@ -117,14 +117,6 @@ final class OnboardingNavigationBarView: UIView {
         let progressLineView = progressView.subviews[safe: constants.secondIndex]
         progressLineView?.clipsToBounds = true
     }
-    
-//    @objc private func didCloseTapped() {
-//        callThrottler.throttle { [weak self] in
-//            DispatchQueue.main.async {
-//                self?.responder.object?.didCloseTapped()
-//            }
-//        }
-//    }
 }
 
 // MARK: - Configurable
@@ -138,9 +130,7 @@ extension OnboardingNavigationBarView: Configurable {
     }
 
     func configure(with viewModel: ViewModel) {
-//        let pageToCheck = viewModel.page - 1 < .zero ? .zero : viewModel.page - 1
         tabCount = viewModel.tabCount
-//        roundedProgress()
 
         titleLabel.text = viewModel.title
         tabCountLabel.text = viewModel.tabCountText

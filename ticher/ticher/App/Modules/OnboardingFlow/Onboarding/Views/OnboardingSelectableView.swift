@@ -50,19 +50,6 @@ final class OnboardingSelectableView: UIView {
     
     private lazy var responder = Weak(firstResponder(of: OnboardingSelectableViewEventsRespondable.self))
 
-    
-    // MARK: - Public Methods
-    
-    func setSelected(isSelected: Bool) {
-        if isSelected {
-            checkboxImageView.image = .init(named: "radioOn")
-            contentView.layer.borderWidth = grid.space2
-        } else {
-            checkboxImageView.image = .init(named: "radioOff")
-            contentView.layer.borderWidth = grid.zero
-        }
-    }
-    
     // MARK: - Private Methods
     
     private func commonInit() {
@@ -116,5 +103,15 @@ extension OnboardingSelectableView: Configurable {
     func configure(with viewModel: ViewModel) {
         id = viewModel.id
         checkboxTitle.text = viewModel.title
+    }
+    
+    func setSelected(isSelected: Bool) {
+        if isSelected {
+            checkboxImageView.image = .init(named: "radioOn")
+            contentView.layer.borderWidth = grid.space2
+        } else {
+            checkboxImageView.image = .init(named: "radioOff")
+            contentView.layer.borderWidth = grid.zero
+        }
     }
 }
