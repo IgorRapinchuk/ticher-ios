@@ -25,7 +25,8 @@ final class OnboardingSelectableView: UIView {
         
     private lazy var contentView = UIView().then {
         $0.layer.cornerRadius = appearance.cornerRadius
-        $0.layer.borderColor = UIColor.customGreen.cgColor
+        $0.layer.borderWidth = grid.space1
+        $0.layer.borderColor = UIColor.bg.cgColor
     }
     
     private let checkboxImageView = UIImageView().then {
@@ -107,9 +108,11 @@ extension OnboardingSelectableView: Configurable {
         if isSelected {
             checkboxImageView.image = .init(named: "radioOn")
             contentView.layer.borderWidth = grid.space2
+            contentView.layer.borderColor = UIColor.customGreen.cgColor
         } else {
             checkboxImageView.image = .init(named: "radioOff")
-            contentView.layer.borderWidth = grid.zero
+            contentView.layer.borderWidth = grid.space1
+            contentView.layer.borderColor = UIColor.bg.cgColor
         }
     }
 }
