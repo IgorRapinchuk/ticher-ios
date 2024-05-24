@@ -29,7 +29,6 @@ final class OnboardingView: UIView {
     private lazy var scrollView = UIScrollView().then {
         $0.showsVerticalScrollIndicator = false
         $0.isScrollEnabled = true
-        $0.delegate = self
     }
     
     private lazy var containerView = UIView().then {
@@ -54,7 +53,6 @@ final class OnboardingView: UIView {
         $0.isPagingEnabled = true
         $0.showsHorizontalScrollIndicator = false
         $0.showsVerticalScrollIndicator = false
-        $0.delegate = self
     }
     
     private lazy var contentStackView = UIStackView().then {
@@ -63,6 +61,10 @@ final class OnboardingView: UIView {
     }
     
     private lazy var firstStepView = OnboardingFirstStepView()
+    
+    private lazy var healthView = OnboardingHealthStepView().then {
+        $0.isHidden = true
+    }
     
     private lazy var buttonStackView = UIStackView().then {
         $0.axis = .horizontal
@@ -164,6 +166,14 @@ final class OnboardingView: UIView {
             make.height.equalToSuperview()
         }
         
+        firstStepView.snp.makeConstraints { make in
+            make.width.equalTo(UIScreen.main.bounds.width)
+        }
+        
+        healthView.snp.makeConstraints { make in
+            make.width.equalTo(UIScreen.main.bounds.width)
+        }
+        
         buttonStackView.snp.makeConstraints { make in
             make.top.equalTo(contentScrollView.snp.bottom).offset(grid.space40)
             make.bottom.equalToSuperview().inset(grid.space40)
@@ -195,9 +205,6 @@ final class OnboardingView: UIView {
         contentStackView.add {
             firstStepView
         }
-        firstStepView.snp.makeConstraints { make in
-            make.width.equalTo(UIScreen.main.bounds.width)
-        }
         viewModel.forEach { model in
             let view = OnboardingSelectableStepView()
             contentStackView.add {
@@ -208,6 +215,7 @@ final class OnboardingView: UIView {
             }
             view.configure(with: model)
         }
+        contentStackView.insertArrangedSubview(healthView, at: 6)
     }
 }
 
@@ -242,29 +250,12 @@ extension OnboardingView: Configurable {
         )
         contentScrollView.setContentOffset(point, animated: true)
         continueButton.isEnabled = !isNext
-        previousButton.isEnabled = false
     }
     
-    func appendOrRemoveHealthView(isAppend: Bool) {
-        if isAppend {
-            let view = OnboardingHealthStepView()
-            contentStackView.insertArrangedSubview(view, at: 6)
-            view.snp.makeConstraints { make in
-                make.width.equalTo(UIScreen.main.bounds.width)
-            }
-        } else {
-            guard contentStackView.arrangedSubviews[6] as? OnboardingHealthStepView != nil else { return }
-            contentStackView.arrangedSubviews[6].removeFromSuperview()
-        }
+    func setHealthViewHidden(_ isHidden: Bool) {
+        healthView.isHidden = isHidden
     }
-}
 
-// MARK: - UIScrollViewDelegate
-
-extension OnboardingView: UIScrollViewDelegate {
-    func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) {
-        previousButton.isEnabled = true
-    }
 }
 
 

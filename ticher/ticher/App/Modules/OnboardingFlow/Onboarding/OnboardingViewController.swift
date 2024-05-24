@@ -141,25 +141,33 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
         if page == OnboardingType.goal.rawValue {
             obtainOnboarding()
         } else {
+            page += 1
+            
             if page == OnboardingType.goal.rawValue {
-                page = page - 1
-            } else {
-                page = page + 1
+                obtainOnboarding()
+                return
+            }
+
+            if page == OnboardingType.healthDescritpion.rawValue && userOnboarding.healthProblems {
+                contentView.setHealthViewHidden(false)
+                contentView.setContentOffset(isNext: true, page: page)
+                return
             }
             
+            contentView.setContentOffset(isNext: true, page: page)
+
+            let asd = page >= OnboardingType.healthDescritpion.rawValue && !userOnboarding.healthProblems
+            let value = asd ? page + 1 : page
+            
             contentView.configureProgressBar(
-                headerImage: OnboardingType(rawValue: page)?.getImage() ?? UIImage(),
+                headerImage: OnboardingType(rawValue: value)?.getImage() ?? UIImage(),
                 viewModel: OnboardingNavigationBarView.ViewModel(
-                    title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
-                    tabCountText: "\(page == OnboardingType.healthDescritpion.rawValue ? page - 1 : page)/\(tabCount)",
+                    title: OnboardingType(rawValue: value)?.getTitleString() ?? String(),
+                    tabCountText: "\(value)/\(tabCount)",
                     tabCount: tabCount,
-                    page: page == OnboardingType.healthDescritpion.rawValue ? page - 1 : page
+                    page: value
                 )
             )
-            if page == OnboardingType.healthDescritpion.rawValue {
-                contentView.appendOrRemoveHealthView(isAppend: userOnboarding.healthProblems)
-            }
-            contentView.setContentOffset(isNext: true, page: page)
         }
     }
     
@@ -177,7 +185,7 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
     }
     
     func onPreviousButtonTap() {
-        if page == 1 {
+        if page == OnboardingType.metric.rawValue {
             navigationController?.popViewController(animated: true)
         } else {
             page -= 1
