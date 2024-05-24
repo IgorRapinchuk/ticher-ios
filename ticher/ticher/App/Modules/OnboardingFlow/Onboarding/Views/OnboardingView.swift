@@ -244,6 +244,19 @@ extension OnboardingView: Configurable {
         continueButton.isEnabled = !isNext
         previousButton.isEnabled = false
     }
+    
+    func appendOrRemoveHealthView(isAppend: Bool) {
+        if isAppend {
+            let view = OnboardingHealthStepView()
+            contentStackView.insertArrangedSubview(view, at: 6)
+            view.snp.makeConstraints { make in
+                make.width.equalTo(UIScreen.main.bounds.width)
+            }
+        } else {
+            guard contentStackView.arrangedSubviews[6] as? OnboardingHealthStepView != nil else { return }
+            contentStackView.arrangedSubviews[6].removeFromSuperview()
+        }
+    }
 }
 
 // MARK: - UIScrollViewDelegate

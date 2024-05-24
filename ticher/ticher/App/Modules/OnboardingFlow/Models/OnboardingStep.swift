@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 enum OnboardingType: Int {
     case metric = 1
@@ -14,6 +15,7 @@ enum OnboardingType: Int {
     case sport
     case sleep
     case health
+    case healthDescritpion
     case stress
     case goal
     
@@ -31,10 +33,35 @@ enum OnboardingType: Int {
             "5. Сон"
         case .health:
             "6. Здровье"
+        case .healthDescritpion:
+            "6. Здровье"
         case .stress:
             "7. Стресс"
         case .goal:
             "8. Цель"
+        }
+    }
+    
+    func getImage() -> UIImage? {
+        switch self {
+        case .metric:
+            UIImage(named: "onboardingStep1")
+        case .activity:
+            UIImage(named: "onboardingStep2")
+        case .want:
+            UIImage(named: "onboardingStep3")
+        case .sport:
+            UIImage(named: "onboardingStep4")
+        case .sleep:
+            UIImage(named: "onboardingStep5")
+        case .health:
+            UIImage(named: "onboardingStep6")
+        case .healthDescritpion:
+            UIImage(named: "onboardingStep6")
+        case .stress:
+            UIImage(named: "onboardingStep7")
+        case .goal:
+            UIImage(named: "onboardingStep8")
         }
     }
     

@@ -137,19 +137,28 @@ private extension OnboardingViewController {
 
 extension OnboardingViewController: OnboardingViewEventsRespondable {
     func onContinueButtonTap() {
-        if page == 8 {
+        
+        if page == OnboardingType.goal.rawValue {
             obtainOnboarding()
         } else {
-            page += 1
+            if page == OnboardingType.goal.rawValue {
+                page = page - 1
+            } else {
+                page = page + 1
+            }
+            
             contentView.configureProgressBar(
-                headerImage: UIImage(named: "onboardingStep\(page)") ?? UIImage(),
+                headerImage: OnboardingType(rawValue: page)?.getImage() ?? UIImage(),
                 viewModel: OnboardingNavigationBarView.ViewModel(
                     title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
-                    tabCountText: "\(page)/\(tabCount)",
+                    tabCountText: "\(page == OnboardingType.healthDescritpion.rawValue ? page - 1 : page)/\(tabCount)",
                     tabCount: tabCount,
-                    page: page
+                    page: page == OnboardingType.healthDescritpion.rawValue ? page - 1 : page
                 )
             )
+            if page == OnboardingType.healthDescritpion.rawValue {
+                contentView.appendOrRemoveHealthView(isAppend: userOnboarding.healthProblems)
+            }
             contentView.setContentOffset(isNext: true, page: page)
         }
     }
@@ -173,7 +182,7 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
         } else {
             page -= 1
             contentView.configureProgressBar(
-                headerImage: UIImage(named: "onboardingStep\(page)") ?? UIImage(),
+                headerImage: OnboardingType(rawValue: page)?.getImage() ?? UIImage(),
                 viewModel: OnboardingNavigationBarView.ViewModel(
                     title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
                     tabCountText: "\(page)/\(tabCount)",
@@ -237,7 +246,7 @@ extension OnboardingViewController: OnboardingSelectableStepViewEventsRespondabl
         case .sleep:
             userOnboarding.sleep = selectedVariant ?? .zero
         case .health:
-            userOnboarding.healthProblems = false
+            userOnboarding.healthProblems = selectedVariant == .zero
         case .stress:
             userOnboarding.stress = selectedVariant ?? .zero
         case .goal:
@@ -246,5 +255,18 @@ extension OnboardingViewController: OnboardingSelectableStepViewEventsRespondabl
             break
         }
         contentView.setContinueButtonEnabled(true)
+    }
+}
+
+// MARK: - OnboardingHealthStepViewEventsRespondable
+
+extension OnboardingViewController: OnboardingHealthStepViewEventsRespondable {
+    func sendedInfo(text: String) {
+        userOnboarding.healthProblemsSecription = text
+        contentView.setContinueButtonEnabled(true)
+    }
+    
+    func tapDiseaseView() {
+        // TODO
     }
 }

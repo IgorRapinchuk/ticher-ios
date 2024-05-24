@@ -26,6 +26,7 @@
 		BB3ECFE12BF4C45100AACC08 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE02BF4C45100AACC08 /* SignInView.swift */; };
 		BB3ECFE32BF4C45600AACC08 /* SignInViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE22BF4C45600AACC08 /* SignInViewController.swift */; };
 		BB3ECFE52BF4C7CB00AACC08 /* AuthorizationInputType.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE42BF4C7CB00AACC08 /* AuthorizationInputType.swift */; };
+		BB4839862C00AA1A003EE628 /* OnboardingHealthStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */; };
 		BB4AB48F2BF7788C00292A40 /* OtpPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */; };
 		BB4AB4912BF7789600292A40 /* OtpPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */; };
 		BB4AB4932BF77CD000292A40 /* CodeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB4922BF77CCF00292A40 /* CodeTextField.swift */; };
@@ -198,6 +199,7 @@
 		BB3ECFE02BF4C45100AACC08 /* SignInView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 		BB3ECFE22BF4C45600AACC08 /* SignInViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignInViewController.swift; sourceTree = "<group>"; };
 		BB3ECFE42BF4C7CB00AACC08 /* AuthorizationInputType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AuthorizationInputType.swift; sourceTree = "<group>"; };
+		BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingHealthStepView.swift; sourceTree = "<group>"; };
 		BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordController.swift; sourceTree = "<group>"; };
 		BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordView.swift; sourceTree = "<group>"; };
 		BB4AB4922BF77CCF00292A40 /* CodeTextField.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CodeTextField.swift; sourceTree = "<group>"; };
@@ -673,6 +675,7 @@
 		BB6C08862BFD2888006932A2 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */,
 				BB18A6322BFF71E200B2758A /* OnboardingSelectableStepView.swift */,
 				BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */,
 				BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */,
@@ -1227,6 +1230,7 @@
 				BB6C088A2BFD289E006932A2 /* OnboardingView.swift in Sources */,
 				FFC227392BEBB720006D1F0B /* Error+Extension.swift in Sources */,
 				FFC2284C2BEBB80C006D1F0B /* ButtonStyles.swift in Sources */,
+				BB4839862C00AA1A003EE628 /* OnboardingHealthStepView.swift in Sources */,
 				FFC2287A2BEBB80C006D1F0B /* EmptyView.swift in Sources */,
 				FFC227322BEBB720006D1F0B /* Weak.swift in Sources */,
 				BB3ECFD92BF4BDF700AACC08 /* AuthorizationAPIService.swift in Sources */,
