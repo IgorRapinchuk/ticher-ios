@@ -16,7 +16,7 @@ final class OnboardingNetwork: BaseNetwork {
     private let authPlugin = AccessTokenPlugin { _ in TokenKeychainStorage.accessToken ?? "" }
     private lazy var provider = MoyaProvider<OnboardingAPIService>(plugins: [authPlugin])
         
-    func sendOnboardingData(userOnboarding: UserOnboarding, completion: @escaping (Result<UserDTO, Error>) -> Void) {
+    func sendOnboardingData(userOnboarding: UserOnboarding, completion: @escaping (Result<EmptyDTO, Error>) -> Void) {
         provider.request(.sendOnboardingData(userOnboarding: userOnboarding)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
