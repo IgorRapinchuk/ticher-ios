@@ -39,7 +39,8 @@ final class OnboardingHealthStepView: UIView {
             title: "Выберите ваше заболевание",
             placeholder: "Выбрать",
             rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
-            isEditingEnabled: false
+            delegate: self,
+            isEditingEnabled: true
         ))
     }
     
@@ -83,8 +84,8 @@ final class OnboardingHealthStepView: UIView {
         backgroundColor = .white
         addSubviews()
         makeConstraints()
-        let genderTapGesture = UITapGestureRecognizer(target: self, action: #selector(tapDiseaseView))
-        diseaseTextView.addGestureRecognizer(genderTapGesture)
+//        let genderTapGesture = UITapGestureRecognizer(target: self, action: #selector(tapDiseaseView))
+//        diseaseTextView.addGestureRecognizer(genderTapGesture)
     }
     
     private func addSubviews() {
@@ -160,4 +161,16 @@ extension OnboardingHealthStepView: UITextViewDelegate {
         }
     }
 }
+
+// MARK: - InputViewDelegate
+
+extension OnboardingHealthStepView: InputViewDelegate {
+    func onEditingChanged(with text: String, id: Int) {
+    }
+    
+    func textFieldDidEndEditing(id: Int) {
+        diseaseTextView.setupValidation(isValid: !(diseaseTextView.textField.text?.isEmpty ?? true))
+    }
+}
+
 
