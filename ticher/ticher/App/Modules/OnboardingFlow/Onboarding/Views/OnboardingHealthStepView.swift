@@ -37,8 +37,8 @@ final class OnboardingHealthStepView: UIView {
             id: .zero,
             keyboardType: .default,
             title: "Выберите ваше заболевание",
-            placeholder: "Выбрать",
-            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
+            placeholder: ". . .",
+//            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
             delegate: self,
             isEditingEnabled: true
         ))

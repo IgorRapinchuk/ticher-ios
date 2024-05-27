@@ -48,7 +48,7 @@ extension OnboardingAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "sport": userOnboarding.sport,
                 "sleep": userOnboarding.sleep,
                 "healthProblems": userOnboarding.healthProblems,
-                "healthProblemsSecription": userOnboarding.healthProblemsSecription,
+                "healthProblemsDescription": userOnboarding.healthProblemDescription,
                 "stress": userOnboarding.stress,
                 "goal": userOnboarding.goal,
                 "desiredWeight": userOnboarding.desiredWeight

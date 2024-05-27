@@ -154,10 +154,10 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
                 return
             }
             
-            contentView.setContentOffset(isNext: true, page: page)
-
             let asd = page >= OnboardingType.healthDescritpion.rawValue && !userOnboarding.healthProblems
             let value = asd ? page + 1 : page
+            
+            contentView.setContentOffset(isNext: true, page: value)
             
             contentView.configureProgressBar(
                 headerImage: OnboardingType(rawValue: value)?.getImage() ?? UIImage(),
@@ -270,7 +270,7 @@ extension OnboardingViewController: OnboardingSelectableStepViewEventsRespondabl
 
 extension OnboardingViewController: OnboardingHealthStepViewEventsRespondable {
     func sendedInfo(text: String) {
-        userOnboarding.healthProblemsSecription = text
+        userOnboarding.healthProblemDescription = text
         contentView.setContinueButtonEnabled(true)
     }
     

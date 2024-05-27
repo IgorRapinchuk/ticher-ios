@@ -29,6 +29,7 @@ final class OnboardingView: UIView {
     private lazy var scrollView = UIScrollView().then {
         $0.showsVerticalScrollIndicator = false
         $0.isScrollEnabled = true
+        $0.delegate = self
     }
     
     private lazy var containerView = UIView().then {
@@ -218,6 +219,14 @@ final class OnboardingView: UIView {
         contentStackView.insertArrangedSubview(healthView, at: 6)
     }
 }
+
+
+extension OnboardingView: UIScrollViewDelegate {
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        backgroundColor = scrollView.contentOffset.y <= .zero ? .black : .white
+    }
+}
+
 
 // MARK: - Configurable
 

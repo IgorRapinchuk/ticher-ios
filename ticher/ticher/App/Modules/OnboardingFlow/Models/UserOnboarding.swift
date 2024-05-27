@@ -17,7 +17,7 @@ struct UserOnboarding {
     var sport: Int = .zero
     var sleep: Int = .zero
     var healthProblems: Bool = false
-    var healthProblemsSecription: String = ""
+    var healthProblemDescription: String = ""
     var stress: Int = .zero
     var goal: Int = .zero
     var desiredWeight: Int = .zero
