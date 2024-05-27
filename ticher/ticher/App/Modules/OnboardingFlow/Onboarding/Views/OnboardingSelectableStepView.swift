@@ -60,6 +60,7 @@ final class OnboardingSelectableStepView: UIView {
         backgroundColor = .white
         addSubviews()
         makeConstraints()
+        endEditing(true)
     }
     
     private func addSubviews() {

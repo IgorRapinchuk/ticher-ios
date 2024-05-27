@@ -137,35 +137,39 @@ private extension OnboardingViewController {
 
 extension OnboardingViewController: OnboardingViewEventsRespondable {
     func onContinueButtonTap() {
+        let isLastPage = userOnboarding.healthProblems
+        ? page == OnboardingType.goal.rawValue
+        : page == OnboardingWithoutHealthType.goal.rawValue
         
-        if page == OnboardingType.goal.rawValue {
+        tabCount = userOnboarding.healthProblems ? 9 : 8
+        
+        if isLastPage {
             obtainOnboarding()
         } else {
+            
+            if page == OnboardingType.health.rawValue && userOnboarding.healthProblems {
+                contentView.setHealthViewHidden(false)
+            }
+            
             page += 1
             
-            if page == OnboardingType.goal.rawValue {
-                obtainOnboarding()
-                return
-            }
-
-            if page == OnboardingType.healthDescritpion.rawValue && userOnboarding.healthProblems {
-                contentView.setHealthViewHidden(false)
-                contentView.setContentOffset(isNext: true, page: page)
-                return
-            }
+            contentView.setContentOffset(isNext: true, page: page)
             
-            let asd = page >= OnboardingType.healthDescritpion.rawValue && !userOnboarding.healthProblems
-            let value = asd ? page + 1 : page
+            let image = userOnboarding.healthProblems
+            ? OnboardingType(rawValue: page)?.getImage() ?? UIImage()
+            : OnboardingWithoutHealthType(rawValue: page)?.getImage() ?? UIImage()
             
-            contentView.setContentOffset(isNext: true, page: value)
+            let title = userOnboarding.healthProblems
+            ? OnboardingType(rawValue: page)?.getTitleString() ?? String()
+            : OnboardingWithoutHealthType(rawValue: page)?.getTitleString() ?? String()
             
             contentView.configureProgressBar(
-                headerImage: OnboardingType(rawValue: value)?.getImage() ?? UIImage(),
+                headerImage: image,
                 viewModel: OnboardingNavigationBarView.ViewModel(
-                    title: OnboardingType(rawValue: value)?.getTitleString() ?? String(),
-                    tabCountText: "\(value)/\(tabCount)",
+                    title: title,
+                    tabCountText: "\(page)/\(tabCount)",
                     tabCount: tabCount,
-                    page: value
+                    page: page
                 )
             )
         }
@@ -185,20 +189,41 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
     }
     
     func onPreviousButtonTap() {
-        if page == OnboardingType.metric.rawValue {
+        let isFirstPage = userOnboarding.healthProblems
+        ? page == OnboardingType.metric.rawValue
+        : page == OnboardingWithoutHealthType.metric.rawValue
+        
+        tabCount = userOnboarding.healthProblems ? 9 : 8
+        
+        if isFirstPage {
             navigationController?.popViewController(animated: true)
         } else {
+            
+            if page == OnboardingType.health.rawValue && userOnboarding.healthProblems {
+                contentView.setHealthViewHidden(false)
+            }
+            
             page -= 1
+            
+            contentView.setContentOffset(isNext: false, page: page)
+            
+            let image = userOnboarding.healthProblems
+            ? OnboardingType(rawValue: page)?.getImage() ?? UIImage()
+            : OnboardingWithoutHealthType(rawValue: page)?.getImage() ?? UIImage()
+            
+            let title = userOnboarding.healthProblems
+            ? OnboardingType(rawValue: page)?.getTitleString() ?? String()
+            : OnboardingWithoutHealthType(rawValue: page)?.getTitleString() ?? String()
+            
             contentView.configureProgressBar(
-                headerImage: OnboardingType(rawValue: page)?.getImage() ?? UIImage(),
+                headerImage: image,
                 viewModel: OnboardingNavigationBarView.ViewModel(
-                    title: OnboardingType(rawValue: page)?.getTitleString() ?? String(),
+                    title: title,
                     tabCountText: "\(page)/\(tabCount)",
                     tabCount: tabCount,
                     page: page
                 )
             )
-            contentView.setContentOffset(isNext: false, page: page)
         }
     }
 }

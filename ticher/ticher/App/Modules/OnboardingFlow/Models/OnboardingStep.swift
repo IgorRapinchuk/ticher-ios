@@ -263,6 +263,59 @@ enum OnboardingType: Int {
     }
 }
 
+enum OnboardingWithoutHealthType: Int {
+    case metric = 1
+    case activity
+    case want
+    case sport
+    case sleep
+    case health
+    case stress
+    case goal
+    
+    func getTitleString() -> String {
+        switch self {
+        case .metric:
+            "1. Метрики"
+        case .activity:
+            "2. Активность"
+        case .want:
+            "3. Хотьба"
+        case .sport:
+            "4. Спорт"
+        case .sleep:
+            "5. Сон"
+        case .health:
+            "6. Здровье"
+        case .stress:
+            "7. Стресс"
+        case .goal:
+            "8. Цель"
+        }
+    }
+    
+    func getImage() -> UIImage? {
+        switch self {
+        case .metric:
+            UIImage(named: "onboardingStep1")
+        case .activity:
+            UIImage(named: "onboardingStep2")
+        case .want:
+            UIImage(named: "onboardingStep3")
+        case .sport:
+            UIImage(named: "onboardingStep4")
+        case .sleep:
+            UIImage(named: "onboardingStep5")
+        case .health:
+            UIImage(named: "onboardingStep6")
+        case .stress:
+            UIImage(named: "onboardingStep7")
+        case .goal:
+            UIImage(named: "onboardingStep8")
+        }
+    }
+}
+
 enum OnboardingFirstStep: Int {
     case gender
     case weight
