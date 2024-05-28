@@ -149,6 +149,8 @@ extension OnboardingViewController: OnboardingViewEventsRespondable {
             
             if page == OnboardingType.health.rawValue && userOnboarding.healthProblems {
                 contentView.setHealthViewHidden(false)
+            } else if page == OnboardingType.health.rawValue && !userOnboarding.healthProblems {
+                contentView.setHealthViewHidden(true)
             }
             
             page += 1
