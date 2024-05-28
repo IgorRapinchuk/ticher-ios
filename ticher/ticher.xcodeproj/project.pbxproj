@@ -51,7 +51,6 @@
 		BBB34B802BEF9BAC00ECF9EE /* RegistrationSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */; };
 		BBB34B832BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */; };
 		BBB34B852BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */; };
-		BBBE894D2C04B33D00C5B6DB /* EmptyDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBBE894C2C04B33D00C5B6DB /* EmptyDTO.swift */; };
 		FF00A0CE2BF4F56C009411CD /* Geologica_Cursive-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF00A0B32BF4F568009411CD /* Geologica_Cursive-Medium.ttf */; };
 		FF00A0CF2BF4F56C009411CD /* Geologica-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF00A0B42BF4F569009411CD /* Geologica-ExtraBold.ttf */; };
 		FF00A0D02BF4F56C009411CD /* Geologica-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF00A0B52BF4F569009411CD /* Geologica-Regular.ttf */; };
@@ -225,7 +224,6 @@
 		BBB34B7F2BEF9BAC00ECF9EE /* RegistrationSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationSelectableView.swift; sourceTree = "<group>"; };
 		BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoView.swift; sourceTree = "<group>"; };
 		BBB34B842BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationPrivateInfoViewController.swift; sourceTree = "<group>"; };
-		BBBE894C2C04B33D00C5B6DB /* EmptyDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EmptyDTO.swift; sourceTree = "<group>"; };
 		FF00A0B32BF4F568009411CD /* Geologica_Cursive-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Medium.ttf"; sourceTree = "<group>"; };
 		FF00A0B42BF4F569009411CD /* Geologica-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-ExtraBold.ttf"; sourceTree = "<group>"; };
 		FF00A0B52BF4F569009411CD /* Geologica-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Regular.ttf"; sourceTree = "<group>"; };
@@ -421,7 +419,6 @@
 		BB37392A2BEE219B0097B92D /* DTO */ = {
 			isa = PBXGroup;
 			children = (
-				BBBE894C2C04B33D00C5B6DB /* EmptyDTO.swift */,
 				BB3ECFDB2BF4BF4B00AACC08 /* UserDTO.swift */,
 			);
 			path = DTO;
@@ -1312,7 +1309,6 @@
 				FFC2272B2BEBB720006D1F0B /* ApplicationKeyWindowGetter.swift in Sources */,
 				BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */,
 				BB6C08942BFD3A39006932A2 /* OnboardingStep.swift in Sources */,
-				BBBE894D2C04B33D00C5B6DB /* EmptyDTO.swift in Sources */,
 				BB50D1952BF8F28F001A9F33 /* NewPasswordInputType.swift in Sources */,
 				FFC2274D2BEBB720006D1F0B /* String+Phone.swift in Sources */,
 				FFC227462BEBB720006D1F0B /* UIResponder+KeyboardCache.swift in Sources */,
