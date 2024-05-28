@@ -124,8 +124,7 @@ private extension OnboardingViewController {
             case .success(let user):
                 let user = user
                 // TODO: - Добавить сохранение токена по порхождению онбординга
-                let viewController = AccountCreatedViewController()
-                self?.navigationController?.pushViewController(viewController, animated: true)
+                self?.dismiss(animated: true)
             case .failure(let error):
                 self?.alert(error: error)
             }

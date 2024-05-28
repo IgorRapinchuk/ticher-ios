@@ -42,5 +42,7 @@ final class AccountCreatedViewController: UIViewController {
 
 extension AccountCreatedViewController: AccountCreatedDelegate {
     func onStartTapped() {
+        let viewController = OnboardingViewController()
+        navigationController?.pushViewController(viewController, animated: true)
     }
 }
