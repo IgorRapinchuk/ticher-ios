@@ -18,6 +18,7 @@ final class AccountCreatedView: UIView {
     
     private lazy var scrollView = UIScrollView().then {
         $0.showsVerticalScrollIndicator = false
+        $0.isScrollEnabled = false
     }
     
     private lazy var containerView = UIView()
