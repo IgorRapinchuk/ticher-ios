@@ -121,10 +121,10 @@ private extension OnboardingViewController {
         onboardingNetwork.sendOnboardingData(userOnboarding: userOnboarding) { [weak self] result in
             self?.hideSpinner()
             switch result {
-            case .success(let user):
-                let user = user
+            case .success():
                 // TODO: - Добавить сохранение токена по порхождению онбординга
-                self?.dismiss(animated: true)
+                let viewController = TabBarController()
+                self?.navigationController?.setViewControllers([viewController], animated: true)
             case .failure(let error):
                 self?.alert(error: error)
             }

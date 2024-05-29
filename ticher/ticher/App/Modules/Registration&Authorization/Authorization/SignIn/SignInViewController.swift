@@ -88,8 +88,13 @@ private extension SignInViewController {
                 let user = user
                 TokenKeychainStorage.accessToken = user.accessToken
                 // TODO: - Добавить проверку на то, прошел ли пользователь онбординг
-                let viewController = OnboardingViewController()
-                self?.navigationController?.pushViewController(viewController, animated: true)
+                if true {
+                    let viewController = OnboardingViewController()
+                    self?.navigationController?.pushViewController(viewController, animated: true)
+                } else {
+                    let viewController = TabBarController()
+                    self?.navigationController?.setViewControllers([viewController], animated: true)
+                }
 //                self?.dismiss(animated: true)
             case .failure(let error):
                 self?.alert(error: error)

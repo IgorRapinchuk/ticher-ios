@@ -57,12 +57,17 @@ final class SplashScreenViewController: UIViewController {
         }
     }
     
-//    private func showTabBarController(hasNewVersion: Bool) {
-//        let viewController = TabBarController()
-//        navigationController?.setViewControllers([viewController], animated: false)
-//    }
+    private func showTabBarController() {
+        let viewController = TabBarController()
+        navigationController?.setViewControllers([viewController], animated: false)
+    }
     
     private func processData() {
-        navigationController?.setViewControllers([StartViewController()], animated: true)
+        // TODO: - Добавить проверку прошел ли пользовать авторизацию (сделать проверку на токен)
+        if true {
+            showTabBarController()
+        } else {
+            navigationController?.setViewControllers([StartViewController()], animated: true)
+        }
     }
 }
