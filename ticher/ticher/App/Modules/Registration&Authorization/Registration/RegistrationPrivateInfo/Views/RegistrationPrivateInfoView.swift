@@ -128,7 +128,7 @@ final class RegistrationPrivateInfoView: UIView {
     
     private let signInLabel = UILabel().then {
         $0.text = "Уже есть аккаунт?"
-        $0.textColor = .light
+        $0.textColor = .lightGray
         $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 13)
     }
     
@@ -143,7 +143,7 @@ final class RegistrationPrivateInfoView: UIView {
     
     private let customAttributes: [NSAttributedString.Key: Any] = [
         .font: UIFont(font: FontFamily.Geologica.semibold, size: 14) ?? UIFont(),
-        .foregroundColor: UIColor.dark
+        .foregroundColor: UIColor.darkGray
     ]
 
     // MARK: - Private Properties
@@ -312,7 +312,7 @@ extension RegistrationPrivateInfoView: InputViewDelegate {
             emailTextView.setupValidation(isValid: isEmailValid)
             canValidateEmail = true
         case .name:
-            nameTextView.setupCustomBorderColor(borderColor: .bg)
+            nameTextView.setupCustomBorderColor(borderColor: .bgGray)
         case .password:
             isPasswordValid = 
             user.password.count >= constants.minPasswordCount &&

@@ -43,7 +43,7 @@ final class OnboardingFirstStepView: UIView {
             keyboardType: .default,
             title: "Ваш пол",
             placeholder: ". . .",
-            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
+            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
             delegate: self,
             onSelect: { [weak self] in
             },
@@ -59,7 +59,7 @@ final class OnboardingFirstStepView: UIView {
             keyboardType: .numberPad,
             title: "Ваш вес, кг",
             placeholder: ". . .",
-            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
+            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
             delegate: self
         ))
     }
@@ -70,7 +70,7 @@ final class OnboardingFirstStepView: UIView {
             keyboardType: .numberPad,
             title: "Ваш возраст, лет",
             placeholder: ". . .",
-            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
+            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
             delegate: self
         ))
     }
@@ -81,7 +81,7 @@ final class OnboardingFirstStepView: UIView {
             keyboardType: .numberPad,
             title: "Ваш рост, см",
             placeholder: ". . .",
-            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.light)),
+            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
             delegate: self
         ))
     }

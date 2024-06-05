@@ -48,9 +48,9 @@ struct MainButtonStyle: ShadowButtonStyle {
     static var cornerRadius: CGFloat? { 25 }
     static var backgroundStyle: ButtonBackgroundStyle {
         .init(
-            normalColor: .textColor,
-            highlightedColor: .textColor.withAlphaComponent(0.8),
-            disabledColor: .disableButtonColor
+            normalColor: .black,
+            highlightedColor: .black.withAlphaComponent(0.8),
+            disabledColor: .black
         )
     }
 }
@@ -70,9 +70,9 @@ struct GreenButtonStyle: ButtonStyle {
     
     static var textColor: ButtonTextColorStyle {
         .init(
-            normalColor: .dark,
-            highlightedColor: .dark,
-            disabledColor: .textDisabled
+            normalColor: .darkGray,
+            highlightedColor: .darkGray,
+            disabledColor: .textDisabledGray
         )
     }
     static var cornerRadius: CGFloat? { 25 }

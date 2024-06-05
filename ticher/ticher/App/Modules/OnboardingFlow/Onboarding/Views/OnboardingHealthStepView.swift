@@ -51,11 +51,11 @@ final class OnboardingHealthStepView: UIView {
     }
     
     private lazy var info = UITextView().then {
-        $0.backgroundColor = .bg
+        $0.backgroundColor = .bgGray
         $0.layer.cornerRadius =  grid.space24
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 15)
         $0.text = ". . ."
-        $0.textColor = .light
+        $0.textColor = .lightGray
         $0.delegate = self
         $0.textContainerInset = UIEdgeInsets(top: grid.space16, left: grid.space16, bottom: 0, right: 0)
     }
@@ -146,7 +146,7 @@ extension OnboardingHealthStepView: Configurable {
 
 extension OnboardingHealthStepView: UITextViewDelegate {
     func textViewDidBeginEditing(_ textView: UITextView) {
-        if textView.textColor == .light {
+        if textView.textColor == .lightGray {
             textView.text = nil
             textView.textColor = UIColor.black
         }

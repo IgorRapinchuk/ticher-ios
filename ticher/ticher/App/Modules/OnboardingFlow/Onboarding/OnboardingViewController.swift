@@ -106,7 +106,7 @@ final class OnboardingViewController: UIViewController {
         }
         let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
             surfaceAppearance: SurfaceAppearance().then {
-                $0.backgroundColor = .grayShadowColor }
+                $0.backgroundColor = .bgGray }
         )
         floatingPanel.set(contentViewController: viewController)
         navigationController?.present(floatingPanel, animated: true, completion: nil)

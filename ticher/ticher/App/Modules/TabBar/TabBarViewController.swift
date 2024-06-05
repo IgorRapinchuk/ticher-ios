@@ -115,8 +115,7 @@ final class TabBarController: UITabBarController {
             viewController = UIViewController()
             viewController.view.backgroundColor = .green
         case .dairy:
-            viewController = UIViewController()
-            viewController.view.backgroundColor = .red
+            viewController = FoodDiaryViewController()
         case .yoga:
             viewController = UIViewController()
             viewController.view.backgroundColor = .blue

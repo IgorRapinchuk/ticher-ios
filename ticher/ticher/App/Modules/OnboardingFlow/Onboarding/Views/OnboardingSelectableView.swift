@@ -26,14 +26,14 @@ final class OnboardingSelectableView: UIView {
     private lazy var contentView = UIView().then {
         $0.layer.cornerRadius = appearance.cornerRadius
         $0.layer.borderWidth = grid.space1
-        $0.layer.borderColor = UIColor.bg.cgColor
+        $0.layer.borderColor = UIColor.bgGray.cgColor
     }
     
     private let checkboxImageView = UIImageView().then {
         $0.image = .init(named: "radioOff")
     }
     
-    private let checkboxTitle =  UILabel().then {
+    private let checkboxTitle = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
         $0.numberOfLines = .zero
     }
@@ -112,7 +112,7 @@ extension OnboardingSelectableView: Configurable {
         } else {
             checkboxImageView.image = .init(named: "radioOff")
             contentView.layer.borderWidth = grid.space1
-            contentView.layer.borderColor = UIColor.bg.cgColor
+            contentView.layer.borderColor = UIColor.bgGray.cgColor
         }
     }
 }

@@ -20,7 +20,7 @@ final class RegistrationSelectableView: UIView {
     // MARK: - Subview Properties
     
     private lazy var contentView = UIView().then {
-        $0.backgroundColor = .bg
+        $0.backgroundColor = .bgGray
         $0.layer.cornerRadius = appearance.cornerRadius
         $0.layer.borderColor = UIColor.violet.cgColor
     }
@@ -36,7 +36,7 @@ final class RegistrationSelectableView: UIView {
     
     private let descriptionLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 13)
-        $0.textColor = .dark.withAlphaComponent(0.5)
+        $0.textColor = .darkGray.withAlphaComponent(0.5)
         $0.numberOfLines = .zero
     }
     

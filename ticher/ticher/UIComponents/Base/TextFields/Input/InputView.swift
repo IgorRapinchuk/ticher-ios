@@ -42,7 +42,7 @@ final class InputView: UIView {
     
     private lazy var hintTextLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 12)
-        $0.textColor = .light
+        $0.textColor = .lightGray
         $0.numberOfLines = .zero
         $0.isHidden = true
     }
@@ -62,7 +62,7 @@ final class InputView: UIView {
     }
     
     private lazy var contentView = UIView().then {
-        $0.backgroundColor = .bg
+        $0.backgroundColor = .bgGray
         $0.layer.cornerRadius =  grid.space24
     }
     
@@ -76,7 +76,7 @@ final class InputView: UIView {
     private lazy var lookButton = UIButton().then {
         $0.setImage(UIImage(named: "show")?.withRenderingMode(.alwaysTemplate), for: .selected)
         $0.setImage(UIImage(named: "hidden")?.withRenderingMode(.alwaysTemplate), for: .normal)
-        $0.tintColor = .dark
+        $0.tintColor = .darkGray
         $0.addTarget(self, action: #selector(onLookTapped), for: .touchUpInside)
         $0.isHidden = true
     }
