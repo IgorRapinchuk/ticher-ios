@@ -113,14 +113,12 @@ final class CircularProgressHeaderView: UIView {
         }
         
         subtitleLabel.snp.makeConstraints {
-            $0.top.equalTo(titleLabel.snp.bottom).offset(grid.space12)
-            $0.bottom.greaterThanOrEqualToSuperview()
+            $0.top.equalTo(titleLabel.snp.bottom)
             $0.leading.trailing.equalToSuperview().inset(grid.space36)
         }
         
         subtitleLoadingLabelView.snp.makeConstraints {
             $0.top.equalTo(titleLoadingLabelView.snp.bottom).offset(grid.space12)
-            $0.bottom.greaterThanOrEqualToSuperview()
             $0.leading.trailing.equalToSuperview().inset(grid.space42)
             $0.height.equalTo(grid.space8)
         }
