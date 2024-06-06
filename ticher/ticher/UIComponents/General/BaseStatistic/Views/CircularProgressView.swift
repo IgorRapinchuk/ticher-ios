@@ -25,11 +25,14 @@ protocol CircularProgressViewDelegate: AnyObject {
 final class CircularProgressView: UIView {
     enum CircularSizeType {
         case caloriesMain
+        case foodMain
         
         var lineWidth: CGFloat {
             switch self {
             case .caloriesMain:
-                return 8
+                return 10
+            case .foodMain:
+                return 6
             }
         }
     }

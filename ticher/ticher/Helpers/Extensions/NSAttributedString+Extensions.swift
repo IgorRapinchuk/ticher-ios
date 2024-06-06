@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 // Дорбавляет новую расширяемую структуру, которая описывает название действия которое присваеватся в атрибуте
 /// `NSAttributedString.Key.internalAction`
@@ -33,6 +34,15 @@ public extension NSAttributedString {
         guard let range = ranges.last else { return self }
         mutableString.addAttribute(.internalAction, value: actionName, range: range)
         return NSAttributedString(attributedString: mutableString)
+    }
+    
+    func addDifferentColor(stringToColor: String, color: UIColor) -> NSAttributedString {
+        let range = (self.string as NSString).range(of: stringToColor)
+
+        let mutableAttributedString = NSMutableAttributedString.init(string: self.string)
+        mutableAttributedString.addAttribute(NSAttributedString.Key.foregroundColor, value: color, range: range)
+
+        return mutableAttributedString
     }
 }
 

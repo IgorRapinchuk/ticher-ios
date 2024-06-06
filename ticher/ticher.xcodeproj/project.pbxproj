@@ -37,6 +37,9 @@
 		BB50D19B2BF8F716001A9F33 /* AccountCreatedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50D19A2BF8F716001A9F33 /* AccountCreatedView.swift */; };
 		BB50F0372C10CD3C00CF8A78 /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50F0362C10CD3C00CF8A78 /* CircularProgressView.swift */; };
 		BB50F0392C10D54500CF8A78 /* FoodDiaryProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50F0382C10D54500CF8A78 /* FoodDiaryProgressView.swift */; };
+		BB6211242C11EE35002319DD /* CircularProgressHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6211232C11EE35002319DD /* CircularProgressHeaderView.swift */; };
+		BB6211262C11EFE4002319DD /* PulsatingGreyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6211252C11EFE4002319DD /* PulsatingGreyView.swift */; };
+		BB6211282C123D07002319DD /* CircularProgressSubheaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6211272C123D07002319DD /* CircularProgressSubheaderView.swift */; };
 		BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */; };
 		BB6484F02BF7638900B47078 /* RecoveryPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */; };
 		BB6C08882BFD2891006932A2 /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C08872BFD2891006932A2 /* OnboardingViewController.swift */; };
@@ -219,6 +222,9 @@
 		BB50D19A2BF8F716001A9F33 /* AccountCreatedView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AccountCreatedView.swift; sourceTree = "<group>"; };
 		BB50F0362C10CD3C00CF8A78 /* CircularProgressView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CircularProgressView.swift; sourceTree = "<group>"; };
 		BB50F0382C10D54500CF8A78 /* FoodDiaryProgressView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodDiaryProgressView.swift; sourceTree = "<group>"; };
+		BB6211232C11EE35002319DD /* CircularProgressHeaderView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CircularProgressHeaderView.swift; sourceTree = "<group>"; };
+		BB6211252C11EFE4002319DD /* PulsatingGreyView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PulsatingGreyView.swift; sourceTree = "<group>"; };
+		BB6211272C123D07002319DD /* CircularProgressSubheaderView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CircularProgressSubheaderView.swift; sourceTree = "<group>"; };
 		BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordController.swift; sourceTree = "<group>"; };
 		BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordView.swift; sourceTree = "<group>"; };
 		BB6C08872BFD2891006932A2 /* OnboardingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
@@ -628,6 +634,8 @@
 		BB50F0352C10CD1300CF8A78 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB6211272C123D07002319DD /* CircularProgressSubheaderView.swift */,
+				BB6211232C11EE35002319DD /* CircularProgressHeaderView.swift */,
 				BB50F0362C10CD3C00CF8A78 /* CircularProgressView.swift */,
 			);
 			path = Views;
@@ -1107,6 +1115,7 @@
 		FFC227E12BEBB80C006D1F0B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB6211252C11EFE4002319DD /* PulsatingGreyView.swift */,
 				FFC227E22BEBB80C006D1F0B /* DividerView.swift */,
 				FFC227E92BEBB80C006D1F0B /* DashedView.swift */,
 				FFC227EA2BEBB80C006D1F0B /* PlaceholderTextView.swift */,
@@ -1337,6 +1346,7 @@
 				FFC2272A2BEBB720006D1F0B /* Blocks.swift in Sources */,
 				FFC228452BEBB80C006D1F0B /* CollectionViewDirector.swift in Sources */,
 				FFC227272BEBB720006D1F0B /* Validator.swift in Sources */,
+				BB6211262C11EFE4002319DD /* PulsatingGreyView.swift in Sources */,
 				BB3739422BEE41F20097B92D /* RegistrationRoleViewController.swift in Sources */,
 				FFC2274F2BEBB720006D1F0B /* UIButton+Font.swift in Sources */,
 				FFC227252BEBB720006D1F0B /* CodableExplicitNull.swift in Sources */,
@@ -1377,6 +1387,7 @@
 				BB6C088E2BFD294C006932A2 /* OnboardingAPIService.swift in Sources */,
 				BB855ADF2BFE698200DDDC79 /* OnboardingSelectableViewController.swift in Sources */,
 				BB8C0EF12C07733900F13E43 /* TabBarViewController.swift in Sources */,
+				BB6211282C123D07002319DD /* CircularProgressSubheaderView.swift in Sources */,
 				FFC227402BEBB720006D1F0B /* UIViewController+Navigation.swift in Sources */,
 				FFC2285D2BEBB80C006D1F0B /* LinkPreviewViewController.swift in Sources */,
 				FFC2285C2BEBB80C006D1F0B /* UIColor+Colors.swift in Sources */,
@@ -1440,6 +1451,7 @@
 				BB3ECFD62BF4B41E00AACC08 /* User.swift in Sources */,
 				FFC2272C2BEBB720006D1F0B /* ApiResponse.swift in Sources */,
 				FFC227262BEBB720006D1F0B /* MainFloatingPannel.swift in Sources */,
+				BB6211242C11EE35002319DD /* CircularProgressHeaderView.swift in Sources */,
 				FFC2287F2BEBB80C006D1F0B /* BackingView.swift in Sources */,
 				BB8C1E0D2C109FDB00F95789 /* FoodDiaryViewController.swift in Sources */,
 				BB3ECFE32BF4C45600AACC08 /* SignInViewController.swift in Sources */,

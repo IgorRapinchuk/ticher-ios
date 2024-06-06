@@ -75,6 +75,10 @@ final class FoodDiaryView: UIView {
             make.width.equalTo(self)
             make.height.greaterThanOrEqualToSuperview()
         }
+        
+        foodDairyProgressView.snp.makeConstraints { make in
+            make.top.leading.trailing.equalToSuperview()
+        }
     }
     
     private func configureKeyboardHelper() {
@@ -97,6 +101,26 @@ extension FoodDiaryView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
+    }
+    
+    func configureCalories(with viewModel: CircularProgressHeaderView.ViewModel) {
+        foodDairyProgressView.configureCalories(with: viewModel)
+    }
+    
+    func configureProteins(with viewModel: CircularProgressSubheaderView.ViewModel) {
+        foodDairyProgressView.configureProteins(with: viewModel)
+    }
+    
+    func configureFats(with viewModel: CircularProgressSubheaderView.ViewModel) {
+        foodDairyProgressView.configureFats(with: viewModel)
+    }
+    
+    func configureCarbohydrates(with viewModel: CircularProgressSubheaderView.ViewModel) {
+        foodDairyProgressView.configureCarbohydrates(with: viewModel)
+    }
+    
+    func setLoadingState() {
+        foodDairyProgressView.setLoadingState()
     }
 }
 

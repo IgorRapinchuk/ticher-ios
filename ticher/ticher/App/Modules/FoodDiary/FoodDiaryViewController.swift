@@ -45,6 +45,43 @@ final class FoodDiaryViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        contentView.configureCalories(with: CircularProgressHeaderView.ViewModel(
+            progressColor: .violet,
+            trackColor: .bgGray,
+            icon: UIImage(named: "calories") ?? UIImage(),
+            title: "0",
+            subtitle: "калорий из 3000",
+            progress: 0.3
+        ))
+        
+        contentView.configureProteins(with: CircularProgressSubheaderView.ViewModel(
+            progressColor: .violet,
+            trackColor: .bgGray,
+            icon: UIImage(named: "proteins") ?? UIImage(),
+            title: "Белки",
+            subtitle: NSAttributedString(string: "100/300 г").addDifferentColor(stringToColor: "/300 г", color: .lightGray),
+            progress: 0.3
+        ))
+        
+        contentView.configureFats(with: CircularProgressSubheaderView.ViewModel(
+            progressColor: .violet,
+            trackColor: .bgGray,
+            icon: UIImage(named: "fats") ?? UIImage(),
+            title: "Жиры",
+            subtitle: NSAttributedString(string: "100/300 г").addDifferentColor(stringToColor: "/300 г", color: .lightGray),
+            progress: 0.7
+        ))
+        
+        contentView.configureCarbohydrates(with: CircularProgressSubheaderView.ViewModel(
+            progressColor: .violet,
+            trackColor: .bgGray,
+            icon: UIImage(named: "carbohydrates") ?? UIImage(),
+            title: "Углеводы",
+            subtitle: NSAttributedString(string: "100/300 г").addDifferentColor(stringToColor: "/300 г", color: .lightGray),
+            progress: 0.2
+        ))
+        
+//        contentView.setLoadingState()
     }
     
     override func viewWillAppear(_ animated: Bool) {
