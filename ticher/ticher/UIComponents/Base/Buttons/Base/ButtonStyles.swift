@@ -27,7 +27,7 @@ extension ShadowButtonStyle {
 
 struct MainButtonStyle: ShadowButtonStyle {
     static var font: UIFont {
-        UIFont.systemFont(ofSize: 16, weight: .bold)
+        UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
     static var height: CGFloat? {
@@ -57,7 +57,7 @@ struct MainButtonStyle: ShadowButtonStyle {
 
 struct GreenButtonStyle: ButtonStyle {
     static var font: UIFont {
-        .systemFont(ofSize: 16)
+        UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
     static var height: CGFloat? {
@@ -87,7 +87,7 @@ struct GreenButtonStyle: ButtonStyle {
 
 struct VioletButtonStyle: ButtonStyle {
     static var font: UIFont {
-        .systemFont(ofSize: 16)
+        UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
     static var height: CGFloat? {
@@ -117,7 +117,7 @@ struct VioletButtonStyle: ButtonStyle {
 
 struct VioletBorderButtonStyle: ButtonStyle {
     static var font: UIFont {
-        .systemFont(ofSize: 16)
+        UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
     static var height: CGFloat? {
@@ -148,7 +148,7 @@ struct VioletBorderButtonStyle: ButtonStyle {
 
 struct ClearButtonStyle: ButtonStyle {
     static var font: UIFont {
-        .systemFont(ofSize: 16)
+        UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
     static var height: CGFloat? {

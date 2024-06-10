@@ -21,9 +21,9 @@ extension UIColor {
     static let greenDesabled = UIColor("D1FFAC")
     
     /// Gray
-    static let darkGray = UIColor("262626")
     static let lightGray = UIColor("9CA4AC")
     static let bgGray = UIColor("F1F3F5")
+    static let minGray = UIColor("F7F8F9")
     static let textDisabledGray = UIColor("565656")
 
     /// Other

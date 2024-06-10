@@ -13,6 +13,7 @@ target 'ticher' do
   pod 'DifferenceKit'
   pod 'Moya'
   pod 'lottie-ios'
+  pod 'FSCalendar'
 
 end
 

@@ -70,7 +70,7 @@ extension FoodEatingView: Configurable {
         setupStack(viewModels: viewModel.foodViewModels)
     }
     
-    func setLoadingState(with title: String) {
+    func setLoadingState() {
         layer.add(fadeTransion, forKey: nil)
         stackView.removeAllArrangedViews()
         let view = FoodTypeView()

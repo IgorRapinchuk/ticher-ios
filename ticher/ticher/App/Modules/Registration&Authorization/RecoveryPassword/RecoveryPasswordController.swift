@@ -80,7 +80,7 @@ private extension RecoveryPasswordController {
     private func sendOtp(email: String) {
 //        showSpinner()
         let viewController = OtpPasswordController(email: email)
-        navigationController?.pushViewController(viewController, animated: true)
+        navigationController?.pushViewController(viewController, animated: false)
     }
 }
 

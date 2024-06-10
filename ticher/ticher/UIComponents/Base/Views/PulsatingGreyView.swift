@@ -29,7 +29,7 @@ open class PulsatingGreyView: UIView {
 
     init(
         cornerRadius: CGFloat = .zero,
-        customFromColor: UIColor = .lightGray,
+        customFromColor: UIColor = .bgGray.withAlphaComponent(0.6),
         customToColor: UIColor = .bgGray
     ) {
         fromColor = customFromColor
@@ -40,14 +40,14 @@ open class PulsatingGreyView: UIView {
     }
 
     override init(frame: CGRect = .zero) {
-        fromColor = .lightGray
+        fromColor = .bgGray.withAlphaComponent(0.6)
         toColor = .bgGray
         super.init(frame: frame)
         commonInit()
     }
 
     required public init?(coder: NSCoder) {
-        fromColor = .lightGray
+        fromColor = .bgGray.withAlphaComponent(0.6)
         toColor = .bgGray
         super.init(coder: coder)
         commonInit()

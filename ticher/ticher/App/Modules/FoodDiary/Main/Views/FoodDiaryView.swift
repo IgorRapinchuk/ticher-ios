@@ -29,12 +29,15 @@ final class FoodDiaryView: UIView {
         $0.isScrollEnabled = true
     }
     
-    private lazy var containerView = UIStackView().then {
+    private lazy var containerView = UIView().then {
         $0.backgroundColor = .white
-        $0.axis = .vertical
     }
     
     private lazy var foodDairyProgressView = FoodDiaryProgressView()
+    
+    private lazy var foodView = FoodEatingView()
+    
+    private lazy var emptyView = UIView()
 
     // MARK: - Private Properties
         
@@ -52,11 +55,8 @@ final class FoodDiaryView: UIView {
     
     private func commonInit() {
         backgroundColor = .white
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
-        addGestureRecognizer(tapGesture)
         addSubviews()
         makeConstraints()
-        configureKeyboardHelper()
     }
     
     private func addSubviews() {
@@ -64,6 +64,8 @@ final class FoodDiaryView: UIView {
             scrollView.add {
                 containerView.add {
                     foodDairyProgressView
+                    foodView
+                    emptyView
                 }
             }
         }
@@ -79,17 +81,17 @@ final class FoodDiaryView: UIView {
         foodDairyProgressView.snp.makeConstraints { make in
             make.top.leading.trailing.equalToSuperview()
         }
-    }
-    
-    private func configureKeyboardHelper() {
-        keyboardHelper = KeyboardHelper { [weak self] size, _, _ in
-            guard let self  = self else { return }
-            self.scrollView.contentInset.bottom = size.height > .zero ? size.height + self.grid.space32 : .zero
+        
+        foodView.snp.makeConstraints { make in
+            make.top.equalTo(foodDairyProgressView.snp.bottom).offset(grid.space36)
+            make.leading.trailing.equalToSuperview()
         }
-    }
-    
-    @objc private func tapContentView() {
-        endEditing(true)
+        
+        emptyView.snp.makeConstraints { make in
+            make.top.equalTo(foodView.snp.bottom)
+            make.bottom.equalToSuperview().inset(grid.space32)
+            make.leading.trailing.equalToSuperview()
+        }
     }
 }
 
@@ -121,6 +123,11 @@ extension FoodDiaryView: Configurable {
     
     func setLoadingState() {
         foodDairyProgressView.setLoadingState()
+        foodView.setLoadingState()
+    }
+    
+    func configureFood(with viewModel: FoodEatingView.ViewModel) {
+        foodView.configure(with: viewModel)
     }
 }
 

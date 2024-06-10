@@ -8,6 +8,7 @@ private extension Grid {
     var space60: CGFloat { 60 }
     var space150: CGFloat { 150 }
     var space215: CGFloat { 215 }
+    var space130: CGFloat { 130 }
 }
 
 // MARK: - Appearance
@@ -78,6 +79,7 @@ final class FoodDiaryProgressView: UIView {
             make.top.equalTo(caloriesCircleView.snp.bottom).offset(grid.space32)
             make.bottom.equalToSuperview()
             make.leading.trailing.equalToSuperview().inset(grid.space24)
+            make.height.equalTo(grid.space130)
         }
     }
 

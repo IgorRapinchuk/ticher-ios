@@ -198,13 +198,13 @@ extension CircularProgressView {
         progressLoadingLayer.fillColor = UIColor.clear.cgColor
         progressLoadingLayer.lineWidth = sizeType.lineWidth
         layer.addSublayer(progressLoadingLayer)
-        setLoadingAnimationToLoadingProgressLayer(tintColor: .bgGray, fromColor: .lightGray)
+        setLoadingAnimationToLoadingProgressLayer(tintColor: .bgGray, fromColor: .minGray)
     }
     
     func setLoadingWithProgress(tintColor: UIColor) {
         progressLoadingLayer.fillColor = UIColor.clear.cgColor
         progressLoadingLayer.lineWidth = sizeType.lineWidth
         layer.insertSublayer(progressLoadingLayer, below: progressLayer)
-        setLoadingAnimationToLoadingProgressLayer(tintColor: .bgGray, fromColor: .lightGray)
+        setLoadingAnimationToLoadingProgressLayer(tintColor: .bgGray, fromColor: .minGray)
     }
 }

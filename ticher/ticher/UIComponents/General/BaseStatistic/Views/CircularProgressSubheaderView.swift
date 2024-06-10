@@ -27,7 +27,7 @@ final class CircularProgressSubheaderView: UIView {
     }
     private let iconImageView = UIImageView()
     
-    private let titleLoadingLabelView = PulsatingGreyView(cornerRadius: 8).then {
+    private let titleLoadingLabelView = PulsatingGreyView(cornerRadius: 4).then {
         $0.isHidden = true
     }
     

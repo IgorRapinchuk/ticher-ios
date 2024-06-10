@@ -106,7 +106,7 @@ private extension OtpPasswordController {
         // Неверный отп
 //        contentView.configure(with: OtpPasswordView.ViewModel(email: email, backgroundDivider: .red, isErrorTitleHidden: false))
         let viewController = NewPasswordViewController()
-        navigationController?.pushViewController(viewController, animated: true)
+        navigationController?.pushViewController(viewController, animated: false)
     }
     
     private func sendOtp() {

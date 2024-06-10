@@ -93,7 +93,7 @@ private extension SignInViewController {
                     self?.navigationController?.pushViewController(viewController, animated: true)
                 } else {
                     let viewController = TabBarController()
-                    self?.navigationController?.setViewControllers([viewController], animated: true)
+                    self?.navigationController?.setViewControllers([viewController], animated: false)
                 }
 //                self?.dismiss(animated: true)
             case .failure(let error):
@@ -108,7 +108,7 @@ private extension SignInViewController {
 extension SignInViewController: SignInViewEventsRespondable {
     func onTapRemindPassword() {
         let viewController = RecoveryPasswordController()
-        self.navigationController?.pushViewController(viewController, animated: true)
+        self.navigationController?.pushViewController(viewController, animated: false)
     }
     
     func onSignInButtonTap(user: User) {

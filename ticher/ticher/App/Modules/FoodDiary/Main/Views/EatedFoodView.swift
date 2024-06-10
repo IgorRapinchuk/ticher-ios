@@ -26,28 +26,27 @@ private extension Appearance {
 }
 
 protocol EatedFoodViewEventsRespondable: AnyObject {
-    func foodTapped(sectionID: Int, id: Int)
-    func deleteFoodTapped(foodSectionID: Int, id: Int)
+    func menuTapped(foodSectionID: Int, id: Int)
 }
 
 final class EatedFoodView: UIView {
     private lazy var textLoadingView = PulsatingGreyView(cornerRadius: 6).then { $0.isHidden = true}
     private lazy var textLabel = UILabel().then {
-        $0.font = .systemFont(ofSize: 14, weight: .regular)
-        $0.textColor = UIColor("4B4C44")
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 15)
         $0.numberOfLines = .zero
         $0.lineBreakMode = .byWordWrapping
     }
     
     private lazy var caloriesLoadingView = PulsatingGreyView(cornerRadius: 6).then { $0.isHidden = true }
     private lazy var caloriesLabel = UILabel().then {
-        $0.font = .systemFont(ofSize: 14, weight: .regular)
-        $0.textColor = UIColor("4B4C44")
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 13)
+        $0.textColor = .lightGray
+        $0.numberOfLines = .zero
     }
     
-    private lazy var deleteButton = HitButton(insets: UIEdgeInsets(top: -10, left: -10, bottom: -10, right: .zero)).then {
-        $0.setImage(UIImage(named: "closeSmall"), for: .normal)
-        $0.addTarget(self, action: #selector(deleteTapped), for: .touchUpInside)
+    private lazy var menuButton = HitButton(insets: UIEdgeInsets(top: -10, left: -10, bottom: -10, right: .zero)).then {
+        $0.setImage(UIImage(named: "menu"), for: .normal)
+        $0.addTarget(self, action: #selector(menuTapped), for: .touchUpInside)
     }
     
     override init(frame: CGRect) {
@@ -62,7 +61,7 @@ final class EatedFoodView: UIView {
     private lazy var responder = Weak(firstResponder(of: EatedFoodViewEventsRespondable.self))
     
     private func commonInit() {
-        addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(viewTapped)))
+//        addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(viewTapped)))
         addSubviews()
         makeConstraints()
     }
@@ -73,61 +72,50 @@ final class EatedFoodView: UIView {
             textLoadingView
             caloriesLabel
             caloriesLoadingView
-            deleteButton
+            menuButton
         }
     }
     
     private func makeConstraints() {
         textLabel.snp.makeConstraints { make in
-            make.top.bottom.equalToSuperview().inset(grid.space8)
+            make.top.equalToSuperview().inset(grid.space8)
             make.leading.equalToSuperview()
-            make.trailing.lessThanOrEqualTo(caloriesLabel.snp.leading).offset(-grid.space8)
         }
         
         textLoadingView.snp.makeConstraints { make in
-            make.top.bottom.equalToSuperview().inset(grid.space8)
+            make.top.equalToSuperview().inset(grid.space8)
             make.leading.equalToSuperview()
             make.width.equalTo(textLabel.snp.width)
-            make.trailing.lessThanOrEqualTo(caloriesLoadingView.snp.leading).offset(-grid.space8)
         }
         
         caloriesLabel.snp.makeConstraints { make in
-            make.centerY.equalTo(textLabel)
-            make.leading.greaterThanOrEqualTo(textLabel.snp.trailing).offset(grid.space8)
+            make.top.equalTo(textLabel.snp.bottom).offset(grid.space12)
+            make.bottom.equalToSuperview()
+            make.leading.equalToSuperview()
         }
         
         caloriesLoadingView.snp.makeConstraints { make in
-            make.centerY.equalTo(textLabel)
+            make.top.equalTo(textLoadingView.snp.bottom).offset(grid.space12)
+            make.bottom.equalToSuperview()
+            make.leading.equalToSuperview()
             make.height.equalTo(grid.space12)
             make.width.equalTo(caloriesLabel.snp.width)
-            make.trailing.equalTo(deleteButton.snp.leading).offset(-grid.space8)
         }
         
-        deleteButton.snp.makeConstraints { make in
-            make.centerY.equalTo(caloriesLabel)
-            make.leading.equalTo(caloriesLabel.snp.trailing).offset(grid.space8)
-            make.trailing.equalToSuperview()
-            make.size.equalTo(grid.space34)
+        menuButton.snp.makeConstraints { make in
+            make.centerY.equalToSuperview()
+            make.trailing.equalToSuperview().inset(grid.space12)
+            make.leading.equalTo(textLabel.snp.trailing).offset(grid.space16)
+            make.size.equalTo(grid.space16)
         }
-        
-        caloriesLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
-        caloriesLabel.setContentHuggingPriority(.required, for: .horizontal)
     }
     
-    @objc private func viewTapped() {
-        guard 
-            let id = id,
-            let foodSectionID = foodSectionID
-        else { return }
-        responder.object?.foodTapped(sectionID: foodSectionID, id: id)
-    }
-    
-    @objc private func deleteTapped() {
+    @objc private func menuTapped() {
         guard
             let id = id,
             let foodSectionID = foodSectionID
         else { return }
-        responder.object?.deleteFoodTapped(foodSectionID: foodSectionID, id: id)
+        responder.object?.menuTapped(foodSectionID: foodSectionID, id: id)
     }
 }
 
@@ -143,7 +131,7 @@ extension EatedFoodView: Configurable {
     
     func configure(with viewModel: ViewModel) {
         //textLabel.layer.mask = nil
-        deleteButton.isUserInteractionEnabled = true
+        menuButton.isUserInteractionEnabled = true
         foodSectionID = viewModel.foodSectionID
         id = viewModel.id
         textLabel.text = viewModel.title
@@ -163,7 +151,7 @@ extension EatedFoodView: Configurable {
     }
     
     func setLabelLoadingState() {
-        deleteButton.isUserInteractionEnabled = false
+        menuButton.isUserInteractionEnabled = false
         caloriesLabel.isHidden = true
         textLabel.isHidden = true
         

@@ -8,11 +8,11 @@ final class FoodDiaryNetwork: BaseNetwork {
     }
     
     private let authPlugin = AccessTokenPlugin { _ in TokenKeychainStorage.accessToken ?? "" }
-    private lazy var provider = MoyaProvider<OnboardingAPIService>(plugins: [authPlugin])
+    private lazy var provider = MoyaProvider<FoodDiaryAPIService>(plugins: [authPlugin])
         
-    func sendOnboardingData(userOnboarding: UserOnboarding, completion: @escaping (Result<Void, Error>) -> Void) {
-        provider.request(.sendOnboardingData(userOnboarding: userOnboarding)) { [weak self] result in
-            self?.processEmptyResponse(isValidNeeded: false, result: result, completion: completion)
+    func getNutritionalIndicators(date: String, completion: @escaping (Result<NutritionalIndicatorsDTO, Error>) -> Void) {
+        provider.request(.getNutritionalIndicators(date: date)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
 }

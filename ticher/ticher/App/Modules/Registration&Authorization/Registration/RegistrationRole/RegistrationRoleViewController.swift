@@ -87,6 +87,6 @@ extension RegistrationRoleViewController: RegistrationRoleViewEventsRespondable 
     
     func onContinueButtonTap() {
         let viewController = RegistrationPrivateInfoViewController(role: role ?? .client)
-        navigationController?.pushViewController(viewController, animated: true)
+        navigationController?.pushViewController(viewController, animated: false)
     }
 }

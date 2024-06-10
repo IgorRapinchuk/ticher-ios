@@ -3,38 +3,40 @@
 import Moya
 
 enum FoodDiaryAPIService {
-    case sendOnboardingData(userOnboarding: UserOnboarding)
+    case getNutritionalIndicators(date: String)
 }
 
 extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
     var path: String {
-        let baseEndPoint = "users/"
+        let baseEndPoint = "nutritional-indicators/"
         switch self {
-        case .sendOnboardingData:
-            return baseEndPoint + "onboarding"
+        case .getNutritionalIndicators:
+            return baseEndPoint
         }
     }
     
     var authorizationType: AuthorizationType? {
         switch self {
-        case .sendOnboardingData:
+        case .getNutritionalIndicators:
             return .bearer
         }
     }
     
     var method: Moya.Method {
         switch self {
-        case .sendOnboardingData:
-            return .post
+        case .getNutritionalIndicators:
+            return .get
         }
     }
         
     var task: Task {
         let deviceName = "\(UIDevice.current.name) \(UIDevice.current.model)"
         switch self {
-        case .sendOnboardingData(let userOnboarding):
-            let parameters: [String : Any] = [:]
-            return .requestParameters(parameters: parameters, encoding: parameterEncoding)
+        case .getNutritionalIndicators(let date):
+            let parameters: [String : Any] = [
+                "date": date
+            ]
+            return .requestParameters(parameters: parameters, encoding: URLEncoding.default)
         }
     }
     
