@@ -19,12 +19,20 @@ protocol MainAlertViewControllerDelegate: AnyObject {
 }
 
 final class MainAlertViewController: UIViewController {
+    
+    private lazy var contentView = UIView().then {
+        $0.backgroundColor = .white
+        $0.clipsToBounds = true
+        $0.layer.cornerRadius = grid.space24
+    }
+    
     private let titleLabel = UILabel().then {
         $0.textColor = .black
-        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
+        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
         $0.textAlignment = .center
         $0.numberOfLines = .zero
     }
+    
     private let descriptionLabel = UILabel().then {
         $0.textColor = .black
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
@@ -34,27 +42,25 @@ final class MainAlertViewController: UIViewController {
     
     private lazy var leftButton = UIButton().then {
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
-        $0.titleLabel?.textColor = .lightGray
+        $0.setTitleColor(.lightGray, for: .normal)
         $0.addTarget(self, action: #selector(onLeftButtonTapped), for: .touchUpInside)
     }
     private lazy var rightButton = UIButton().then {
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
-        $0.titleLabel?.textColor = .lightGray
+        $0.setTitleColor(.violet, for: .normal)
         $0.addTarget(self, action: #selector(onRightButtonTapped), for: .touchUpInside)
     }
     
-    private lazy var textStackView = UIStackView().then {
-        $0.axis = .vertical
-        $0.spacing = 20
+    private var verticalDividerView = UIView().then {
+        $0.backgroundColor = .lightGray
     }
     
-    private var buttonDividerView = UIView().then {
+    private var horizontalDividerView = UIView().then {
         $0.backgroundColor = .lightGray
     }
     
     private lazy var buttonStackView = UIStackView().then {
         $0.axis = .horizontal
-        $0.spacing = 20
         $0.distribution = .fillEqually
     }
     
@@ -71,39 +77,58 @@ final class MainAlertViewController: UIViewController {
     private func commonInit() {
         addSubviews()
         makeConstraints()
+        view.backgroundColor = .black.withAlphaComponent(grid.space05)
     }
     
     private func addSubviews() {
         view.add {
-            textStackView.add {
+            contentView.add {
                 titleLabel
                 descriptionLabel
-            }
-            buttonDividerView
-            buttonStackView.add {
-                leftButton
-                rightButton
+                horizontalDividerView
+                buttonStackView.add {
+                    leftButton
+                    rightButton
+                }
+                verticalDividerView
             }
         }
     }
     
     private func makeConstraints() {
-        textStackView.snp.makeConstraints { make in
+        contentView.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+            make.width.equalTo(UIScreen.main.bounds.width * 0.75)
+        }
+        
+        titleLabel.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space16)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
+        
+        descriptionLabel.snp.makeConstraints { make in
+            make.top.equalTo(titleLabel.snp.bottom).offset(grid.space16)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
 
-        buttonDividerView.snp.makeConstraints { make in
-            make.top.equalTo(textStackView.snp.bottom)
+        horizontalDividerView.snp.makeConstraints { make in
+            make.top.equalTo(descriptionLabel.snp.bottom).offset(grid.space16)
             make.leading.trailing.equalToSuperview()
             make.height.equalTo(grid.space05)
         }
         
         buttonStackView.snp.makeConstraints { make in
-            make.top.equalTo(buttonDividerView.snp.bottom)
+            make.top.equalTo(horizontalDividerView.snp.bottom)
             make.leading.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
             make.height.equalTo(grid.space60)
+        }
+        
+        verticalDividerView.snp.makeConstraints { make in
+            make.top.equalTo(horizontalDividerView.snp.bottom)
+            make.bottom.equalToSuperview()
+            make.centerX.equalToSuperview()
+            make.width.equalTo(grid.space05)
         }
     }
     

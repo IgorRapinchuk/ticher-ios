@@ -338,29 +338,18 @@ extension FoodDiaryViewController: FoodDiarySettingsViewDelegate {
     }
     
     func tapDelete() {
-//        let viewController = MainAlertViewController().then {
-//            $0.delegate = self
-//            $0.configure(with: .init(
-//                title: "Удалить",
-//                description: "Вы уверены что хотите удалить данный продукт из приема пищи?",
-//                leftActionTitle: "Отменить",
-//                rightActionTitle: "Удалить"
-//            ))
-//        }
-//
-//        navigationController?.present(viewController, animated: true, completion: nil)
-        
-        let alert = UIAlertController(title: "Удалить", message: "Вы уверены что хотите удалить данный продукт из приема пищи?", preferredStyle: UIAlertController.Style.alert)
+        let viewController = MainAlertViewController().then {
+            $0.delegate = self
+            $0.configure(with: .init(
+                title: "Удалить",
+                description: "Вы уверены что хотите удалить данный продукт из приема пищи?",
+                leftActionTitle: "Отменить",
+                rightActionTitle: "Удалить"
+            ))
+        }
 
-        alert.addAction(UIAlertAction(title: "Удалить", style: UIAlertAction.Style.default) { _ in
-            self.dismiss(animated: false)
-            self.deleteProduct()
-        })
-        
-        alert.addAction(UIAlertAction(title: "Отменить", style: UIAlertAction.Style.cancel, handler: nil))
-
-        // show the alert
-        self.present(alert, animated: true, completion: nil)
+        viewController.modalPresentationStyle = .overFullScreen
+        navigationController?.present(viewController, animated: true, completion: nil)
     }
 }
 
@@ -384,14 +373,13 @@ extension FoodDiaryViewController: FoodDiaryEditViewDelegate {
 
 extension FoodDiaryViewController: MainAlertViewControllerDelegate {
     func onLeftButtonTapped() {
-        
+        self.dismiss(animated: false)
     }
     
     func onRightButtonTapped() {
-        
+        self.dismiss(animated: false)
+        self.deleteProduct()
     }
-    
-    
 }
 
 
