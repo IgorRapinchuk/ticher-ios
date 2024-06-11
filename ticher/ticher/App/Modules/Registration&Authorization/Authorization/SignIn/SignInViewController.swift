@@ -108,6 +108,9 @@ private extension SignInViewController {
             case .success(let user):
                 let user = user
                 TokenKeychainStorage.accessToken = user.accessToken
+                TokenKeychainStorage.refreshToken = user.refreshToken
+                TokenKeychainStorage.clientID = user.clientId
+                TokenKeychainStorage.userID = "\(user.userId)"
                 self?.obtainUserProfile()
             case .failure(let error):
                 self?.alert(error: error)

@@ -20,16 +20,21 @@ final class SplashScreenViewController: UIViewController {
         
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
     
+    private let authorizationNetwork = AuthorizationNetwork()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .violet
         commonInit()
+        do {
+            sleep(4)
+            obtainRefresh()
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(true, animated: false)
-        processData()
     }
     
     private func commonInit() {
@@ -62,12 +67,48 @@ final class SplashScreenViewController: UIViewController {
         navigationController?.setViewControllers([viewController], animated: false)
     }
     
-    private func processData() {
-        // TODO: - Добавить проверку прошел ли пользовать авторизацию (сделать проверку на токен)
-        if true {
-            showTabBarController()
-        } else {
+    private func processData(isAuthShow: Bool) {
+        if isAuthShow {
             navigationController?.setViewControllers([StartViewController()], animated: true)
+        } else {
+            showTabBarController()
+        }
+    }
+}
+
+// MARK: - Network
+
+private extension SplashScreenViewController {
+    private func obtainRefresh() {
+        guard
+            let userID = Int(TokenKeychainStorage.userID ?? ""),
+            let clientID = TokenKeychainStorage.clientID,
+            let refreshToken = TokenKeychainStorage.refreshToken
+        else {
+            processData(isAuthShow: true)
+            return
+        }
+        showSpinner()
+        authorizationNetwork.refresh(
+            user: UserDTO(
+                userId: userID,
+                clientId: clientID,
+                accessToken: "",
+                refreshToken: refreshToken
+            )
+        ) { [weak self] result in
+            self?.hideSpinner()
+            switch result {
+            case .success(let user):
+                let user = user
+                TokenKeychainStorage.accessToken = user.accessToken
+                TokenKeychainStorage.refreshToken = user.refreshToken
+                TokenKeychainStorage.clientID = user.clientId
+                TokenKeychainStorage.userID = "\(user.userId)"
+                self?.processData(isAuthShow: false)
+            case .failure(let error):
+                self?.processData(isAuthShow: true)
+            }
         }
     }
 }

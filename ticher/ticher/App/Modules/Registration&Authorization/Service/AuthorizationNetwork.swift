@@ -27,4 +27,10 @@ final class AuthorizationNetwork: BaseNetwork {
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
+    
+    func refresh(user: UserDTO, completion: @escaping (Result<UserDTO, Error>) -> Void) {
+        provider.request(.refresh(userModel: user)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
 }

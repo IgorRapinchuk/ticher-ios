@@ -122,7 +122,6 @@ private extension OnboardingViewController {
             self?.hideSpinner()
             switch result {
             case .success():
-                // TODO: - Добавить сохранение токена по порхождению онбординга
                 let viewController = TabBarController()
                 self?.navigationController?.setViewControllers([viewController], animated: true)
             case .failure(let error):
