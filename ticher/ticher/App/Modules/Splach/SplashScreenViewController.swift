@@ -26,10 +26,7 @@ final class SplashScreenViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .violet
         commonInit()
-        do {
-            sleep(4)
-            obtainRefresh()
-        }
+        obtainRefresh()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -88,7 +85,6 @@ private extension SplashScreenViewController {
             processData(isAuthShow: true)
             return
         }
-        showSpinner()
         authorizationNetwork.refresh(
             user: UserDTO(
                 userId: userID,
@@ -97,7 +93,6 @@ private extension SplashScreenViewController {
                 refreshToken: refreshToken
             )
         ) { [weak self] result in
-            self?.hideSpinner()
             switch result {
             case .success(let user):
                 let user = user
