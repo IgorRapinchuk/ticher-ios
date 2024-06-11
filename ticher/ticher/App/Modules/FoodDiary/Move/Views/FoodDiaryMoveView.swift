@@ -19,11 +19,7 @@ private extension Constants {
 }
 
 protocol FoodDiaryMoveViewEventsRespondable {
-    func onBreakfastButtonTapped()
-    func onLunchButtonTapped()
-    func onAfternoonButtonTapped()
-    func onDinnerButtonTapped()
-    func doneTapped()
+    func doneTapped(id: Int?)
 }
 
 final class FoodDiaryMoveView: UIView {
@@ -39,62 +35,41 @@ final class FoodDiaryMoveView: UIView {
     private lazy var containerView = UIStackView().then {
         $0.backgroundColor = .white
         $0.axis = .vertical
+        $0.distribution = .fillEqually
+        $0.spacing = grid.space8
     }
     
-    private lazy var breakfastButton = UIButton().then {
-        $0.setImage(UIImage(named: "breakfast"), for: .normal)
-        $0.setTitle("Завтрак", for: .normal)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
-        $0.addTarget(self, action: #selector(onBreakfastButtonTapped), for: .touchUpInside)
-        $0.clipsToBounds = true
-        $0.layer.cornerRadius = grid.space16
+    private lazy var breakfastView = SelectableView().then {
+        $0.configure(with: SelectableView.ViewModel(id: .zero, title: "Завтрак", rightImage: UIImage(named: "breakfast") ?? UIImage()))
     }
     
-    private lazy var lunchButton = UIButton().then {
-        $0.setImage(UIImage(named: "lunch"), for: .normal)
-        $0.setTitle("Обед", for: .normal)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
-        $0.addTarget(self, action: #selector(onLunchButtonTapped), for: .touchUpInside)
-        $0.clipsToBounds = true
-        $0.layer.cornerRadius = grid.space16
+    private lazy var lunchView = SelectableView().then {
+        $0.configure(with: SelectableView.ViewModel(id: 1, title: "Обед", rightImage: UIImage(named: "lunch") ?? UIImage()))
     }
     
-    private lazy var afternoonButton = UIButton().then {
-        $0.setImage(UIImage(named: "afternoon"), for: .normal)
-        $0.setTitle("Полдник", for: .normal)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
-        $0.addTarget(self, action: #selector(onAfternoonButtonTapped), for: .touchUpInside)
-        $0.clipsToBounds = true
-        $0.layer.cornerRadius = grid.space16
+    private lazy var afternoonView = SelectableView().then {
+        $0.configure(with: SelectableView.ViewModel(id: 2, title: "Полдник", rightImage: UIImage(named: "afternoon") ?? UIImage()))
     }
     
-    private lazy var dinnerButton = UIButton().then {
-        $0.setImage(UIImage(named: "dinner"), for: .normal)
-        $0.setTitle("Ужин", for: .normal)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
-        $0.addTarget(self, action: #selector(onDinnerButtonTapped), for: .touchUpInside)
-        $0.clipsToBounds = true
-        $0.layer.cornerRadius = grid.space16
+    private lazy var dinnerView = SelectableView().then {
+        $0.configure(with: SelectableView.ViewModel(id: 3, title: "Ужин", rightImage: UIImage(named: "dinner") ?? UIImage()))
     }
     
     private lazy var button = BaseButton<VioletButtonStyle>().then {
+        $0.setTitle("Готово", for: .normal)
         $0.addTarget(self, action: #selector(onButtonTapped), for: .touchUpInside)
-    }
-    
-    private lazy var checkboxImageView = UIImageView().then {
-        $0.image = UIImage()
     }
     
     // MARK: - Private Properties
         
     private lazy var responder = Weak(firstResponder(of: FoodDiaryMoveViewEventsRespondable.self))
     private var keyboardHelper: KeyboardHelper?
+    private var id: Int?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
         commonInit()
         makeConstraints()
-        configureKeyboardHelper()
     }
     
     required init?(coder: NSCoder) { nil }
@@ -111,21 +86,18 @@ final class FoodDiaryMoveView: UIView {
         add {
             titleLabel
             containerView.add {
-                breakfastButton
-                lunchButton
-                afternoonButton
-                dinnerButton
+                breakfastView
+                lunchView
+                afternoonView
+                dinnerView
             }
+            button
         }
     }
     
     private func makeConstraints() {
-        snp.makeConstraints { make in
-            make.height.equalTo(grid.space260)
-        }
-        
         titleLabel.snp.makeConstraints { make in
-            make.top.equalToSuperview()
+            make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
 
@@ -136,53 +108,15 @@ final class FoodDiaryMoveView: UIView {
         
         button.snp.makeConstraints { make in
             make.top.equalTo(containerView.snp.bottom).offset(grid.space16)
-            make.bottom.equalToSuperview()
+            make.bottom.equalToSuperview().inset(grid.space48)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
     }
     
-    private func configureKeyboardHelper() {
-        keyboardHelper = KeyboardHelper { [weak self] size, _, _ in
-            guard let self  = self else { return }
-            snp.updateConstraints { make in
-                make.height.equalTo(size.height > .zero ? self.grid.space260 + size.height : self.grid.space260)
-            }
-        }
-    }
-    
     @objc private func onButtonTapped() {
-        responder.object?.doneTapped()
+        responder.object?.doneTapped(id: id)
     }
-    
-    @objc private func onBreakfastButtonTapped() {
-        responder.object?.onBreakfastButtonTapped()
-        setSelectedView(id: .zero)
-    }
-    
-    @objc private func onLunchButtonTapped() {
-        responder.object?.onLunchButtonTapped()
-        setSelectedView(id: 1)
-    }
-    
-    @objc private func onAfternoonButtonTapped() {
-        responder.object?.onAfternoonButtonTapped()
-        setSelectedView(id: 2)
-    }
-    
-    @objc private func onDinnerButtonTapped() {
-        responder.object?.onDinnerButtonTapped()
-        setSelectedView(id: 3)
-    }
-    
-    private func setSelectedView(id: Int) {
-        let view = containerView.arrangedSubviews[id]
-        containerView.arrangedSubviews.forEach {
-            ($0 as? UIButton)?.setImage(UIImage(), for: .normal)
-            ($0 as? UIButton)?.backgroundColor = .lightGray
-        }
-        (view as? UIButton)?.setImage(UIImage(named: "selectedFood"), for: .normal)
-    }
-    
+        
 }
 
 // MARK: - Configurable
@@ -193,6 +127,19 @@ extension FoodDiaryMoveView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
+    }
+}
+
+// MARK: - SelectableViewEventsRespondable
+
+extension FoodDiaryMoveView: SelectableViewEventsRespondable {
+    func tapView(id: Int) {
+        self.id = id
+        let view = containerView.arrangedSubviews[id] as? SelectableView
+        containerView.arrangedSubviews.forEach {
+            ($0 as? SelectableView)?.setSelected(isSelected: false, isNeedChecbox: true)
+        }
+        view?.setSelected(isSelected: true, isNeedChecbox: true)
     }
 }
 

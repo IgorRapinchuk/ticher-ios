@@ -116,6 +116,10 @@ final class InputView: UIView {
         textField.isEnabled = false
     }
     
+    func beginEditingTextField() {
+        textField.becomeFirstResponder()
+    }
+    
     func setupHintText(text: String?) {
         hintTextLabel.isHidden = text == nil
         hintTextLabel.text = text

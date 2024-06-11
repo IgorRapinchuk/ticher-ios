@@ -17,7 +17,7 @@ private extension Appearance {
 private extension Constants {
 }
 
-protocol FoodDiaryViewEventsRespondable {
+protocol FoodDiaryViewEventsRespondable: AnyObject {
 }
 
 final class FoodDiaryView: UIView {
@@ -103,6 +103,7 @@ extension FoodDiaryView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
+        
     }
     
     func configureCalories(with viewModel: CircularProgressHeaderView.ViewModel) {

@@ -10,13 +10,11 @@ enum FoodDiaryAPIService {
 
 extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
     var path: String {
-        let baseEndPoint = "nutritional-indicators/"
-        let productsEndPoint = "products/"
         switch self {
-        case .getNutritionalIndicators:
-            return baseEndPoint
-        case .getProductsProfile, .deleteProduct:
-            return productsEndPoint
+        case let .getNutritionalIndicators(date):
+            return "nutritional-indicators/\(date)"
+        case let .getProductsProfile(id), let .deleteProduct(id):
+            return "products/\(id)"
         }
     }
     
@@ -39,21 +37,8 @@ extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
     var task: Task {
         let deviceName = "\(UIDevice.current.name) \(UIDevice.current.model)"
         switch self {
-        case .getNutritionalIndicators(let date):
-            let parameters: [String : Any] = [
-                "date": date
-            ]
-            return .requestParameters(parameters: parameters, encoding: URLEncoding.default)
-        case .getProductsProfile(let id):
-            let parameters: [String : Any] = [
-                "id": id
-            ]
-            return .requestParameters(parameters: parameters, encoding: URLEncoding.default)
-        case .deleteProduct(let id):
-            let parameters: [String : Any] = [
-                "id": id
-            ]
-            return .requestParameters(parameters: parameters, encoding: URLEncoding.default)
+        case .getNutritionalIndicators, .getProductsProfile, .deleteProduct:
+            return .requestPlain
         }
     }
     

@@ -20,7 +20,7 @@ private extension Appearance {
 private extension Constants {
 }
 
-protocol FoodDiaryProgressViewEventsRespondable {
+protocol FoodDiaryProgressViewEventsRespondable: AnyObject {
 }
 
 final class FoodDiaryProgressView: UIView {

@@ -18,6 +18,12 @@ private extension Appearance {
     }
 }
 
+protocol FoodDiarySettingsViewDelegate: AnyObject {
+    func tapEdit()
+    func tapMove()
+    func tapDelete()
+}
+
 final class FoodDiarySettingsViewController: UIViewController {
     // MARK: - Types
     
@@ -36,7 +42,7 @@ final class FoodDiarySettingsViewController: UIViewController {
     // MARK: - Private Properties
     
     private let foodDiaryNetwork = FoodDiaryNetwork()
-    private var currentDate = Date()
+    weak var delegate: FoodDiarySettingsViewDelegate?
     
     override func loadView() {
         super.loadView()
@@ -59,10 +65,21 @@ final class FoodDiarySettingsViewController: UIViewController {
     
 }
 
-// MARK: - Network
+// MARK: - FoodDiarySettingsViewEventsRespondable
 
-private extension FoodDiarySettingsViewController {
-    private func obtainNutritionalIndicators() {
+extension FoodDiarySettingsViewController: FoodDiarySettingsViewEventsRespondable {
+    func tapView(id: Int) {
+        dismiss(animated: true)
+        switch FoodSettings(rawValue: id) {
+        case .edit:
+            delegate?.tapEdit()
+        case .move:
+            delegate?.tapMove()
+        case .delete:
+            delegate?.tapDelete()
+        case .none:
+            break
+        }
     }
 }
 

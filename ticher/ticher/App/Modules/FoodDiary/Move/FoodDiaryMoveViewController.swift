@@ -18,6 +18,10 @@ private extension Appearance {
     }
 }
 
+protocol FoodDiaryMoveViewDelegate: AnyObject {
+    func moveFood(toFoodSection: FoodSections?)
+}
+
 final class FoodDiaryMoveViewController: UIViewController {
     // MARK: - Types
     
@@ -36,7 +40,7 @@ final class FoodDiaryMoveViewController: UIViewController {
     // MARK: - Private Properties
     
     private let foodDiaryNetwork = FoodDiaryNetwork()
-    private var currentDate = Date()
+    weak var delegate: FoodDiaryMoveViewDelegate?
     
     override func loadView() {
         super.loadView()
@@ -57,6 +61,14 @@ final class FoodDiaryMoveViewController: UIViewController {
     
     // MARK: - Private func
     
+}
+
+// MARK: - FoodDiaryMoveViewEventsRespondable
+
+extension FoodDiaryMoveViewController: FoodDiaryMoveViewEventsRespondable {
+    func doneTapped(id: Int?) {
+        delegate?.moveFood(toFoodSection: FoodSections(rawValue: id ?? .zero))
+    }
 }
 
 

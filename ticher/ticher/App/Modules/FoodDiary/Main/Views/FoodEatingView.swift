@@ -8,7 +8,12 @@ private extension Grid {
     var space34: CGFloat { 34 }
 }
 
+protocol FoodEatingViewEventsRespondable: AnyObject {
+}
+
 final class FoodEatingView: UIView {
+    
+    private lazy var responder = Weak(firstResponder(of: FoodEatingViewEventsRespondable.self))
 
     private lazy var stackView = UIStackView().then {
         $0.axis = .vertical

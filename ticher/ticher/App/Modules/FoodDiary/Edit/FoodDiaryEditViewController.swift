@@ -18,6 +18,11 @@ private extension Appearance {
     }
 }
 
+protocol FoodDiaryEditViewDelegate: AnyObject {
+    func editWeight(to weight: Int?)
+}
+
+
 final class FoodDiaryEditViewController: UIViewController {
     // MARK: - Types
     
@@ -36,7 +41,7 @@ final class FoodDiaryEditViewController: UIViewController {
     // MARK: - Private Properties
     
     private let foodDiaryNetwork = FoodDiaryNetwork()
-    private var currentDate = Date()
+    weak var delegate: FoodDiaryEditViewDelegate?
     
     override func loadView() {
         super.loadView()
@@ -57,6 +62,12 @@ final class FoodDiaryEditViewController: UIViewController {
     
     // MARK: - Private func
     
+}
+
+extension FoodDiaryEditViewController: FoodDiaryEditViewEventsRespondable {
+    func selectWeight(text: String) {
+        delegate?.editWeight(to: Int(text))
+    }
 }
 
 

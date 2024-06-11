@@ -43,6 +43,7 @@ final class FoodDiaryEditView: UIView {
     }
     
     private lazy var button = BaseButton<VioletButtonStyle>().then {
+        $0.setTitle("Сохранить", for: .normal)
         $0.addTarget(self, action: #selector(onButtonTapped), for: .touchUpInside)
     }
     
@@ -66,22 +67,24 @@ final class FoodDiaryEditView: UIView {
         backgroundColor = .white
         addSubviews()
         makeConstraints()
+        weightTextView.beginEditingTextField()
     }
     
     private func addSubviews() {
         add {
             titleLabel
             weightTextView
+            button
         }
     }
     
     private func makeConstraints() {
         snp.makeConstraints { make in
-            make.height.equalTo(grid.space260)
+            make.height.equalTo(530)
         }
         
         titleLabel.snp.makeConstraints { make in
-            make.top.equalToSuperview()
+            make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
 
@@ -92,7 +95,7 @@ final class FoodDiaryEditView: UIView {
         
         button.snp.makeConstraints { make in
             make.top.equalTo(weightTextView.snp.bottom).offset(grid.space16)
-            make.bottom.equalToSuperview()
+//            make.bottom.equalToSuperview().inset(grid.space48)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
     }

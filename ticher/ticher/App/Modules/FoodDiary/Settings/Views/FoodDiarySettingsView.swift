@@ -18,7 +18,7 @@ private extension Constants {
 }
 
 protocol FoodDiarySettingsViewEventsRespondable {
-    
+    func tapView(id: Int)
 }
 
 final class FoodDiarySettingsView: UIView {
@@ -28,25 +28,22 @@ final class FoodDiarySettingsView: UIView {
     private lazy var containerView = UIStackView().then {
         $0.backgroundColor = .white
         $0.axis = .vertical
+        $0.distribution = .fillEqually
+        $0.spacing = grid.space8
     }
     
-    private lazy var editButton = UIButton().then {
-        $0.setImage(UIImage(named: "editFoodDairy"), for: .normal)
-        $0.setTitle("Изменить порцию", for: .normal)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
+    private lazy var editView = SelectableView().then {
+        $0.configure(with: SelectableView.ViewModel(id: .zero, title: "Изменить порцию", rightImage: UIImage(named: "editFoodDairy") ?? UIImage()))
     }
     
-    private lazy var moveButton = UIButton().then {
-        $0.setImage(UIImage(named: "moveFoodDairy"), for: .normal)
-        $0.setTitle("Перенести в...", for: .normal)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
+    private lazy var moveView = SelectableView().then {
+        $0.configure(with: SelectableView.ViewModel(id: 1, title: "Перенести в...", rightImage: UIImage(named: "moveFoodDairy") ?? UIImage()))
     }
     
-    private lazy var deleteButton = UIButton().then {
-        $0.setImage(UIImage(named: "deleteFoodDairy"), for: .normal)
-        $0.setTitle("Удалить", for: .normal)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
+    private lazy var deleteView = SelectableView().then {
+        $0.configure(with: SelectableView.ViewModel(id: 2, title: "Удалить", rightImage: UIImage(named: "deleteFoodDairy") ?? UIImage()))
     }
+
         
     // MARK: - Private Properties
         
@@ -69,16 +66,27 @@ final class FoodDiarySettingsView: UIView {
     }
     
     private func addSubviews() {
-        add(insets: .zero) {
+        add(insets: UIEdgeInsets(top: grid.space16, left: grid.space16, bottom: grid.space48, right: grid.space16)) {
             containerView.add {
-                editButton
-                moveButton
-                deleteButton
+                editView
+                moveView
+                deleteView
             }
         }
     }
     
     private func makeConstraints() {
+        editView.snp.makeConstraints { make in
+            make.height.equalTo(grid.space48)
+        }
+        
+        moveView.snp.makeConstraints { make in
+            make.height.equalTo(grid.space48)
+        }
+        
+        deleteView.snp.makeConstraints { make in
+            make.height.equalTo(grid.space48)
+        }
     }
 }
 
@@ -90,6 +98,19 @@ extension FoodDiarySettingsView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
+    }
+}
+
+// MARK: - SelectableViewEventsRespondable
+
+extension FoodDiarySettingsView: SelectableViewEventsRespondable {
+    func tapView(id: Int) {
+        let view = containerView.arrangedSubviews[id] as? SelectableView
+        containerView.arrangedSubviews.forEach {
+            ($0 as? SelectableView)?.setSelected(isSelected: false, isNeedChecbox: false)
+        }
+        view?.setSelected(isSelected: true, isNeedChecbox: false)
+        responder.object?.tapView(id: id)
     }
 }
 

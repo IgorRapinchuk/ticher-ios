@@ -38,6 +38,8 @@ final class FoodDiaryViewController: UIViewController {
     private let foodDiaryNetwork = FoodDiaryNetwork()
     private var currentDate = Date()
     private var nutritionalIndicators: NutritionalIndicatorsDTO?
+    private var seletedFoodSection: FoodSections?
+    private var selectedFoodId: Int?
     
     override func loadView() {
         super.loadView()
@@ -46,11 +48,9 @@ final class FoodDiaryViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        configureProgress()
-        configureFood()
+        //TODO: - Добавить сохранение в UD на проверку открытия после первого входа
         showFoodDiaryInfo()
-//        contentView.setLoadingState()
-//        obtainNutritionalIndicators()
+        obtainNutritionalIndicators()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -136,7 +136,7 @@ final class FoodDiaryViewController: UIViewController {
             title: "sadad",
             foodViewModels: [
                 FoodTypeView.ViewModel(
-                    id: .zero,
+                    id: FoodSections.breakfast.rawValue,
                     image: UIImage(named: "breakfast"),
                     imageString: nil,
                     title: "Завтрак",
@@ -144,21 +144,21 @@ final class FoodDiaryViewController: UIViewController {
                     addButtonColor: nil,
                     foodViewModels: [
                         EatedFoodView.ViewModel(
-                            foodSectionID: .zero,
+                            foodSectionID: FoodSections.breakfast.rawValue,
                             id: .zero,
                             title: "Творог фермерский 0%, Савушкин продукт",
                             caloriesTitle: "200г · 245 ккал"
                         ),
                         EatedFoodView.ViewModel(
-                            foodSectionID: .zero,
-                            id: .zero,
+                            foodSectionID: FoodSections.breakfast.rawValue,
+                            id: 1,
                             title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
                             caloriesTitle: "100r · 315 ккал"
                         )
                     ]
                 ),
                 FoodTypeView.ViewModel(
-                    id: 1,
+                    id: FoodSections.lunch.rawValue,
                     image: UIImage(named: "lunch"),
                     imageString: nil,
                     title: "Обед",
@@ -167,7 +167,7 @@ final class FoodDiaryViewController: UIViewController {
                    foodViewModels: []
                 ),
                 FoodTypeView.ViewModel(
-                    id: 2,
+                    id: FoodSections.afteernoon.rawValue,
                     image: UIImage(named: "afternoon"),
                     imageString: nil,
                     title: "Полдник",
@@ -175,7 +175,7 @@ final class FoodDiaryViewController: UIViewController {
                     addButtonColor: nil,
                     foodViewModels: [
                         EatedFoodView.ViewModel(
-                            foodSectionID: .zero,
+                            foodSectionID: FoodSections.afteernoon.rawValue,
                             id: .zero,
                             title: "Творог фермерский 0%, Савушкин продукт",
                             caloriesTitle: "200г · 245 ккал"
@@ -183,7 +183,7 @@ final class FoodDiaryViewController: UIViewController {
                     ]
                 ),
                 FoodTypeView.ViewModel(
-                    id: 3,
+                    id: FoodSections.dinner.rawValue,
                     image: UIImage(named: "dinner"),
                     imageString: nil,
                     title: "Ужин",
@@ -239,7 +239,8 @@ final class FoodDiaryViewController: UIViewController {
     @objc private func tapBackButton() {
         currentDate = currentDate.dateByAddingDays(-1)
         obtainNutritionalIndicators()
-        navigationController?.topViewController?.navigationItem.title = MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
+        navigationController?.topViewController?.navigationItem.title = 
+        MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
     }
 }
 
@@ -261,6 +262,21 @@ private extension FoodDiaryViewController {
             }
         }
     }
+    
+    private func deleteProduct() {
+        contentView.setLoadingState()
+        guard let selectedFoodId = selectedFoodId else { return }
+        foodDiaryNetwork.deleteProduct(
+            id: selectedFoodId
+        ) { [weak self] result in
+            switch result {
+            case .success():
+                self?.obtainNutritionalIndicators()
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
 }
 
 // MARK: - CalendarAlertViewControllerDelegate
@@ -273,6 +289,109 @@ extension FoodDiaryViewController: CalendarAlertViewControllerDelegate {
     }
     
     func rangeSelected(firstDate: Date, lastDate: Date, id: Int) {}
+}
+
+// MARK: - EatedFoodViewEventsRespondable
+
+extension FoodDiaryViewController: EatedFoodViewEventsRespondable {
+    func menuTapped(foodSectionID: Int, id: Int) {
+        let viewController = FoodDiarySettingsViewController()
+        viewController.delegate = self
+        self.seletedFoodSection = FoodSections(rawValue: foodSectionID)
+        self.selectedFoodId = id
+        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .white
+            }
+        )
+        floatingPanel.set(contentViewController: viewController)
+        navigationController?.present(floatingPanel, animated: true, completion: nil)
+    }
+}
+
+// MARK: - FoodDiarySettingsViewDelegate
+
+extension FoodDiaryViewController: FoodDiarySettingsViewDelegate {
+    func tapEdit() {
+        let viewController = FoodDiaryEditViewController()
+        viewController.delegate = self
+        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .white
+            }
+        )
+        floatingPanel.contentInsetAdjustmentBehavior = .never
+        floatingPanel.set(contentViewController: viewController)
+        navigationController?.present(floatingPanel, animated: true, completion: nil)
+    }
+    
+    func tapMove() {
+        let viewController = FoodDiaryMoveViewController()
+        viewController.delegate = self
+        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .white
+            }
+        )
+        floatingPanel.set(contentViewController: viewController)
+        navigationController?.present(floatingPanel, animated: true, completion: nil)
+    }
+    
+    func tapDelete() {
+//        let viewController = MainAlertViewController().then {
+//            $0.delegate = self
+//            $0.configure(with: .init(
+//                title: "Удалить",
+//                description: "Вы уверены что хотите удалить данный продукт из приема пищи?",
+//                leftActionTitle: "Отменить",
+//                rightActionTitle: "Удалить"
+//            ))
+//        }
+//
+//        navigationController?.present(viewController, animated: true, completion: nil)
+        
+        let alert = UIAlertController(title: "Удалить", message: "Вы уверены что хотите удалить данный продукт из приема пищи?", preferredStyle: UIAlertController.Style.alert)
+
+        alert.addAction(UIAlertAction(title: "Удалить", style: UIAlertAction.Style.default) { _ in
+            self.dismiss(animated: false)
+            self.deleteProduct()
+        })
+        
+        alert.addAction(UIAlertAction(title: "Отменить", style: UIAlertAction.Style.cancel, handler: nil))
+
+        // show the alert
+        self.present(alert, animated: true, completion: nil)
+    }
+}
+
+// MARK: - FoodDiaryMoveViewDelegate
+
+extension FoodDiaryViewController: FoodDiaryMoveViewDelegate {
+    func moveFood(toFoodSection: FoodSections?) {
+        
+    }
+}
+
+// MARK: - FoodDiaryEditViewDelegate
+
+extension FoodDiaryViewController: FoodDiaryEditViewDelegate {
+    func editWeight(to weight: Int?) {
+        
+    }
+}
+
+// MARK: - MainAlertViewControllerDelegate
+
+extension FoodDiaryViewController: MainAlertViewControllerDelegate {
+    func onLeftButtonTapped() {
+        
+    }
+    
+    func onRightButtonTapped() {
+        
+    }
+    
+    
 }
 
 
