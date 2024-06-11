@@ -46,6 +46,8 @@ final class FoodDiaryMoveView: UIView {
         $0.setTitle("Завтрак", for: .normal)
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
         $0.addTarget(self, action: #selector(onBreakfastButtonTapped), for: .touchUpInside)
+        $0.clipsToBounds = true
+        $0.layer.cornerRadius = grid.space16
     }
     
     private lazy var lunchButton = UIButton().then {
@@ -53,6 +55,8 @@ final class FoodDiaryMoveView: UIView {
         $0.setTitle("Обед", for: .normal)
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
         $0.addTarget(self, action: #selector(onLunchButtonTapped), for: .touchUpInside)
+        $0.clipsToBounds = true
+        $0.layer.cornerRadius = grid.space16
     }
     
     private lazy var afternoonButton = UIButton().then {
@@ -60,6 +64,8 @@ final class FoodDiaryMoveView: UIView {
         $0.setTitle("Полдник", for: .normal)
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
         $0.addTarget(self, action: #selector(onAfternoonButtonTapped), for: .touchUpInside)
+        $0.clipsToBounds = true
+        $0.layer.cornerRadius = grid.space16
     }
     
     private lazy var dinnerButton = UIButton().then {
@@ -67,6 +73,8 @@ final class FoodDiaryMoveView: UIView {
         $0.setTitle("Ужин", for: .normal)
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
         $0.addTarget(self, action: #selector(onDinnerButtonTapped), for: .touchUpInside)
+        $0.clipsToBounds = true
+        $0.layer.cornerRadius = grid.space16
     }
     
     private lazy var button = BaseButton<VioletButtonStyle>().then {
@@ -170,6 +178,7 @@ final class FoodDiaryMoveView: UIView {
         let view = containerView.arrangedSubviews[id]
         containerView.arrangedSubviews.forEach {
             ($0 as? UIButton)?.setImage(UIImage(), for: .normal)
+            ($0 as? UIButton)?.backgroundColor = .lightGray
         }
         (view as? UIButton)?.setImage(UIImage(named: "selectedFood"), for: .normal)
     }

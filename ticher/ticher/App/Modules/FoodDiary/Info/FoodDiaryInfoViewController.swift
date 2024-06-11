@@ -2,8 +2,8 @@
 import UIKit
 import FloatingPanel
 
-final class AccountCreatedViewController: UIViewController {
-    private lazy var contentView = AccountCreatedView().then {
+final class FoodDiaryInfoViewController: UIViewController {
+    private lazy var contentView = FoodDiaryInfoView().then {
         $0.delegate = self
     }
     private lazy var backingView = BackingView(
@@ -20,9 +20,7 @@ final class AccountCreatedViewController: UIViewController {
     }
     
     required init?(coder: NSCoder) { nil }
-    
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
-        
+            
     override func loadView() {
         view = backingView
     }
@@ -40,9 +38,8 @@ final class AccountCreatedViewController: UIViewController {
 
 // MARK: - StartViewDelegate
 
-extension AccountCreatedViewController: AccountCreatedDelegate {
-    func onStartTapped() {
-        let viewController = OnboardingViewController()
-        navigationController?.pushViewController(viewController, animated: true)
+extension FoodDiaryInfoViewController: FoodDiaryInfoViewDelegate {
+    func readyTapped() {
+        dismiss(animated: true)
     }
 }

@@ -15,4 +15,16 @@ final class FoodDiaryNetwork: BaseNetwork {
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
+    
+    func getProductsProfile(id: Int, completion: @escaping (Result<ProductDTO, Error>) -> Void) {
+        provider.request(.getProductsProfile(id: id)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
+    func deleteProduct(id: Int, completion: @escaping (Result<Void, Error>) -> Void) {
+        provider.request(.deleteProduct(id: id)) { [weak self] result in
+            self?.processEmptyResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
 }

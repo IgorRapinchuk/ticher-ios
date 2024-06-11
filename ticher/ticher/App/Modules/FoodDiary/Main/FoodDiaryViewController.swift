@@ -48,6 +48,7 @@ final class FoodDiaryViewController: UIViewController {
         super.viewDidLoad()
         configureProgress()
         configureFood()
+        showFoodDiaryInfo()
 //        contentView.setLoadingState()
 //        obtainNutritionalIndicators()
     }
@@ -199,6 +200,18 @@ final class FoodDiaryViewController: UIViewController {
         let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
             surfaceAppearance: SurfaceAppearance().then {
                 $0.backgroundColor = .bgGray
+            }
+        )
+        floatingPanel.set(contentViewController: viewController)
+        navigationController?.present(floatingPanel, animated: true, completion: nil)
+    }
+    
+    private func showFoodDiaryInfo() {
+        let viewController = FoodDiaryInfoViewController()
+        
+        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .white
             }
         )
         floatingPanel.set(contentViewController: viewController)

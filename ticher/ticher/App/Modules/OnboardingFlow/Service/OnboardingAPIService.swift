@@ -9,6 +9,7 @@ import Moya
 
 enum OnboardingAPIService {
     case sendOnboardingData(userOnboarding: UserOnboarding)
+    case getUserProfile
 }
 
 extension OnboardingAPIService: BaseAPIService, AccessTokenAuthorizable {
@@ -17,12 +18,16 @@ extension OnboardingAPIService: BaseAPIService, AccessTokenAuthorizable {
         switch self {
         case .sendOnboardingData:
             return baseEndPoint + "onboarding"
+        case .getUserProfile:
+            return baseEndPoint + "me"
         }
     }
     
     var authorizationType: AuthorizationType? {
         switch self {
         case .sendOnboardingData:
+            return .bearer
+        case .getUserProfile:
             return .bearer
         }
     }
@@ -31,6 +36,8 @@ extension OnboardingAPIService: BaseAPIService, AccessTokenAuthorizable {
         switch self {
         case .sendOnboardingData:
             return .post
+        case .getUserProfile:
+            return .get
         }
     }
         
@@ -54,6 +61,9 @@ extension OnboardingAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "desiredWeight": userOnboarding.desiredWeight
             ]
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
+        case .getUserProfile:
+            let parameters: [String: Any] = [:]
+            return .requestParameters(parameters: parameters, encoding: URLEncoding.default)
         }
     }
     

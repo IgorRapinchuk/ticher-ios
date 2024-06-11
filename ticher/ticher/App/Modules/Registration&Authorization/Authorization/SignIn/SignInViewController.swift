@@ -36,6 +36,8 @@ final class SignInViewController: UIViewController {
     
     private var user: User?
     private let authorizationNetwork = AuthorizationNetwork()
+    private let onboardingNetwork = OnboardingNetwork()
+    private var userProfile: UserProfileDTO?
     
     override func loadView() {
         super.loadView()
@@ -73,6 +75,25 @@ final class SignInViewController: UIViewController {
     @objc private func tapCloseButton() {
         dismiss(animated: true)
     }
+    
+    private func obtainUserProfile() {
+        showSpinner()
+        onboardingNetwork.getUserProfile() { [weak self] result in
+            self?.hideSpinner()
+            switch result {
+            case let .success(userProfile):
+                if userProfile.isOnboarded {
+                    let viewController = TabBarController()
+                    self?.navigationController?.setViewControllers([viewController], animated: false)
+                } else {
+                    let viewController = OnboardingViewController()
+                    self?.navigationController?.pushViewController(viewController, animated: true)
+                }
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
 }
 
 // MARK: - Network
@@ -87,15 +108,7 @@ private extension SignInViewController {
             case .success(let user):
                 let user = user
                 TokenKeychainStorage.accessToken = user.accessToken
-                // TODO: - Добавить проверку на то, прошел ли пользователь онбординг
-                if true {
-                    let viewController = OnboardingViewController()
-                    self?.navigationController?.pushViewController(viewController, animated: true)
-                } else {
-                    let viewController = TabBarController()
-                    self?.navigationController?.setViewControllers([viewController], animated: false)
-                }
-//                self?.dismiss(animated: true)
+                self?.obtainUserProfile()
             case .failure(let error):
                 self?.alert(error: error)
             }

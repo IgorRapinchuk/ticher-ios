@@ -21,4 +21,11 @@ final class OnboardingNetwork: BaseNetwork {
             self?.processEmptyResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
+    
+    func getUserProfile(completion: @escaping (Result<UserProfileDTO, Error>) -> Void) {
+        provider.request(.getUserProfile) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+
+        }
+    }
 }

@@ -9,45 +9,37 @@ private extension Grid {
     var space30: CGFloat { 30 }
 }
 
-protocol AccountCreatedDelegate: AnyObject {
-    func onStartTapped()
+protocol FoodDiaryInfoViewDelegate: AnyObject {
+    func readyTapped()
 }
 
-final class AccountCreatedView: UIView {
-    weak var delegate: AccountCreatedDelegate?
-    
-    private lazy var scrollView = UIScrollView().then {
-        $0.showsVerticalScrollIndicator = false
-        $0.isScrollEnabled = false
-    }
-    
-    private lazy var containerView = UIView()
-    
+final class FoodDiaryInfoView: UIView {
+    weak var delegate: FoodDiaryInfoViewDelegate?
+
+        
     private lazy var imageView = UIImageView().then {
-        $0.image = UIImage(named: "accountCreated")
+        $0.image = UIImage(named: "foodDiaryInfo")
         $0.contentMode = .scaleAspectFill
     }
     
-    private lazy var startButton = BaseButton<GreenButtonStyle>().then {
-        $0.addTarget(self, action: #selector(onStartButtonTapped), for: .touchUpInside)
-        $0.setTitle("Начать", for: .normal)
+    private lazy var readyButton = BaseButton<VioletButtonStyle>().then {
+        $0.addTarget(self, action: #selector(onReadyButtonTapped), for: .touchUpInside)
+        $0.setTitle("Понятно", for: .normal)
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
     }
     
     private lazy var titleLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 30)
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 20)
         $0.textAlignment = .left
-        $0.textColor = .white
         $0.numberOfLines = .zero
-        $0.text = "Аккаунт создан"
+        $0.text = "Пищевой дневник"
     }
     
     private lazy var descriptionLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
         $0.textAlignment = .left
-        $0.textColor = UIColor.white.withAlphaComponent(0.6)
         $0.numberOfLines = .zero
-        $0.text = "Для построения гибкой диеты и программы тренировок нам нужны основные метрики вашего тела и данные о физической активности. Эти данные можно будет отредактировать позже в личном кабинете в разделе “Мои настройки”."
+        $0.text = "В этом разделе вам необходимо ежедневно вносить информацию о количестве употребленной пищи за день. Это поможет отследить потребляемые калории и сформировать рекомендации."
     }
     
     override init(frame: CGRect) {
@@ -57,60 +49,45 @@ final class AccountCreatedView: UIView {
     
     required init?(coder: NSCoder) { nil }
     
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        scrollView.isScrollEnabled = self.scrollView.contentSize.height >= UIScreen.main.bounds.height
-    }
-    
     private func commonInit() {
-        backgroundColor = .violet
         addSubviews()
         makeConstraints()
     }
     
     private func addSubviews() {
-        add(insets: .zero) {
-            scrollView.add {
-                containerView.add {
-                    imageView
-                    titleLabel
-                    descriptionLabel
-                    startButton
-                }
-            }
-        } 
+        add {
+            imageView
+            titleLabel
+            descriptionLabel
+            readyButton
+        }
     }
     
     private func makeConstraints() {
-        containerView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
-            make.width.equalTo(self)
-            make.height.greaterThanOrEqualToSuperview()
-        }
-        
-        imageView.snp.makeConstraints { make in
-            make.top.equalTo(snp.top)
-            make.leading.trailing.equalToSuperview()
-        }
         
         titleLabel.snp.makeConstraints { make in
-            make.top.equalTo(imageView.snp.bottom).offset(grid.space40).priority(.high)
+            make.top.equalToSuperview().inset(grid.space42)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
         descriptionLabel.snp.makeConstraints { make in
-            make.top.equalTo(titleLabel.snp.bottom).offset(grid.space18)
+            make.top.equalTo(titleLabel.snp.bottom).offset(grid.space16)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
-        startButton.snp.makeConstraints {
-            $0.top.equalTo(descriptionLabel.snp.bottom).offset(grid.space40)
-            $0.bottom.equalToSuperview().inset(grid.space48).priority(.low)
+        imageView.snp.makeConstraints { make in
+            make.top.equalTo(descriptionLabel.snp.bottom).offset(grid.space72)
+            make.leading.trailing.equalToSuperview().inset(grid.space32)
+        }
+        
+        readyButton.snp.makeConstraints {
+            $0.top.equalTo(imageView.snp.bottom).offset(grid.space72)
+            $0.bottom.equalToSuperview().inset(grid.space48)
             $0.leading.trailing.equalToSuperview().inset(grid.space16)
         }
     }
     
-    @objc private func onStartButtonTapped() {
-        delegate?.onStartTapped()
+    @objc private func onReadyButtonTapped() {
+        delegate?.readyTapped()
     }
 }
