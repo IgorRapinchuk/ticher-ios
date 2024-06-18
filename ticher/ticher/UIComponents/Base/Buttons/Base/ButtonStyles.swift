@@ -85,6 +85,36 @@ struct GreenButtonStyle: ButtonStyle {
     }
 }
 
+struct BlackButtonStyle: ButtonStyle {
+    static var font: UIFont {
+        UIFont(font: FontFamily.Geologica.regular, size: 16)
+    }
+    
+    static var height: CGFloat? {
+        50
+    }
+    
+    static var contentInsets: UIEdgeInsets {
+        .init(top: 16, left: 28, bottom: 16, right: 28)
+    }
+    
+    static var textColor: ButtonTextColorStyle {
+        .init(
+            normalColor: .black,
+            highlightedColor: .black,
+            disabledColor: .black
+        )
+    }
+    static var cornerRadius: CGFloat? { 25 }
+    static var backgroundStyle: ButtonBackgroundStyle {
+        .init(
+            normalColor: .clear,
+            highlightedColor: .clear,
+            disabledColor: .clear
+        )
+    }
+}
+
 struct VioletButtonStyle: ButtonStyle {
     static var font: UIFont {
         UIFont(font: FontFamily.Geologica.regular, size: 16)
@@ -101,8 +131,8 @@ struct VioletButtonStyle: ButtonStyle {
     static var textColor: ButtonTextColorStyle {
         .init(
             normalColor: .white,
-            highlightedColor: .white,
-            disabledColor: .white
+            highlightedColor: .bgGray,
+            disabledColor: .bgGray
         )
     }
     static var cornerRadius: CGFloat? { 25 }

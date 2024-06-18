@@ -6,54 +6,54 @@ import FloatingPanel
 // MARK: - Types
 
 enum BarItem: Int {
-    case home
     case dairy
-    case yoga
     case materials
-    case statistic
+    case measurements
+    case recommendations
+    case chat
     
     var title: String {
         switch self {
-        case .home:
-            "Главная"
         case .dairy:
             "Дневник"
-        case .yoga:
-            "Курсы йоги"
         case .materials:
             "Материалы"
-        case .statistic:
-            "Статистика"
+        case .measurements:
+            "Измерения"
+        case .recommendations:
+            "Рекомендации"
+        case .chat:
+            "Чат"
         }
     }
     
     var image: UIImage {
         switch self {
-        case .home:
-            UIImage(named: "mainTabBar") ?? UIImage()
         case .dairy:
             UIImage(named: "diaryTabBar") ?? UIImage()
-        case .yoga:
-            UIImage(named: "yogaTabBar") ?? UIImage()
         case .materials:
+            UIImage(named: "yogaTabBar") ?? UIImage()
+        case .measurements:
+            UIImage(named: "addMeasurements") ?? UIImage()
+        case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
-        case .statistic:
-            UIImage(named: "statisticTabBar") ?? UIImage()
+        case .chat:
+            UIImage(named: "chatTabBar") ?? UIImage()
         }
     }
     
     var selectedImage: UIImage {
         switch self {
-        case .home:
-            UIImage(named: "mainTabBar") ?? UIImage()
         case .dairy:
             UIImage(named: "diaryTabBar") ?? UIImage()
-        case .yoga:
-            UIImage(named: "yogaTabBar") ?? UIImage()
         case .materials:
+            UIImage(named: "yogaTabBar") ?? UIImage()
+        case .measurements:
+            UIImage(named: "addMeasurements") ?? UIImage()
+        case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
-        case .statistic:
-            UIImage(named: "statisticTabBar") ?? UIImage()
+        case .chat:
+            UIImage(named: "chatTabBar") ?? UIImage()
         }
     }
 }
@@ -97,11 +97,11 @@ final class TabBarController: UITabBarController {
     
     private func setupControllers() {
         let tabBarList = [
-            makeViewController(for: .home),
             makeViewController(for: .dairy),
-            makeViewController(for: .yoga),
             makeViewController(for: .materials),
-            makeViewController(for: .statistic)
+            makeViewController(for: .measurements),
+            makeViewController(for: .recommendations),
+            makeViewController(for: .chat)
         ]
         viewControllers = tabBarList
         selectedIndex = BarItem.dairy.rawValue
@@ -111,18 +111,18 @@ final class TabBarController: UITabBarController {
         let tabBarItem = UITabBarItem(title: type.title, image: type.image, selectedImage: nil)
         let viewController: UIViewController
         switch type {
-        case .home:
-            viewController = UIViewController()
-            viewController.view.backgroundColor = .green
         case .dairy:
             viewController = FoodDiaryViewController()
-        case .yoga:
-            viewController = UIViewController()
-            viewController.view.backgroundColor = .blue
+            viewController.view.backgroundColor = .green
         case .materials:
+            viewController = FoodDiaryViewController()
+        case .measurements:
             viewController = UIViewController()
             viewController.view.backgroundColor = .blue
-        case .statistic:
+        case .recommendations:
+            viewController = UIViewController()
+            viewController.view.backgroundColor = .blue
+        case .chat:
             viewController = UIViewController()
             viewController.view.backgroundColor = .yellow
         }

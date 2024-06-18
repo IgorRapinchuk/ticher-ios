@@ -14,17 +14,31 @@ private extension Grid {
 }
 
 protocol MainAlertViewControllerDelegate: AnyObject {
-    func onLeftButtonTapped()
-    func onRightButtonTapped()
+    func onButtonTapped(type: MainAlertViewController.AlertType, id: Int)
 }
 
 final class MainAlertViewController: UIViewController {
+    // MARK: - Types
+    
+    enum AlertType {
+        case deleteFood
+        case successAddProduct
+        case successEditProduct
+    }
     
     private lazy var contentView = UIView().then {
         $0.backgroundColor = .white
         $0.clipsToBounds = true
         $0.layer.cornerRadius = grid.space24
     }
+    
+    private lazy var stackView = UIStackView().then {
+        $0.backgroundColor = .white
+        $0.axis = .vertical
+        $0.spacing = grid.space16
+    }
+    
+    private let imageView = UIImageView()
     
     private let titleLabel = UILabel().then {
         $0.textColor = .black
@@ -38,17 +52,6 @@ final class MainAlertViewController: UIViewController {
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
         $0.textAlignment = .center
         $0.numberOfLines = .zero
-    }
-    
-    private lazy var leftButton = UIButton().then {
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
-        $0.setTitleColor(.lightGray, for: .normal)
-        $0.addTarget(self, action: #selector(onLeftButtonTapped), for: .touchUpInside)
-    }
-    private lazy var rightButton = UIButton().then {
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
-        $0.setTitleColor(.violet, for: .normal)
-        $0.addTarget(self, action: #selector(onRightButtonTapped), for: .touchUpInside)
     }
     
     private var verticalDividerView = UIView().then {
@@ -65,9 +68,7 @@ final class MainAlertViewController: UIViewController {
     }
     
     weak var delegate: MainAlertViewControllerDelegate?
-    private var id: Int?
-    private var additionalValue: Int?
-    private var value: Int?
+    var type: AlertType?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -83,13 +84,13 @@ final class MainAlertViewController: UIViewController {
     private func addSubviews() {
         view.add {
             contentView.add {
-                titleLabel
-                descriptionLabel
-                horizontalDividerView
-                buttonStackView.add {
-                    leftButton
-                    rightButton
+                stackView.add {
+                    imageView
+                    titleLabel
+                    descriptionLabel
                 }
+                horizontalDividerView
+                buttonStackView
                 verticalDividerView
             }
         }
@@ -101,18 +102,13 @@ final class MainAlertViewController: UIViewController {
             make.width.equalTo(UIScreen.main.bounds.width * 0.75)
         }
         
-        titleLabel.snp.makeConstraints { make in
+        stackView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space16)
-            make.leading.trailing.equalToSuperview().inset(grid.space16)
-        }
-        
-        descriptionLabel.snp.makeConstraints { make in
-            make.top.equalTo(titleLabel.snp.bottom).offset(grid.space16)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
 
         horizontalDividerView.snp.makeConstraints { make in
-            make.top.equalTo(descriptionLabel.snp.bottom).offset(grid.space16)
+            make.top.equalTo(stackView.snp.bottom).offset(grid.space16)
             make.leading.trailing.equalToSuperview()
             make.height.equalTo(grid.space05)
         }
@@ -132,12 +128,23 @@ final class MainAlertViewController: UIViewController {
         }
     }
     
-    @objc private func onLeftButtonTapped() {
-        delegate?.onLeftButtonTapped()
+    @objc private func onButtonTapped(_ button: UIButton) {
+        guard 
+            let id = buttonStackView.arrangedSubviews.firstIndex(of: button),
+            let type = type
+        else { return }
+        delegate?.onButtonTapped(type: type, id: id)
     }
     
-    @objc private func onRightButtonTapped() {
-        delegate?.onRightButtonTapped()
+    private func configureSelectableViews(buttonsTitle: [String]) {
+        buttonsTitle.enumerated().forEach { (index, title) in
+            let button = UIButton()
+            button.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
+            button.setTitleColor(index == buttonsTitle.count - 1 ? .violet : .lightGray, for: .normal)
+            button.addTarget(self, action: #selector(onButtonTapped), for: .touchUpInside)
+            button.setTitle(title, for: .normal)
+            buttonStackView.addArrangedSubview(button)
+        }
     }
 }
 
@@ -145,20 +152,18 @@ final class MainAlertViewController: UIViewController {
 
 extension MainAlertViewController: Configurable {
     struct ViewModel {
+        let image: UIImage?
         let title: String
-        let description: String
-        let leftActionTitle: String?
-        let rightActionTitle: String?
+        let description: String?
+        let buttonsTitle: [String]
     }
     
     func configure(with viewModel: ViewModel) {
+        configureSelectableViews(buttonsTitle: viewModel.buttonsTitle)
+        imageView.image = viewModel.image
+        imageView.isHidden = viewModel.image == nil
         titleLabel.text = viewModel.title
         descriptionLabel.text = viewModel.description
-        leftButton.setTitle(viewModel.leftActionTitle, for: .normal)
-        leftButton.isHidden = viewModel.leftActionTitle == nil
-        rightButton.setTitle(viewModel.rightActionTitle, for: .normal)
-        rightButton.isHidden = viewModel.rightActionTitle == nil
-        titleLabel.isHidden = viewModel.title.isEmpty
-        descriptionLabel.isHidden = viewModel.description.isEmpty
+        descriptionLabel.isHidden = viewModel.description == nil
     }
 }

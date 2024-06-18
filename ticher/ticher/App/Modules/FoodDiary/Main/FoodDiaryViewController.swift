@@ -285,6 +285,8 @@ extension FoodDiaryViewController: CalendarAlertViewControllerDelegate {
     func onButtonTapped(selectedDate: Date, id: Int) {
         currentDate = selectedDate
         obtainNutritionalIndicators()
+        navigationController?.topViewController?.navigationItem.title =
+        MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
         dismiss(animated: true)
     }
     
@@ -295,8 +297,28 @@ extension FoodDiaryViewController: CalendarAlertViewControllerDelegate {
 
 extension FoodDiaryViewController: EatedFoodViewEventsRespondable {
     func menuTapped(foodSectionID: Int, id: Int) {
-        let viewController = FoodDiarySettingsViewController()
+        let viewController = SelectableModalViewController()
         viewController.delegate = self
+        viewController.type = .settings
+        viewController.viewModel = SelectableModalView.ViewModel(
+            title: nil,
+            selectableViewModel: [
+                SelectableModalView.SelectableType(
+                    title: "Изменить порцию",
+                    image: UIImage(named: "editFoodDairy") ?? UIImage()
+                ),
+                SelectableModalView.SelectableType(
+                    title: "Перенести в...",
+                    image: UIImage(named: "moveFoodDairy") ?? UIImage()
+                ),
+                SelectableModalView.SelectableType(
+                    title: "Удалить",
+                    image: UIImage(named: "deleteFoodDairy") ?? UIImage()
+                )
+            ],
+            titleButton: nil, 
+            isNeedCheckbox: false
+        )
         self.seletedFoodSection = FoodSections(rawValue: foodSectionID)
         self.selectedFoodId = id
         let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
@@ -309,55 +331,107 @@ extension FoodDiaryViewController: EatedFoodViewEventsRespondable {
     }
 }
 
-// MARK: - FoodDiarySettingsViewDelegate
+// MARK: - SelectableModalViewViewDelegate
 
-extension FoodDiaryViewController: FoodDiarySettingsViewDelegate {
-    func tapEdit() {
-        let viewController = FoodDiaryEditViewController()
-        viewController.delegate = self
-        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
-            surfaceAppearance: SurfaceAppearance().then {
-                $0.backgroundColor = .white
+extension FoodDiaryViewController: SelectableModalViewViewDelegate {
+    func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
+        switch type {
+        case .move:
+            switch FoodSections(rawValue: id) {
+            case .breakfast:
+                break
+            case .lunch:
+                break
+            case .afteernoon:
+                break
+            case .dinner:
+                break
+            case .none:
+                break
             }
-        )
-        floatingPanel.contentInsetAdjustmentBehavior = .never
-        floatingPanel.set(contentViewController: viewController)
-        navigationController?.present(floatingPanel, animated: true, completion: nil)
-    }
-    
-    func tapMove() {
-        let viewController = FoodDiaryMoveViewController()
-        viewController.delegate = self
-        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
-            surfaceAppearance: SurfaceAppearance().then {
-                $0.backgroundColor = .white
+        case .settings:
+            switch FoodSettings(rawValue: id) {
+            case .edit:
+                // TODO: - Добавить проверку продукта (наш продукт или общий)
+                let viewController = FoodDiaryEditViewController()
+                viewController.delegate = self
+                let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+                    surfaceAppearance: SurfaceAppearance().then {
+                        $0.backgroundColor = .white
+                    }
+                )
+                floatingPanel.contentInsetAdjustmentBehavior = .never
+                floatingPanel.set(contentViewController: viewController)
+                navigationController?.present(floatingPanel, animated: true, completion: nil)
+            case .move:
+                let viewController = SelectableModalViewController()
+                viewController.delegate = self
+                viewController.type = .move
+                viewController.viewModel = SelectableModalView.ViewModel(
+                    title: "Перенести в...",
+                    selectableViewModel: [
+                        SelectableModalView.SelectableType(
+                            title: "Завтрак",
+                            image: UIImage(named: "breakfast") ?? UIImage()
+                        ),
+                        SelectableModalView.SelectableType(
+                            title: "Обед",
+                            image: UIImage(named: "lunch") ?? UIImage()
+                        ),
+                        SelectableModalView.SelectableType(
+                            title: "Полдник",
+                            image: UIImage(named: "afternoon") ?? UIImage()
+                        ),
+                        SelectableModalView.SelectableType(
+                            title: "Ужин",
+                            image: UIImage(named: "dinner") ?? UIImage()
+                        )
+                    ],
+                    titleButton: "Готово", 
+                    isNeedCheckbox: true
+                )
+                let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+                    surfaceAppearance: SurfaceAppearance().then {
+                        $0.backgroundColor = .white
+                    }
+                )
+                floatingPanel.set(contentViewController: viewController)
+                navigationController?.present(floatingPanel, animated: true, completion: nil)
+            case .delete:
+                let viewController = MainAlertViewController().then {
+                    $0.delegate = self
+                    $0.type = .deleteFood
+                    $0.configure(with: .init(
+                        image: nil,
+                        title: "Удалить",
+                        description: "Вы уверены что хотите удалить данный продукт из приема пищи?",
+                        buttonsTitle: ["Отменить", "Удалить"]
+                    ))
+                }
+                
+                viewController.modalPresentationStyle = .overFullScreen
+                navigationController?.present(viewController, animated: false, completion: nil)
+            case .none:
+                break
             }
-        )
-        floatingPanel.set(contentViewController: viewController)
-        navigationController?.present(floatingPanel, animated: true, completion: nil)
-    }
-    
-    func tapDelete() {
-        let viewController = MainAlertViewController().then {
-            $0.delegate = self
-            $0.configure(with: .init(
-                title: "Удалить",
-                description: "Вы уверены что хотите удалить данный продукт из приема пищи?",
-                leftActionTitle: "Отменить",
-                rightActionTitle: "Удалить"
-            ))
+        case .searchProduct:
+            switch FoodSearch(rawValue: id) {
+            case .allBase:
+                break
+            case .quickRecording:
+                guard let seletedFoodSection = seletedFoodSection else { return }
+                let qickRecordingProvider = QickRecordingProvider(type: .addProduct)
+                let viewController = RecordingViewController(
+                    recordingProtocol: QickRecordingProvider(type: .addProduct),
+                    title: seletedFoodSection.getName()
+                )
+                qickRecordingProvider.providerDelegate = viewController
+                viewController.modalPresentationStyle = .overFullScreen
+                navigationController?.present(viewController, animated: true, completion: nil)
+            case .none:
+                break
+            }
         }
-
-        viewController.modalPresentationStyle = .overFullScreen
-        navigationController?.present(viewController, animated: true, completion: nil)
-    }
-}
-
-// MARK: - FoodDiaryMoveViewDelegate
-
-extension FoodDiaryViewController: FoodDiaryMoveViewDelegate {
-    func moveFood(toFoodSection: FoodSections?) {
-        
     }
 }
 
@@ -372,13 +446,53 @@ extension FoodDiaryViewController: FoodDiaryEditViewDelegate {
 // MARK: - MainAlertViewControllerDelegate
 
 extension FoodDiaryViewController: MainAlertViewControllerDelegate {
-    func onLeftButtonTapped() {
-        self.dismiss(animated: false)
+    func onButtonTapped(type: MainAlertViewController.AlertType, id: Int) {
+        switch type {
+        case .deleteFood:
+            switch id {
+            case .zero:
+                self.dismiss(animated: false)
+            case 1:
+                self.dismiss(animated: false)
+                self.deleteProduct()
+            default:
+                break
+            }
+        default: break
+        }
     }
-    
-    func onRightButtonTapped() {
-        self.dismiss(animated: false)
-        self.deleteProduct()
+}
+
+// MARK: - FoodTypeViewEventsRespondable
+
+extension FoodDiaryViewController: FoodTypeViewEventsRespondable {
+    func addFoodTapped(id: Int) {
+        let viewController = SelectableModalViewController()
+        viewController.delegate = self
+        viewController.type = .searchProduct
+        viewController.viewModel = SelectableModalView.ViewModel(
+            title: nil,
+            selectableViewModel: [
+                SelectableModalView.SelectableType(
+                    title: "База продуктов",
+                    image: UIImage(named: "search") ?? UIImage()
+                ),
+                SelectableModalView.SelectableType(
+                    title: "Быстрая запись",
+                    image: UIImage(named: "note") ?? UIImage()
+                )
+            ],
+            titleButton: nil,
+            isNeedCheckbox: false
+        )
+        self.seletedFoodSection = FoodSections(rawValue: id)
+        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .white
+            }
+        )
+        floatingPanel.set(contentViewController: viewController)
+        navigationController?.present(floatingPanel, animated: true, completion: nil)
     }
 }
 

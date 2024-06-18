@@ -18,18 +18,22 @@ private extension Appearance {
     }
 }
 
-protocol FoodDiarySettingsViewDelegate: AnyObject {
-    func tapEdit()
-    func tapMove()
-    func tapDelete()
+protocol SelectableModalViewViewDelegate: AnyObject {
+    func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int)
 }
 
-final class FoodDiarySettingsViewController: UIViewController {
+final class SelectableModalViewController: UIViewController {
     // MARK: - Types
+    
+    enum SelectableModalType {
+        case move
+        case settings
+        case searchProduct
+    }
     
     // MARK: - Subview Properties
     
-    private let contentView = FoodDiarySettingsView()
+    private let contentView = SelectableModalView()
     
     // MARK: - Init
     
@@ -42,7 +46,9 @@ final class FoodDiarySettingsViewController: UIViewController {
     // MARK: - Private Properties
     
     private let foodDiaryNetwork = FoodDiaryNetwork()
-    weak var delegate: FoodDiarySettingsViewDelegate?
+    weak var delegate: SelectableModalViewViewDelegate?
+    var type: SelectableModalType?
+    var viewModel: SelectableModalView.ViewModel?
     
     override func loadView() {
         super.loadView()
@@ -51,6 +57,8 @@ final class FoodDiarySettingsViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        guard let viewModel = viewModel else { return }
+        contentView.configure(with: viewModel)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -65,21 +73,13 @@ final class FoodDiarySettingsViewController: UIViewController {
     
 }
 
-// MARK: - FoodDiarySettingsViewEventsRespondable
+// MARK: - SelectableModalViewEventsRespondable
 
-extension FoodDiarySettingsViewController: FoodDiarySettingsViewEventsRespondable {
-    func tapView(id: Int) {
+extension SelectableModalViewController: SelectableModalViewEventsRespondable {
+    func doneTapped(id: Int?) {
         dismiss(animated: true)
-        switch FoodSettings(rawValue: id) {
-        case .edit:
-            delegate?.tapEdit()
-        case .move:
-            delegate?.tapMove()
-        case .delete:
-            delegate?.tapDelete()
-        case .none:
-            break
-        }
+        guard let type = type else { return }
+        delegate?.didTapView(type: type, id: id ?? .zero)
     }
 }
 
