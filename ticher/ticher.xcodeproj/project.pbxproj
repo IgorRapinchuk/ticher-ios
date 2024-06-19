@@ -90,6 +90,8 @@
 		BBFCBE632C22F98F004E66CD /* ProductsSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE622C22F98F004E66CD /* ProductsSearchViewController.swift */; };
 		BBFCBE672C230799004E66CD /* SearchEmptyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE662C230799004E66CD /* SearchEmptyView.swift */; };
 		BBFCBE692C230899004E66CD /* SearchedProductCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE682C230899004E66CD /* SearchedProductCell.swift */; };
+		BBFCBE6C2C236E89004E66CD /* MyProductRecordingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE6B2C236E89004E66CD /* MyProductRecordingProvider.swift */; };
+		BBFCBE6E2C236E8E004E66CD /* InputRecordingCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE6D2C236E8E004E66CD /* InputRecordingCell.swift */; };
 		FF00A0CE2BF4F56C009411CD /* Geologica_Cursive-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF00A0B32BF4F568009411CD /* Geologica_Cursive-Medium.ttf */; };
 		FF00A0CF2BF4F56C009411CD /* Geologica-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF00A0B42BF4F569009411CD /* Geologica-ExtraBold.ttf */; };
 		FF00A0D02BF4F56C009411CD /* Geologica-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF00A0B52BF4F569009411CD /* Geologica-Regular.ttf */; };
@@ -302,6 +304,8 @@
 		BBFCBE622C22F98F004E66CD /* ProductsSearchViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductsSearchViewController.swift; sourceTree = "<group>"; };
 		BBFCBE662C230799004E66CD /* SearchEmptyView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchEmptyView.swift; sourceTree = "<group>"; };
 		BBFCBE682C230899004E66CD /* SearchedProductCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchedProductCell.swift; sourceTree = "<group>"; };
+		BBFCBE6B2C236E89004E66CD /* MyProductRecordingProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyProductRecordingProvider.swift; sourceTree = "<group>"; };
+		BBFCBE6D2C236E8E004E66CD /* InputRecordingCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InputRecordingCell.swift; sourceTree = "<group>"; };
 		FF00A0B32BF4F568009411CD /* Geologica_Cursive-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Medium.ttf"; sourceTree = "<group>"; };
 		FF00A0B42BF4F569009411CD /* Geologica-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-ExtraBold.ttf"; sourceTree = "<group>"; };
 		FF00A0B52BF4F569009411CD /* Geologica-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Regular.ttf"; sourceTree = "<group>"; };
@@ -938,6 +942,7 @@
 		BBFCBE452C21AFFA004E66CD /* QuickRecording */ = {
 			isa = PBXGroup;
 			children = (
+				BBFCBE6B2C236E89004E66CD /* MyProductRecordingProvider.swift */,
 				BBFCBE472C21B142004E66CD /* QickRecordingProvider.swift */,
 				BBFCBE492C21B142004E66CD /* RecordingProtocol.swift */,
 				BBFCBE482C21B142004E66CD /* RecordingViewController.swift */,
@@ -949,6 +954,7 @@
 		BBFCBE462C21B023004E66CD /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BBFCBE6D2C236E8E004E66CD /* InputRecordingCell.swift */,
 				BBFCBE512C21B43F004E66CD /* RecordingCell.swift */,
 				BBFCBE4D2C21B147004E66CD /* RecordingView.swift */,
 			);
@@ -1638,8 +1644,10 @@
 				BBFCBE632C22F98F004E66CD /* ProductsSearchViewController.swift in Sources */,
 				BB3ECFCF2BF4A8F000AACC08 /* InputViewWrapper.swift in Sources */,
 				BB50D1932BF8EC90001A9F33 /* NewPasswordView.swift in Sources */,
+				BBFCBE6C2C236E89004E66CD /* MyProductRecordingProvider.swift in Sources */,
 				FFC2287B2BEBB80C006D1F0B /* ImpassableWindow.swift in Sources */,
 				FFC2274C2BEBB720006D1F0B /* Double+UserFriendly.swift in Sources */,
+				BBFCBE6E2C236E8E004E66CD /* InputRecordingCell.swift in Sources */,
 				BB8C1E152C109FF100F95789 /* FoodDiaryNetwork.swift in Sources */,
 				FFC2273E2BEBB720006D1F0B /* String+Numbers.swift in Sources */,
 				BB3ECFD22BF4B06F00AACC08 /* InputView.swift in Sources */,

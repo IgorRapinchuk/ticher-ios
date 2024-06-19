@@ -38,7 +38,7 @@ final class QickRecordingProvider: RecordingProtocol {
             return !fats.isEmpty
         case .carbohydrates:
             return !carbohydrates.isEmpty
-        case .none:
+        default:
             return nil
         }
     }
@@ -65,7 +65,7 @@ final class QickRecordingProvider: RecordingProtocol {
             fats = text
         case .carbohydrates:
             carbohydrates = text
-        case .none:
+        default:
             break
         }
     }
@@ -80,11 +80,12 @@ final class QickRecordingProvider: RecordingProtocol {
         : [.nameProduct, .calories, .proteins, .fats, .carbohydrates]
     }
     
-    func getTableSections(delegate: InputViewDelegate, id: Int?) -> [TableSection] {
-        let rows = fields().compactMap {
+    func getTableSections(delegate: InputViewDelegate, id: Int?) -> TableSection {
+        var rows = [TableRowRepresentable]()
+        fields().forEach {
             switch $0 {
             case .eating:
-                TableRow<RecordingCell>(viewModel: .init(
+                rows.append(TableRow<RecordingCell>(viewModel: .init(
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .eating } ?? .zero,
                         keyboardType: .default,
@@ -97,9 +98,9 @@ final class QickRecordingProvider: RecordingProtocol {
                         isEditingEnabled: false
                     ),
                     isValid: isValidField(id: id) ?? true
-                ))
+                )))
             case .nameProduct:
-                TableRow<RecordingCell>(viewModel: .init(
+                rows.append(TableRow<RecordingCell>(viewModel: .init(
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .nameProduct } ?? .zero,
                         keyboardType: .default,
@@ -110,9 +111,9 @@ final class QickRecordingProvider: RecordingProtocol {
                         delegate: delegate
                     ),
                     isValid: isValidField(id: id) ?? false
-                ))
+                )))
             case .calories:
-                TableRow<RecordingCell>(viewModel: .init(
+                rows.append(TableRow<RecordingCell>(viewModel: .init(
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .calories } ?? .zero,
                         keyboardType: .numberPad,
@@ -123,9 +124,9 @@ final class QickRecordingProvider: RecordingProtocol {
                         delegate: delegate
                     ),
                     isValid: isValidField(id: id) ?? false
-                ))
+                )))
             case .proteins:
-                TableRow<RecordingCell>(viewModel: .init(
+                rows.append(TableRow<RecordingCell>(viewModel: .init(
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .proteins } ?? .zero,
                         keyboardType: .numberPad,
@@ -135,9 +136,9 @@ final class QickRecordingProvider: RecordingProtocol {
                         delegate: delegate
                     ),
                     isValid: isValidField(id: id) ?? false
-                ))
+                )))
             case .fats:
-                TableRow<RecordingCell>(viewModel: .init(
+                rows.append(TableRow<RecordingCell>(viewModel: .init(
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .fats } ?? .zero,
                         keyboardType: .numberPad,
@@ -147,9 +148,9 @@ final class QickRecordingProvider: RecordingProtocol {
                         delegate: delegate
                     ),
                     isValid: isValidField(id: id) ?? false
-                ))
+                )))
             case .carbohydrates:
-                TableRow<RecordingCell>(viewModel: .init(
+                rows.append(TableRow<RecordingCell>(viewModel: .init(
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
                         keyboardType: .numberPad,
@@ -159,9 +160,10 @@ final class QickRecordingProvider: RecordingProtocol {
                         delegate: delegate
                     ),
                     isValid: isValidField(id: id) ?? false
-                ))
+                )))
+            default: break
             }
         }
-        return [TableSection(rows: rows)]
+        return TableSection(rows: rows)
     }
 }

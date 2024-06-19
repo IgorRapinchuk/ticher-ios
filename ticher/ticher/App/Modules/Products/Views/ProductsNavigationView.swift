@@ -40,7 +40,7 @@ final class ProductsNavigationView: UIView {
     }
     
     private var backButton = UIButton().then {
-        $0.setImage(UIImage(), for: .normal)
+        $0.setImage(UIImage(named: "arrowLeft")?.withTintColor(.white), for: .normal)
         $0.addTarget(self, action: #selector(onBackButtonTapped), for: .touchUpInside)
     }
     

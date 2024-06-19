@@ -12,6 +12,7 @@ private extension Grid {
 }
 
 protocol ProductsSearchViewControllerDelegate: AnyObject {
+    func openRecordingScreen()
 }
 
 final class ProductsSearchViewController: UIViewController {
@@ -63,6 +64,7 @@ final class ProductsSearchViewController: UIViewController {
     private var products = [String]()
     
     private var type: ProductsType = .all
+    private var selectedFoodId: Int?
     private var throttler = CallDebouncer(delay: 0.5)
     
     init() {
@@ -156,7 +158,7 @@ final class ProductsSearchViewController: UIViewController {
                         id: .zero,
                         title: "Творог фермерский 0%, Савушкин продукт",
                         caloriesTitle: "200г · 245 ккал",
-                        isMenuButtonHidden: false
+                        isMenuButtonHidden: type != .myProducts
                     )
                 ),
                 TableRow<SearchedProductCell>(
@@ -164,7 +166,7 @@ final class ProductsSearchViewController: UIViewController {
                         id: .zero,
                         title: "Творог фермерский 0%, Савушкин продукт",
                         caloriesTitle: "200г · 245 ккал",
-                        isMenuButtonHidden: false
+                        isMenuButtonHidden: type != .myProducts
                     )
                 ),
                 TableRow<SearchedProductCell>(
@@ -172,7 +174,7 @@ final class ProductsSearchViewController: UIViewController {
                         id: .zero,
                         title: "Творог фермерский 0%, Савушкин продукт",
                         caloriesTitle: "200г · 245 ккал",
-                        isMenuButtonHidden: false
+                        isMenuButtonHidden: type != .myProducts
                     )
                 ),
                 TableRow<SearchedProductCell>(
@@ -180,7 +182,7 @@ final class ProductsSearchViewController: UIViewController {
                         id: .zero,
                         title: "Творог фермерский 0%, Савушкин продукт",
                         caloriesTitle: "200г · 245 ккал",
-                        isMenuButtonHidden: false
+                        isMenuButtonHidden: type != .myProducts
                     )
                 ),
                 TableRow<SearchedProductCell>(
@@ -188,7 +190,7 @@ final class ProductsSearchViewController: UIViewController {
                         id: .zero,
                         title: "Творог фермерский 0%, Савушкин продукт",
                         caloriesTitle: "200г · 245 ккал",
-                        isMenuButtonHidden: false
+                        isMenuButtonHidden: type != .myProducts
                     )
                 )
             ]
@@ -226,6 +228,7 @@ final class ProductsSearchViewController: UIViewController {
             obtainProducts()
             searchBar.resignFirstResponder()
         }
+        reloadData()
     }
 }
 
@@ -260,6 +263,46 @@ extension ProductsSearchViewController: SearchEmptyViewDelegate {
 
 extension ProductsSearchViewController: SearchedProductCellEventsRespondable {
     func menuTapped(id: Int) {
-        
+        let viewController = SelectableModalViewController()
+        viewController.delegate = self
+        viewController.type = .settings
+        viewController.viewModel = SelectableModalView.ViewModel(
+            title: nil,
+            selectableViewModel: [
+                SelectableModalView.SelectableType(
+                    title: "Редактировать",
+                    image: UIImage(named: "editFoodDairy") ?? UIImage()
+                ),
+                SelectableModalView.SelectableType(
+                    title: "Удалить",
+                    image: UIImage(named: "deleteFoodDairy") ?? UIImage()
+                )
+            ],
+            titleButton: nil,
+            isNeedCheckbox: false
+        )
+        self.selectedFoodId = id
+        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .white
+            }
+        )
+        floatingPanel.set(contentViewController: viewController)
+        present(floatingPanel, animated: true, completion: nil)
+    }
+}
+
+// MARK: - SelectableModalViewViewDelegate
+
+extension ProductsSearchViewController: SelectableModalViewViewDelegate {
+    func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
+        switch id {
+        case .zero:
+            delegate?.openRecordingScreen()
+        case 1:
+            break
+        default:
+            break
+        }
     }
 }

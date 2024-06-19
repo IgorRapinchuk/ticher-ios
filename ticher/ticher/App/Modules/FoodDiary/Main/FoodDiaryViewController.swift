@@ -203,7 +203,7 @@ final class FoodDiaryViewController: UIViewController {
             }
         )
         floatingPanel.set(contentViewController: viewController)
-        navigationController?.present(floatingPanel, animated: true, completion: nil)
+        present(floatingPanel, animated: true, completion: nil)
     }
     
     private func showFoodDiaryInfo() {
@@ -215,7 +215,7 @@ final class FoodDiaryViewController: UIViewController {
             }
         )
         floatingPanel.set(contentViewController: viewController)
-        navigationController?.present(floatingPanel, animated: true, completion: nil)
+        present(floatingPanel, animated: true, completion: nil)
     }
     
     @objc private func tapCalendarButton() {
@@ -233,7 +233,7 @@ final class FoodDiaryViewController: UIViewController {
                 $0.backgroundColor = .white }
         )
         floatingPanel.set(contentViewController: viewController)
-        navigationController?.present(floatingPanel, animated: true, completion: nil)
+        present(floatingPanel, animated: true, completion: nil)
     }
     
     @objc private func tapBackButton() {
@@ -327,7 +327,7 @@ extension FoodDiaryViewController: EatedFoodViewEventsRespondable {
             }
         )
         floatingPanel.set(contentViewController: viewController)
-        navigationController?.present(floatingPanel, animated: true, completion: nil)
+        present(floatingPanel, animated: true, completion: nil)
     }
 }
 
@@ -362,7 +362,7 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                 )
                 floatingPanel.contentInsetAdjustmentBehavior = .never
                 floatingPanel.set(contentViewController: viewController)
-                navigationController?.present(floatingPanel, animated: true, completion: nil)
+                present(floatingPanel, animated: true, completion: nil)
             case .move:
                 let viewController = SelectableModalViewController()
                 viewController.delegate = self
@@ -396,7 +396,7 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                     }
                 )
                 floatingPanel.set(contentViewController: viewController)
-                navigationController?.present(floatingPanel, animated: true, completion: nil)
+                present(floatingPanel, animated: true, completion: nil)
             case .delete:
                 let viewController = MainAlertViewController().then {
                     $0.delegate = self
@@ -410,27 +410,27 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                 }
                 
                 viewController.modalPresentationStyle = .overFullScreen
-                navigationController?.present(viewController, animated: false, completion: nil)
+                present(viewController, animated: false, completion: nil)
             case .none:
                 break
             }
         case .searchProduct:
             switch FoodSearch(rawValue: id) {
             case .allBase:
-                let productsViewController = ProductsViewController(title: FoodSections(rawValue: selectedFoodId ?? .zero)?.getName() ?? "")
-                productsViewController.modalPresentationStyle = .overFullScreen
-                navigationController?.present(productsViewController, animated: true, completion: nil)
+                let viewController = ProductsViewController(title: FoodSections(rawValue: selectedFoodId ?? .zero)?.getName() ?? "")
+                viewController.modalPresentationStyle = .overFullScreen
+                show(viewController, sender: nil)
             case .quickRecording:
                 guard let seletedFoodSection = seletedFoodSection else { return }
-                let qickRecordingProvider = QickRecordingProvider(type: .addProduct)
+                let provider = QickRecordingProvider(type: .addProduct)
                 let viewController = RecordingViewController(
                     recordingProtocol: QickRecordingProvider(type: .addProduct),
                     title: seletedFoodSection.getName()
                 )
                 viewController.delegate = self
-                qickRecordingProvider.providerDelegate = viewController
+                provider.providerDelegate = viewController
                 viewController.modalPresentationStyle = .overFullScreen
-                navigationController?.present(viewController, animated: true, completion: nil)
+                show(viewController, sender: nil)
             case .none:
                 break
             }
@@ -496,7 +496,7 @@ extension FoodDiaryViewController: FoodTypeViewEventsRespondable {
             }
         )
         floatingPanel.set(contentViewController: viewController)
-        navigationController?.present(floatingPanel, animated: true, completion: nil)
+        present(floatingPanel, animated: true, completion: nil)
     }
 }
 
@@ -525,10 +525,11 @@ extension FoodDiaryViewController: RecordingViewDelegate {
                 description: nil,
                 buttonsTitle: ["Ок"]
             ))
+        default: break
         }
         
         viewController.modalPresentationStyle = .overFullScreen
-        navigationController?.present(viewController, animated: false)
+        present(viewController, animated: false)
     }
 }
 

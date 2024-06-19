@@ -55,7 +55,7 @@ final class RecordingViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         contentView.configureSaveButton(isEnabled: false)
-        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: recording.getTableSections(delegate: self, id: nil)))
+        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -111,7 +111,7 @@ extension RecordingViewController: RecordingViewEventsRespondable {
     func onClearButtonTapped() {
         recording.clearData()
         contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
-        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: recording.getTableSections(delegate: self, id: nil)))
+        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
     }
     
     func onBackButtonTapped() {
@@ -125,7 +125,7 @@ extension RecordingViewController: RecordingViewEventsRespondable {
     }
     
     func onCloseButtonTapped() {
-        dismiss(animated: true)
+        navigationController?.dismiss(animated: true)
     }
 }
 
@@ -138,7 +138,7 @@ extension RecordingViewController: InputViewDelegate {
     }
     
     func textFieldDidEndEditing(id: Int) {
-        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: recording.getTableSections(delegate: self, id: nil)), indexPath: IndexPath(row: id, section: .zero))
+        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: id, section: .zero))
     }
 
 }
@@ -170,7 +170,7 @@ extension RecordingViewController: SelectableModalViewViewDelegate {
         navigationTitle = FoodSections(rawValue: id)?.getName() ?? ""
         contentView.configureTitle(text: navigationTitle)
         recording.saveData(id: .zero, text: navigationTitle)
-        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: recording.getTableSections(delegate: self, id: nil)), indexPath: IndexPath(row: .zero, section: .zero))
+        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: .zero, section: .zero))
     }
 }
 

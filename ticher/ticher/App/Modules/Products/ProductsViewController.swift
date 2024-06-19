@@ -44,7 +44,9 @@ final class ProductsViewController: UIViewController {
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
-    private let searchVC = ProductsSearchViewController()
+    private lazy var searchVC = ProductsSearchViewController().then {
+        $0.delegate = self
+    }
 
     // MARK: - Private Properties
     
@@ -69,6 +71,7 @@ final class ProductsViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = .white
         addSubviews()
         makeConstraints()
         navigationView.configure(with: ProductsNavigationView.ViewModel(title: navigationTitle))
@@ -134,13 +137,36 @@ extension ProductsViewController: ProductsNavigationViewEventsRespondable {
     }
     
     func onCloseButtonTapped() {
-        dismiss(animated: true)
+        navigationController?.dismiss(animated: true)
     }
     
     func segmentControlTapped(type: ProductsType) {
         self.type = type
         searchVC.selectSegmnt(type: type)
         configureButton()
+    }
+}
+
+// MARK: - RecordingViewDelegate
+
+extension ProductsViewController: RecordingViewDelegate {
+    func showSuccessSave(type: RecordingType) {
+        
+    }
+}
+
+// MARK: - ProductsSearchViewControllerDelegate
+
+extension ProductsViewController: ProductsSearchViewControllerDelegate {
+    func openRecordingScreen() {
+        let provider = MyProductRecordingProvider(type: .personProduct)
+        let viewController = RecordingViewController(
+            recordingProtocol: QickRecordingProvider(type: .addProduct),
+            title: "Редактировать продукт"
+        )
+        viewController.delegate = self
+        provider.providerDelegate = viewController
+        show(viewController, sender: nil)
     }
 }
 

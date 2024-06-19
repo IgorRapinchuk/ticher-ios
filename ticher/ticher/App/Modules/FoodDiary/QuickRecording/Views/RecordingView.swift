@@ -43,7 +43,7 @@ final class RecordingView: UIView {
     }
     
     private var backButton = UIButton().then {
-        $0.setImage(UIImage(), for: .normal)
+        $0.setImage(UIImage(named: "arrowLeft")?.withTintColor(.black), for: .normal)
         $0.addTarget(self, action: #selector(onBackButtonTapped), for: .touchUpInside)
     }
     
