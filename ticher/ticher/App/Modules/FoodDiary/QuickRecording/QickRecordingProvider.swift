@@ -4,7 +4,7 @@ import UIKit
 final class QickRecordingProvider: RecordingProtocol {
     
     weak var providerDelegate: RecordingProviderDelegate?
-
+    
     private var type: RecordingType
     private var eating = String()
     private var nameProduct = String()
@@ -16,12 +16,15 @@ final class QickRecordingProvider: RecordingProtocol {
     init(type: RecordingType) {
         self.type = type
     }
-
-    func isSaveButtonEnabled(id: Int) -> Bool {
-        !eating.isEmpty && !nameProduct.isEmpty && !calories.isEmpty
+    
+    func isSaveButtonEnabled() -> Bool {
+        type == .addProduct
+        ? !eating.isEmpty && !nameProduct.isEmpty && !calories.isEmpty
+        : !nameProduct.isEmpty && !calories.isEmpty
     }
     
-    func isValidField(id: Int) -> Bool? {
+    func isValidField(id: Int?) -> Bool? {
+        guard let id = id else { return true }
         switch fields()[safe: id] {
         case .eating:
             return !eating.isEmpty
@@ -41,7 +44,6 @@ final class QickRecordingProvider: RecordingProtocol {
     }
     
     func clearData() {
-        eating = ""
         nameProduct = ""
         calories = ""
         proteins = ""
@@ -78,65 +80,86 @@ final class QickRecordingProvider: RecordingProtocol {
         : [.nameProduct, .calories, .proteins, .fats, .carbohydrates]
     }
     
-    func getTableSections(delegate: InputViewDelegate) -> [TableSection] {
+    func getTableSections(delegate: InputViewDelegate, id: Int?) -> [TableSection] {
         let rows = fields().compactMap {
             switch $0 {
             case .eating:
-                TableRow<RecordingCell>(viewModel: .init(textViewModel: InputView.ViewModel(
-                    id: fields().firstIndex { $0 == .eating } ?? .zero,
-                    keyboardType: .default,
-                    title: "Прием пищи*",
-                    placeholder: ". . .",
-                    validationText: "Выберите прием пищи",
-                    rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
-                    delegate: delegate,
-                    onSelectRightView: {
-                        
-                    },
-                    isEditingEnabled: false
-                )))
+                TableRow<RecordingCell>(viewModel: .init(
+                    textViewModel: InputView.ViewModel(
+                        id: fields().firstIndex { $0 == .eating } ?? .zero,
+                        keyboardType: .default,
+                        title: "Прием пищи*",
+                        text: eating.isEmpty ? nil : eating,
+                        placeholder: ". . .",
+                        validationText: "Выберите прием пищи",
+                        rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
+                        delegate: delegate,
+                        isEditingEnabled: false
+                    ),
+                    isValid: isValidField(id: id) ?? true
+                ))
             case .nameProduct:
-                TableRow<RecordingCell>(viewModel: .init(textViewModel: InputView.ViewModel(
-                    id: fields().firstIndex { $0 == .nameProduct } ?? .zero,
-                    keyboardType: .default,
-                    title: "Название продукта*",
-                    placeholder: ". . .",
-                    validationText: "Введите продукт",
-                    delegate: delegate
-                )))
+                TableRow<RecordingCell>(viewModel: .init(
+                    textViewModel: InputView.ViewModel(
+                        id: fields().firstIndex { $0 == .nameProduct } ?? .zero,
+                        keyboardType: .default,
+                        title: "Название продукта*",
+                        text: nameProduct.isEmpty ? nil : nameProduct,
+                        placeholder: ". . .",
+                        validationText: "Введите продукт",
+                        delegate: delegate
+                    ),
+                    isValid: isValidField(id: id) ?? false
+                ))
             case .calories:
-                TableRow<RecordingCell>(viewModel: .init(textViewModel: InputView.ViewModel(
-                    id: fields().firstIndex { $0 == .calories } ?? .zero,
-                    keyboardType: .numberPad,
-                    title: "Калорийность, ккал*",
-                    placeholder: ". . .",
-                    validationText: "Введите калорийность продукта",
-                    delegate: delegate
-                )))
+                TableRow<RecordingCell>(viewModel: .init(
+                    textViewModel: InputView.ViewModel(
+                        id: fields().firstIndex { $0 == .calories } ?? .zero,
+                        keyboardType: .numberPad,
+                        title: "Калорийность, ккал*",
+                        text: calories.isEmpty ? nil : calories,
+                        placeholder: ". . .",
+                        validationText: "Введите калорийность продукта",
+                        delegate: delegate
+                    ),
+                    isValid: isValidField(id: id) ?? false
+                ))
             case .proteins:
-                TableRow<RecordingCell>(viewModel: .init(textViewModel: InputView.ViewModel(
-                    id: fields().firstIndex { $0 == .proteins } ?? .zero,
-                    keyboardType: .numberPad,
-                    title: "Белки, г",
-                    placeholder: ". . .",
-                    delegate: delegate
-                )))
+                TableRow<RecordingCell>(viewModel: .init(
+                    textViewModel: InputView.ViewModel(
+                        id: fields().firstIndex { $0 == .proteins } ?? .zero,
+                        keyboardType: .numberPad,
+                        title: "Белки, г",
+                        text: proteins.isEmpty ? nil : proteins,
+                        placeholder: ". . .",
+                        delegate: delegate
+                    ),
+                    isValid: isValidField(id: id) ?? false
+                ))
             case .fats:
-                TableRow<RecordingCell>(viewModel: .init(textViewModel: InputView.ViewModel(
-                    id: fields().firstIndex { $0 == .fats } ?? .zero,
-                    keyboardType: .numberPad,
-                    title: "Жиры, г",
-                    placeholder: ". . .",
-                    delegate: delegate
-                )))
+                TableRow<RecordingCell>(viewModel: .init(
+                    textViewModel: InputView.ViewModel(
+                        id: fields().firstIndex { $0 == .fats } ?? .zero,
+                        keyboardType: .numberPad,
+                        title: "Жиры, г",
+                        text: fats.isEmpty ? nil : fats,
+                        placeholder: ". . .",
+                        delegate: delegate
+                    ),
+                    isValid: isValidField(id: id) ?? false
+                ))
             case .carbohydrates:
-                TableRow<RecordingCell>(viewModel: .init(textViewModel: InputView.ViewModel(
-                    id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
-                    keyboardType: .numberPad,
-                    title: "Углеводы, г",
-                    placeholder: ". . .",
-                    delegate: delegate
-                )))
+                TableRow<RecordingCell>(viewModel: .init(
+                    textViewModel: InputView.ViewModel(
+                        id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
+                        keyboardType: .numberPad,
+                        title: "Углеводы, г",
+                        text: carbohydrates.isEmpty ? nil : carbohydrates,
+                        placeholder: ". . .",
+                        delegate: delegate
+                    ),
+                    isValid: isValidField(id: id) ?? false
+                ))
             }
         }
         return [TableSection(rows: rows)]

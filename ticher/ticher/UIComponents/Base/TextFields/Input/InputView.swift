@@ -328,7 +328,7 @@ extension InputView: Configurable {
         
         if let hintText = viewModel.hintText {
             hintTextLabel.text = hintText
-            hintTextLabel.isHidden = false 
+            hintTextLabel.isHidden = false
         } else {
             hintTextLabel.isHidden = true
         }
@@ -341,6 +341,8 @@ extension InputView: Configurable {
         
         if !viewModel.isEditingEnabled {
             textField.isEnabled = false
+        } else {
+            textField.isEnabled = true
         }
         
         if let maxCharacters = viewModel.maxCharacters {
@@ -404,6 +406,7 @@ extension InputView: Configurable {
                 textField.rightView = label
                 textField.rightViewMode = .always
             case .none:
+                textField.rightView = nil
                 break
             }
         }

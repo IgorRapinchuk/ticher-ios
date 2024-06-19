@@ -38,6 +38,8 @@ final class MainAlertViewController: UIViewController {
         $0.spacing = grid.space16
     }
     
+    private let contentImageView = UIImageView()
+    
     private let imageView = UIImageView()
     
     private let titleLabel = UILabel().then {
@@ -85,7 +87,9 @@ final class MainAlertViewController: UIViewController {
         view.add {
             contentView.add {
                 stackView.add {
-                    imageView
+                    contentImageView.add {
+                        imageView
+                    }
                     titleLabel
                     descriptionLabel
                 }
@@ -97,6 +101,12 @@ final class MainAlertViewController: UIViewController {
     }
     
     private func makeConstraints() {
+        imageView.snp.makeConstraints { make in
+            make.top.equalTo(grid.space12)
+            make.bottom.equalTo(grid.space8)
+            make.centerX.equalToSuperview()
+        }
+        
         contentView.snp.makeConstraints { make in
             make.center.equalToSuperview()
             make.width.equalTo(UIScreen.main.bounds.width * 0.75)
@@ -165,5 +175,6 @@ extension MainAlertViewController: Configurable {
         titleLabel.text = viewModel.title
         descriptionLabel.text = viewModel.description
         descriptionLabel.isHidden = viewModel.description == nil
+        verticalDividerView.isHidden = viewModel.buttonsTitle.count == 1
     }
 }

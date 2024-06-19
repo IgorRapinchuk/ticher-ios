@@ -43,7 +43,7 @@ final class RecordingView: UIView {
     }
     
     private var backButton = UIButton().then {
-        $0.setImage(UIImage(named: "arrowLeft")?.withTintColor(.black), for: .normal)
+        $0.setImage(UIImage(), for: .normal)
         $0.addTarget(self, action: #selector(onBackButtonTapped), for: .touchUpInside)
     }
     
@@ -69,7 +69,7 @@ final class RecordingView: UIView {
     }
     
     private lazy var clearButton = BaseButton<BlackButtonStyle>().then {
-        $0.setImage(UIImage(named: "close"), for: .normal)
+        $0.setImage(UIImage(named: "close16"), for: .normal)
         $0.imageEdgeInsets = appearance.imageEdgeInsets
         $0.setTitle("Очистить форму", for: .normal)
         $0.addTarget(self, action: #selector(onClearButtonTapped), for: .touchUpInside)
@@ -98,8 +98,6 @@ final class RecordingView: UIView {
         backgroundColor = .white
         addSubviews()
         makeConstraints()
-//        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
-//        addGestureRecognizer(tapGesture)
     }
     
     private func addSubviews() {
@@ -185,7 +183,6 @@ extension RecordingView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
-        self.sections = viewModel.tableSections
         title.text = viewModel.title
         tableDirector.update(with: viewModel.tableSections, animated: false)
     }
@@ -194,18 +191,12 @@ extension RecordingView: Configurable {
         title.text = text
     }
     
+    func updateRows(with viewModel: ViewModel, indexPath: IndexPath) {
+        tableDirector.update(with: viewModel.tableSections, indexPath: indexPath)
+    }
+    
     func configureSaveButton(isEnabled: Bool) {
         saveButton.isEnabled = isEnabled
-    }
-    
-    func setupValidation(isValid: Bool, id: Int) {
-        let cell = tableView.cellForRow(at: IndexPath(row: id, section: .zero))
-        (cell as? RecordingCell)?.setupValidation(isValid: isValid)
-    }
-    
-    func updateText(text: String, id: Int) {
-        let cell = tableView.cellForRow(at: IndexPath(row: id, section: .zero))
-        (cell as? RecordingCell)?.updateText(text: text)
     }
 }
 

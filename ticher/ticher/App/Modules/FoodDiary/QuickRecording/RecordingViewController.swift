@@ -19,6 +19,7 @@ private extension Appearance {
 }
 
 protocol RecordingViewDelegate: AnyObject {
+    func showSuccessSave(type: RecordingType)
 }
 
 
@@ -28,6 +29,7 @@ final class RecordingViewController: UIViewController {
     // MARK: - Subview Properties
     
     private let contentView = RecordingView()
+    weak var delegate: RecordingViewDelegate?
     
     // MARK: - Init
     
@@ -42,7 +44,6 @@ final class RecordingViewController: UIViewController {
     // MARK: - Private Properties
     
     private let foodDiaryNetwork = FoodDiaryNetwork()
-    weak var delegate: RecordingViewDelegate?
     private var recording: RecordingProtocol
     private var navigationTitle: String
     
@@ -54,7 +55,7 @@ final class RecordingViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         contentView.configureSaveButton(isEnabled: false)
-        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: recording.getTableSections(delegate: self)))
+        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: recording.getTableSections(delegate: self, id: nil)))
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -69,10 +70,6 @@ final class RecordingViewController: UIViewController {
     // MARK: - Private func
     
     func presentFoodModalView(index: Int) {
-        guard (recording.getType() == .addProduct ||
-               recording.getType() == .editProduct) &&
-                index == .zero
-        else { return }
         let viewController = SelectableModalViewController()
         viewController.delegate = self
         viewController.type = .move
@@ -113,7 +110,8 @@ final class RecordingViewController: UIViewController {
 extension RecordingViewController: RecordingViewEventsRespondable {
     func onClearButtonTapped() {
         recording.clearData()
-        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: recording.getTableSections(delegate: self)))
+        contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
+        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: recording.getTableSections(delegate: self, id: nil)))
     }
     
     func onBackButtonTapped() {
@@ -121,31 +119,9 @@ extension RecordingViewController: RecordingViewEventsRespondable {
     }
     
     func onSaveButtonTapped() {
-        let viewController = MainAlertViewController().then {
-            $0.delegate = self
+        dismiss(animated: true) { [weak self] in
+            self?.delegate?.showSuccessSave(type: self?.recording.getType() ?? .addProduct)
         }
-        
-        switch recording.getType() {
-        case .addProduct:
-            viewController.type = .successAddProduct
-            viewController.configure(with: .init(
-                image: UIImage(named: "success"),
-                title: "Продукт добавлен в прием пищи",
-                description: nil,
-                buttonsTitle: ["Ок"]
-            ))
-        case .editProduct:
-            viewController.type = .successEditProduct
-            viewController.configure(with: .init(
-                image: UIImage(named: "success"),
-                title: "Изменения сохранены",
-                description: nil,
-                buttonsTitle: ["Ок"]
-            ))
-        }
-        
-        viewController.modalPresentationStyle = .overFullScreen
-        navigationController?.present(viewController, animated: false, completion: nil)
     }
     
     func onCloseButtonTapped() {
@@ -158,11 +134,11 @@ extension RecordingViewController: RecordingViewEventsRespondable {
 extension RecordingViewController: InputViewDelegate {
     func onEditingChanged(with text: String, id: Int) {
         recording.saveData(id: id, text: text)
-        contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled(id: id))
+        contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
     }
     
     func textFieldDidEndEditing(id: Int) {
-        contentView.setupValidation(isValid: recording.isValidField(id: id) ?? false, id: id)
+        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: recording.getTableSections(delegate: self, id: nil)), indexPath: IndexPath(row: id, section: .zero))
     }
 
 }
@@ -173,33 +149,28 @@ extension RecordingViewController: RecordingProviderDelegate {
     
 }
 
-//// MARK: - TableViewEventsRespondable
-//
-//extension RecordingViewController: TableViewEventsRespondable {
-//    func didSelect(_ row: AnyTableRow, index: Int) {
-//        presentFoodModalView(index: index)
-//    }
-//}
+// MARK: - TableViewEventsRespondable
+
+extension RecordingViewController: TableViewEventsRespondable {
+    func didSelect(_ row: AnyTableRow, index: Int) {
+        guard recording.getType() == .addProduct && index == .zero
+        else {
+            view.endEditing(true)
+            return
+        }
+        presentFoodModalView(index: index)
+    }
+}
 
 // MARK: - SelectableModalViewViewDelegate
 
 extension RecordingViewController: SelectableModalViewViewDelegate {
     func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
-        guard (recording.getType() == .addProduct ||
-               recording.getType() == .editProduct)
-        else { return }
+        guard recording.getType() == .addProduct else { return }
         navigationTitle = FoodSections(rawValue: id)?.getName() ?? ""
-        recording.saveData(id: .zero, text: navigationTitle)
         contentView.configureTitle(text: navigationTitle)
-        contentView.updateText(text: navigationTitle, id: .zero)
-    }
-}
-
-// MARK: - MainAlertViewControllerDelegate
-
-extension RecordingViewController: MainAlertViewControllerDelegate {
-    func onButtonTapped(type: MainAlertViewController.AlertType, id: Int) {
-        
+        recording.saveData(id: .zero, text: navigationTitle)
+        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: recording.getTableSections(delegate: self, id: nil)), indexPath: IndexPath(row: .zero, section: .zero))
     }
 }
 

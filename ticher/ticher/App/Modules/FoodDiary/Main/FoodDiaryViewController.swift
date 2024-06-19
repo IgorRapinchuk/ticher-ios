@@ -417,7 +417,9 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
         case .searchProduct:
             switch FoodSearch(rawValue: id) {
             case .allBase:
-                break
+                let productsViewController = ProductsViewController(title: FoodSections(rawValue: selectedFoodId ?? .zero)?.getName() ?? "")
+                productsViewController.modalPresentationStyle = .overFullScreen
+                navigationController?.present(productsViewController, animated: true, completion: nil)
             case .quickRecording:
                 guard let seletedFoodSection = seletedFoodSection else { return }
                 let qickRecordingProvider = QickRecordingProvider(type: .addProduct)
@@ -425,6 +427,7 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                     recordingProtocol: QickRecordingProvider(type: .addProduct),
                     title: seletedFoodSection.getName()
                 )
+                viewController.delegate = self
                 qickRecordingProvider.providerDelegate = viewController
                 viewController.modalPresentationStyle = .overFullScreen
                 navigationController?.present(viewController, animated: true, completion: nil)
@@ -458,7 +461,8 @@ extension FoodDiaryViewController: MainAlertViewControllerDelegate {
             default:
                 break
             }
-        default: break
+        case .successAddProduct, .successEditProduct:
+            self.dismiss(animated: false)
         }
     }
 }
@@ -493,6 +497,38 @@ extension FoodDiaryViewController: FoodTypeViewEventsRespondable {
         )
         floatingPanel.set(contentViewController: viewController)
         navigationController?.present(floatingPanel, animated: true, completion: nil)
+    }
+}
+
+// MARK: - RecordingViewDelegate
+
+extension FoodDiaryViewController: RecordingViewDelegate {
+    func showSuccessSave(type: RecordingType) {
+        let viewController = MainAlertViewController().then {
+            $0.delegate = self
+        }
+        
+        switch type {
+        case .addProduct:
+            viewController.type = .successAddProduct
+            viewController.configure(with: .init(
+                image: UIImage(named: "success"),
+                title: "Продукт добавлен в прием пищи",
+                description: nil,
+                buttonsTitle: ["Ок"]
+            ))
+        case .editProduct:
+            viewController.type = .successEditProduct
+            viewController.configure(with: .init(
+                image: UIImage(named: "success"),
+                title: "Изменения сохранены",
+                description: nil,
+                buttonsTitle: ["Ок"]
+            ))
+        }
+        
+        viewController.modalPresentationStyle = .overFullScreen
+        navigationController?.present(viewController, animated: false)
     }
 }
 

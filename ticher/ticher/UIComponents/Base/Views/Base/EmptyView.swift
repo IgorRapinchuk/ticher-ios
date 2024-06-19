@@ -65,7 +65,6 @@ final class EmptyView: UIView {
     required init?(coder: NSCoder) { nil }
 
     private func commonInit() {
-        backgroundColor = .white
         addSubviews()
         makeConstraints()
     }

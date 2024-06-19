@@ -34,7 +34,7 @@ enum BarItem: Int {
         case .materials:
             UIImage(named: "yogaTabBar") ?? UIImage()
         case .measurements:
-            UIImage(named: "addMeasurements") ?? UIImage()
+            UIImage(named: "materialsTabBar") ?? UIImage()
         case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
         case .chat:
@@ -49,7 +49,7 @@ enum BarItem: Int {
         case .materials:
             UIImage(named: "yogaTabBar") ?? UIImage()
         case .measurements:
-            UIImage(named: "addMeasurements") ?? UIImage()
+            UIImage(named: "materialsTabBar") ?? UIImage()
         case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
         case .chat:
@@ -113,9 +113,9 @@ final class TabBarController: UITabBarController {
         switch type {
         case .dairy:
             viewController = FoodDiaryViewController()
-            viewController.view.backgroundColor = .green
         case .materials:
-            viewController = FoodDiaryViewController()
+            viewController = UIViewController()
+            viewController.view.backgroundColor = .green
         case .measurements:
             viewController = UIViewController()
             viewController.view.backgroundColor = .blue

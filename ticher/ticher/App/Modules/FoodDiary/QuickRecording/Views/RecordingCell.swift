@@ -38,17 +38,11 @@ final class RecordingCell: UITableViewCell {
 extension RecordingCell: Configurable {
     struct ViewModel {
         let textViewModel: InputView.ViewModel
+        let isValid: Bool
     }
     
     func configure(with viewModel: ViewModel) {
         textView.configure(with: viewModel.textViewModel)
-    }
-    
-    func setupValidation(isValid: Bool) {
-        textView.setupValidation(isValid: isValid)
-    }
-    
-    func updateText(text: String) {
-        textView.updateText(with: text)
+        textView.setupValidation(isValid: viewModel.isValid)
     }
 }
