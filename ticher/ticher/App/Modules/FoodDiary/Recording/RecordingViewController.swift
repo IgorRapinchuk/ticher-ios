@@ -69,7 +69,7 @@ final class RecordingViewController: UIViewController {
     
     // MARK: - Private func
     
-    func presentFoodModalView(index: Int) {
+    private func presentFoodModalView() {
         let viewController = SelectableModalViewController()
         viewController.delegate = self
         viewController.type = .move
@@ -158,7 +158,7 @@ extension RecordingViewController: TableViewEventsRespondable {
             view.endEditing(true)
             return
         }
-        presentFoodModalView(index: index)
+        presentFoodModalView()
     }
 }
 
@@ -170,6 +170,7 @@ extension RecordingViewController: SelectableModalViewViewDelegate {
         navigationTitle = FoodSections(rawValue: id)?.getName() ?? ""
         contentView.configureTitle(text: navigationTitle)
         recording.saveData(id: .zero, text: navigationTitle)
+        contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
         contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: .zero, section: .zero))
     }
 }

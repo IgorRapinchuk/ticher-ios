@@ -29,6 +29,11 @@ final class ProductDetailsViewController: UIViewController {
     
     private let contentView = ProductDetailsView()
     
+    // MARK: - Private Properties
+    
+    private var quantity = String()
+    private var eating: FoodSections?
+    
     // MARK: - Init
     
     init(title: String) {
@@ -90,15 +95,84 @@ final class ProductDetailsViewController: UIViewController {
     
     // MARK: - Private func
     
+    private func presentFoodModalView() {
+        let viewController = SelectableModalViewController()
+        viewController.delegate = self
+        viewController.type = .move
+        viewController.viewModel = SelectableModalView.ViewModel(
+            title: nil,
+            selectableViewModel: [
+                SelectableModalView.SelectableType(
+                    title: "Завтрак",
+                    image: UIImage(named: "breakfast") ?? UIImage()
+                ),
+                SelectableModalView.SelectableType(
+                    title: "Обед",
+                    image: UIImage(named: "lunch") ?? UIImage()
+                ),
+                SelectableModalView.SelectableType(
+                    title: "Полдник",
+                    image: UIImage(named: "afternoon") ?? UIImage()
+                ),
+                SelectableModalView.SelectableType(
+                    title: "Ужин",
+                    image: UIImage(named: "dinner") ?? UIImage()
+                )
+            ],
+            titleButton: "Готово",
+            isNeedCheckbox: true
+        )
+        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .white
+            }
+        )
+        floatingPanel.set(contentViewController: viewController)
+        present(floatingPanel, animated: true, completion: nil)
+    }
+    
+    func isAddButtonEnabled() -> Bool {
+        !quantity.isEmpty && eating != nil
+    }
 }
 
+// MARK: - SelectableModalViewViewDelegate
+
+extension ProductDetailsViewController: SelectableModalViewViewDelegate {
+    func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
+        eating = FoodSections(rawValue: id)
+        contentView.configureText(eating?.getName() ?? "", id: 1)
+        contentView.configureAddButton(isEnabled: isAddButtonEnabled())
+    }
+}
+
+// MARK: - ProductDetailsViewEventsRespondable
+
 extension ProductDetailsViewController: ProductDetailsViewEventsRespondable {
+    func eatingViewTapped() {
+        presentFoodModalView()
+    }
+    
+    func saveQuantity(_ text: String) {
+        quantity = text
+        contentView.configureAddButton(isEnabled: isAddButtonEnabled())
+        contentView.setupValidation(isValid: quantity != "", id: .zero)
+    }
+    
+    func addButtonTapped() {
+        //TODO
+    }
+    
+    func addFavouriteTapped() {
+        //TODO
+    }
+    
     func onBackButtonTapped() {
-        
+        navigationController?.popViewController(animated: true)
     }
     
     func onCloseButtonTapped() {
-        
+        dismiss(animated: true)
     }
 }
 

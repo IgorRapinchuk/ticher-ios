@@ -55,7 +55,7 @@ final class ProductNutritionalValueDetailsView: UIView {
     // MARK: - Private Methods
     
     private func commonInit() {
-        backgroundColor = .bgGray.withAlphaComponent(0.6)
+        backgroundColor = .bgGray
         layer.cornerRadius = grid.space16
         addSubviews()
         makeConstraints()
