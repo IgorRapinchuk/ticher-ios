@@ -20,6 +20,7 @@ final class InputRecordingCell: UITableViewCell {
     private lazy var selectableStackView = UIStackView().then {
         $0.axis = .horizontal
         $0.spacing = grid.space16
+        $0.distribution = .fillEqually
     }
     
     private lazy var firstSelectableView = OnboardingSelectableView()
@@ -40,7 +41,7 @@ final class InputRecordingCell: UITableViewCell {
     }
     
     private func addSubviews() {
-        contentView.add(insets: .zero) {
+        contentView.add(insets: UIEdgeInsets(top: grid.space8, left: .zero, bottom: grid.space2, right: .zero)) {
             stackView.add {
                 titleLabel
                 selectableStackView.add {
@@ -63,11 +64,19 @@ extension InputRecordingCell: Configurable {
         let title: String
         let firstSelectableView: OnboardingSelectableView.ViewModel
         let secondSelectableView: OnboardingSelectableView.ViewModel
+        let isSelectedId: Int
     }
     
     func configure(with viewModel: ViewModel) {
         titleLabel.text = viewModel.title
         firstSelectableView.configure(with: viewModel.firstSelectableView)
         secondSelectableView.configure(with: viewModel.secondSelectableView)
+        if viewModel.isSelectedId == .zero {
+            firstSelectableView.setSelected(isSelected: true)
+            secondSelectableView.setSelected(isSelected: false)
+        } else {
+            firstSelectableView.setSelected(isSelected: false)
+            secondSelectableView.setSelected(isSelected: true)
+        }
     }
 }

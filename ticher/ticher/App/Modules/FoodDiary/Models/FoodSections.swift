@@ -21,6 +21,26 @@ enum FoodSections: Int {
     }
 }
 
+enum NutritionalValueType: Int {
+    case calories
+    case proteins
+    case fats
+    case carbohydrates
+    
+    func getName() -> String {
+        switch self {
+        case .calories:
+            "Калории"
+        case .proteins:
+            "Белки"
+        case .fats:
+            "Жиры"
+        case .carbohydrates:
+            "Углеводы"
+        }
+    }
+}
+
 enum FoodSettings: Int {
     case edit
     case move

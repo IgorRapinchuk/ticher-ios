@@ -83,15 +83,18 @@
 		BBFCBE4E2C21B147004E66CD /* RecordingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE4D2C21B147004E66CD /* RecordingView.swift */; };
 		BBFCBE502C21B1F7004E66CD /* RecordingType.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE4F2C21B1F7004E66CD /* RecordingType.swift */; };
 		BBFCBE522C21B43F004E66CD /* RecordingCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE512C21B43F004E66CD /* RecordingCell.swift */; };
-		BBFCBE592C22EEE1004E66CD /* ProductsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE582C22EEE1004E66CD /* ProductsViewController.swift */; };
-		BBFCBE5D2C22EFEF004E66CD /* ProductsNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE5C2C22EFEF004E66CD /* ProductsNavigationView.swift */; };
 		BBFCBE5F2C22F1D7004E66CD /* MainSegmentControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE5E2C22F1D7004E66CD /* MainSegmentControl.swift */; };
 		BBFCBE612C22F414004E66CD /* ProductsType.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE602C22F414004E66CD /* ProductsType.swift */; };
-		BBFCBE632C22F98F004E66CD /* ProductsSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE622C22F98F004E66CD /* ProductsSearchViewController.swift */; };
-		BBFCBE672C230799004E66CD /* SearchEmptyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE662C230799004E66CD /* SearchEmptyView.swift */; };
-		BBFCBE692C230899004E66CD /* SearchedProductCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE682C230899004E66CD /* SearchedProductCell.swift */; };
 		BBFCBE6C2C236E89004E66CD /* MyProductRecordingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE6B2C236E89004E66CD /* MyProductRecordingProvider.swift */; };
 		BBFCBE6E2C236E8E004E66CD /* InputRecordingCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE6D2C236E8E004E66CD /* InputRecordingCell.swift */; };
+		BBFCBE752C245790004E66CD /* ProductsSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE732C245790004E66CD /* ProductsSearchViewController.swift */; };
+		BBFCBE762C245790004E66CD /* ProductsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE742C245790004E66CD /* ProductsViewController.swift */; };
+		BBFCBE7A2C245797004E66CD /* ProductsNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE772C245797004E66CD /* ProductsNavigationView.swift */; };
+		BBFCBE7B2C245797004E66CD /* SearchEmptyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE782C245797004E66CD /* SearchEmptyView.swift */; };
+		BBFCBE7C2C245797004E66CD /* SearchedProductCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE792C245797004E66CD /* SearchedProductCell.swift */; };
+		BBFCBE7E2C2457A0004E66CD /* ProductDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE7D2C2457A0004E66CD /* ProductDetailsViewController.swift */; };
+		BBFCBE802C2457A6004E66CD /* ProductDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE7F2C2457A6004E66CD /* ProductDetailsView.swift */; };
+		BBFCBE822C245C91004E66CD /* ProductNutritionalValueDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE812C245C91004E66CD /* ProductNutritionalValueDetailsView.swift */; };
 		FF00A0CE2BF4F56C009411CD /* Geologica_Cursive-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF00A0B32BF4F568009411CD /* Geologica_Cursive-Medium.ttf */; };
 		FF00A0CF2BF4F56C009411CD /* Geologica-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF00A0B42BF4F569009411CD /* Geologica-ExtraBold.ttf */; };
 		FF00A0D02BF4F56C009411CD /* Geologica-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF00A0B52BF4F569009411CD /* Geologica-Regular.ttf */; };
@@ -297,15 +300,18 @@
 		BBFCBE4D2C21B147004E66CD /* RecordingView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingView.swift; sourceTree = "<group>"; };
 		BBFCBE4F2C21B1F7004E66CD /* RecordingType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingType.swift; sourceTree = "<group>"; };
 		BBFCBE512C21B43F004E66CD /* RecordingCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingCell.swift; sourceTree = "<group>"; };
-		BBFCBE582C22EEE1004E66CD /* ProductsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductsViewController.swift; sourceTree = "<group>"; };
-		BBFCBE5C2C22EFEF004E66CD /* ProductsNavigationView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductsNavigationView.swift; sourceTree = "<group>"; };
 		BBFCBE5E2C22F1D7004E66CD /* MainSegmentControl.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainSegmentControl.swift; sourceTree = "<group>"; };
 		BBFCBE602C22F414004E66CD /* ProductsType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductsType.swift; sourceTree = "<group>"; };
-		BBFCBE622C22F98F004E66CD /* ProductsSearchViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductsSearchViewController.swift; sourceTree = "<group>"; };
-		BBFCBE662C230799004E66CD /* SearchEmptyView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchEmptyView.swift; sourceTree = "<group>"; };
-		BBFCBE682C230899004E66CD /* SearchedProductCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchedProductCell.swift; sourceTree = "<group>"; };
 		BBFCBE6B2C236E89004E66CD /* MyProductRecordingProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyProductRecordingProvider.swift; sourceTree = "<group>"; };
 		BBFCBE6D2C236E8E004E66CD /* InputRecordingCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InputRecordingCell.swift; sourceTree = "<group>"; };
+		BBFCBE732C245790004E66CD /* ProductsSearchViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductsSearchViewController.swift; sourceTree = "<group>"; };
+		BBFCBE742C245790004E66CD /* ProductsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductsViewController.swift; sourceTree = "<group>"; };
+		BBFCBE772C245797004E66CD /* ProductsNavigationView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductsNavigationView.swift; sourceTree = "<group>"; };
+		BBFCBE782C245797004E66CD /* SearchEmptyView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchEmptyView.swift; sourceTree = "<group>"; };
+		BBFCBE792C245797004E66CD /* SearchedProductCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchedProductCell.swift; sourceTree = "<group>"; };
+		BBFCBE7D2C2457A0004E66CD /* ProductDetailsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductDetailsViewController.swift; sourceTree = "<group>"; };
+		BBFCBE7F2C2457A6004E66CD /* ProductDetailsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductDetailsView.swift; sourceTree = "<group>"; };
+		BBFCBE812C245C91004E66CD /* ProductNutritionalValueDetailsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductNutritionalValueDetailsView.swift; sourceTree = "<group>"; };
 		FF00A0B32BF4F568009411CD /* Geologica_Cursive-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica_Cursive-Medium.ttf"; sourceTree = "<group>"; };
 		FF00A0B42BF4F569009411CD /* Geologica-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-ExtraBold.ttf"; sourceTree = "<group>"; };
 		FF00A0B52BF4F569009411CD /* Geologica-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geologica-Regular.ttf"; sourceTree = "<group>"; };
@@ -893,7 +899,7 @@
 		BB8C1E072C109EF000F95789 /* FoodDiary */ = {
 			isa = PBXGroup;
 			children = (
-				BBFCBE452C21AFFA004E66CD /* QuickRecording */,
+				BBFCBE452C21AFFA004E66CD /* Recording */,
 				BB218FEA2C179AE900F2B332 /* Info */,
 				BB218FE22C17882200F2B332 /* Edit */,
 				BB218FCC2C177DCE00F2B332 /* Main */,
@@ -939,7 +945,7 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		BBFCBE452C21AFFA004E66CD /* QuickRecording */ = {
+		BBFCBE452C21AFFA004E66CD /* Recording */ = {
 			isa = PBXGroup;
 			children = (
 				BBFCBE6B2C236E89004E66CD /* MyProductRecordingProvider.swift */,
@@ -948,7 +954,7 @@
 				BBFCBE482C21B142004E66CD /* RecordingViewController.swift */,
 				BBFCBE462C21B023004E66CD /* Views */,
 			);
-			path = QuickRecording;
+			path = Recording;
 			sourceTree = "<group>";
 		};
 		BBFCBE462C21B023004E66CD /* Views */ = {
@@ -964,24 +970,13 @@
 		BBFCBE532C22ED36004E66CD /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				BBFCBE622C22F98F004E66CD /* ProductsSearchViewController.swift */,
-				BBFCBE582C22EEE1004E66CD /* ProductsViewController.swift */,
+				BBFCBE702C2456B1004E66CD /* ProductDetails */,
+				BBFCBE6F2C2456AA004E66CD /* Main */,
 				BBFCBE572C22ED67004E66CD /* Models */,
 				BBFCBE562C22ED57004E66CD /* Service */,
 				BBFCBE552C22ED52004E66CD /* DTO */,
-				BBFCBE542C22ED4B004E66CD /* Views */,
 			);
 			path = Products;
-			sourceTree = "<group>";
-		};
-		BBFCBE542C22ED4B004E66CD /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				BBFCBE682C230899004E66CD /* SearchedProductCell.swift */,
-				BBFCBE662C230799004E66CD /* SearchEmptyView.swift */,
-				BBFCBE5C2C22EFEF004E66CD /* ProductsNavigationView.swift */,
-			);
-			path = Views;
 			sourceTree = "<group>";
 		};
 		BBFCBE552C22ED52004E66CD /* DTO */ = {
@@ -1004,6 +999,44 @@
 				BBFCBE602C22F414004E66CD /* ProductsType.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		BBFCBE6F2C2456AA004E66CD /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				BBFCBE732C245790004E66CD /* ProductsSearchViewController.swift */,
+				BBFCBE742C245790004E66CD /* ProductsViewController.swift */,
+				BBFCBE722C245737004E66CD /* Views */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		BBFCBE702C2456B1004E66CD /* ProductDetails */ = {
+			isa = PBXGroup;
+			children = (
+				BBFCBE7D2C2457A0004E66CD /* ProductDetailsViewController.swift */,
+				BBFCBE712C24572F004E66CD /* Views */,
+			);
+			path = ProductDetails;
+			sourceTree = "<group>";
+		};
+		BBFCBE712C24572F004E66CD /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BBFCBE812C245C91004E66CD /* ProductNutritionalValueDetailsView.swift */,
+				BBFCBE7F2C2457A6004E66CD /* ProductDetailsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BBFCBE722C245737004E66CD /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BBFCBE772C245797004E66CD /* ProductsNavigationView.swift */,
+				BBFCBE792C245797004E66CD /* SearchedProductCell.swift */,
+				BBFCBE782C245797004E66CD /* SearchEmptyView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		D09A9259F1EC8E9474A4A0ED /* Frameworks */ = {
@@ -1556,6 +1589,7 @@
 				BB3739292BEE1D4B0097B92D /* UIFont+Extension.swift in Sources */,
 				FFC227502BEBB720006D1F0B /* UISegmentControl+Extensions.swift in Sources */,
 				BB855AE32BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift in Sources */,
+				BBFCBE762C245790004E66CD /* ProductsViewController.swift in Sources */,
 				FFC227652BEBB720006D1F0B /* Then.swift in Sources */,
 				BB4AB4912BF7789600292A40 /* OtpPasswordView.swift in Sources */,
 				FFC2276A2BEBB720006D1F0B /* FloatingPannelFactory.swift in Sources */,
@@ -1565,13 +1599,13 @@
 				FFC228452BEBB80C006D1F0B /* CollectionViewDirector.swift in Sources */,
 				FFC227272BEBB720006D1F0B /* Validator.swift in Sources */,
 				BB6211262C11EFE4002319DD /* PulsatingGreyView.swift in Sources */,
-				BBFCBE672C230799004E66CD /* SearchEmptyView.swift in Sources */,
 				BB3739422BEE41F20097B92D /* RegistrationRoleViewController.swift in Sources */,
 				FFC2274F2BEBB720006D1F0B /* UIButton+Font.swift in Sources */,
 				FFC227252BEBB720006D1F0B /* CodableExplicitNull.swift in Sources */,
 				FFC227242BEBB720006D1F0B /* Throttler.swift in Sources */,
 				BBFCBE4E2C21B147004E66CD /* RecordingView.swift in Sources */,
 				FFC2274B2BEBB720006D1F0B /* UIViewController+Waiting.swift in Sources */,
+				BBFCBE7B2C245797004E66CD /* SearchEmptyView.swift in Sources */,
 				FFC228722BEBB80C006D1F0B /* NVActivityIndicatorPresenter.swift in Sources */,
 				BB2190032C187B7500F2B332 /* MainAlertViewController.swift in Sources */,
 				FFC2287E2BEBB80C006D1F0B /* ViewStyle.swift in Sources */,
@@ -1591,10 +1625,8 @@
 				FFC2287D2BEBB80C006D1F0B /* RoundTopCornersView.swift in Sources */,
 				BB6211312C171E8C002319DD /* CalendarAlertViewController.swift in Sources */,
 				FFC2273D2BEBB720006D1F0B /* UIImageView+Color.swift in Sources */,
-				BBFCBE592C22EEE1004E66CD /* ProductsViewController.swift in Sources */,
 				FFC227562BEBB720006D1F0B /* UIView+Mask.swift in Sources */,
 				FFC2285A2BEBB80C006D1F0B /* IntrinsicTableView.swift in Sources */,
-				BBFCBE5D2C22EFEF004E66CD /* ProductsNavigationView.swift in Sources */,
 				BB218FE72C1788F800F2B332 /* FoodDiaryEditViewController.swift in Sources */,
 				BB6C08922BFD2A0D006932A2 /* UserOnboardingDTO.swift in Sources */,
 				FFC228762BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallClipRotate.swift in Sources */,
@@ -1605,6 +1637,8 @@
 				BBFCBE5F2C22F1D7004E66CD /* MainSegmentControl.swift in Sources */,
 				BB3739362BEE29E70097B92D /* StartViewController.swift in Sources */,
 				BB6C08902BFD2A07006932A2 /* UserOnboarding.swift in Sources */,
+				BBFCBE802C2457A6004E66CD /* ProductDetailsView.swift in Sources */,
+				BBFCBE7A2C245797004E66CD /* ProductsNavigationView.swift in Sources */,
 				BB3739352BEE29E70097B92D /* StartView.swift in Sources */,
 				BB218FFE2C18674F00F2B332 /* SelectableView.swift in Sources */,
 				BB218FF92C18525000F2B332 /* FoodSections.swift in Sources */,
@@ -1629,6 +1663,7 @@
 				BB50F0372C10CD3C00CF8A78 /* CircularProgressView.swift in Sources */,
 				BB218FF52C17C0B100F2B332 /* FoodDiaryInfoViewController.swift in Sources */,
 				FFC227382BEBB720006D1F0B /* UIView+Animations.swift in Sources */,
+				BBFCBE7C2C245797004E66CD /* SearchedProductCell.swift in Sources */,
 				FFC228782BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallRotateChase.swift in Sources */,
 				BB8C1E142C109FF100F95789 /* FoodDiaryAPIService.swift in Sources */,
 				FFC227612BEBB720006D1F0B /* IsProd.swift in Sources */,
@@ -1637,11 +1672,10 @@
 				FFC228472BEBB80C006D1F0B /* IntrinsicButton.swift in Sources */,
 				BBFCBE502C21B1F7004E66CD /* RecordingType.swift in Sources */,
 				FFC2273B2BEBB720006D1F0B /* UITextView+Extensions.swift in Sources */,
-				BBFCBE692C230899004E66CD /* SearchedProductCell.swift in Sources */,
 				FFC2273C2BEBB720006D1F0B /* Double+Time.swift in Sources */,
 				BB50D1912BF8EC8A001A9F33 /* NewPasswordViewController.swift in Sources */,
 				FFC228792BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallSpinFadeLoader.swift in Sources */,
-				BBFCBE632C22F98F004E66CD /* ProductsSearchViewController.swift in Sources */,
+				BBFCBE752C245790004E66CD /* ProductsSearchViewController.swift in Sources */,
 				BB3ECFCF2BF4A8F000AACC08 /* InputViewWrapper.swift in Sources */,
 				BB50D1932BF8EC90001A9F33 /* NewPasswordView.swift in Sources */,
 				BBFCBE6C2C236E89004E66CD /* MyProductRecordingProvider.swift in Sources */,
@@ -1653,6 +1687,7 @@
 				BB3ECFD22BF4B06F00AACC08 /* InputView.swift in Sources */,
 				FFC2272B2BEBB720006D1F0B /* ApplicationKeyWindowGetter.swift in Sources */,
 				BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */,
+				BBFCBE7E2C2457A0004E66CD /* ProductDetailsViewController.swift in Sources */,
 				BB2190092C1A159400F2B332 /* SelectableModalView.swift in Sources */,
 				BB218FE52C1788DE00F2B332 /* FoodDiaryEditView.swift in Sources */,
 				BB6C08942BFD3A39006932A2 /* OnboardingStep.swift in Sources */,
@@ -1691,6 +1726,7 @@
 				BB218FD72C177E1100F2B332 /* FoodEatingView.swift in Sources */,
 				BB6C088D2BFD294C006932A2 /* OnboardingNetwork.swift in Sources */,
 				FFC228752BEBB80C006D1F0B /* NVActivityIndicatorViewable.swift in Sources */,
+				BBFCBE822C245C91004E66CD /* ProductNutritionalValueDetailsView.swift in Sources */,
 				BB3ECFD62BF4B41E00AACC08 /* User.swift in Sources */,
 				FFC2272C2BEBB720006D1F0B /* ApiResponse.swift in Sources */,
 				FFC227262BEBB720006D1F0B /* MainFloatingPannel.swift in Sources */,

@@ -418,19 +418,19 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
             switch FoodSearch(rawValue: id) {
             case .allBase:
                 let viewController = ProductsViewController(title: FoodSections(rawValue: selectedFoodId ?? .zero)?.getName() ?? "")
-                viewController.modalPresentationStyle = .overFullScreen
-                show(viewController, sender: nil)
+                let navigation = MainNavigationController(rootViewController: viewController)
+                self.navigationController?.present(navigation, animated: true)
             case .quickRecording:
                 guard let seletedFoodSection = seletedFoodSection else { return }
                 let provider = QickRecordingProvider(type: .addProduct)
                 let viewController = RecordingViewController(
-                    recordingProtocol: QickRecordingProvider(type: .addProduct),
+                    recordingProtocol: provider,
                     title: seletedFoodSection.getName()
                 )
                 viewController.delegate = self
                 provider.providerDelegate = viewController
-                viewController.modalPresentationStyle = .overFullScreen
-                show(viewController, sender: nil)
+                let navigation = MainNavigationController(rootViewController: viewController)
+                self.navigationController?.present(navigation, animated: true)
             case .none:
                 break
             }

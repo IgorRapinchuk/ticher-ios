@@ -147,9 +147,7 @@ final class RecordingView: UIView {
     private func configureKeyboardHelper() {
         keyboardHelper = KeyboardHelper { [weak self] size, _, _ in
             guard let self  = self else { return }
-            snp.updateConstraints { make in
-                self.tableView.contentInset.bottom = size.height - self.grid.space120
-            }
+            self.tableView.contentInset.bottom = size.height > .zero ? size.height - self.grid.space120 : .zero
         }
     }
     

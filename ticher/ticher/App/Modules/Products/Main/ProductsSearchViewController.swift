@@ -13,6 +13,7 @@ private extension Grid {
 
 protocol ProductsSearchViewControllerDelegate: AnyObject {
     func openRecordingScreen()
+    func openDeleteScreen()
 }
 
 final class ProductsSearchViewController: UIViewController {
@@ -248,7 +249,14 @@ extension ProductsSearchViewController: UISearchBarDelegate {
 
 extension ProductsSearchViewController: TableViewEventsRespondable {
     func didSelect(_ row: AnyTableRow, index: Int) {
-        
+        let viewController = ProductDetailsViewController(title: "Творог обезжиренный")
+        let floatingPanel = MainFloatingPanel<FullInitialState>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .bgGray
+            }
+        )
+        floatingPanel.set(contentViewController: viewController)
+        present(floatingPanel, animated: true, completion: nil)
     }
 }
 
@@ -256,6 +264,7 @@ extension ProductsSearchViewController: TableViewEventsRespondable {
 
 extension ProductsSearchViewController: SearchEmptyViewDelegate {
     func onButtonTapped() {
+        
     }
 }
 
@@ -300,7 +309,7 @@ extension ProductsSearchViewController: SelectableModalViewViewDelegate {
         case .zero:
             delegate?.openRecordingScreen()
         case 1:
-            break
+            delegate?.openDeleteScreen()
         default:
             break
         }

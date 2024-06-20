@@ -40,7 +40,7 @@ final class ProductsViewController: UIViewController {
     }
     
     private lazy var button = BaseButton<VioletButtonStyle>().then {
-        $0.addTarget(self, action: #selector(onButtonTapped), for: .touchUpInside)
+        $0.addTarget(self, action: #selector(onBaseButtonTapped), for: .touchUpInside)
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
@@ -124,7 +124,12 @@ final class ProductsViewController: UIViewController {
         }
     }
     
-    @objc private func onButtonTapped() {
+    private func deleteProduct() {
+        //TODO
+    }
+    
+    @objc private func onBaseButtonTapped() {
+        
     }
     
 }
@@ -158,15 +163,52 @@ extension ProductsViewController: RecordingViewDelegate {
 // MARK: - ProductsSearchViewControllerDelegate
 
 extension ProductsViewController: ProductsSearchViewControllerDelegate {
+    func openDeleteScreen() {
+        let viewController = MainAlertViewController().then {
+            $0.delegate = self
+            $0.type = .deleteFood
+            $0.configure(with: .init(
+                image: nil,
+                title: "Удалить",
+                description: "Вы действительно хотите удалить выбранный продукт?",
+                buttonsTitle: ["Отменить", "Удалить"]
+            ))
+        }
+        
+        viewController.modalPresentationStyle = .overFullScreen
+        present(viewController, animated: false, completion: nil)
+    }
+    
     func openRecordingScreen() {
-        let provider = MyProductRecordingProvider(type: .personProduct)
+        let provider = MyProductRecordingProvider(type: .doneNotPublicProduct)
         let viewController = RecordingViewController(
-            recordingProtocol: QickRecordingProvider(type: .addProduct),
+            recordingProtocol: provider,
             title: "Редактировать продукт"
         )
         viewController.delegate = self
         provider.providerDelegate = viewController
         show(viewController, sender: nil)
+    }
+}
+
+// MARK: - MainAlertViewControllerDelegate
+
+extension ProductsViewController: MainAlertViewControllerDelegate {
+    func onButtonTapped(type: MainAlertViewController.AlertType, id: Int) {
+        switch type {
+        case .deleteFood:
+            switch id {
+            case .zero:
+                self.dismiss(animated: false)
+            case 1:
+                self.dismiss(animated: false)
+                self.deleteProduct()
+            default:
+                break
+            }
+        case .successAddProduct, .successEditProduct:
+            self.dismiss(animated: false)
+        }
     }
 }
 

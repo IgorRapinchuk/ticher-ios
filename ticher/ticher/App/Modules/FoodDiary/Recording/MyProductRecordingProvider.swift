@@ -69,8 +69,6 @@ final class MyProductRecordingProvider: RecordingProtocol {
             fats = text
         case .carbohydrates:
             carbohydrates = text
-        case .none:
-            break
         case .nameMaker:
             nameMaker = text
         case .country:
@@ -208,7 +206,8 @@ final class MyProductRecordingProvider: RecordingProtocol {
                 rows.append(TableRow<InputRecordingCell>(viewModel: .init(
                     title: "Расчет пищевой ценности",
                     firstSelectableView: OnboardingSelectableView.ViewModel(id: .zero, title: "100 гр"),
-                    secondSelectableView: OnboardingSelectableView.ViewModel(id: 1, title: "100 мл")
+                    secondSelectableView: OnboardingSelectableView.ViewModel(id: 1, title: "100 мл"), 
+                    isSelectedId: nutritionalValue
                 )))
             default: break
             }

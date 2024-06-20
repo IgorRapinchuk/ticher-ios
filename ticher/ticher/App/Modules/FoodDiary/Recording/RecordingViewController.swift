@@ -174,4 +174,19 @@ extension RecordingViewController: SelectableModalViewViewDelegate {
     }
 }
 
+// MARK: - OnboardingSelectableViewEventsRespondable
+
+extension RecordingViewController: OnboardingSelectableViewEventsRespondable {
+    func tapView(id: Int) {
+        switch recording.getType() {
+        case .personProduct, .doneNotPublicProduct:
+            let index = recording.fields().firstIndex { $0 == .nutritionalValue } ?? .zero
+            recording.saveData(id: index, text: "\(id)")
+            contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: index, section: .zero))
+        default: break
+        }
+    }
+}
+
+
 
