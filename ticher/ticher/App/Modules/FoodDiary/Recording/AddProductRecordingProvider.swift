@@ -1,12 +1,13 @@
 
 import UIKit
 
-final class MyProductRecordingProvider: RecordingProtocol {
+final class AddProductRecordingProvider: RecordingProtocol {
     
     weak var providerDelegate: RecordingProviderDelegate?
     
-    private var type: RecordingType
+    internal var type: RecordingType
     private var nameProduct = String()
+    private var typeProduct: Int = .zero
     private var nameMaker = String()
     private var country = String()
     private var barcode = String()
@@ -15,6 +16,7 @@ final class MyProductRecordingProvider: RecordingProtocol {
     private var proteins = String()
     private var fats = String()
     private var carbohydrates = String()
+    private var isPublic: Int = .zero
     
     init(type: RecordingType) {
         self.type = type
@@ -22,10 +24,10 @@ final class MyProductRecordingProvider: RecordingProtocol {
     
     func isSaveButtonEnabled() -> Bool {
         switch type {
-        case .personProduct:
-            !nameProduct.isEmpty && !calories.isEmpty
-        case .doneNotPublicProduct:
+        case .doneAddProduct:
             !nameProduct.isEmpty && !calories.isEmpty && !nameMaker.isEmpty && !country.isEmpty && !barcode.isEmpty
+        case .personAddProduct:
+            !nameProduct.isEmpty && !calories.isEmpty
         default:
             false
         }
@@ -61,6 +63,8 @@ final class MyProductRecordingProvider: RecordingProtocol {
         switch fields()[safe: id] {
         case .nameProduct:
             nameProduct = text
+        case .typeProduct:
+            typeProduct = Int(text) ?? .zero
         case .calories:
             calories = text
         case .proteins:
@@ -77,6 +81,8 @@ final class MyProductRecordingProvider: RecordingProtocol {
             barcode = text
         case .nutritionalValue:
             nutritionalValue = Int(text) ?? .zero
+        case .publicProduct:
+            isPublic = Int(text) ?? .zero
         default: break
         }
     }
@@ -87,10 +93,10 @@ final class MyProductRecordingProvider: RecordingProtocol {
     
     func fields() -> [RecordingFields] {
         switch type {
-        case .personProduct:
-            return [.nameProduct, .nutritionalValue, .calories, .proteins, .fats, .carbohydrates]
-        case .doneNotPublicProduct:
-            return [.nameProduct, .nameMaker, .country, .barcode, .nutritionalValue, .calories, .proteins, .fats, .carbohydrates]
+        case .doneAddProduct:
+            return [.nameProduct, .typeProduct, .nameMaker, .country, .barcode, .nutritionalValue, .calories, .proteins, .fats, .carbohydrates, .publicProduct]
+        case .personAddProduct:
+            return [.nameProduct, .typeProduct, .nutritionalValue, .calories, .proteins, .fats, .carbohydrates]
         default:
             return []
         }
@@ -203,11 +209,35 @@ final class MyProductRecordingProvider: RecordingProtocol {
                     isValid: isValidField(id: id) ?? false
                 )))
             case .nutritionalValue:
-                rows.append(TableRow<InputRecordingCell>(viewModel: .init(
+                rows.append(TableRow<HorizontalSelectableRecordingCell>(viewModel: .init(
+                    field: .nutritionalValue,
                     title: "Расчет пищевой ценности",
                     firstSelectableView: OnboardingSelectableView.ViewModel(id: .zero, title: "100 гр"),
                     secondSelectableView: OnboardingSelectableView.ViewModel(id: 1, title: "100 мл"), 
-                    isSelectedId: nutritionalValue
+                    selectedId: nutritionalValue
+                )))
+            case .typeProduct:
+                rows.append(TableRow<VerticalSelectableRecordingCell>(viewModel: .init(
+                    field: .typeProduct,
+                    title: "Выберите тип продукции*",
+                    selectableViewModels: [
+                        OnboardingSelectableView.ViewModel(
+                            id: .zero,
+                            title: "Собственная (домашняя выпечка, выпечка, выренье и т.п.)"
+                        ),
+                        OnboardingSelectableView.ViewModel(
+                            id: .zero,
+                            title: "Купленная продукция (магазинная или ресторанная)"
+                        )
+                    ],
+                    selectedId: typeProduct
+                )))
+            case .publicProduct:
+                rows.append(TableRow<RecordingSwitchCell>(viewModel: .init(
+                    id: .zero,
+                    image: UIImage(named: "public"),
+                    title: "Публичный продукт",
+                    description: "Публичные продукты видны всем пользователям"
                 )))
             default: break
             }

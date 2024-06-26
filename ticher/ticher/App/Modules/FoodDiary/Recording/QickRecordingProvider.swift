@@ -5,7 +5,7 @@ final class QickRecordingProvider: RecordingProtocol {
     
     weak var providerDelegate: RecordingProviderDelegate?
     
-    private var type: RecordingType
+    internal var type: RecordingType
     private var eating = String()
     private var nameProduct = String()
     private var calories = String()
@@ -18,7 +18,7 @@ final class QickRecordingProvider: RecordingProtocol {
     }
     
     func isSaveButtonEnabled() -> Bool {
-        type == .addProduct
+        type == .quickAddProduct
         ? !eating.isEmpty && !nameProduct.isEmpty && !calories.isEmpty
         : !nameProduct.isEmpty && !calories.isEmpty
     }
@@ -75,7 +75,7 @@ final class QickRecordingProvider: RecordingProtocol {
     }
     
     func fields() -> [RecordingFields] {
-        type == .addProduct
+        type == .quickAddProduct
         ? [.eating, .nameProduct, .calories, .proteins, .fats, .carbohydrates]
         : [.nameProduct, .calories, .proteins, .fats, .carbohydrates]
     }

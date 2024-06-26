@@ -5,7 +5,11 @@ private extension Grid {
     var space50: CGFloat { 50 }
 }
 
-final class InputRecordingCell: UITableViewCell {
+protocol HorizontalSelectableRecordingCellEventsRespondable {
+    func tapHorizontalView(field: RecordingFields?, id: Int)
+}
+
+final class HorizontalSelectableRecordingCell: UITableViewCell {
     
     private lazy var stackView = UIStackView().then {
         $0.axis = .vertical
@@ -27,6 +31,10 @@ final class InputRecordingCell: UITableViewCell {
     
     private lazy var secondSelectableView = OnboardingSelectableView()
 
+    private lazy var responder = Weak(firstResponder(of: HorizontalSelectableRecordingCellEventsRespondable.self))
+    private var field: RecordingFields?
+    private var selectedId: Int?
+    
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         commonInit()
@@ -59,24 +67,35 @@ final class InputRecordingCell: UITableViewCell {
 
 // MARK: - Configurable
 
-extension InputRecordingCell: Configurable {
+extension HorizontalSelectableRecordingCell: Configurable {
     struct ViewModel {
+        let field: RecordingFields
         let title: String
         let firstSelectableView: OnboardingSelectableView.ViewModel
         let secondSelectableView: OnboardingSelectableView.ViewModel
-        let isSelectedId: Int
+        let selectedId: Int
     }
     
     func configure(with viewModel: ViewModel) {
+        field = viewModel.field
+        selectedId = viewModel.selectedId
         titleLabel.text = viewModel.title
         firstSelectableView.configure(with: viewModel.firstSelectableView)
         secondSelectableView.configure(with: viewModel.secondSelectableView)
-        if viewModel.isSelectedId == .zero {
+        if viewModel.selectedId == .zero {
             firstSelectableView.setSelected(isSelected: true)
             secondSelectableView.setSelected(isSelected: false)
         } else {
             firstSelectableView.setSelected(isSelected: false)
             secondSelectableView.setSelected(isSelected: true)
         }
+    }
+}
+
+// MARK: - OnboardingSelectableViewEventsRespondable
+
+extension HorizontalSelectableRecordingCell: OnboardingSelectableViewEventsRespondable {
+    func tapView(id: Int) {
+        responder.object?.tapHorizontalView(field: field, id: selectedId ?? .zero)
     }
 }

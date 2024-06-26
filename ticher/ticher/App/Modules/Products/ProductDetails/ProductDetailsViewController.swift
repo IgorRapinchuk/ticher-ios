@@ -166,7 +166,11 @@ extension ProductDetailsViewController: ProductDetailsViewEventsRespondable {
     func addFavouriteTapped() {
         //TODO
     }
-    
+}
+
+// MARK: - CustomNavigationViewEventsRespondable
+
+extension ProductDetailsViewController: CustomNavigationViewEventsRespondable {
     func onBackButtonTapped() {
         navigationController?.popViewController(animated: true)
     }

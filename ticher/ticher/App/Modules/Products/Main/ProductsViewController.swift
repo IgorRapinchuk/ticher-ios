@@ -137,18 +137,22 @@ final class ProductsViewController: UIViewController {
 // MARK: - ProductsNavigationViewEventsRespondable
 
 extension ProductsViewController: ProductsNavigationViewEventsRespondable {
+    func segmentControlTapped(type: ProductsType) {
+        self.type = type
+        searchVC.selectSegmnt(type: type)
+        configureButton()
+    }
+}
+
+// MARK: - CustomNavigationViewEventsRespondable
+
+extension ProductsViewController: CustomNavigationViewEventsRespondable {
     func onBackButtonTapped() {
         navigationController?.popViewController(animated: true)
     }
     
     func onCloseButtonTapped() {
         navigationController?.dismiss(animated: true)
-    }
-    
-    func segmentControlTapped(type: ProductsType) {
-        self.type = type
-        searchVC.selectSegmnt(type: type)
-        configureButton()
     }
 }
 
@@ -180,7 +184,7 @@ extension ProductsViewController: ProductsSearchViewControllerDelegate {
     }
     
     func openRecordingScreen() {
-        let provider = MyProductRecordingProvider(type: .doneNotPublicProduct)
+        let provider = EditProductRecordingProvider(type: .doneEditProduct)
         let viewController = RecordingViewController(
             recordingProtocol: provider,
             title: "Редактировать продукт"

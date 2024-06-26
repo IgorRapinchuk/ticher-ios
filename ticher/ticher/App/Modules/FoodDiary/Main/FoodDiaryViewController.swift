@@ -422,7 +422,7 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                 self.navigationController?.present(navigation, animated: true)
             case .quickRecording:
                 guard let seletedFoodSection = seletedFoodSection else { return }
-                let provider = QickRecordingProvider(type: .addProduct)
+                let provider = QickRecordingProvider(type: .quickAddProduct)
                 let viewController = RecordingViewController(
                     recordingProtocol: provider,
                     title: seletedFoodSection.getName()
@@ -509,7 +509,7 @@ extension FoodDiaryViewController: RecordingViewDelegate {
         }
         
         switch type {
-        case .addProduct:
+        case .quickAddProduct:
             viewController.type = .successAddProduct
             viewController.configure(with: .init(
                 image: UIImage(named: "success"),
@@ -517,7 +517,7 @@ extension FoodDiaryViewController: RecordingViewDelegate {
                 description: nil,
                 buttonsTitle: ["Ок"]
             ))
-        case .editProduct:
+        case .quickEditProduct:
             viewController.type = .successEditProduct
             viewController.configure(with: .init(
                 image: UIImage(named: "success"),

@@ -85,6 +85,7 @@ final class ProductNutritionalValueDetailsView: UIView {
         caloriesLabel.snp.makeConstraints { make in
             make.top.equalTo(titleLabel.snp.bottom).offset(grid.space4)
             make.leading.equalTo(iconImageView.snp.trailing).offset(grid.space12)
+            make.trailing.equalToSuperview().inset(grid.space6)
         }
     }    
 }

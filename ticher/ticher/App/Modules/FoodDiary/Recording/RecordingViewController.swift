@@ -114,14 +114,19 @@ extension RecordingViewController: RecordingViewEventsRespondable {
         contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
     }
     
-    func onBackButtonTapped() {
-        navigationController?.popViewController(animated: true)
-    }
-    
     func onSaveButtonTapped() {
         dismiss(animated: true) { [weak self] in
-            self?.delegate?.showSuccessSave(type: self?.recording.getType() ?? .addProduct)
+            guard let self = self else { return }
+            self.delegate?.showSuccessSave(type: self.recording.type)
         }
+    }
+}
+
+// MARK: - CustomNavigationViewEventsRespondable
+
+extension RecordingViewController: CustomNavigationViewEventsRespondable {
+    func onBackButtonTapped() {
+        navigationController?.popViewController(animated: true)
     }
     
     func onCloseButtonTapped() {
@@ -153,7 +158,7 @@ extension RecordingViewController: RecordingProviderDelegate {
 
 extension RecordingViewController: TableViewEventsRespondable {
     func didSelect(_ row: AnyTableRow, index: Int) {
-        guard recording.getType() == .addProduct && index == .zero
+        guard recording.type == .quickAddProduct && index == .zero
         else {
             view.endEditing(true)
             return
@@ -166,26 +171,48 @@ extension RecordingViewController: TableViewEventsRespondable {
 
 extension RecordingViewController: SelectableModalViewViewDelegate {
     func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
-        guard recording.getType() == .addProduct else { return }
-        navigationTitle = FoodSections(rawValue: id)?.getName() ?? ""
-        contentView.configureTitle(text: navigationTitle)
-        recording.saveData(id: .zero, text: navigationTitle)
-        contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
-        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: .zero, section: .zero))
+        switch recording.type {
+        case .quickAddProduct:
+            navigationTitle = FoodSections(rawValue: id)?.getName() ?? ""
+            contentView.configureTitle(text: navigationTitle)
+            recording.saveData(id: .zero, text: navigationTitle)
+            contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
+            contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: .zero, section: .zero))
+        default:
+            break
+        }
     }
 }
 
-// MARK: - OnboardingSelectableViewEventsRespondable
+// MARK: - HorizontalSelectableRecordingCellEventsRespondable
 
-extension RecordingViewController: OnboardingSelectableViewEventsRespondable {
-    func tapView(id: Int) {
-        switch recording.getType() {
-        case .personProduct, .doneNotPublicProduct:
-            let index = recording.fields().firstIndex { $0 == .nutritionalValue } ?? .zero
-            recording.saveData(id: index, text: "\(id)")
-            contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: index, section: .zero))
+extension RecordingViewController: HorizontalSelectableRecordingCellEventsRespondable {
+    func tapHorizontalView(field: RecordingFields?, id: Int) {
+        var index = Int()
+        switch field {
+        case .nutritionalValue:
+            index = recording.fields().firstIndex { $0 == .nutritionalValue } ?? .zero
         default: break
         }
+        recording.saveData(id: index, text: "\(id)")
+        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: index, section: .zero))
+    }
+}
+
+// MARK: - VerticalSelectableRecordingCellEventsRespondable
+
+extension RecordingViewController: VerticalSelectableRecordingCellEventsRespondable {
+    func tapVerticalView(field: RecordingFields?, id: Int) {
+        var index = Int()
+        switch field {
+        case .typeProduct:
+            index = recording.fields().firstIndex { $0 == .typeProduct } ?? .zero
+            recording.type = recording.type == .doneAddProduct ? .personAddProduct : .doneAddProduct
+            contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
+        default: break
+        }
+        recording.saveData(id: index, text: "\(id)")
+        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: index, section: .zero))
     }
 }
 

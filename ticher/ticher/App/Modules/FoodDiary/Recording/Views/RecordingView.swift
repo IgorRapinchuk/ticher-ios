@@ -23,34 +23,13 @@ private extension Constants {
 protocol RecordingViewEventsRespondable {
     func onSaveButtonTapped()
     func onClearButtonTapped()
-    func onBackButtonTapped()
-    func onCloseButtonTapped()
 }
 
 final class RecordingView: UIView {
     
     // MARK: - Subview Properties
     
-    private lazy var stackView = UIStackView().then {
-        $0.backgroundColor = .white
-        $0.axis = .horizontal
-        $0.distribution = .fillProportionally
-    }
-    
-    private var title = UILabel().then {
-        $0.textAlignment = .center
-        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
-    }
-    
-    private var backButton = UIButton().then {
-        $0.setImage(UIImage(named: "arrowLeft")?.withTintColor(.black), for: .normal)
-        $0.addTarget(self, action: #selector(onBackButtonTapped), for: .touchUpInside)
-    }
-    
-    private var closeButton = UIButton().then {
-        $0.setImage(UIImage(named: "close"), for: .normal)
-        $0.addTarget(self, action: #selector(onCloseButtonTapped), for: .touchUpInside)
-    }
+    private lazy var navigationView = CustomNavigationView()
 
     private lazy var tableView = UITableView().then {
         $0.showsVerticalScrollIndicator = false
@@ -102,11 +81,7 @@ final class RecordingView: UIView {
     
     private func addSubviews() {
         add {
-            stackView.add {
-                backButton
-                title
-                closeButton
-            }
+            navigationView
             tableView
             saveButton
             clearButton
@@ -114,13 +89,13 @@ final class RecordingView: UIView {
     }
     
     private func makeConstraints() {
-        stackView.snp.makeConstraints { make in
+        navigationView.snp.makeConstraints { make in
             make.top.equalTo(safeAreaLayoutGuide).inset(grid.space24)
-            make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.leading.trailing.equalToSuperview()
         }
         
         tableView.snp.makeConstraints { make in
-            make.top.equalTo(stackView.snp.bottom).offset(grid.space16)
+            make.top.equalTo(navigationView.snp.bottom).offset(grid.space16)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
 
@@ -133,14 +108,6 @@ final class RecordingView: UIView {
             make.top.equalTo(saveButton.snp.bottom).offset(grid.space16)
             make.bottom.equalToSuperview().inset(grid.space40)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
-        }
-        
-        backButton.snp.makeConstraints { make in
-            make.size.equalTo(grid.space24)
-        }
-        
-        closeButton.snp.makeConstraints { make in
-            make.size.equalTo(grid.space24)
         }
     }
     
@@ -159,14 +126,6 @@ final class RecordingView: UIView {
         responder.object?.onClearButtonTapped()
     }
     
-    @objc private func onBackButtonTapped() {
-        responder.object?.onBackButtonTapped()
-    }
-    
-    @objc private func onCloseButtonTapped() {
-        responder.object?.onCloseButtonTapped()
-    }
-    
     @objc private func tapContentView() {
         endEditing(true)
     }
@@ -181,12 +140,22 @@ extension RecordingView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
-        title.text = viewModel.title
+        navigationView.configure(with: CustomNavigationView.ViewModel(
+            title: viewModel.title,
+            titleColor: .black,
+            backTintColor: .black,
+            closeTintColor: .black
+        ))
         tableDirector.update(with: viewModel.tableSections, animated: false)
     }
     
     func configureTitle(text: String) {
-        title.text = text
+        navigationView.configure(with: CustomNavigationView.ViewModel(
+            title: text,
+            titleColor: .black,
+            backTintColor: .black,
+            closeTintColor: .black
+        ))
     }
     
     func updateRows(with viewModel: ViewModel, indexPath: IndexPath) {
