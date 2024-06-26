@@ -22,9 +22,8 @@ final class VerticalSelectableRecordingCell: UITableViewCell {
     }
     
     private lazy var selectableStackView = UIStackView().then {
-        $0.axis = .horizontal
+        $0.axis = .vertical
         $0.spacing = grid.space24
-        $0.distribution = .fillEqually
     }
     
     private lazy var firstSelectableView = OnboardingSelectableView()
@@ -65,6 +64,7 @@ final class VerticalSelectableRecordingCell: UITableViewCell {
     }
     
     private func configureStackView(viewModels: [OnboardingSelectableView.ViewModel]) {
+        selectableStackView.removeAllArrangedViews()
         viewModels.forEach { model in
             let view = OnboardingSelectableView()
             view.configure(with: model)
@@ -101,6 +101,7 @@ extension VerticalSelectableRecordingCell: Configurable {
 
 extension VerticalSelectableRecordingCell: OnboardingSelectableViewEventsRespondable {
     func tapView(id: Int) {
+        selectedId = id
         responder.object?.tapVerticalView(field: field, id: selectedId ?? .zero)
     }
 }

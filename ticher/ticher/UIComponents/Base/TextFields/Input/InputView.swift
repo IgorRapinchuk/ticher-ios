@@ -418,6 +418,8 @@ extension InputView: Configurable {
             imageView.frame = CGRect(x: 0, y: 0, width: 20, height: 20)
             textField.leftView = paddingView
             textField.leftViewMode = .always
+        } else {
+            textField.leftView = nil
         }
         guard viewModel.keyboardType == .emailAddress else { return }
         textField.autocapitalizationType = .none

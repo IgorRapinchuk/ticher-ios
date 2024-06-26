@@ -42,20 +42,19 @@ final class MainSegmentControl: UISegmentedControl {
     override func layoutSubviews() {
         super.layoutSubviews()
         layer.cornerRadius = appearance.cornerRadius
-        layer.masksToBounds = true
         
-        let selectedImageViewIndex = numberOfSegments
-        if let selectedImageView = subviews[selectedImageViewIndex] as? UIImageView {
-            selectedImageView.backgroundColor = .white
-            selectedImageView.image = nil
-            
-//            selectedImageView.bounds = selectedImageView.bounds.insetBy(dx: grid.space8, dy: grid.space01)
-            
-            selectedImageView.layer.masksToBounds = true
-            selectedImageView.layer.cornerRadius = appearance.cornerRadius
-            
-            selectedImageView.layer.removeAnimation(forKey: "SelectionBounds")
+        guard let selectedSegment = subviews[numberOfSegments] as? UIImageView else {
+            return
         }
+        
+        selectedSegment.image = nil
+        selectedSegment.backgroundColor = .white
+        selectedSegment.layer.removeAnimation(forKey: "SelectionBounds")
+        selectedSegment.layer.cornerRadius = appearance.cornerRadius - layer.borderWidth
+        selectedSegment.bounds = CGRect(origin: .zero, size: CGSize(
+            width: selectedSegment.bounds.width,
+            height: bounds.height - layer.borderWidth * 2
+        ))
         
         let normalTextAttributes = [
             NSAttributedString.Key.foregroundColor: UIColor.white.withAlphaComponent(0.6),

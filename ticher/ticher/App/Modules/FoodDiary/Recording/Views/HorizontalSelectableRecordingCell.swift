@@ -96,6 +96,7 @@ extension HorizontalSelectableRecordingCell: Configurable {
 
 extension HorizontalSelectableRecordingCell: OnboardingSelectableViewEventsRespondable {
     func tapView(id: Int) {
+        selectedId = id
         responder.object?.tapHorizontalView(field: field, id: selectedId ?? .zero)
     }
 }

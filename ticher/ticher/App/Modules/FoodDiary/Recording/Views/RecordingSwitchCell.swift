@@ -14,6 +14,8 @@ final class RecordingSwitchCell: UITableViewCell {
     
     // MARK: - Subview Properties
     
+    private lazy var containerView = UIView()
+    
     private lazy var iconImageView = UIImageView().then {
         $0.layer.cornerRadius = grid.space12
         $0.clipsToBounds = true
@@ -21,11 +23,13 @@ final class RecordingSwitchCell: UITableViewCell {
         
     private lazy var titleLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
+        $0.numberOfLines = .zero
     }
         
     private lazy var descriptionLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 13)
         $0.textColor = .lightGray
+        $0.numberOfLines = .zero
     }
     
     private lazy var switchView = UISwitch().then {
@@ -47,27 +51,29 @@ final class RecordingSwitchCell: UITableViewCell {
     
     private func commonInit() {
         selectionStyle = .none
-        layer.cornerRadius = grid.space16
-        layer.borderColor = UIColor.bgGray.cgColor
-        layer.borderWidth = grid.space05
+        containerView.layer.cornerRadius = grid.space16
+        containerView.layer.borderColor = UIColor.lightGray.cgColor
+        containerView.layer.borderWidth = grid.space05
 
         addSubviews()
         makeConstraints()
     }
     
     private func addSubviews() {
-        add {
-            iconImageView
-            titleLabel
-            descriptionLabel
-            switchView
+        contentView.add(insets: UIEdgeInsets(top: grid.space24, left: .zero, bottom: .zero, right: .zero)) {
+            containerView.add {
+                iconImageView
+                titleLabel
+                descriptionLabel
+                switchView
+            }
         }
     }
     
     private func makeConstraints() {
         iconImageView.snp.makeConstraints { make in
-            make.top.bottom.equalToSuperview().inset(grid.space12)
             make.leading.equalToSuperview().inset(grid.space12)
+            make.centerY.equalToSuperview()
             make.size.equalTo(grid.space42)
         }
         
@@ -78,13 +84,14 @@ final class RecordingSwitchCell: UITableViewCell {
 
         descriptionLabel.snp.makeConstraints { make in
             make.top.equalTo(titleLabel.snp.bottom).offset(grid.space4)
+            make.bottom.equalToSuperview().inset(grid.space12)
             make.leading.equalTo(iconImageView.snp.trailing).offset(grid.space12)
         }
         
         switchView.snp.makeConstraints { make in
-            make.centerY.equalTo(iconImageView)
+            make.centerY.equalToSuperview()
+            make.leading.equalTo(descriptionLabel.snp.trailing).offset(grid.space12)
             make.trailing.equalToSuperview().inset(grid.space12)
-            make.height.equalTo(grid.space22)
         }
     }
     

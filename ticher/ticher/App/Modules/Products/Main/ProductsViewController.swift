@@ -129,7 +129,15 @@ final class ProductsViewController: UIViewController {
     }
     
     @objc private func onBaseButtonTapped() {
-        
+        let provider = AddProductRecordingProvider(type: .personAddProduct)
+        let viewController = RecordingViewController(
+            recordingProtocol: provider,
+            title: "Создать продукт"
+        )
+        viewController.delegate = self
+        provider.providerDelegate = viewController
+        let navigation = MainNavigationController(rootViewController: viewController)
+        self.navigationController?.present(navigation, animated: true)
     }
     
 }
@@ -160,7 +168,20 @@ extension ProductsViewController: CustomNavigationViewEventsRespondable {
 
 extension ProductsViewController: RecordingViewDelegate {
     func showSuccessSave(type: RecordingType) {
+        let viewController = MainAlertViewController().then {
+            $0.delegate = self
+        }
         
+        viewController.type = .successAddProduct
+        viewController.configure(with: .init(
+            image: UIImage(named: "success"),
+            title: "Продукт успешно создан!",
+            description: nil,
+            buttonsTitle: ["Ок"]
+        ))
+        
+        viewController.modalPresentationStyle = .overFullScreen
+        present(viewController, animated: false)
     }
 }
 

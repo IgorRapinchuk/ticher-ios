@@ -226,7 +226,7 @@ final class AddProductRecordingProvider: RecordingProtocol {
                             title: "Собственная (домашняя выпечка, выпечка, выренье и т.п.)"
                         ),
                         OnboardingSelectableView.ViewModel(
-                            id: .zero,
+                            id: 1,
                             title: "Купленная продукция (магазинная или ресторанная)"
                         )
                     ],

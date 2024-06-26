@@ -208,11 +208,10 @@ extension RecordingViewController: VerticalSelectableRecordingCellEventsResponda
         case .typeProduct:
             index = recording.fields().firstIndex { $0 == .typeProduct } ?? .zero
             recording.type = recording.type == .doneAddProduct ? .personAddProduct : .doneAddProduct
+            recording.saveData(id: index, text: "\(id)")
             contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
         default: break
         }
-        recording.saveData(id: index, text: "\(id)")
-        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: index, section: .zero))
     }
 }
 
