@@ -2,7 +2,7 @@
 import Foundation
 
 enum FoodSections: Int {
-    case breakfast
+    case breakfast = 1
     case lunch
     case afteernoon
     case dinner
@@ -17,6 +17,19 @@ enum FoodSections: Int {
             "Полдник"
         case .dinner:
             "Ужин"
+        }
+    }
+    
+    func getImage() -> String {
+        switch self {
+        case .breakfast:
+            "breakfast"
+        case .lunch:
+            "lunch"
+        case .afteernoon:
+            "afternoon"
+        case .dinner:
+            "dinner"
         }
     }
 }

@@ -33,7 +33,7 @@ final class OnboardingSelectableViewController: UIViewController {
         $0.setTitle("Выбрать", for: .normal)
         $0.addTarget(self, action: #selector(onSelectButtonTap), for: .touchUpInside)
         $0.isEnabled = false
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
     weak var delegate: OnboardingSelectableViewControllerDelegate?

@@ -76,14 +76,14 @@ final class OnboardingView: UIView {
     private lazy var previousButton = BaseButton<VioletBorderButtonStyle>().then {
         $0.setImage(UIImage(named: "onboardingArrowLeft"), for: .normal)
         $0.addTarget(self, action: #selector(onPreviousButtonTap), for: .touchUpInside)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
 
     private lazy var continueButton = BaseButton<VioletButtonStyle>().then {
         $0.setImage(UIImage(named: "onboardingArrowRight"), for: .normal)
         $0.addTarget(self, action: #selector(onContinueButtonTap), for: .touchUpInside)
         $0.isEnabled = false
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
 
     // MARK: - Private Properties

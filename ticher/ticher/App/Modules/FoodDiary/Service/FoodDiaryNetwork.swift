@@ -16,6 +16,18 @@ final class FoodDiaryNetwork: BaseNetwork {
         }
     }
     
+    func getMealTypes(completion: @escaping (Result<[MealTypeDTO], Error>) -> Void) {
+        provider.request(.mealTypes) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
+    func getFoodEvents(date: String, completion: @escaping (Result<[FoodEventDTO], Error>) -> Void) {
+        provider.request(.getFoodEvents(date: date)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
     func getProductsProfile(id: Int, completion: @escaping (Result<ProductDTO, Error>) -> Void) {
         provider.request(.getProductsProfile(id: id)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)

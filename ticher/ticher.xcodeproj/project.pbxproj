@@ -83,6 +83,8 @@
 		BBF478A72C2C458800F705CD /* RecordingSwitchCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478A62C2C458700F705CD /* RecordingSwitchCell.swift */; };
 		BBF478AC2C2C5AC600F705CD /* EditProductRecordingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478AA2C2C5AC600F705CD /* EditProductRecordingProvider.swift */; };
 		BBF478AD2C2C5AC600F705CD /* AddProductRecordingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478AB2C2C5AC600F705CD /* AddProductRecordingProvider.swift */; };
+		BBF478B02C3419DE00F705CD /* FoodEventDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478AE2C3419DE00F705CD /* FoodEventDTO.swift */; };
+		BBF478B12C3419DE00F705CD /* MealTypeDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478AF2C3419DE00F705CD /* MealTypeDTO.swift */; };
 		BBFCBE4A2C21B142004E66CD /* QickRecordingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE472C21B142004E66CD /* QickRecordingProvider.swift */; };
 		BBFCBE4B2C21B142004E66CD /* RecordingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE482C21B142004E66CD /* RecordingViewController.swift */; };
 		BBFCBE4C2C21B142004E66CD /* RecordingProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE492C21B142004E66CD /* RecordingProtocol.swift */; };
@@ -304,6 +306,8 @@
 		BBF478A62C2C458700F705CD /* RecordingSwitchCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingSwitchCell.swift; sourceTree = "<group>"; };
 		BBF478AA2C2C5AC600F705CD /* EditProductRecordingProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EditProductRecordingProvider.swift; sourceTree = "<group>"; };
 		BBF478AB2C2C5AC600F705CD /* AddProductRecordingProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductRecordingProvider.swift; sourceTree = "<group>"; };
+		BBF478AE2C3419DE00F705CD /* FoodEventDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodEventDTO.swift; sourceTree = "<group>"; };
+		BBF478AF2C3419DE00F705CD /* MealTypeDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MealTypeDTO.swift; sourceTree = "<group>"; };
 		BBFCBE472C21B142004E66CD /* QickRecordingProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QickRecordingProvider.swift; sourceTree = "<group>"; };
 		BBFCBE482C21B142004E66CD /* RecordingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingViewController.swift; sourceTree = "<group>"; };
 		BBFCBE492C21B142004E66CD /* RecordingProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingProtocol.swift; sourceTree = "<group>"; };
@@ -939,6 +943,8 @@
 		BB8C1E0B2C109F3300F95789 /* DTO */ = {
 			isa = PBXGroup;
 			children = (
+				BBF478AE2C3419DE00F705CD /* FoodEventDTO.swift */,
+				BBF478AF2C3419DE00F705CD /* MealTypeDTO.swift */,
 				BB218FF62C17D6A900F2B332 /* ProductDTO.swift */,
 				BB218FBF2C172AA400F2B332 /* NutritionalIndicatorsDTO.swift */,
 			);
@@ -1687,6 +1693,7 @@
 				FFC228472BEBB80C006D1F0B /* IntrinsicButton.swift in Sources */,
 				BBFCBE502C21B1F7004E66CD /* RecordingType.swift in Sources */,
 				FFC2273B2BEBB720006D1F0B /* UITextView+Extensions.swift in Sources */,
+				BBF478B12C3419DE00F705CD /* MealTypeDTO.swift in Sources */,
 				FFC2273C2BEBB720006D1F0B /* Double+Time.swift in Sources */,
 				BB50D1912BF8EC8A001A9F33 /* NewPasswordViewController.swift in Sources */,
 				FFC228792BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallSpinFadeLoader.swift in Sources */,
@@ -1708,6 +1715,7 @@
 				FFC2274D2BEBB720006D1F0B /* String+Phone.swift in Sources */,
 				BB218FC02C172AA400F2B332 /* NutritionalIndicatorsDTO.swift in Sources */,
 				FFC227462BEBB720006D1F0B /* UIResponder+KeyboardCache.swift in Sources */,
+				BBF478B02C3419DE00F705CD /* FoodEventDTO.swift in Sources */,
 				FFC227422BEBB720006D1F0B /* UIApplication+Extensions.swift in Sources */,
 				FFC227642BEBB720006D1F0B /* Configurable.swift in Sources */,
 				FFC227442BEBB720006D1F0B /* NSAttributedString+Extensions.swift in Sources */,

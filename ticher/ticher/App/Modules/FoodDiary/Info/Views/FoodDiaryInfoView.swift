@@ -25,7 +25,7 @@ final class FoodDiaryInfoView: UIView {
     private lazy var readyButton = BaseButton<VioletButtonStyle>().then {
         $0.addTarget(self, action: #selector(onReadyButtonTapped), for: .touchUpInside)
         $0.setTitle("Понятно", for: .normal)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
     private lazy var titleLabel = UILabel().then {

@@ -38,7 +38,9 @@ final class FoodDiaryViewController: UIViewController {
     private let foodDiaryNetwork = FoodDiaryNetwork()
     private var currentDate = Date()
     private var nutritionalIndicators: NutritionalIndicatorsDTO?
+    private var foodEvents: [FoodEventDTO]?
     private var seletedFoodSection: FoodSections?
+    private var mealType: [MealTypeDTO]?
     private var selectedFoodId: Int?
     
     override func loadView() {
@@ -50,7 +52,14 @@ final class FoodDiaryViewController: UIViewController {
         super.viewDidLoad()
         //TODO: - Добавить сохранение в UD на проверку открытия после первого входа
         showFoodDiaryInfo()
-        obtainNutritionalIndicators()
+        let dispatchGroup = DispatchGroup()
+        obtainNutritionalIndicators(group: dispatchGroup)
+        obtainMealType(group: dispatchGroup)
+        obtainFoodEvents(group: dispatchGroup)
+        dispatchGroup.notify(queue: .main) {
+            self.configureProgress()
+            self.configureFood()
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -91,13 +100,25 @@ final class FoodDiaryViewController: UIViewController {
     }
     
     private func configureProgress() {
+        var summCalories: Int = .zero
+        var summProteins: Int = .zero
+        var summFats: Int = .zero
+        var summCarbohydrates: Int = .zero
+        
+        foodEvents?.forEach {
+            summCalories += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: 120)
+            summProteins += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: 120)
+            summFats += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: 120)
+            summCarbohydrates += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: 120)
+        }
+            
         contentView.configureCalories(with: CircularProgressHeaderView.ViewModel(
             progressColor: .violet,
             trackColor: .bgGray,
             icon: UIImage(named: "calories") ?? UIImage(),
-            title: "0",
+            title: "\(summCalories)",
             subtitle: "калорий из \(nutritionalIndicators?.calories ?? .zero)",
-            progress: 0.3
+            progress: Float(summCalories / (nutritionalIndicators?.calories ?? .zero))
         ))
         
         contentView.configureProteins(with: CircularProgressSubheaderView.ViewModel(
@@ -105,9 +126,9 @@ final class FoodDiaryViewController: UIViewController {
             trackColor: .bgGray,
             icon: UIImage(named: "proteins") ?? UIImage(),
             title: "Белки",
-            subtitle: NSAttributedString(string: "100/\(nutritionalIndicators?.proteins ?? .zero) г")
+            subtitle: NSAttributedString(string: "\(summProteins)/\(nutritionalIndicators?.proteins ?? .zero) г")
                 .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.proteins ?? .zero) г", color: .lightGray),
-            progress: 0.3
+            progress: Float(summProteins / (nutritionalIndicators?.proteins ?? .zero))
         ))
         
         contentView.configureFats(with: CircularProgressSubheaderView.ViewModel(
@@ -115,9 +136,9 @@ final class FoodDiaryViewController: UIViewController {
             trackColor: .bgGray,
             icon: UIImage(named: "fats") ?? UIImage(),
             title: "Жиры",
-            subtitle: NSAttributedString(string: "100/\(nutritionalIndicators?.fats ?? .zero) г")
+            subtitle: NSAttributedString(string: "\(summFats)/\(nutritionalIndicators?.fats ?? .zero) г")
                 .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.fats ?? .zero) г", color: .lightGray),
-            progress: 0.7
+            progress: Float(summFats / (nutritionalIndicators?.fats ?? .zero))
         ))
         
         contentView.configureCarbohydrates(with: CircularProgressSubheaderView.ViewModel(
@@ -125,73 +146,46 @@ final class FoodDiaryViewController: UIViewController {
             trackColor: .bgGray,
             icon: UIImage(named: "carbohydrates") ?? UIImage(),
             title: "Углеводы",
-            subtitle: NSAttributedString(string: "100/\(nutritionalIndicators?.carbohydrates ?? .zero) г")
+            subtitle: NSAttributedString(string: "\(summCarbohydrates)/\(nutritionalIndicators?.carbohydrates ?? .zero) г")
                 .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.carbohydrates ?? .zero) г", color: .lightGray),
-            progress: 0.2
+            progress: Float(summCarbohydrates / (nutritionalIndicators?.carbohydrates ?? .zero))
         ))
     }
     
+    private func calculateNutritional(amount: Int, portion: Int, nutritionalValue: Int) -> Int {
+        return amount * portion * nutritionalValue / 100
+    }
+    
     private func configureFood() {
-        contentView.configureFood(with: FoodEatingView.ViewModel(
-            title: "sadad",
-            foodViewModels: [
-                FoodTypeView.ViewModel(
-                    id: FoodSections.breakfast.rawValue,
-                    image: UIImage(named: "breakfast"),
-                    imageString: nil,
-                    title: "Завтрак",
-                    caloriesTitle: "Съедено 0 ккал",
-                    addButtonColor: nil,
-                    foodViewModels: [
-                        EatedFoodView.ViewModel(
-                            foodSectionID: FoodSections.breakfast.rawValue,
-                            id: .zero,
-                            title: "Творог фермерский 0%, Савушкин продукт",
-                            caloriesTitle: "200г · 245 ккал"
-                        ),
-                        EatedFoodView.ViewModel(
-                            foodSectionID: FoodSections.breakfast.rawValue,
-                            id: 1,
-                            title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
-                            caloriesTitle: "100r · 315 ккал"
-                        )
-                    ]
-                ),
-                FoodTypeView.ViewModel(
-                    id: FoodSections.lunch.rawValue,
-                    image: UIImage(named: "lunch"),
-                    imageString: nil,
-                    title: "Обед",
-                    caloriesTitle: "Съедено 0 ккал",
-                    addButtonColor: nil,
-                   foodViewModels: []
-                ),
-                FoodTypeView.ViewModel(
-                    id: FoodSections.afteernoon.rawValue,
-                    image: UIImage(named: "afternoon"),
-                    imageString: nil,
-                    title: "Полдник",
-                    caloriesTitle: "Съедено 0 ккал",
-                    addButtonColor: nil,
-                    foodViewModels: [
-                        EatedFoodView.ViewModel(
-                            foodSectionID: FoodSections.afteernoon.rawValue,
-                            id: .zero,
-                            title: "Творог фермерский 0%, Савушкин продукт",
-                            caloriesTitle: "200г · 245 ккал"
-                        )
-                    ]
-                ),
-                FoodTypeView.ViewModel(
-                    id: FoodSections.dinner.rawValue,
-                    image: UIImage(named: "dinner"),
-                    imageString: nil,
-                    title: "Ужин",
-                    caloriesTitle: "Съедено 0 ккал",
-                    addButtonColor: nil,
-                    foodViewModels: []
+        guard let foodEvents = foodEvents else { return }
+        let resultArray = Dictionary(grouping: foodEvents, by: { $0.mealType.name})
+        let sortedMealType = mealType?.sorted { $0.order < $1.order }
+        let foodTypeViewModels = sortedMealType?.compactMap {
+            var summCalories = Int()
+            let eatedFoodViewModels = resultArray[$0.name]?.compactMap { model in
+                var calories = calculateNutritional(amount: model.amount, portion: 1, nutritionalValue: 120)
+                summCalories += calories
+                return EatedFoodView.ViewModel(
+                    foodSectionID: FoodSections.breakfast.rawValue,
+                    id: .zero,
+                    title: "Творог фермерский 0%, Савушкин продукт",
+                    caloriesTitle: "\(model.amount)г · \(calories) ккал"
                 )
-            ]
+            }
+            
+            return FoodTypeView.ViewModel(
+                id: $0.id,
+                image: UIImage(named: FoodSections(rawValue: $0.id)?.getImage() ?? String()),
+                imageString: nil,
+                title: $0.name,
+                caloriesTitle: eatedFoodViewModels == nil ? "Съедено 0 ккал" : "\(summCalories) ккал",
+                addButtonColor: nil,
+                foodViewModels: eatedFoodViewModels ?? []
+            )
+        }
+        contentView.configureFood(with: FoodEatingView.ViewModel(
+            title: String(),
+            foodViewModels: foodTypeViewModels ?? []
         ))
     }
     
@@ -247,16 +241,46 @@ final class FoodDiaryViewController: UIViewController {
 // MARK: - Network
 
 private extension FoodDiaryViewController {
-    private func obtainNutritionalIndicators() {
+    private func obtainNutritionalIndicators(group: DispatchGroup? = nil) {
+        group?.enter()
         contentView.setLoadingState()
         foodDiaryNetwork.getNutritionalIndicators(
             date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
         ) { [weak self] result in
+            group?.leave()
             switch result {
             case let .success(nutritionalIndicators):
                 self?.nutritionalIndicators =  nutritionalIndicators
-                self?.configureProgress()
-                self?.configureFood()
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func obtainFoodEvents(group: DispatchGroup? = nil) {
+        group?.enter()
+        contentView.setLoadingState()
+        foodDiaryNetwork.getFoodEvents(
+            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+        ) { [weak self] result in
+            group?.leave()
+            switch result {
+            case let .success(foodEvents):
+                self?.foodEvents =  foodEvents
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func obtainMealType(group: DispatchGroup? = nil) {
+        group?.enter()
+        contentView.setLoadingState()
+        foodDiaryNetwork.getMealTypes() { [weak self] result in
+            group?.leave()
+            switch result {
+            case let .success(mealType):
+                self?.mealType =  mealType
             case .failure(let error):
                 self?.alert(error: error)
             }

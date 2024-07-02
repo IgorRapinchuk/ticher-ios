@@ -79,7 +79,7 @@ final class ProductDetailsView: UIView {
     private lazy var addButton = BaseButton<VioletButtonStyle>().then {
         $0.setTitle("Добавить", for: .normal)
         $0.addTarget(self, action: #selector(addButtonTapped), for: .touchUpInside)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
 
     private lazy var addFavouriteButton = BaseButton<VioletBorderButtonStyle>().then {
@@ -87,7 +87,7 @@ final class ProductDetailsView: UIView {
         $0.imageEdgeInsets = appearance.imageEdgeInsets
         $0.setTitle("Добавить в избранное", for: .normal)
         $0.addTarget(self, action: #selector(addFavouriteTapped), for: .touchUpInside)
-        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.semibold, size: 16)
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
     // MARK: - Private Properties

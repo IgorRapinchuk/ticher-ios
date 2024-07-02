@@ -45,6 +45,7 @@ final class FoodDiaryEditView: UIView {
     private lazy var button = BaseButton<VioletButtonStyle>().then {
         $0.setTitle("Сохранить", for: .normal)
         $0.addTarget(self, action: #selector(onButtonTapped), for: .touchUpInside)
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
     // MARK: - Private Properties
