@@ -21,9 +21,9 @@ struct ProductDTO: Codable {
     let type: String
     let unit: String
     let calories: Int
-    let proteins: CGFloat
-    let fats: CGFloat
-    let carbohydrates: CGFloat
+    let proteins: Float
+    let fats: Float
+    let carbohydrates: Float
     let status: String
     let barcode: String?
     let country: ProductCountryDTO?

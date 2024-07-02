@@ -35,6 +35,7 @@ final class FoodDiaryViewController: UIViewController {
     
     // MARK: - Private Properties
     
+    private let dispatchGroup = DispatchGroup()
     private let foodDiaryNetwork = FoodDiaryNetwork()
     private var currentDate = Date()
     private var nutritionalIndicators: NutritionalIndicatorsDTO?
@@ -52,14 +53,7 @@ final class FoodDiaryViewController: UIViewController {
         super.viewDidLoad()
         //TODO: - Добавить сохранение в UD на проверку открытия после первого входа
         showFoodDiaryInfo()
-        let dispatchGroup = DispatchGroup()
-        obtainNutritionalIndicators(group: dispatchGroup)
-        obtainMealType(group: dispatchGroup)
-        obtainFoodEvents(group: dispatchGroup)
-        dispatchGroup.notify(queue: .main) {
-            self.configureProgress()
-            self.configureFood()
-        }
+        obtainData()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -72,6 +66,16 @@ final class FoodDiaryViewController: UIViewController {
     }
     
     // MARK: - Private func
+    
+    private func obtainData() {
+        obtainNutritionalIndicators(group: dispatchGroup)
+        obtainMealType(group: dispatchGroup)
+        obtainFoodEvents(group: dispatchGroup)
+        dispatchGroup.notify(queue: .main) {
+            self.configureProgress()
+            self.configureFood()
+        }
+    }
     
     private func configureNavigation() {
         navigationController?.setNavigationBarHidden(false, animated: true)
@@ -100,25 +104,32 @@ final class FoodDiaryViewController: UIViewController {
     }
     
     private func configureProgress() {
-        var summCalories: Int = .zero
-        var summProteins: Int = .zero
-        var summFats: Int = .zero
-        var summCarbohydrates: Int = .zero
+        var summCalories: Float = .zero
+        var summProteins: Float = .zero
+        var summFats: Float = .zero
+        var summCarbohydrates: Float = .zero
         
         foodEvents?.forEach {
-            summCalories += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: 120)
-            summProteins += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: 120)
-            summFats += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: 120)
-            summCarbohydrates += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: 120)
+            if let portion = $0.portion {
+                summCalories += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: Float(portion.product.calories))
+                summProteins += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: portion.product.proteins)
+                summFats += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: portion.product.fats)
+                summCarbohydrates += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: portion.product.carbohydrates)
+            } else {
+                summCalories += Float($0.quickRecord?.calories ?? .zero)
+                summProteins += Float($0.quickRecord?.proteins ?? .zero)
+                summFats += Float($0.quickRecord?.fats ?? .zero)
+                summCarbohydrates += Float($0.quickRecord?.carbohydrates ?? .zero)
+            }
         }
             
         contentView.configureCalories(with: CircularProgressHeaderView.ViewModel(
             progressColor: .violet,
             trackColor: .bgGray,
             icon: UIImage(named: "calories") ?? UIImage(),
-            title: "\(summCalories)",
+            title: "\(Int(summCalories))",
             subtitle: "калорий из \(nutritionalIndicators?.calories ?? .zero)",
-            progress: Float(summCalories / (nutritionalIndicators?.calories ?? .zero))
+            progress: summCalories / Float(nutritionalIndicators?.calories ?? .zero)
         ))
         
         contentView.configureProteins(with: CircularProgressSubheaderView.ViewModel(
@@ -128,7 +139,7 @@ final class FoodDiaryViewController: UIViewController {
             title: "Белки",
             subtitle: NSAttributedString(string: "\(summProteins)/\(nutritionalIndicators?.proteins ?? .zero) г")
                 .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.proteins ?? .zero) г", color: .lightGray),
-            progress: Float(summProteins / (nutritionalIndicators?.proteins ?? .zero))
+            progress: summProteins / Float(nutritionalIndicators?.proteins ?? .zero)
         ))
         
         contentView.configureFats(with: CircularProgressSubheaderView.ViewModel(
@@ -138,7 +149,7 @@ final class FoodDiaryViewController: UIViewController {
             title: "Жиры",
             subtitle: NSAttributedString(string: "\(summFats)/\(nutritionalIndicators?.fats ?? .zero) г")
                 .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.fats ?? .zero) г", color: .lightGray),
-            progress: Float(summFats / (nutritionalIndicators?.fats ?? .zero))
+            progress: summFats / Float(nutritionalIndicators?.fats ?? .zero)
         ))
         
         contentView.configureCarbohydrates(with: CircularProgressSubheaderView.ViewModel(
@@ -148,12 +159,12 @@ final class FoodDiaryViewController: UIViewController {
             title: "Углеводы",
             subtitle: NSAttributedString(string: "\(summCarbohydrates)/\(nutritionalIndicators?.carbohydrates ?? .zero) г")
                 .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.carbohydrates ?? .zero) г", color: .lightGray),
-            progress: Float(summCarbohydrates / (nutritionalIndicators?.carbohydrates ?? .zero))
+            progress: summCarbohydrates / Float(nutritionalIndicators?.carbohydrates ?? .zero)
         ))
     }
     
-    private func calculateNutritional(amount: Int, portion: Int, nutritionalValue: Int) -> Int {
-        return amount * portion * nutritionalValue / 100
+    private func calculateNutritional(amount: Int, portion: Int, nutritionalValue: Float) -> Float {
+        return Float(amount) * Float(portion) * nutritionalValue / Float(100)
     }
     
     private func configureFood() {
@@ -162,18 +173,26 @@ final class FoodDiaryViewController: UIViewController {
         let sortedMealType = mealType?.sorted { $0.order < $1.order }
         let foodTypeViewModels = sortedMealType?.compactMap {
             var summCalories = Int()
-            let eatedFoodViewModels = resultArray[$0.name]?.compactMap { model in
-                var calories = calculateNutritional(amount: model.amount, portion: 1, nutritionalValue: 120)
+            // Сделано ради того, что c бэка индексация идет с 1
+            var id = $0.id - 1
+            
+            let eatedFoodViewModels = resultArray[$0.name]?.enumerated().compactMap { (index, model) in
+                var calories = Int()
+                
+                if let protion = model.portion {
+                    calories = Int(calculateNutritional(amount: model.amount, portion: 1, nutritionalValue: Float(model.portion?.product.calories ?? .zero)))
+                } else {
+                    calories = model.quickRecord?.calories ?? .zero
+                }
+                
                 summCalories += calories
                 return EatedFoodView.ViewModel(
-                    foodSectionID: FoodSections.breakfast.rawValue,
-                    id: .zero,
-                    title: "Творог фермерский 0%, Савушкин продукт",
-                    caloriesTitle: "\(model.amount)г · \(calories) ккал"
+                    foodSectionID: id,
+                    id: index,
+                    title: model.portion?.product.name ?? model.quickRecord?.name ?? "",
+                    caloriesTitle: "\(model.amount)\(model.portion?.unitType.name ?? "гр") · \(calories) ккал"
                 )
             }
-            
-            var id = $0.id - 1
             
             return FoodTypeView.ViewModel(
                 id: id,
@@ -234,8 +253,8 @@ final class FoodDiaryViewController: UIViewController {
     
     @objc private func tapBackButton() {
         currentDate = currentDate.dateByAddingDays(-1)
-        obtainNutritionalIndicators()
-        navigationController?.topViewController?.navigationItem.title = 
+        obtainData()
+        navigationController?.topViewController?.navigationItem.title =
         MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
     }
 }
@@ -298,7 +317,7 @@ private extension FoodDiaryViewController {
 extension FoodDiaryViewController: CalendarAlertViewControllerDelegate {
     func onButtonTapped(selectedDate: Date, id: Int) {
         currentDate = selectedDate
-        obtainNutritionalIndicators()
+        obtainData()
         navigationController?.topViewController?.navigationItem.title =
         MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
         dismiss(animated: true)

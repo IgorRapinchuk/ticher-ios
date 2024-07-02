@@ -89,6 +89,8 @@
 		BBF478B72C345CD000F705CD /* ProductsAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478B52C345CD000F705CD /* ProductsAPIService.swift */; };
 		BBF478B92C345F3200F705CD /* ProductDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478B82C345F3200F705CD /* ProductDTO.swift */; };
 		BBF478BB2C34615000F705CD /* CreateProduct.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478BA2C34614F00F705CD /* CreateProduct.swift */; };
+		BBF478BE2C34A29C00F705CD /* PortionDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478BC2C34A29B00F705CD /* PortionDTO.swift */; };
+		BBF478BF2C34A29C00F705CD /* QuickRecordDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478BD2C34A29B00F705CD /* QuickRecordDTO.swift */; };
 		BBFCBE4A2C21B142004E66CD /* QickRecordingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE472C21B142004E66CD /* QickRecordingProvider.swift */; };
 		BBFCBE4B2C21B142004E66CD /* RecordingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE482C21B142004E66CD /* RecordingViewController.swift */; };
 		BBFCBE4C2C21B142004E66CD /* RecordingProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE492C21B142004E66CD /* RecordingProtocol.swift */; };
@@ -316,6 +318,8 @@
 		BBF478B52C345CD000F705CD /* ProductsAPIService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductsAPIService.swift; sourceTree = "<group>"; };
 		BBF478B82C345F3200F705CD /* ProductDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductDTO.swift; sourceTree = "<group>"; };
 		BBF478BA2C34614F00F705CD /* CreateProduct.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CreateProduct.swift; sourceTree = "<group>"; };
+		BBF478BC2C34A29B00F705CD /* PortionDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PortionDTO.swift; sourceTree = "<group>"; };
+		BBF478BD2C34A29B00F705CD /* QuickRecordDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QuickRecordDTO.swift; sourceTree = "<group>"; };
 		BBFCBE472C21B142004E66CD /* QickRecordingProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QickRecordingProvider.swift; sourceTree = "<group>"; };
 		BBFCBE482C21B142004E66CD /* RecordingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingViewController.swift; sourceTree = "<group>"; };
 		BBFCBE492C21B142004E66CD /* RecordingProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingProtocol.swift; sourceTree = "<group>"; };
@@ -952,6 +956,8 @@
 		BB8C1E0B2C109F3300F95789 /* DTO */ = {
 			isa = PBXGroup;
 			children = (
+				BBF478BC2C34A29B00F705CD /* PortionDTO.swift */,
+				BBF478BD2C34A29B00F705CD /* QuickRecordDTO.swift */,
 				BBF478AE2C3419DE00F705CD /* FoodEventDTO.swift */,
 				BBF478AF2C3419DE00F705CD /* MealTypeDTO.swift */,
 				BB218FBF2C172AA400F2B332 /* NutritionalIndicatorsDTO.swift */,
@@ -1706,6 +1712,7 @@
 				BB3ECFE52BF4C7CB00AACC08 /* AuthorizationInputType.swift in Sources */,
 				BBFCBE4C2C21B142004E66CD /* RecordingProtocol.swift in Sources */,
 				FFC228472BEBB80C006D1F0B /* IntrinsicButton.swift in Sources */,
+				BBF478BE2C34A29C00F705CD /* PortionDTO.swift in Sources */,
 				BBFCBE502C21B1F7004E66CD /* RecordingType.swift in Sources */,
 				FFC2273B2BEBB720006D1F0B /* UITextView+Extensions.swift in Sources */,
 				BBF478B12C3419DE00F705CD /* MealTypeDTO.swift in Sources */,
@@ -1782,6 +1789,7 @@
 				BB50D19B2BF8F716001A9F33 /* AccountCreatedView.swift in Sources */,
 				BBF478A52C2C3FC200F705CD /* VerticalSelectableRecordingCell.swift in Sources */,
 				FFC2286D2BEBB80C006D1F0B /* LinkActionTextView.swift in Sources */,
+				BBF478BF2C34A29C00F705CD /* QuickRecordDTO.swift in Sources */,
 				FFC227302BEBB720006D1F0B /* BaseNetwork.swift in Sources */,
 				BB3ECFDC2BF4BF4B00AACC08 /* UserDTO.swift in Sources */,
 				FFC227622BEBB720006D1F0B /* Constants.swift in Sources */,

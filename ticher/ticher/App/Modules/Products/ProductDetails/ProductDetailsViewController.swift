@@ -196,7 +196,7 @@ extension ProductDetailsViewController: ProductDetailsViewEventsRespondable {
         foodDiaryNetwork.obtainAddFoodEvents(
             date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
             mealTypeId: eating.rawValue,
-            portionId: .zero,
+            portionId: product.id,
             amount: Int(quantity) ?? .zero
         ) { [weak self] result in
             switch result {
