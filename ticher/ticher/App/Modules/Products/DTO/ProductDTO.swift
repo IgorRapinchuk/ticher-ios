@@ -8,6 +8,13 @@
 import Foundation
 import UIKit
 
+struct ProductLimitDTO: Codable {
+    let totalCount: Int
+    let offset: Int
+    let limit: Int
+    let items: [ProductDTO]
+}
+
 struct ProductDTO: Codable {
     let name: Int
     let type: String

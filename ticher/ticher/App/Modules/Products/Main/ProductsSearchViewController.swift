@@ -64,6 +64,7 @@ final class ProductsSearchViewController: UIViewController {
     private var isOpenFirst = true
     private var products = [String]()
     
+    private let productsNetwork = ProductsNetwork()
     private var type: ProductsType = .all
     private var selectedFoodId: Int?
     private var throttler = CallDebouncer(delay: 0.5)

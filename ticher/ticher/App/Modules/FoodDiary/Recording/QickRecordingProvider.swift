@@ -6,6 +6,7 @@ final class QickRecordingProvider: RecordingProtocol {
     weak var providerDelegate: RecordingProviderDelegate?
     
     internal var type: RecordingType
+    private var currentDate: Date
     private var eating = String()
     private var nameProduct = String()
     private var calories = String()
@@ -13,13 +14,14 @@ final class QickRecordingProvider: RecordingProtocol {
     private var fats = String()
     private var carbohydrates = String()
     
-    init(type: RecordingType) {
+    init(type: RecordingType, currentDate: Date) {
         self.type = type
+        self.currentDate = currentDate
     }
     
     func isSaveButtonEnabled() -> Bool {
         type == .quickAddProduct
-        ? !eating.isEmpty && !nameProduct.isEmpty && !calories.isEmpty
+        ? !eating.isEmpty && !nameProduct.isEmpty && !calories.isEmpty && !proteins.isEmpty && !fats.isEmpty && !carbohydrates.isEmpty
         : !nameProduct.isEmpty && !calories.isEmpty
     }
     
@@ -49,6 +51,17 @@ final class QickRecordingProvider: RecordingProtocol {
         proteins = ""
         fats = ""
         carbohydrates = ""
+    }
+    
+    func getQuickRecordData() -> CreateQuickFoodEventRecord {
+        CreateQuickFoodEventRecord(
+            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
+            mealTypeId: (Int(eating) ?? .zero),
+            calories: Int(calories) ?? .zero,
+            proteins: Int(proteins) ?? .zero,
+            fats: Int(fats) ?? .zero,
+            carbohydrates: Int(carbohydrates) ?? .zero
+        )
     }
     
     func saveData(id: Int, text: String) {
@@ -90,7 +103,7 @@ final class QickRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .eating } ?? .zero,
                         keyboardType: .default,
                         title: "Прием пищи*",
-                        text: eating.isEmpty ? nil : eating,
+                        text: eating.isEmpty ? nil : FoodSections(rawValue: Int(eating) ?? .zero)?.getName(),
                         placeholder: ". . .",
                         validationText: "Выберите прием пищи",
                         rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),

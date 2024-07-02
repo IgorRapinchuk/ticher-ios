@@ -2,7 +2,7 @@
 import Foundation
 
 enum FoodSections: Int {
-    case breakfast = 1
+    case breakfast
     case lunch
     case afteernoon
     case dinner

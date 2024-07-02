@@ -173,9 +173,11 @@ final class FoodDiaryViewController: UIViewController {
                 )
             }
             
+            var id = $0.id - 1
+            
             return FoodTypeView.ViewModel(
-                id: $0.id,
-                image: UIImage(named: FoodSections(rawValue: $0.id)?.getImage() ?? String()),
+                id: id,
+                image: UIImage(named: FoodSections(rawValue: id)?.getImage() ?? String()),
                 imageString: nil,
                 title: $0.name,
                 caloriesTitle: eatedFoodViewModels == nil ? "Съедено 0 ккал" : "\(summCalories) ккал",
@@ -267,6 +269,9 @@ private extension FoodDiaryViewController {
             switch result {
             case let .success(foodEvents):
                 self?.foodEvents =  foodEvents
+                guard group == nil else { return }
+                self?.configureProgress()
+                self?.configureFood()
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -281,21 +286,6 @@ private extension FoodDiaryViewController {
             switch result {
             case let .success(mealType):
                 self?.mealType =  mealType
-            case .failure(let error):
-                self?.alert(error: error)
-            }
-        }
-    }
-    
-    private func deleteProduct() {
-        contentView.setLoadingState()
-        guard let selectedFoodId = selectedFoodId else { return }
-        foodDiaryNetwork.deleteProduct(
-            id: selectedFoodId
-        ) { [weak self] result in
-            switch result {
-            case .success():
-                self?.obtainNutritionalIndicators()
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -446,7 +436,7 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                 self.navigationController?.present(navigation, animated: true)
             case .quickRecording:
                 guard let seletedFoodSection = seletedFoodSection else { return }
-                let provider = QickRecordingProvider(type: .quickAddProduct)
+                let provider = QickRecordingProvider(type: .quickAddProduct, currentDate: currentDate)
                 let viewController = RecordingViewController(
                     recordingProtocol: provider,
                     title: seletedFoodSection.getName()
@@ -481,11 +471,14 @@ extension FoodDiaryViewController: MainAlertViewControllerDelegate {
                 self.dismiss(animated: false)
             case 1:
                 self.dismiss(animated: false)
-                self.deleteProduct()
             default:
                 break
             }
-        case .successAddProduct, .successEditProduct:
+        case .successAddProduct:
+            self.dismiss(animated: false) {
+                self.obtainFoodEvents()
+            }
+        case .successEditProduct:
             self.dismiss(animated: false)
         }
     }
@@ -534,13 +527,7 @@ extension FoodDiaryViewController: RecordingViewDelegate {
         
         switch type {
         case .quickAddProduct:
-            viewController.type = .successAddProduct
-            viewController.configure(with: .init(
-                image: UIImage(named: "success"),
-                title: "Продукт добавлен в прием пищи",
-                description: nil,
-                buttonsTitle: ["Ок"]
-            ))
+            obtainFoodEvents()
         case .quickEditProduct:
             viewController.type = .successEditProduct
             viewController.configure(with: .init(
@@ -553,7 +540,7 @@ extension FoodDiaryViewController: RecordingViewDelegate {
         }
         
         viewController.modalPresentationStyle = .overFullScreen
-        present(viewController, animated: false)
+        navigationController?.present(viewController, animated: false)
     }
 }
 

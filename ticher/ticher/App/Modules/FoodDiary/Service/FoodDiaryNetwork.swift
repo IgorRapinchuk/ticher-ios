@@ -22,21 +22,27 @@ final class FoodDiaryNetwork: BaseNetwork {
         }
     }
     
+    func obtainFoodEventsQuickRecords(model: CreateQuickFoodEventRecord, completion: @escaping (Result<FoodEventDTO, Error>) -> Void) {
+        provider.request(.foodEventsQuickRecords(model: model)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
+    func obtainEditFoodEventsQuickRecords(eventId: Int, id: Int, model: CreateQuickFoodEventRecord, completion: @escaping (Result<FoodEventDTO, Error>) -> Void) {
+        provider.request(.editFoodEventsQuickRecords(eventId: eventId, id: id, model: model)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
+    func deleteFoodEvents(id: Int, completion: @escaping (Result<Void, Error>) -> Void) {
+        provider.request(.deleteFoodEvents(id: id)) { [weak self] result in
+            self?.processEmptyResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
     func getFoodEvents(date: String, completion: @escaping (Result<[FoodEventDTO], Error>) -> Void) {
         provider.request(.getFoodEvents(date: date)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
-        }
-    }
-    
-    func getProductsProfile(id: Int, completion: @escaping (Result<ProductDTO, Error>) -> Void) {
-        provider.request(.getProductsProfile(id: id)) { [weak self] result in
-            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
-        }
-    }
-    
-    func deleteProduct(id: Int, completion: @escaping (Result<Void, Error>) -> Void) {
-        provider.request(.deleteProduct(id: id)) { [weak self] result in
-            self?.processEmptyResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
 }

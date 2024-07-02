@@ -12,4 +12,9 @@ protocol RecordingProtocol {
     func isValidField(id: Int?) -> Bool?
     func saveData(id: Int, text: String)
     func clearData()
+    func getQuickRecordData() -> CreateQuickFoodEventRecord
+}
+
+extension RecordingProtocol {
+    func getQuickRecordData() -> CreateQuickFoodEventRecord { CreateQuickFoodEventRecord() }
 }

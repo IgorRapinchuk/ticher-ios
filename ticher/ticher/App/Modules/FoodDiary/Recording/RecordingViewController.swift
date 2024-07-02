@@ -104,7 +104,42 @@ final class RecordingViewController: UIViewController {
         floatingPanel.set(contentViewController: viewController)
         present(floatingPanel, animated: true, completion: nil)
     }
+    
+    private func showAlert() {
+        let viewController = MainAlertViewController().then {
+            $0.delegate = self
+        }
+        
+        switch recording.type {
+        case .quickAddProduct:
+            viewController.type = .successAddProduct
+            viewController.configure(with: .init(
+                image: UIImage(named: "success"),
+                title: "Продукт добавлен в прием пищи",
+                description: nil,
+                buttonsTitle: ["Ок"]
+            ))
+        default: break
+        }
+        
+        viewController.modalPresentationStyle = .overFullScreen
+        present(viewController, animated: false)
+    }
 
+}
+
+// MARK: - MainAlertViewControllerDelegate
+
+extension RecordingViewController: MainAlertViewControllerDelegate {
+    func onButtonTapped(type: MainAlertViewController.AlertType, id: Int) {
+        switch type {
+        case .successAddProduct:
+            self.presentingViewController?.dismiss(animated: true)
+            self.delegate?.showSuccessSave(type: self.recording.type)
+        default:
+            break
+        }
+    }
 }
 
 extension RecordingViewController: RecordingViewEventsRespondable {
@@ -115,9 +150,29 @@ extension RecordingViewController: RecordingViewEventsRespondable {
     }
     
     func onSaveButtonTapped() {
-        dismiss(animated: true) { [weak self] in
-            guard let self = self else { return }
-            self.delegate?.showSuccessSave(type: self.recording.type)
+        showSpinner()
+        switch recording.type {
+        case .quickAddProduct:
+            foodDiaryNetwork.obtainFoodEventsQuickRecords(model: recording.getQuickRecordData()) { [weak self] result in
+                guard let self = self else { return }
+                self.hideSpinner()
+                switch result {
+                case let .success(foodEvents):
+                    self.showAlert()
+                case .failure(let error):
+                    self.showAlert()
+                }
+            }
+        case .quickEditProduct:
+            break
+        case .personEditProduct:
+            break
+        case .doneEditProduct:
+            break
+        case .personAddProduct:
+            break
+        case .doneAddProduct:
+            break
         }
     }
 }
@@ -175,7 +230,7 @@ extension RecordingViewController: SelectableModalViewViewDelegate {
         case .quickAddProduct:
             navigationTitle = FoodSections(rawValue: id)?.getName() ?? ""
             contentView.configureTitle(text: navigationTitle)
-            recording.saveData(id: .zero, text: navigationTitle)
+            recording.saveData(id: .zero, text: "\(id)")
             contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
             contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: .zero, section: .zero))
         default:
