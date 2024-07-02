@@ -101,7 +101,8 @@ extension ProductsNavigationView: Configurable {
         navigationView.configure(with: CustomNavigationView.ViewModel(
             title: viewModel.title,
             titleColor: .white,
-            backTintColor: .white,
+            backTintColor: .white, 
+            isBackButtonHidden: true,
             closeTintColor: .white
         ))
     }

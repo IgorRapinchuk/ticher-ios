@@ -87,7 +87,7 @@ final class ProductsSearchViewController: UIViewController {
         view.backgroundColor = .white
         addSubviews()
         makeConstraints()
-        searchBar.becomeFirstResponder()
+        obtainProducts()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -194,9 +194,7 @@ final class ProductsSearchViewController: UIViewController {
         self.type = type
         switch type {
         case .all:
-            searchBar.text = ""
-            searchBar.becomeFirstResponder()
-            reloadData()
+            obtainProducts()
         case .myProducts:
             obtainProducts()
             searchBar.resignFirstResponder()
@@ -213,6 +211,7 @@ extension ProductsSearchViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
         throttler.throttle { [weak self] in
             DispatchQueue.main.async {
+                self?.products.removeAll()
                 self?.obtainProducts()
             }
         }

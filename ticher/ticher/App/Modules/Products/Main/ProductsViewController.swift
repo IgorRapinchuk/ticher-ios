@@ -162,6 +162,7 @@ extension ProductsViewController: CustomNavigationViewEventsRespondable {
     }
     
     func onCloseButtonTapped() {
+        view.endEditing(true)
         navigationController?.dismiss(animated: true)
     }
 }

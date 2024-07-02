@@ -181,7 +181,8 @@ extension ProductDetailsView: Configurable {
         navigationView.configure(with: CustomNavigationView.ViewModel(
             title: viewModel.title,
             titleColor: .black,
-            backTintColor: .lightGray,
+            backTintColor: .lightGray, 
+            isBackButtonHidden: true,
             closeTintColor: .lightGray
         ))
         caloriesView.configure(with: viewModel.caloriesViewModel)

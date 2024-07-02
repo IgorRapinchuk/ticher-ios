@@ -143,7 +143,8 @@ extension RecordingView: Configurable {
         navigationView.configure(with: CustomNavigationView.ViewModel(
             title: viewModel.title,
             titleColor: .black,
-            backTintColor: .black,
+            backTintColor: .black, 
+            isBackButtonHidden: false,
             closeTintColor: .black
         ))
         tableDirector.update(with: viewModel.tableSections, animated: false)
@@ -153,7 +154,8 @@ extension RecordingView: Configurable {
         navigationView.configure(with: CustomNavigationView.ViewModel(
             title: text,
             titleColor: .black,
-            backTintColor: .black,
+            backTintColor: .black, 
+            isBackButtonHidden: false,
             closeTintColor: .black
         ))
     }

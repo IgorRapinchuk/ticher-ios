@@ -106,13 +106,21 @@ extension CustomNavigationView: Configurable {
         let title: String
         let titleColor: UIColor
         let backTintColor: UIColor
+        let isBackButtonHidden: Bool
         let closeTintColor: UIColor
     }
     
     func configure(with viewModel: ViewModel) {
         title.text = viewModel.title
         title.textColor = viewModel.titleColor
-        backButton.setImage(UIImage(named: "arrowLeft")?.withTintColor(viewModel.backTintColor), for: .normal)
+        if viewModel.isBackButtonHidden {
+            backButton.setImage(UIImage(), for: .normal)
+            backButton.isEnabled = false
+        } else {
+            backButton.setImage(UIImage(named: "arrowLeft")?.withTintColor(viewModel.backTintColor), for: .normal)
+            backButton.isEnabled = true
+        }
+        
         closeButton.setImage(UIImage(named: "close")?.withTintColor(viewModel.closeTintColor), for: .normal)
     }
 }
