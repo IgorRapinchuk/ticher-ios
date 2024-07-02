@@ -19,6 +19,8 @@ private extension Appearance {
 }
 
 protocol ProductDetailsViewDelegate: AnyObject {
+    func updateFavourites()
+    func updateFoodEvents()
 }
 
 
@@ -31,13 +33,17 @@ final class ProductDetailsViewController: UIViewController {
     
     // MARK: - Private Properties
     
-    private var quantity = String()
-    private var eating: FoodSections?
+    private var quantity: String = "100"
+    private var currentDate: Date
+    private var eating: FoodSections = .breakfast
+    private var product: ProductDTO
     
     // MARK: - Init
     
-    init(title: String) {
+    init(title: String, product: ProductDTO, currentDate: Date) {
         self.navigationTitle = title
+        self.product = product
+        self.currentDate = currentDate
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -45,7 +51,8 @@ final class ProductDetailsViewController: UIViewController {
     
     // MARK: - Private Properties
     
-//    private let foodDiaryNetwork = FoodDiaryNetwork()
+    private let foodDiaryNetwork = FoodDiaryNetwork()
+    private let productsNetwork = ProductsNetwork()
     weak var delegate: ProductDetailsViewDelegate?
     private let navigationTitle: String
     
@@ -61,28 +68,54 @@ final class ProductDetailsViewController: UIViewController {
             caloriesViewModel: ProductNutritionalValueDetailsView.ViewModel(
                 id: NutritionalValueType.calories.rawValue,
                 image: UIImage(named: "caloriesBg"),
-                title: "145",
+                title: "\(product.calories)",
                 caloriesTitle: NutritionalValueType.calories.getName()
             ),
             proteinsViewModel: ProductNutritionalValueDetailsView.ViewModel(
                 id: NutritionalValueType.proteins.rawValue,
                 image: UIImage(named: "proteinsBg"),
-                title: "30",
+                title: "\(product.proteins)",
                 caloriesTitle: NutritionalValueType.proteins.getName()
             ),
             fatsViewModel: ProductNutritionalValueDetailsView.ViewModel(
                 id: NutritionalValueType.fats.rawValue,
                 image: UIImage(named: "fatsBg"),
-                title: "40",
+                title: "\(product.fats)",
                 caloriesTitle: NutritionalValueType.fats.getName()
             ),
             carbohydratesViewModel: ProductNutritionalValueDetailsView.ViewModel(
                 id: NutritionalValueType.carbohydrates.rawValue,
                 image: UIImage(named: "carbohydratesBg"),
-                title: "50",
+                title: "\(product.carbohydrates)",
                 caloriesTitle: NutritionalValueType.carbohydrates.getName()
             )
         ))
+        contentView.configureFavouriteButton(isAdded: product.isFavorited)
+        contentView.configureText(
+            InputView.ViewModel(
+                id: .zero,
+                keyboardType: .numberPad,
+                title: "Количество, \(product.unit)",
+                text: quantity,
+                placeholder: ". . .",
+                validationText: "Введите количество",
+                delegate: self
+            )
+        )
+        
+        contentView.configureText(
+            InputView.ViewModel(
+                id: 1,
+                keyboardType: .default,
+                title: "Прием пищи*",
+                text: eating.getName(),
+                placeholder: ". . .",
+                validationText: "Выберите прием пищи",
+                rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
+                delegate: self,
+                isEditingEnabled: false
+            )
+        )
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -140,8 +173,8 @@ final class ProductDetailsViewController: UIViewController {
 
 extension ProductDetailsViewController: SelectableModalViewViewDelegate {
     func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
-        eating = FoodSections(rawValue: id)
-        contentView.configureText(eating?.getName() ?? "", id: 1)
+        eating = FoodSections(rawValue: id) ?? .breakfast
+        contentView.configureText(eating.getName(), id: 1)
         contentView.configureAddButton(isEnabled: isAddButtonEnabled())
     }
 }
@@ -160,11 +193,48 @@ extension ProductDetailsViewController: ProductDetailsViewEventsRespondable {
     }
     
     func addButtonTapped() {
-        //TODO
+        foodDiaryNetwork.obtainAddFoodEvents(
+            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
+            mealTypeId: eating.rawValue,
+            portionId: .zero,
+            amount: Int(quantity) ?? .zero
+        ) { [weak self] result in
+            switch result {
+            case let .success(_):
+                self?.presentingViewController?.dismiss(animated: true)
+                self?.delegate?.updateFoodEvents()
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
     }
     
     func addFavouriteTapped() {
-        //TODO
+        if product.isFavorited {
+            productsNetwork.deleteFavourites(
+                id: product.id
+            ) { [weak self] result in
+                switch result {
+                case let .success(_):
+                    self?.presentingViewController?.dismiss(animated: true)
+                    self?.delegate?.updateFavourites()
+                case .failure(let error):
+                    self?.alert(error: error)
+                }
+            }
+        } else {
+            productsNetwork.addFavourites(
+                id: product.id
+            ) { [weak self] result in
+                switch result {
+                case let .success(_):
+                    self?.presentingViewController?.dismiss(animated: true)
+                    self?.delegate?.updateFavourites()
+                case .failure(let error):
+                    self?.alert(error: error)
+                }
+            }
+        }
     }
 }
 
@@ -177,6 +247,20 @@ extension ProductDetailsViewController: CustomNavigationViewEventsRespondable {
     
     func onCloseButtonTapped() {
         dismiss(animated: true)
+    }
+}
+
+// MARK: - InputViewDelegate
+
+extension ProductDetailsViewController: InputViewDelegate {
+    func onEditingChanged(with text: String, id: Int) {
+        quantity = text
+        contentView.configureAddButton(isEnabled: isAddButtonEnabled())
+        contentView.setupValidation(isValid: quantity != "", id: .zero)
+    }
+    
+    func textFieldDidEndEditing(id: Int) {
+        contentView.setupValidation(isValid: quantity != "", id: .zero)
     }
 }
 

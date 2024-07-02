@@ -28,6 +28,18 @@ final class ProductsNetwork: BaseNetwork {
         }
     }
     
+    func deleteFavourites(id: Int, completion: @escaping (Result<Void, Error>) -> Void) {
+        provider.request(.deleteFavourites(id: id)) { [weak self] result in
+            self?.processEmptyResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
+    func addFavourites(id: Int, completion: @escaping (Result<Void, Error>) -> Void) {
+        provider.request(.addFavourites(id: id)) { [weak self] result in
+            self?.processEmptyResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
     func deleteProduct(id: Int, completion: @escaping (Result<Void, Error>) -> Void) {
         provider.request(.deleteProduct(id: id)) { [weak self] result in
             self?.processEmptyResponse(isValidNeeded: false, result: result, completion: completion)

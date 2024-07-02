@@ -431,7 +431,8 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
         case .searchProduct:
             switch FoodSearch(rawValue: id) {
             case .allBase:
-                let viewController = ProductsViewController(title: FoodSections(rawValue: selectedFoodId ?? .zero)?.getName() ?? "")
+                let viewController = ProductsViewController(title: FoodSections(rawValue: selectedFoodId ?? .zero)?.getName() ?? "", currentDate: currentDate)
+                viewController.delegate = self
                 let navigation = MainNavigationController(rootViewController: viewController)
                 self.navigationController?.present(navigation, animated: true)
             case .quickRecording:
@@ -449,6 +450,16 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                 break
             }
         }
+    }
+}
+
+// MARK: - ProductsViewDelegate
+
+extension FoodDiaryViewController: ProductsViewDelegate {
+    func updateFavourites() {}
+    
+    func updateFoodEvents() {
+        obtainFoodEvents()
     }
 }
 

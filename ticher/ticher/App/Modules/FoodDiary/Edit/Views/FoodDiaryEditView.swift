@@ -32,15 +32,7 @@ final class FoodDiaryEditView: UIView {
         $0.textAlignment = .center
     }
     
-    private lazy var weightTextView = InputView().then {
-        $0.configure(with: InputView.ViewModel(
-            id: .zero,
-            keyboardType: .numberPad,
-            title: "Вес, гр",
-            placeholder: ". . .",
-            delegate: self
-        ))
-    }
+    private lazy var weightTextView = InputView()
     
     private lazy var button = BaseButton<VioletButtonStyle>().then {
         $0.setTitle("Сохранить", for: .normal)
@@ -120,10 +112,11 @@ final class FoodDiaryEditView: UIView {
 
 extension FoodDiaryEditView: Configurable {
     struct ViewModel {
-        
+        let weightViewModel: InputView.ViewModel
     }
     
     func configure(with viewModel: ViewModel) {
+        weightTextView.configure(with: viewModel.weightViewModel)
     }
 }
 

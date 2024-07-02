@@ -9,6 +9,7 @@ enum FoodDiaryAPIService {
     case foodEventsQuickRecords(model: CreateQuickFoodEventRecord)
     case editFoodEventsQuickRecords(eventId: Int, id: Int, model: CreateQuickFoodEventRecord)
     case deleteFoodEvents(id: Int)
+    case addFoodEvents(date: String, mealTypeId: Int, portionId: Int, amount: Int)
 }
 
 extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
@@ -26,12 +27,14 @@ extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
             return "food-events/\(eventId)/quick-records/\(id)"
         case let .deleteFoodEvents(id):
             return "food-events/\(id)"
+        case .addFoodEvents:
+            return "food-events"
         }
     }
     
     var authorizationType: AuthorizationType? {
         switch self {
-        case .getNutritionalIndicators, .getFoodEvents, .mealTypes, .foodEventsQuickRecords, .editFoodEventsQuickRecords, .deleteFoodEvents:
+        case .getNutritionalIndicators, .getFoodEvents, .mealTypes, .foodEventsQuickRecords, .editFoodEventsQuickRecords, .deleteFoodEvents, .addFoodEvents:
             return .bearer
         }
     }
@@ -40,7 +43,7 @@ extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
         switch self {
         case .getNutritionalIndicators, .getFoodEvents, .mealTypes:
             return .get
-        case .foodEventsQuickRecords:
+        case .foodEventsQuickRecords, .addFoodEvents:
             return .post
         case .editFoodEventsQuickRecords:
             return .put
@@ -62,6 +65,14 @@ extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "proteins": model.proteins,
                 "fats": model.fats,
                 "carbohydrates": model.carbohydrates
+            ]
+            return .requestParameters(parameters: parameters, encoding: parameterEncoding)
+        case let .addFoodEvents(date, mealTypeId, portionId, amount):
+            let parameters: [String : Any] = [
+                "date": date,
+                "mealTypeId": mealTypeId + 1,
+                "portionId": portionId,
+                "amount": amount
             ]
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
         case let .editFoodEventsQuickRecords(_, _, model):

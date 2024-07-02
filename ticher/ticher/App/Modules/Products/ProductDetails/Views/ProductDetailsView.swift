@@ -52,29 +52,9 @@ final class ProductDetailsView: UIView {
 
     private lazy var carbohydratesView = ProductNutritionalValueDetailsView()
     
-    private lazy var quantityView = InputView().then {
-        $0.configure(with: InputView.ViewModel(
-            id: .zero,
-            keyboardType: .numberPad,
-            title: "Количество, гр",
-            placeholder: ". . .",
-            validationText: "Введите количество",
-            delegate: self
-        ))
-    }
+    private lazy var quantityView = InputView()
     
-    private lazy var eatingView = InputView().then {
-        $0.configure(with: InputView.ViewModel(
-            id: 1,
-            keyboardType: .default,
-            title: "Прием пищи*",
-            placeholder: ". . .",
-            validationText: "Выберите прием пищи",
-            rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
-            delegate: self,
-            isEditingEnabled: false
-        ))
-    }
+    private lazy var eatingView = InputView()
     
     private lazy var addButton = BaseButton<VioletButtonStyle>().then {
         $0.setTitle("Добавить", for: .normal)
@@ -85,7 +65,6 @@ final class ProductDetailsView: UIView {
     private lazy var addFavouriteButton = BaseButton<VioletBorderButtonStyle>().then {
         $0.setImage(UIImage(named: "like"), for: .normal)
         $0.imageEdgeInsets = appearance.imageEdgeInsets
-        $0.setTitle("Добавить в избранное", for: .normal)
         $0.addTarget(self, action: #selector(addFavouriteTapped), for: .touchUpInside)
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
@@ -211,16 +190,31 @@ extension ProductDetailsView: Configurable {
         carbohydratesView.configure(with: viewModel.carbohydratesViewModel)
     }
     
+    func configureText(_ text: String, id: Int) {
+        switch id {
+        case .zero:
+            quantityView.updateText(with: text)
+        case 1:
+            eatingView.updateText(with: text)
+        default:
+            break
+        }
+    }
+    
     func configureAddButton(isEnabled: Bool) {
         addButton.isEnabled = isEnabled
     }
     
-    func configureText(_ text: String, id: Int) {
-        switch id {
+    func configureFavouriteButton(isAdded: Bool) {
+        addFavouriteButton.setTitle(isAdded ? "Удалить из избранного" : "Добавить в избранное", for: .normal)
+    }
+    
+    func configureText(_ model: InputView.ViewModel) {
+        switch model.id {
         case .zero:
-            break
+            quantityView.configure(with: model)
         case 1:
-            eatingView.updateText(with: text)
+            eatingView.configure(with: model)
         default:
             break
         }
@@ -235,18 +229,6 @@ extension ProductDetailsView: Configurable {
         default:
             break
         }
-    }
-}
-
-// MARK: - InputViewDelegate
-
-extension ProductDetailsView: InputViewDelegate {
-    func onEditingChanged(with text: String, id: Int) {
-        responder.object?.saveQuantity(text)
-    }
-    
-    func textFieldDidEndEditing(id: Int) {
-        quantityView.setupValidation(isValid: quantityView.textField.text != "")
     }
 }
 

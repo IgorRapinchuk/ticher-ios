@@ -45,4 +45,10 @@ final class FoodDiaryNetwork: BaseNetwork {
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
+    
+    func obtainAddFoodEvents(date: String, mealTypeId: Int, portionId: Int, amount: Int, completion: @escaping (Result<FoodEventDTO, Error>) -> Void) {
+        provider.request(.addFoodEvents(date: date, mealTypeId: mealTypeId, portionId: portionId, amount: amount)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
 }

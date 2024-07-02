@@ -50,6 +50,13 @@ final class FoodDiaryEditViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        contentView.configure(with: FoodDiaryEditView.ViewModel(weightViewModel: InputView.ViewModel(
+            id: .zero,
+            keyboardType: .numberPad,
+            title: "Вес, гр",
+            placeholder: ". . .",
+            delegate: nil
+        )))
     }
     
     override func viewWillAppear(_ animated: Bool) {

@@ -71,10 +71,12 @@ extension ReuseElementRepresentable {
 protocol TableViewEventsRespondable: AnyObject {
     func didSelect(_ row: AnyTableRow, index: Int)
     func tableScrollViewDidScroll(_ scrollView: UIScrollView)
+    func tableWillDisplay(_ scrollView: UITableView, index: Int)
 }
 
 extension TableViewEventsRespondable {
     func tableScrollViewDidScroll(_ scrollView: UIScrollView) {}
+    func tableWillDisplay(_ scrollView: UITableView, index: Int) {}
 }
 
 // MARK: - TableViewManageable
@@ -367,6 +369,10 @@ extension TableViewDirector: UITableViewDelegate {
     
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         tableView?.firstResponder(of: TableViewEventsRespondable.self)?.tableScrollViewDidScroll(scrollView)
+    }
+    
+    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        tableView.firstResponder(of: TableViewEventsRespondable.self)?.tableWillDisplay(tableView, index: indexPath.row)
     }
 }
 

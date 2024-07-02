@@ -16,18 +16,19 @@ struct ProductLimitDTO: Codable {
 }
 
 struct ProductDTO: Codable {
-    let name: Int
+    let id: Int
+    let name: String
     let type: String
-    let isFavorited: Bool
-    let status: String
-    let brand: ProductBrandDTO
-    let country: ProductCountryDTO
-    let barcode: String
     let unit: String
     let calories: Int
-    let proteins: Int
-    let fats: Int
-    let carbohydrates: Int
+    let proteins: CGFloat
+    let fats: CGFloat
+    let carbohydrates: CGFloat
+    let status: String
+    let barcode: String?
+    let country: ProductCountryDTO?
+    let brand: ProductBrandDTO?
+    let isFavorited: Bool
 }
 
 struct ProductCountryDTO: Codable {

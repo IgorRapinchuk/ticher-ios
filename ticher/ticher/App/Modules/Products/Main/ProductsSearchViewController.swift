@@ -14,6 +14,8 @@ private extension Grid {
 protocol ProductsSearchViewControllerDelegate: AnyObject {
     func openRecordingScreen()
     func openDeleteScreen()
+    func updateFavourites()
+    func updateFoodEvents()
 }
 
 final class ProductsSearchViewController: UIViewController {
@@ -62,14 +64,19 @@ final class ProductsSearchViewController: UIViewController {
     private lazy var tableViewDirector = TableViewDirector(tableView: tableView)
     
     private var isOpenFirst = true
-    private var products = [String]()
+    private var products = [ProductDTO]()
     
+    private var currentDate: Date
     private let productsNetwork = ProductsNetwork()
     private var type: ProductsType = .all
     private var selectedFoodId: Int?
     private var throttler = CallDebouncer(delay: 0.5)
     
-    init() {
+    private var offset: Int = .zero
+    private var limit: Int = 20
+    
+    init(currentDate: Date) {
+        self.currentDate = currentDate
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -123,79 +130,29 @@ final class ProductsSearchViewController: UIViewController {
         }
     }
     
-    private func processSearch() {
-        if 
-            let text = searchBar.searchTextField.text,
-            text.count > 2,
-            type == .all
-        {
-            obtainProducts()
-        } else {
-            reloadData()
-        }
-    }
-    
     private func reloadData() {
-        if let text = searchBar.searchTextField.text,
-           text.count <= 2,
-           type == .all
-        {
-            backingView.showEmpty(with: SearchEmptyView.ViewModel(title: "Минимальная длина символов: 3"))
-//        } else if products.isEmpty {
-//            let viewModel: SearchEmptyView.ViewModel
-//            switch type {
-//            case .all:
-//                viewModel = SearchEmptyView.ViewModel(title: "Мы на нашли такого продукта, вы можете добавить его сами", buttonTitle: "Добавить свой продукты")
-//            case .myProducts:
-//                viewModel = SearchEmptyView.ViewModel(title: "Нет созданных продуктых")
-//            case .favourites:
-//                viewModel = SearchEmptyView.ViewModel(title: "Нет избранных продуктов")
-//            }
-//            backingView.showEmpty(with: viewModel)
+        if products.isEmpty && searchBar.text?.isEmpty != true {
+            let viewModel: SearchEmptyView.ViewModel
+            switch type {
+            case .all:
+                viewModel = SearchEmptyView.ViewModel(title: "Мы на нашли такого продукта, вы можете добавить его сами", buttonTitle: "Добавить свой продукты")
+            case .myProducts:
+                viewModel = SearchEmptyView.ViewModel(title: "Нет созданных продуктых")
+            case .favourites:
+                viewModel = SearchEmptyView.ViewModel(title: "Нет избранных продуктов")
+            }
+            backingView.showEmpty(with: viewModel)
         } else {
-            // TODO: - Убрать мок
-            let tableRows: [TableRow<SearchedProductCell>] = [
-                TableRow<SearchedProductCell>(
+            let tableRows = products.enumerated().compactMap { (index, model) in
+                return TableRow<SearchedProductCell>(
                     viewModel: SearchedProductCell.ViewModel(
-                        id: .zero,
-                        title: "Творог фермерский 0%, Савушкин продукт",
-                        caloriesTitle: "200г · 245 ккал",
-                        isMenuButtonHidden: type != .myProducts
-                    )
-                ),
-                TableRow<SearchedProductCell>(
-                    viewModel: SearchedProductCell.ViewModel(
-                        id: .zero,
-                        title: "Творог фермерский 0%, Савушкин продукт",
-                        caloriesTitle: "200г · 245 ккал",
-                        isMenuButtonHidden: type != .myProducts
-                    )
-                ),
-                TableRow<SearchedProductCell>(
-                    viewModel: SearchedProductCell.ViewModel(
-                        id: .zero,
-                        title: "Творог фермерский 0%, Савушкин продукт",
-                        caloriesTitle: "200г · 245 ккал",
-                        isMenuButtonHidden: type != .myProducts
-                    )
-                ),
-                TableRow<SearchedProductCell>(
-                    viewModel: SearchedProductCell.ViewModel(
-                        id: .zero,
-                        title: "Творог фермерский 0%, Савушкин продукт",
-                        caloriesTitle: "200г · 245 ккал",
-                        isMenuButtonHidden: type != .myProducts
-                    )
-                ),
-                TableRow<SearchedProductCell>(
-                    viewModel: SearchedProductCell.ViewModel(
-                        id: .zero,
-                        title: "Творог фермерский 0%, Савушкин продукт",
-                        caloriesTitle: "200г · 245 ккал",
+                        id: index,
+                        title: model.name,
+                        caloriesTitle: "100г · \(model.calories) ккал",
                         isMenuButtonHidden: type != .myProducts
                     )
                 )
-            ]
+            }
             
             let tableSection = TableSection(rows: tableRows)
             tableViewDirector.update(with: [tableSection])
@@ -204,8 +161,22 @@ final class ProductsSearchViewController: UIViewController {
     }
     
     private func obtainProducts() {
-        // TODO: - Добавить запросы
-        reloadData()
+        showSpinner()
+        productsNetwork.getProducts(
+            offset: offset,
+            limit: limit,
+            search: searchBar.text ?? "",
+            type: type.getString()
+        ) { [weak self] result in
+            self?.hideSpinner()
+            switch result {
+            case let .success(products):
+                self?.products.append(contentsOf: products.items)
+                self?.reloadData()
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
     }
     
     @objc private func onClearTapped() { 
@@ -219,10 +190,13 @@ final class ProductsSearchViewController: UIViewController {
     // MARK: - Public Methods
     
     func selectSegmnt(type: ProductsType) {
+        products.removeAll()
         self.type = type
         switch type {
         case .all:
+            searchBar.text = ""
             searchBar.becomeFirstResponder()
+            reloadData()
         case .myProducts:
             obtainProducts()
             searchBar.resignFirstResponder()
@@ -230,7 +204,6 @@ final class ProductsSearchViewController: UIViewController {
             obtainProducts()
             searchBar.resignFirstResponder()
         }
-        reloadData()
     }
 }
 
@@ -240,7 +213,7 @@ extension ProductsSearchViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
         throttler.throttle { [weak self] in
             DispatchQueue.main.async {
-                self?.processSearch()
+                self?.obtainProducts()
             }
         }
     }
@@ -250,7 +223,8 @@ extension ProductsSearchViewController: UISearchBarDelegate {
 
 extension ProductsSearchViewController: TableViewEventsRespondable {
     func didSelect(_ row: AnyTableRow, index: Int) {
-        let viewController = ProductDetailsViewController(title: "Творог обезжиренный")
+        let viewController = ProductDetailsViewController(title: "Творог обезжиренный", product: products[index], currentDate: currentDate)
+        viewController.delegate = self
         let floatingPanel = MainFloatingPanel<FullInitialState>(
             surfaceAppearance: SurfaceAppearance().then {
                 $0.backgroundColor = .bgGray
@@ -258,6 +232,25 @@ extension ProductsSearchViewController: TableViewEventsRespondable {
         )
         floatingPanel.set(contentViewController: viewController)
         present(floatingPanel, animated: true, completion: nil)
+    }
+    
+    func tableWillDisplay(_ scrollView: UITableView, index: Int) {
+        if index == products.count - 1 && products.count >= 20 {
+            offset += 20
+            obtainProducts()
+        }
+    }
+}
+
+// MARK: - ProductDetailsViewDelegate
+
+extension ProductsSearchViewController: ProductDetailsViewDelegate {
+    func updateFavourites() {
+        obtainProducts()
+    }
+    
+    func updateFoodEvents() {
+        delegate?.updateFoodEvents()
     }
 }
 

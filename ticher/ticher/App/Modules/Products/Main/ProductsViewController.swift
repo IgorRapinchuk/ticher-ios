@@ -21,6 +21,8 @@ private extension Appearance {
 }
 
 protocol ProductsViewDelegate: AnyObject {
+    func updateFavourites()
+    func updateFoodEvents()
 }
 
 final class ProductsViewController: UIViewController {
@@ -44,19 +46,22 @@ final class ProductsViewController: UIViewController {
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
-    private lazy var searchVC = ProductsSearchViewController().then {
+    private lazy var searchVC = ProductsSearchViewController(currentDate: currentDate).then {
         $0.delegate = self
     }
 
     // MARK: - Private Properties
     
+    private var currentDate: Date
     private var type: ProductsType = .all
     private var navigationTitle: String
+    weak var delegate: ProductsViewDelegate?
     
     // MARK: - Init
     
-    init(title: String) {
+    init(title: String, currentDate: Date) {
         self.navigationTitle = title
+        self.currentDate = currentDate
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -65,10 +70,7 @@ final class ProductsViewController: UIViewController {
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
     
     // MARK: - Private Properties
-    
-//    private let productsNetwork = ProductsNetwork()
-    weak var delegate: ProductsViewDelegate?
-    
+        
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
@@ -213,6 +215,14 @@ extension ProductsViewController: ProductsSearchViewControllerDelegate {
         viewController.delegate = self
         provider.providerDelegate = viewController
         show(viewController, sender: nil)
+    }
+    
+    func updateFavourites() {
+        delegate?.updateFavourites()
+    }
+    
+    func updateFoodEvents() {
+        delegate?.updateFoodEvents()
     }
 }
 

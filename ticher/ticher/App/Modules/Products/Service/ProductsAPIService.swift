@@ -7,6 +7,8 @@ enum ProductsAPIService {
     case deleteProduct(id: Int)
     case products(offset: Int, limit: Int, search: String, type: String)
     case createProducts(model: CreateProduct)
+    case addFavourites(id: Int)
+    case deleteFavourites(id: Int)
 }
 
 extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
@@ -16,12 +18,14 @@ extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
             return "products/\(id)"
         case .products, .createProducts:
             return "products"
+        case .addFavourites(let id), .deleteFavourites(let id):
+            return "products/favorites/\(id)"
         }
     }
     
     var authorizationType: AuthorizationType? {
         switch self {
-        case .getProductsProfile, .deleteProduct, .products, .createProducts:
+        case .getProductsProfile, .deleteProduct, .products, .createProducts, .addFavourites, .deleteFavourites:
             return .bearer
         }
     }
@@ -30,17 +34,19 @@ extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
         switch self {
         case .createProducts:
             return .post
-        case .products:
+        case .products, .getProductsProfile:
             return .get
-        case .deleteProduct, .getProductsProfile:
+        case .deleteProduct, .deleteFavourites:
             return .delete
+        case .addFavourites:
+            return .put
         }
     }
         
     var task: Task {
         let deviceName = "\(UIDevice.current.name) \(UIDevice.current.model)"
         switch self {
-        case .getProductsProfile, .deleteProduct:
+        case .getProductsProfile, .deleteProduct, .addFavourites, .deleteFavourites:
             return .requestPlain
         case let .products(offset, limit, search, type):
             let parameters: [String : Any] = [
@@ -49,7 +55,7 @@ extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "search": search,
                 "type": type
             ]
-            return .requestParameters(parameters: parameters, encoding: parameterEncoding)
+            return .requestParameters(parameters: parameters, encoding: URLEncoding.queryString)
         case let .createProducts(model):
             var parameters: [String : Any] = [
                 "name": model.name,
