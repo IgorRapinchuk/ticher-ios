@@ -34,6 +34,12 @@ final class FoodDiaryNetwork: BaseNetwork {
         }
     }
     
+    func editFoodEvents(id: Int, mealTypeId: Int, amount: Int, completion: @escaping (Result<Void, Error>) -> Void) {
+        provider.request(.editFoodEvents(id: id, mealTypeId: mealTypeId, amount: amount)) { [weak self] result in
+            self?.processEmptyResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
     func deleteFoodEvents(id: Int, completion: @escaping (Result<Void, Error>) -> Void) {
         provider.request(.deleteFoodEvents(id: id)) { [weak self] result in
             self?.processEmptyResponse(isValidNeeded: false, result: result, completion: completion)

@@ -43,6 +43,7 @@ final class FoodDiaryViewController: UIViewController {
     private var seletedFoodSection: FoodSections?
     private var mealType: [MealTypeDTO]?
     private var locationProductId: Int?
+    private var currentAmount: Int?
     
     private var isQuickRecord: Bool = false
     
@@ -397,6 +398,7 @@ extension FoodDiaryViewController: EatedFoodViewEventsRespondable {
         )
         self.seletedFoodSection = FoodSections(rawValue: foodSectionID)
         self.locationProductId = id
+        self.currentAmount = foodEvents?.first { $0.portion?.id == getProductId(locationId: locationProductId ?? .zero) }?.amount
         let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
             surfaceAppearance: SurfaceAppearance().then {
                 $0.backgroundColor = .white
@@ -414,8 +416,10 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
         switch type {
         case .move:
             if isQuickRecord {
+                let product = foodEvents?.first { $0.quickRecord?.id == getProductId(locationId: locationProductId ?? .zero) }
+                contentView.setLoadingState()
                 foodDiaryNetwork.obtainEditFoodEventsQuickRecords(
-                    eventId: (seletedFoodSection?.rawValue ?? .zero),
+                    eventId: product?.id ?? .zero,
                     id: getProductId(locationId: locationProductId ?? .zero) ?? .zero,
                     model: getCreateQuickFoodEventRecord(newMealTypeID: id)
                 ) { [weak self] result in
@@ -423,24 +427,33 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                     self.hideSpinner()
                     switch result {
                     case let .success(foodEvents):
-                        break
+                        self.obtainFoodEvents()
                     case .failure(let error):
                         self.alert(error: error)
                     }
                 }
             } else {
-                
+                let product = foodEvents?.first { $0.portion?.id == getProductId(locationId: locationProductId ?? .zero) }
+                foodDiaryNetwork.editFoodEvents(id: product?.id ?? .zero, mealTypeId: id, amount: currentAmount ?? .zero) { [weak self] result in
+                    switch result {
+                    case .success():
+                        self?.obtainFoodEvents()
+                    case .failure(let error):
+                        self?.alert(error: error)
+                    }
+                }
             }
         case .settingsFoodEvent, .settingsQuickRecords:
             switch FoodSettings(rawValue: id) {
             case .edit:
                 if isQuickRecord {
+                    let product = foodEvents?.first { $0.quickRecord?.id == getProductId(locationId: locationProductId ?? .zero) }
                     guard let seletedFoodSection = seletedFoodSection else { return }
                     let provider = QickRecordingProvider(type: .quickEditProduct, currentDate: currentDate, model: getCreateQuickFoodEventRecord(newMealTypeID: nil))
                     let viewController = RecordingViewController(
                         recordingProtocol: provider,
                         title: "Редактирование",
-                        foodEventsId: seletedFoodSection.rawValue,
+                        foodEventsId: product?.id ?? .zero,
                         productId: getProductId(locationId: locationProductId ?? .zero) ?? .zero
                     )
                     viewController.delegate = self
@@ -555,7 +568,16 @@ extension FoodDiaryViewController: ProductsViewDelegate {
 
 extension FoodDiaryViewController: FoodDiaryEditViewDelegate {
     func editWeight(to weight: Int?) {
-        
+        currentAmount = weight
+        let product = foodEvents?.first { $0.portion?.id == getProductId(locationId: locationProductId ?? .zero) }
+        foodDiaryNetwork.editFoodEvents(id: product?.id ?? .zero, mealTypeId: seletedFoodSection?.rawValue ?? .zero, amount: currentAmount ?? .zero) { [weak self] result in
+            switch result {
+            case .success():
+                self?.obtainFoodEvents()
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
     }
 }
 
@@ -570,6 +592,18 @@ extension FoodDiaryViewController: MainAlertViewControllerDelegate {
                 self.dismiss(animated: false)
             case 1:
                 self.dismiss(animated: false)
+                let product = isQuickRecord
+                ? foodEvents?.first { $0.quickRecord?.id == getProductId(locationId: locationProductId ?? .zero) }
+                : foodEvents?.first { $0.portion?.id == getProductId(locationId: locationProductId ?? .zero) }
+                contentView.setLoadingState()
+                foodDiaryNetwork.deleteFoodEvents(id: product?.id ?? .zero) { [weak self] result in
+                    switch result {
+                    case .success():
+                        self?.obtainFoodEvents()
+                    case .failure(let error):
+                        self?.alert(error: error)
+                    }
+                }
             default:
                 break
             }
@@ -578,7 +612,9 @@ extension FoodDiaryViewController: MainAlertViewControllerDelegate {
                 self.obtainFoodEvents()
             }
         case .successEditProduct:
-            self.dismiss(animated: false)
+            self.dismiss(animated: false) {
+                self.obtainFoodEvents()
+            }
         }
     }
 }

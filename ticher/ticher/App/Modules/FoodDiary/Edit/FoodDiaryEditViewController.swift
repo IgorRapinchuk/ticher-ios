@@ -73,6 +73,8 @@ final class FoodDiaryEditViewController: UIViewController {
 
 extension FoodDiaryEditViewController: FoodDiaryEditViewEventsRespondable {
     func selectWeight(text: String) {
+        view.endEditing(true)
+        dismiss(animated: true)
         delegate?.editWeight(to: Int(text))
     }
 }

@@ -173,7 +173,9 @@ extension RecordingViewController: RecordingViewEventsRespondable {
                 self.hideSpinner()
                 switch result {
                 case let .success(foodEvents):
-                    self.delegate?.showSuccessSave(type: .quickEditProduct)
+                    self.dismiss(animated: true) {
+                        self.delegate?.showSuccessSave(type: .quickEditProduct)
+                    }
                 case .failure(let error):
                     self.alert(error: error)
                 }
