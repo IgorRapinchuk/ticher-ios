@@ -46,8 +46,10 @@ extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
     var task: Task {
         let deviceName = "\(UIDevice.current.name) \(UIDevice.current.model)"
         switch self {
-        case .getProductsProfile, .deleteProduct, .addFavourites, .deleteFavourites:
+        case .getProductsProfile, .deleteProduct:
             return .requestPlain
+        case .addFavourites, .deleteFavourites:
+            return .requestParameters(parameters: [:], encoding: parameterEncoding)
         case let .products(offset, limit, search, type):
             let parameters: [String : Any] = [
                 "offset": offset,

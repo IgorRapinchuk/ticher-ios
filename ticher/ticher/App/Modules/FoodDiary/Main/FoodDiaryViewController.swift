@@ -173,7 +173,7 @@ final class FoodDiaryViewController: UIViewController {
             trackColor: .bgGray,
             icon: UIImage(named: "proteins") ?? UIImage(),
             title: "Белки",
-            subtitle: NSAttributedString(string: "\(summProteins)/\(nutritionalIndicators?.proteins ?? .zero) г")
+            subtitle: NSAttributedString(string: "\(summProteins.clean ?? "")/\(nutritionalIndicators?.proteins ?? .zero) г")
                 .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.proteins ?? .zero) г", color: .lightGray),
             progress: summProteins / Float(nutritionalIndicators?.proteins ?? .zero)
         ))
@@ -183,7 +183,7 @@ final class FoodDiaryViewController: UIViewController {
             trackColor: .bgGray,
             icon: UIImage(named: "fats") ?? UIImage(),
             title: "Жиры",
-            subtitle: NSAttributedString(string: "\(summFats)/\(nutritionalIndicators?.fats ?? .zero) г")
+            subtitle: NSAttributedString(string: "\(summFats.clean ?? "")/\(nutritionalIndicators?.fats ?? .zero) г")
                 .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.fats ?? .zero) г", color: .lightGray),
             progress: summFats / Float(nutritionalIndicators?.fats ?? .zero)
         ))
@@ -193,7 +193,7 @@ final class FoodDiaryViewController: UIViewController {
             trackColor: .bgGray,
             icon: UIImage(named: "carbohydrates") ?? UIImage(),
             title: "Углеводы",
-            subtitle: NSAttributedString(string: "\(summCarbohydrates)/\(nutritionalIndicators?.carbohydrates ?? .zero) г")
+            subtitle: NSAttributedString(string: "\(summCarbohydrates.clean ?? "")/\(nutritionalIndicators?.carbohydrates ?? .zero) г")
                 .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.carbohydrates ?? .zero) г", color: .lightGray),
             progress: summCarbohydrates / Float(nutritionalIndicators?.carbohydrates ?? .zero)
         ))

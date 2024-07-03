@@ -56,8 +56,10 @@ extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
     var task: Task {
         let deviceName = "\(UIDevice.current.name) \(UIDevice.current.model)"
         switch self {
-        case .getNutritionalIndicators, .getFoodEvents, .mealTypes, .deleteFoodEvents:
+        case .getNutritionalIndicators, .getFoodEvents, .mealTypes:
             return .requestPlain
+        case .deleteFoodEvents:
+            return .requestParameters(parameters: [:], encoding: parameterEncoding)
         case .foodEventsQuickRecords(let model):
             let parameters: [String : Any] = [
                 "name": model.name,

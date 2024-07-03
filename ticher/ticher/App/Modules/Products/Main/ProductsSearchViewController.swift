@@ -245,6 +245,7 @@ extension ProductsSearchViewController: TableViewEventsRespondable {
 
 extension ProductsSearchViewController: ProductDetailsViewDelegate {
     func updateFavourites() {
+        products.removeAll()
         obtainProducts()
     }
     
