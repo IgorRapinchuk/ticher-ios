@@ -6,7 +6,7 @@ private extension Grid {
     var space22: CGFloat { 22 }
     var space40: CGFloat { 40 }
     var space60: CGFloat { 60 }
-    var space120: CGFloat { 120 }
+    var space80: CGFloat { 80 }
     var space260: CGFloat { 260 }
 }
 
@@ -114,7 +114,7 @@ final class RecordingView: UIView {
     private func configureKeyboardHelper() {
         keyboardHelper = KeyboardHelper { [weak self] size, _, _ in
             guard let self  = self else { return }
-            self.tableView.contentInset.bottom = size.height > .zero ? size.height - self.grid.space120 : .zero
+            self.tableView.contentInset.bottom = size.height > .zero ? size.height - self.grid.space80 : .zero
         }
     }
     
