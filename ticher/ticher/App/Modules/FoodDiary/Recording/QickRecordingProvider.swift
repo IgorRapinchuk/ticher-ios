@@ -134,7 +134,7 @@ final class QickRecordingProvider: RecordingProtocol {
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .proteins } ?? .zero,
                         keyboardType: .numberPad,
-                        title: "Белки, г",
+                        title: "Белки, г*",
                         text: model.proteins == nil ? nil : "\(model.proteins ?? .zero)",
                         placeholder: ". . .",
                         delegate: delegate
@@ -146,7 +146,7 @@ final class QickRecordingProvider: RecordingProtocol {
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .fats } ?? .zero,
                         keyboardType: .numberPad,
-                        title: "Жиры, г",
+                        title: "Жиры, г*",
                         text: model.fats == nil ? nil : "\(model.fats ?? .zero)",
                         placeholder: ". . .",
                         delegate: delegate
@@ -158,7 +158,7 @@ final class QickRecordingProvider: RecordingProtocol {
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
                         keyboardType: .numberPad,
-                        title: "Углеводы, г",
+                        title: "Углеводы, г*",
                         text: model.carbohydrates == nil ? nil : "\(model.carbohydrates ?? .zero)",
                         placeholder: ". . .",
                         delegate: delegate
