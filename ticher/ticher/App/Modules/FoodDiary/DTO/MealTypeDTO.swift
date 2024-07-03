@@ -3,7 +3,7 @@ import Foundation
 import UIKit
 
 struct MealTypeDTO: Codable {
-    let id: Int
+    var id: Int
     let name: String
     let order: Int
 }

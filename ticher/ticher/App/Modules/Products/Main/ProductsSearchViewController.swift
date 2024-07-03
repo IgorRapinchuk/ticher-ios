@@ -267,7 +267,7 @@ extension ProductsSearchViewController: SearchedProductCellEventsRespondable {
     func menuTapped(id: Int) {
         let viewController = SelectableModalViewController()
         viewController.delegate = self
-        viewController.type = .settings
+        viewController.type = .settingsMyProduct
         viewController.viewModel = SelectableModalView.ViewModel(
             title: nil,
             selectableViewModel: [

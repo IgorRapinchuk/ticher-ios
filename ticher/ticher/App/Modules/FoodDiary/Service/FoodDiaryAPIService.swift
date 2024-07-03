@@ -24,7 +24,7 @@ extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
         case .foodEventsQuickRecords:
             return "food-events/quick-records"
         case let .editFoodEventsQuickRecords(eventId, id, _):
-            return "food-events/\(eventId)/quick-records/\(id)"
+            return "food-events/\(eventId + 1)/quick-records/\(id)"
         case let .deleteFoodEvents(id):
             return "food-events/\(id)"
         case .addFoodEvents:
@@ -59,8 +59,9 @@ extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
             return .requestPlain
         case .foodEventsQuickRecords(let model):
             let parameters: [String : Any] = [
+                "name": model.name,
                 "date": model.date,
-                "mealTypeId": model.mealTypeId,
+                "mealTypeId": (model.mealTypeId ?? .zero) + 1,
                 "calories": model.calories,
                 "proteins": model.proteins,
                 "fats": model.fats,
@@ -77,8 +78,8 @@ extension FoodDiaryAPIService: BaseAPIService, AccessTokenAuthorizable {
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
         case let .editFoodEventsQuickRecords(_, _, model):
             let parameters: [String : Any] = [
-                "date": model.date,
-                "mealTypeId": model.mealTypeId,
+                "name": model.name,
+                "mealTypeId": (model.mealTypeId ?? .zero) + 1,
                 "calories": model.calories,
                 "proteins": model.proteins,
                 "fats": model.fats,

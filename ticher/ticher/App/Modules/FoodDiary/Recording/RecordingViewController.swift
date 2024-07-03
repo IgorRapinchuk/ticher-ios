@@ -33,9 +33,11 @@ final class RecordingViewController: UIViewController {
     
     // MARK: - Init
     
-    init(recordingProtocol: RecordingProtocol, title: String) {
+    init(recordingProtocol: RecordingProtocol, title: String, foodEventsId: Int = .zero, productId: Int = .zero) {
         self.recording = recordingProtocol
         self.navigationTitle = title
+        self.foodEventsId = foodEventsId
+        self.productId = productId
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -46,6 +48,8 @@ final class RecordingViewController: UIViewController {
     private let foodDiaryNetwork = FoodDiaryNetwork()
     private var recording: RecordingProtocol
     private var navigationTitle: String
+    private let foodEventsId: Int
+    private let productId: Int
     
     override func loadView() {
         super.loadView()
@@ -54,7 +58,7 @@ final class RecordingViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        contentView.configureSaveButton(isEnabled: false)
+        contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
         contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
     }
     
@@ -160,11 +164,20 @@ extension RecordingViewController: RecordingViewEventsRespondable {
                 case let .success(foodEvents):
                     self.showAlert()
                 case .failure(let error):
-                    self.showAlert()
+                    self.alert(error: error)
                 }
             }
         case .quickEditProduct:
-            break
+            foodDiaryNetwork.obtainEditFoodEventsQuickRecords(eventId: foodEventsId, id: productId, model: recording.getQuickRecordData()) { [weak self] result in
+                guard let self = self else { return }
+                self.hideSpinner()
+                switch result {
+                case let .success(foodEvents):
+                    self.delegate?.showSuccessSave(type: .quickEditProduct)
+                case .failure(let error):
+                    self.alert(error: error)
+                }
+            }
         case .personEditProduct:
             break
         case .doneEditProduct:

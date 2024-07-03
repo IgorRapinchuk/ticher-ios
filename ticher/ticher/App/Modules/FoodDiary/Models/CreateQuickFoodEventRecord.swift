@@ -8,14 +8,24 @@
 import Foundation
 
 struct CreateQuickFoodEventRecord {
+    var name = ""
     var date = ""
-    var mealTypeId: Int = .zero
-    var calories: Int = .zero
-    var proteins: Int = .zero
-    var fats: Int = .zero
-    var carbohydrates: Int = .zero
+    var mealTypeId: Int? = nil
+    var calories: Int? = nil
+    var proteins: Int? = nil
+    var fats: Int? = nil
+    var carbohydrates: Int? = nil
     
-    init(date: String = "", mealTypeId: Int = .zero, calories: Int = .zero, proteins: Int = .zero, fats: Int = .zero, carbohydrates: Int = .zero) {
+    init(
+        name: String = "",
+        date: String = "",
+        mealTypeId: Int? = nil,
+        calories: Int? = nil,
+        proteins: Int? = nil,
+        fats: Int? = nil,
+        carbohydrates: Int? = nil
+    ) {
+        self.name = name
         self.date = date
         self.mealTypeId = mealTypeId
         self.calories = calories

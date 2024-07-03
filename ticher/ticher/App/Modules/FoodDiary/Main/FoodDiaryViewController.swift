@@ -42,7 +42,9 @@ final class FoodDiaryViewController: UIViewController {
     private var foodEvents: [FoodEventDTO]?
     private var seletedFoodSection: FoodSections?
     private var mealType: [MealTypeDTO]?
-    private var selectedFoodId: Int?
+    private var locationProductId: Int?
+    
+    private var isQuickRecord: Bool = false
     
     override func loadView() {
         super.loadView()
@@ -101,6 +103,39 @@ final class FoodDiaryViewController: UIViewController {
             action: #selector(tapCalendarButton)
         )
         setNavigationBarTint(with: appearance.navigationBarConfiguration, coordinatedTransition: false)
+    }
+    
+    private func setQuickRecordValue(foodSectionID: Int, locationId: Int) {
+        guard let foodEvents = foodEvents else { return }
+        let resultArray = Dictionary(grouping: foodEvents, by: { $0.mealType.id})
+        isQuickRecord = resultArray[foodSectionID]?[locationId].quickRecord != nil
+    }
+    
+    private func getProductId(locationId: Int) -> Int? {
+        guard
+            let foodEvents = foodEvents,
+            let seletedFoodSection = seletedFoodSection
+        else { return .zero }
+        let resultArray = Dictionary(grouping: foodEvents, by: { $0.mealType.id })
+        if isQuickRecord {
+            return resultArray[seletedFoodSection.rawValue]?[locationId].quickRecord?.id
+        } else {
+            return resultArray[seletedFoodSection.rawValue]?[locationId].portion?.id
+        }
+    }
+    
+    private func getCreateQuickFoodEventRecord(newMealTypeID: Int?) -> CreateQuickFoodEventRecord {
+        let product = foodEvents?.first { $0.quickRecord?.id == getProductId(locationId: locationProductId ?? .zero) }
+
+        return CreateQuickFoodEventRecord(
+            name: product?.quickRecord?.name ?? "",
+            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
+            mealTypeId: newMealTypeID ?? seletedFoodSection?.rawValue ?? .zero,
+            calories: product?.quickRecord?.calories ?? .zero,
+            proteins: product?.quickRecord?.proteins ?? .zero,
+            fats: product?.quickRecord?.fats ?? .zero,
+            carbohydrates: product?.quickRecord?.carbohydrates ?? .zero
+        )
     }
     
     private func configureProgress() {
@@ -173,8 +208,7 @@ final class FoodDiaryViewController: UIViewController {
         let sortedMealType = mealType?.sorted { $0.order < $1.order }
         let foodTypeViewModels = sortedMealType?.compactMap {
             var summCalories = Int()
-            // Сделано ради того, что c бэка индексация идет с 1
-            var id = $0.id - 1
+            var id = $0.id
             
             let eatedFoodViewModels = resultArray[$0.name]?.enumerated().compactMap { (index, model) in
                 var calories = Int()
@@ -287,7 +321,11 @@ private extension FoodDiaryViewController {
             group?.leave()
             switch result {
             case let .success(foodEvents):
-                self?.foodEvents =  foodEvents
+                self?.foodEvents = foodEvents
+                foodEvents.enumerated().forEach { (index, model) in
+                    let id = model.mealType.id - 1
+                    self?.foodEvents?[index].mealType.id = id
+                }
                 guard group == nil else { return }
                 self?.configureProgress()
                 self?.configureFood()
@@ -305,6 +343,10 @@ private extension FoodDiaryViewController {
             switch result {
             case let .success(mealType):
                 self?.mealType =  mealType
+                mealType.enumerated().forEach { (index, model) in
+                    let id = model.id - 1
+                    self?.mealType?[index].id = id
+                }
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -330,14 +372,15 @@ extension FoodDiaryViewController: CalendarAlertViewControllerDelegate {
 
 extension FoodDiaryViewController: EatedFoodViewEventsRespondable {
     func menuTapped(foodSectionID: Int, id: Int) {
+        setQuickRecordValue(foodSectionID: foodSectionID, locationId: id)
         let viewController = SelectableModalViewController()
         viewController.delegate = self
-        viewController.type = .settings
+        viewController.type =  isQuickRecord ? .settingsQuickRecords : .settingsFoodEvent
         viewController.viewModel = SelectableModalView.ViewModel(
             title: nil,
             selectableViewModel: [
                 SelectableModalView.SelectableType(
-                    title: "Изменить порцию",
+                    title: isQuickRecord ? "Редактирвоать" : "Изменить порцию",
                     image: UIImage(named: "editFoodDairy") ?? UIImage()
                 ),
                 SelectableModalView.SelectableType(
@@ -353,7 +396,7 @@ extension FoodDiaryViewController: EatedFoodViewEventsRespondable {
             isNeedCheckbox: false
         )
         self.seletedFoodSection = FoodSections(rawValue: foodSectionID)
-        self.selectedFoodId = id
+        self.locationProductId = id
         let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
             surfaceAppearance: SurfaceAppearance().then {
                 $0.backgroundColor = .white
@@ -370,32 +413,52 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
     func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
         switch type {
         case .move:
-            switch FoodSections(rawValue: id) {
-            case .breakfast:
-                break
-            case .lunch:
-                break
-            case .afteernoon:
-                break
-            case .dinner:
-                break
-            case .none:
-                break
+            if isQuickRecord {
+                foodDiaryNetwork.obtainEditFoodEventsQuickRecords(
+                    eventId: (seletedFoodSection?.rawValue ?? .zero),
+                    id: getProductId(locationId: locationProductId ?? .zero) ?? .zero,
+                    model: getCreateQuickFoodEventRecord(newMealTypeID: id)
+                ) { [weak self] result in
+                    guard let self = self else { return }
+                    self.hideSpinner()
+                    switch result {
+                    case let .success(foodEvents):
+                        break
+                    case .failure(let error):
+                        self.alert(error: error)
+                    }
+                }
+            } else {
+                
             }
-        case .settings:
+        case .settingsFoodEvent, .settingsQuickRecords:
             switch FoodSettings(rawValue: id) {
             case .edit:
-                // TODO: - Добавить проверку продукта (наш продукт или общий)
-                let viewController = FoodDiaryEditViewController()
-                viewController.delegate = self
-                let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
-                    surfaceAppearance: SurfaceAppearance().then {
-                        $0.backgroundColor = .white
-                    }
-                )
-                floatingPanel.contentInsetAdjustmentBehavior = .never
-                floatingPanel.set(contentViewController: viewController)
-                present(floatingPanel, animated: true, completion: nil)
+                if isQuickRecord {
+                    guard let seletedFoodSection = seletedFoodSection else { return }
+                    let provider = QickRecordingProvider(type: .quickEditProduct, currentDate: currentDate, model: getCreateQuickFoodEventRecord(newMealTypeID: nil))
+                    let viewController = RecordingViewController(
+                        recordingProtocol: provider,
+                        title: "Редактирование",
+                        foodEventsId: seletedFoodSection.rawValue,
+                        productId: getProductId(locationId: locationProductId ?? .zero) ?? .zero
+                    )
+                    viewController.delegate = self
+                    provider.providerDelegate = viewController
+                    let navigation = MainNavigationController(rootViewController: viewController)
+                    self.navigationController?.present(navigation, animated: true)
+                } else {
+                    let viewController = FoodDiaryEditViewController()
+                    viewController.delegate = self
+                    let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+                        surfaceAppearance: SurfaceAppearance().then {
+                            $0.backgroundColor = .white
+                        }
+                    )
+                    floatingPanel.contentInsetAdjustmentBehavior = .never
+                    floatingPanel.set(contentViewController: viewController)
+                    present(floatingPanel, animated: true, completion: nil)
+                }
             case .move:
                 let viewController = SelectableModalViewController()
                 viewController.delegate = self
@@ -450,13 +513,17 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
         case .searchProduct:
             switch FoodSearch(rawValue: id) {
             case .allBase:
-                let viewController = ProductsViewController(title: FoodSections(rawValue: selectedFoodId ?? .zero)?.getName() ?? "", currentDate: currentDate)
+                let viewController = ProductsViewController(title: FoodSections(rawValue: locationProductId ?? .zero)?.getName() ?? "", currentDate: currentDate)
                 viewController.delegate = self
                 let navigation = MainNavigationController(rootViewController: viewController)
                 self.navigationController?.present(navigation, animated: true)
             case .quickRecording:
                 guard let seletedFoodSection = seletedFoodSection else { return }
-                let provider = QickRecordingProvider(type: .quickAddProduct, currentDate: currentDate)
+                let provider = QickRecordingProvider(
+                    type: .quickAddProduct,
+                    currentDate: currentDate,
+                    model: CreateQuickFoodEventRecord(date: MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd))
+                )
                 let viewController = RecordingViewController(
                     recordingProtocol: provider,
                     title: seletedFoodSection.getName()
@@ -468,6 +535,8 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
             case .none:
                 break
             }
+        default:
+            break
         }
     }
 }

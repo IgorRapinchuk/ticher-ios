@@ -27,7 +27,9 @@ final class SelectableModalViewController: UIViewController {
     
     enum SelectableModalType {
         case move
-        case settings
+        case settingsQuickRecords
+        case settingsFoodEvent
+        case settingsMyProduct
         case searchProduct
     }
     

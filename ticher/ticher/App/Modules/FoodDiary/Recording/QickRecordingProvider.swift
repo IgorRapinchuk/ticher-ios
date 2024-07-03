@@ -7,77 +7,68 @@ final class QickRecordingProvider: RecordingProtocol {
     
     internal var type: RecordingType
     private var currentDate: Date
-    private var eating = String()
-    private var nameProduct = String()
-    private var calories = String()
-    private var proteins = String()
-    private var fats = String()
-    private var carbohydrates = String()
-    
-    init(type: RecordingType, currentDate: Date) {
+    private var model = CreateQuickFoodEventRecord()
+    init(type: RecordingType, currentDate: Date, model: CreateQuickFoodEventRecord = CreateQuickFoodEventRecord()) {
         self.type = type
         self.currentDate = currentDate
+        self.model = model
     }
     
     func isSaveButtonEnabled() -> Bool {
-        type == .quickAddProduct
-        ? !eating.isEmpty && !nameProduct.isEmpty && !calories.isEmpty && !proteins.isEmpty && !fats.isEmpty && !carbohydrates.isEmpty
-        : !nameProduct.isEmpty && !calories.isEmpty
+        model.mealTypeId != nil &&
+        !model.name.isEmpty &&
+        model.calories != nil &&
+        model.proteins != nil &&
+        model.fats != nil &&
+        model.carbohydrates != nil
     }
     
     func isValidField(id: Int?) -> Bool? {
         guard let id = id else { return true }
         switch fields()[safe: id] {
         case .eating:
-            return !eating.isEmpty
+            return model.mealTypeId != nil
         case .nameProduct:
-            return !nameProduct.isEmpty
+            return !model.name.isEmpty
         case .calories:
-            return !calories.isEmpty
+            return model.calories != nil
         case .proteins:
-            return !proteins.isEmpty
+            return model.proteins != nil
         case .fats:
-            return !fats.isEmpty
+            return model.fats != nil
         case .carbohydrates:
-            return !carbohydrates.isEmpty
+            return model.carbohydrates != nil
         default:
             return nil
         }
     }
     
     func clearData() {
-        nameProduct = ""
-        calories = ""
-        proteins = ""
-        fats = ""
-        carbohydrates = ""
+        model.name = ""
+        model.calories = nil
+        model.proteins = nil
+        model.fats = nil
+        model.carbohydrates = nil
     }
     
     func getQuickRecordData() -> CreateQuickFoodEventRecord {
-        CreateQuickFoodEventRecord(
-            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
-            mealTypeId: (Int(eating) ?? .zero),
-            calories: Int(calories) ?? .zero,
-            proteins: Int(proteins) ?? .zero,
-            fats: Int(fats) ?? .zero,
-            carbohydrates: Int(carbohydrates) ?? .zero
-        )
+        model
     }
     
     func saveData(id: Int, text: String) {
         switch fields()[safe: id] {
         case .eating:
-            eating = text
+            model.mealTypeId = Int(text)
         case .nameProduct:
-            nameProduct = text
+            model.name = text
         case .calories:
-            calories = text
+            model.calories = Int(text)
         case .proteins:
-            proteins = text
+            model.proteins = Int(text)
         case .fats:
-            fats = text
+            model.fats = Int(text)
         case .carbohydrates:
-            carbohydrates = text
+            model.carbohydrates = Int(text)
         default:
             break
         }
@@ -103,7 +94,7 @@ final class QickRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .eating } ?? .zero,
                         keyboardType: .default,
                         title: "Прием пищи*",
-                        text: eating.isEmpty ? nil : FoodSections(rawValue: Int(eating) ?? .zero)?.getName(),
+                        text: model.mealTypeId == nil ? nil : FoodSections(rawValue: model.mealTypeId ?? .zero)?.getName(),
                         placeholder: ". . .",
                         validationText: "Выберите прием пищи",
                         rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
@@ -118,7 +109,7 @@ final class QickRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .nameProduct } ?? .zero,
                         keyboardType: .default,
                         title: "Название продукта*",
-                        text: nameProduct.isEmpty ? nil : nameProduct,
+                        text: model.name.isEmpty ? nil : model.name,
                         placeholder: ". . .",
                         validationText: "Введите продукт",
                         delegate: delegate
@@ -131,7 +122,7 @@ final class QickRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .calories } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Калорийность, ккал*",
-                        text: calories.isEmpty ? nil : calories,
+                        text: model.calories == nil ? nil : "\(model.calories ?? .zero)",
                         placeholder: ". . .",
                         validationText: "Введите калорийность продукта",
                         delegate: delegate
@@ -144,7 +135,7 @@ final class QickRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .proteins } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Белки, г",
-                        text: proteins.isEmpty ? nil : proteins,
+                        text: model.proteins == nil ? nil : "\(model.proteins ?? .zero)",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -156,7 +147,7 @@ final class QickRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .fats } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Жиры, г",
-                        text: fats.isEmpty ? nil : fats,
+                        text: model.fats == nil ? nil : "\(model.fats ?? .zero)",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -168,7 +159,7 @@ final class QickRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Углеводы, г",
-                        text: carbohydrates.isEmpty ? nil : carbohydrates,
+                        text: model.carbohydrates == nil ? nil : "\(model.carbohydrates ?? .zero)",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
