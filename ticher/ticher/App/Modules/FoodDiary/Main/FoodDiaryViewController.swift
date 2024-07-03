@@ -225,7 +225,9 @@ final class FoodDiaryViewController: UIViewController {
                     foodSectionID: id,
                     id: index,
                     title: model.portion?.product.name ?? model.quickRecord?.name ?? "",
-                    caloriesTitle: "\(model.amount)\(model.portion?.unitType.name ?? "гр") · \(calories) ккал"
+                    caloriesTitle: model.quickRecord == nil
+                    ? "\(model.amount)\(model.portion?.unitType.name ?? "гр") · \(calories) ккал"
+                    : "\(calories) ккал"
                 )
             }
             
