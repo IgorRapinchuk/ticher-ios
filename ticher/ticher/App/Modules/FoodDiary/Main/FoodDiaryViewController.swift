@@ -512,7 +512,7 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
             case .delete:
                 let viewController = MainAlertViewController().then {
                     $0.delegate = self
-                    $0.type = .deleteFood
+                    $0.type = .deleteProduct
                     $0.configure(with: .init(
                         image: nil,
                         title: "Удалить",
@@ -589,7 +589,7 @@ extension FoodDiaryViewController: FoodDiaryEditViewDelegate {
 extension FoodDiaryViewController: MainAlertViewControllerDelegate {
     func onButtonTapped(type: MainAlertViewController.AlertType, id: Int) {
         switch type {
-        case .deleteFood:
+        case .deleteProduct:
             switch id {
             case .zero:
                 self.dismiss(animated: false)

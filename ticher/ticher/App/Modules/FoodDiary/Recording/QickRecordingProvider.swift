@@ -135,7 +135,7 @@ final class QickRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .proteins } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Белки, г*",
-                        text: model.proteins == nil ? nil : "\(model.proteins ?? .zero)",
+                        text: model.proteins == nil ? nil : "\(model.proteins?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -147,7 +147,7 @@ final class QickRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .fats } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Жиры, г*",
-                        text: model.fats == nil ? nil : "\(model.fats ?? .zero)",
+                        text: model.fats == nil ? nil : "\(model.fats?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -159,7 +159,7 @@ final class QickRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Углеводы, г*",
-                        text: model.carbohydrates == nil ? nil : "\(model.carbohydrates ?? .zero)",
+                        text: model.carbohydrates == nil ? nil : "\(model.carbohydrates?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
                     ),

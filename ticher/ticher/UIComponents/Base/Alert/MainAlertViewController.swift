@@ -21,7 +21,7 @@ final class MainAlertViewController: UIViewController {
     // MARK: - Types
     
     enum AlertType {
-        case deleteFood
+        case deleteProduct
         case successAddProduct
         case successEditProduct
     }

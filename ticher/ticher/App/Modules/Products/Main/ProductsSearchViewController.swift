@@ -64,12 +64,12 @@ final class ProductsSearchViewController: UIViewController {
     private lazy var tableViewDirector = TableViewDirector(tableView: tableView)
     
     private var isOpenFirst = true
-    private var products = [ProductDTO]()
+    var products = [ProductDTO]()
     
     private var currentDate: Date
     private let productsNetwork = ProductsNetwork()
     private var type: ProductsType = .all
-    private var selectedFoodId: Int?
+    private var locationProductId: Int?
     private var throttler = CallDebouncer(delay: 0.5)
     
     private var offset: Int = .zero
@@ -170,6 +170,26 @@ final class ProductsSearchViewController: UIViewController {
     
     // MARK: - Public Methods
     
+    func getUpdateProduct() -> CreateProduct? {
+        guard let product = products[safe: locationProductId ?? .zero] else { return nil }
+        
+        return CreateProduct(
+            name: product.name,
+            typeId: product.type == "home" ? .zero : 1,
+            type: product.type,
+            brand: CreateBrand(id: product.brand?.id ?? .zero, name: product.brand?.name ?? ""),
+            countryId: product.country?.id,
+            countryName: product.country?.name,
+            barcode: product.barcode,
+            unitId: product.unit == "g" ? .zero : 1,
+            unit: product.unit,
+            calories: product.calories,
+            proteins: product.proteins,
+            fats: product.fats,
+            carbohydrates: product.carbohydrates
+        )
+    }
+    
     func obtainProducts() {
         showSpinner()
         productsNetwork.getProducts(
@@ -251,7 +271,7 @@ extension ProductsSearchViewController: TableViewEventsRespondable {
     }
     
     func tableWillDisplay(_ scrollView: UITableView, index: Int) {
-        if index == products.count - 1 && products.count >= 20 {
+        if index == offset + 20 {
             offset += 20
             obtainProducts()
         }
@@ -301,7 +321,7 @@ extension ProductsSearchViewController: SearchedProductCellEventsRespondable {
             titleButton: nil,
             isNeedCheckbox: false
         )
-        self.selectedFoodId = id
+        self.locationProductId = id
         let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
             surfaceAppearance: SurfaceAppearance().then {
                 $0.backgroundColor = .white
@@ -318,9 +338,9 @@ extension ProductsSearchViewController: SelectableModalViewViewDelegate {
     func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
         switch id {
         case .zero:
-            delegate?.openRecordingScreen(productId: products[safe: id]?.id ?? .zero)
+            delegate?.openRecordingScreen(productId: products[safe: locationProductId ?? .zero]?.id ?? .zero)
         case 1:
-            delegate?.openDeleteScreen(productId: products[safe: id]?.id ?? .zero)
+            delegate?.openDeleteScreen(productId: products[safe: locationProductId ?? .zero]?.id ?? .zero)
         default:
             break
         }

@@ -136,9 +136,7 @@ final class ProductsViewController: UIViewController {
             self.hideSpinner()
             switch result {
             case .success(_):
-                self.dismiss(animated: true) {
-                    self.searchVC.obtainProducts()
-                }
+                self.searchVC.obtainProducts()
             case .failure(let error):
                 self.alert(error: error)
             }
@@ -187,13 +185,13 @@ extension ProductsViewController: CustomNavigationViewEventsRespondable {
 extension ProductsViewController: RecordingViewDelegate {
     func showSuccessSave(type: RecordingType) {
         switch type {
-        case .personEditProduct:
-            break
+        case .personEditProduct, .doneEditProduct:
+            self.searchVC.products.removeAll()
+            self.searchVC.obtainProducts()
         default:
             let viewController = MainAlertViewController().then {
                 $0.delegate = self
             }
-            
             viewController.type = .successAddProduct
             viewController.configure(with: .init(
                 image: UIImage(named: "success"),
@@ -215,7 +213,7 @@ extension ProductsViewController: ProductsSearchViewControllerDelegate {
         self.productId = productId
         let viewController = MainAlertViewController().then {
             $0.delegate = self
-            $0.type = .deleteFood
+            $0.type = .deleteProduct
             $0.configure(with: .init(
                 image: nil,
                 title: "Удалить",
@@ -230,10 +228,12 @@ extension ProductsViewController: ProductsSearchViewControllerDelegate {
     
     func openRecordingScreen(productId: Int) {
         self.productId = productId
-        let provider = EditProductRecordingProvider(type: .doneEditProduct)
+        guard let updateProduct = searchVC.getUpdateProduct() else { return }
+        let provider = EditProductRecordingProvider(type: updateProduct.type == "home" ? .personEditProduct : .doneEditProduct, model: updateProduct)
         let viewController = RecordingViewController(
             recordingProtocol: provider,
-            title: "Редактировать продукт"
+            title: "Редактировать продукт",
+            productId: productId
         )
         viewController.delegate = self
         provider.providerDelegate = viewController
@@ -254,18 +254,23 @@ extension ProductsViewController: ProductsSearchViewControllerDelegate {
 extension ProductsViewController: MainAlertViewControllerDelegate {
     func onButtonTapped(type: MainAlertViewController.AlertType, id: Int) {
         switch type {
-        case .deleteFood:
+        case .deleteProduct:
             switch id {
             case .zero:
                 self.dismiss(animated: false)
             case 1:
-                self.dismiss(animated: false)
-                self.deleteProduct()
+                self.dismiss(animated: false) {
+                    self.searchVC.products.removeAll()
+                    self.deleteProduct()
+                }
             default:
                 break
             }
         case .successAddProduct, .successEditProduct:
-            self.dismiss(animated: false)
+            self.dismiss(animated: false) {
+                self.searchVC.products.removeAll()
+                self.searchVC.obtainProducts()
+            }
         }
     }
 }

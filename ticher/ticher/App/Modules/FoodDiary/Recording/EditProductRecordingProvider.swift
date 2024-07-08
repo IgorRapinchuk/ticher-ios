@@ -16,7 +16,11 @@ final class EditProductRecordingProvider: RecordingProtocol {
     func isSaveButtonEnabled() -> Bool {
         switch type {
         case .personEditProduct:
-            !model.name.isEmpty && model.calories != nil
+            !model.name.isEmpty &&
+            model.calories != nil &&
+            model.proteins != nil &&
+            model.fats != nil &&
+            model.carbohydrates != nil
         case .doneEditProduct:
             !model.name.isEmpty && model.calories != nil && model.brand != nil  && model.countryId != nil && !(model.barcode?.isEmpty ?? true)
         default:
@@ -42,7 +46,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
         }
     }
     
-    func getProductDate() -> CreateProduct {
+    func getCreateProduct() -> CreateProduct {
         model
     }
     
@@ -61,11 +65,11 @@ final class EditProductRecordingProvider: RecordingProtocol {
         case .calories:
             model.calories = Int(text)
         case .proteins:
-            model.proteins = Int(text)
+            model.proteins = Float(text)
         case .fats:
-            model.fats = Int(text)
+            model.fats = Float(text)
         case .carbohydrates:
-            model.carbohydrates = Int(text)
+            model.carbohydrates = Float(text)
         case .nutritionalValue:
             model.unit = Int(text) == .zero ? "g" : "m"
         case .barcode:
@@ -74,8 +78,8 @@ final class EditProductRecordingProvider: RecordingProtocol {
         }
     }
     
-    func saveDataWithId(id: Int, selectId: Int, text: String) {
-        switch fields()[safe: id] {
+    func saveDataWithId(fieldId: Int, selectId: Int, text: String) {
+        switch fields()[safe: fieldId] {
         case .typeProduct:
             model.typeId = selectId
             model.type = Int(text) == .zero ? "home" : "shop"
@@ -92,10 +96,6 @@ final class EditProductRecordingProvider: RecordingProtocol {
     
     func saveBrand(brand: CreateBrand) {
         model.brand = brand
-    }
-   
-    func savePublicValue(isPublic: Bool) {
-        model.isPublic = isPublic
     }
     
     func getType() -> RecordingType {
@@ -149,7 +149,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .proteins } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Белки, г",
-                        text: model.proteins == nil ? nil : "\(model.proteins ?? .zero)",
+                        text: model.proteins == nil ? nil : "\(model.proteins?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -161,7 +161,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .fats } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Жиры, г",
-                        text: model.fats == nil ? nil : "\(model.fats ?? .zero)",
+                        text: model.fats == nil ? nil : "\(model.fats?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -173,7 +173,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Углеводы, г",
-                        text: model.carbohydrates == nil ? nil : "\(model.carbohydrates ?? .zero)",
+                        text: model.carbohydrates == nil ? nil : "\(model.carbohydrates?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
                     ),

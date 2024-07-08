@@ -47,6 +47,7 @@ final class RecordingViewController: UIViewController {
     
     private let foodDiaryNetwork = FoodDiaryNetwork()
     private let productNetwork = ProductsNetwork()
+    private var throttler = CallDebouncer(delay: 0.5)
     private var recording: RecordingProtocol
     private var navigationTitle: String
     private let foodEventsId: Int
@@ -130,6 +131,68 @@ final class RecordingViewController: UIViewController {
         viewController.modalPresentationStyle = .overFullScreen
         present(viewController, animated: false)
     }
+    
+    private func obtainBrand(id: Int, text: String) {
+        showSpinner()
+        productNetwork.getBrands(
+            offset: .zero,
+            limit: 150,
+            search: text
+        ) { [weak self] result in
+            guard let self = self else { return }
+            self.hideSpinner()
+            switch result {
+            case let .success(brands):
+                if let brand = brands.items.first {
+                    self.recording.saveBrand(brand: CreateBrand(id: brand.id, name: brand.name))
+                } else {
+                    self.recording.saveBrand(brand: CreateBrand(id: .zero, name: text))
+                }
+                self.contentView.updateRows(
+                    with: RecordingView.ViewModel(
+                        title: navigationTitle,
+                        tableSections: [recording.getTableSections(delegate: self, id: nil)]
+                    ),
+                    indexPath: IndexPath(row: id, section: .zero)
+                )
+                self.contentView.configureSaveButton(isEnabled: self.recording.isSaveButtonEnabled())
+            case .failure(let error):
+                self.alert(error: error)
+            }
+        }
+    }
+    
+    private func obtainCountry(id: Int, text: String) {
+        showSpinner()
+        productNetwork.getCountries(
+            search: text
+        ) { [weak self] result in
+            guard let self = self else { return }
+            self.hideSpinner()
+            switch result {
+            case let .success(countries):
+                if let country = countries.first {
+                    self.recording.saveDataWithId(
+                        fieldId: recording.fields().firstIndex { $0 == .country } ?? .zero, selectId: country.id, text: country.name
+                    )
+                } else {
+                    self.recording.saveDataWithId(
+                        fieldId: recording.fields().firstIndex { $0 == .country } ?? .zero, selectId: .zero, text: text
+                    )
+                }
+                self.contentView.updateRows(
+                    with: RecordingView.ViewModel(
+                        title: navigationTitle,
+                        tableSections: [recording.getTableSections(delegate: self, id: nil)]
+                    ),
+                    indexPath: IndexPath(row: id, section: .zero)
+                )
+                self.contentView.configureSaveButton(isEnabled: self.recording.isSaveButtonEnabled())
+            case .failure(let error):
+                self.alert(error: error)
+            }
+        }
+    }
 
 }
 
@@ -184,22 +247,21 @@ extension RecordingViewController: RecordingViewEventsRespondable {
         case .personEditProduct, .doneEditProduct:
             productNetwork.editProducts(
                 id: productId,
-                model: recording.getProductDate()
+                model: recording.getCreateProduct()
             ) { [weak self] result in
                 guard let self = self else { return }
                 self.hideSpinner()
                 switch result {
                 case .success(_):
-                    self.dismiss(animated: true) {
-                        self.delegate?.showSuccessSave(type: .personEditProduct)
-                    }
+                    self.delegate?.showSuccessSave(type: .personEditProduct)
+                    self.navigationController?.popViewController(animated: true)
                 case .failure(let error):
                     self.alert(error: error)
                 }
             }
         case .personAddProduct, .doneAddProduct:
             productNetwork.createProducts(
-                model: recording.getProductDate()
+                model: recording.getCreateProduct()
             ) { [weak self] result in
                 guard let self = self else { return }
                 self.hideSpinner()
@@ -232,8 +294,37 @@ extension RecordingViewController: CustomNavigationViewEventsRespondable {
 
 extension RecordingViewController: InputViewDelegate {
     func onEditingChanged(with text: String, id: Int) {
-        recording.saveData(id: id, text: text)
-        contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
+        if (self.recording.type == .doneAddProduct || self.recording.type == .doneEditProduct) &&
+            text.count >= 4 &&
+            (recording.getCreateProduct().countryName?.count ?? .zero) < text.count &&
+            self.recording.fields()[safe: id] == .country {
+            throttler.throttle { [weak self] in
+                DispatchQueue.main.async {
+                    self?.obtainCountry(id: id, text: text)
+                }
+            }
+        } else if 
+            (self.recording.type == .doneAddProduct || self.recording.type == .doneEditProduct) &&
+            text.count >= 4 &&
+            (recording.getCreateProduct().brand?.name.count ?? .zero) < text.count &&
+            self.recording.fields()[safe: id] == .nameMaker
+        {
+            throttler.throttle { [weak self] in
+                DispatchQueue.main.async {
+                    self?.obtainBrand(id: id, text: text)
+                }
+            }
+        } else {
+            switch recording.fields()[safe: id] {
+            case .country:
+                recording.saveDataWithId(fieldId: recording.fields().firstIndex { $0 == .country } ?? .zero, selectId: id, text: text)
+            case .nameMaker:
+                recording.saveBrand(brand: CreateBrand(id: id, name: text))
+            default:
+                recording.saveData(id: id, text: text)
+            }
+            contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
+        }
     }
     
     func textFieldDidEndEditing(id: Int) {
@@ -328,7 +419,7 @@ extension RecordingViewController: HorizontalSelectableRecordingCellEventsRespon
         default: break
         }
         recording.saveDataWithId(fieldId: index, selectId: id, text: "\(id)")
-        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: index, section: .zero))
+        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
     }
 }
 

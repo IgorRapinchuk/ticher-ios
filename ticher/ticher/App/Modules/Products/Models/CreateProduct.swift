@@ -14,23 +14,25 @@ struct CreateProduct {
     var unitId: Int? = .zero
     var unit: String = "g"
     var calories: Int? = nil
-    var proteins: Int? = nil
-    var fats: Int? = nil
-    var carbohydrates: Int? = nil
+    var proteins: Float? = nil
+    var fats: Float? = nil
+    var carbohydrates: Float? = nil
     var isPublic: Bool?
     
     init(
         name: String = "",
+        typeId: Int? = .zero,
         type: String = "home",
         brand: CreateBrand? = nil,
         countryId: Int? = nil,
         countryName: String? = nil,
         barcode: String? = nil,
+        unitId: Int? = .zero,
         unit: String = "g",
         calories: Int? = nil,
-        proteins: Int? = nil,
-        fats: Int? = nil,
-        carbohydrates: Int? = nil,
+        proteins: Float? = nil,
+        fats: Float? = nil,
+        carbohydrates: Float? = nil,
         isPublic: Bool? = nil
     ) {
         self.name = name

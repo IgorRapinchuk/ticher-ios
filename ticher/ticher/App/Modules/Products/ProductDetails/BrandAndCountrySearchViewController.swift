@@ -201,9 +201,9 @@ final class BrandAndCountrySearchViewController: UIViewController {
         view.endEditing(true)
     }
     
-    // MARK: - Public Methods
+    // MARK: - Private Methods
     
-    func obtainBrand() {
+    private func obtainBrand() {
         showSpinner()
         productsNetwork.getBrands(
             offset: offset,
@@ -221,7 +221,7 @@ final class BrandAndCountrySearchViewController: UIViewController {
         }
     }
     
-    func obtainCountry() {
+    private func obtainCountry() {
         showSpinner()
         productsNetwork.getCountries(
             search: searchBar.text ?? ""

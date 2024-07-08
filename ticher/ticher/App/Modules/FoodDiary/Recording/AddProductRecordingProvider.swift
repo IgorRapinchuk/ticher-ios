@@ -42,7 +42,7 @@ final class AddProductRecordingProvider: RecordingProtocol {
         }
     }
     
-    func getProductDate() -> CreateProduct {
+    func getCreateProduct() -> CreateProduct {
         model
     }
     
@@ -61,11 +61,11 @@ final class AddProductRecordingProvider: RecordingProtocol {
         case .calories:
             model.calories = Int(text)
         case .proteins:
-            model.proteins = Int(text)
+            model.proteins = Float(text)
         case .fats:
-            model.fats = Int(text)
+            model.fats = Float(text)
         case .carbohydrates:
-            model.carbohydrates = Int(text)
+            model.carbohydrates = Float(text)
         case .nutritionalValue:
             model.unit = Int(text) == .zero ? "g" : "m"
         case .barcode:
@@ -149,7 +149,7 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .proteins } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Белки, г",
-                        text: model.proteins == nil ? nil : "\(model.proteins ?? .zero)",
+                        text: model.proteins == nil ? nil : "\(model.proteins?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -161,7 +161,7 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .fats } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Жиры, г",
-                        text: model.fats == nil ? nil : "\(model.fats ?? .zero)",
+                        text: model.fats == nil ? nil : "\(model.fats?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -173,7 +173,7 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Углеводы, г",
-                        text: model.carbohydrates == nil ? nil : "\(model.carbohydrates ?? .zero)",
+                        text: model.carbohydrates == nil ? nil : "\(model.carbohydrates?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
