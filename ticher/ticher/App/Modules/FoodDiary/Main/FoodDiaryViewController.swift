@@ -147,10 +147,11 @@ final class FoodDiaryViewController: UIViewController {
         
         foodEvents?.forEach {
             if let portion = $0.portion {
-                summCalories += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: Float(portion.product.calories))
-                summProteins += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: portion.product.proteins)
-                summFats += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: portion.product.fats)
-                summCarbohydrates += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: portion.product.carbohydrates)
+                guard let product = portion.product else { return }
+                summCalories += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: Float(product.calories))
+                summProteins += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue:product.proteins)
+                summFats += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: product.fats)
+                summCarbohydrates += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: product.carbohydrates)
             } else {
                 summCalories += Float($0.quickRecord?.calories ?? .zero)
                 summProteins += Float($0.quickRecord?.proteins ?? .zero)
@@ -215,7 +216,7 @@ final class FoodDiaryViewController: UIViewController {
                 var calories = Int()
                 
                 if let protion = model.portion {
-                    calories = Int(calculateNutritional(amount: model.amount, portion: 1, nutritionalValue: Float(model.portion?.product.calories ?? .zero)))
+                    calories = Int(calculateNutritional(amount: model.amount, portion: 1, nutritionalValue: Float(model.portion?.product?.calories ?? .zero)))
                 } else {
                     calories = model.quickRecord?.calories ?? .zero
                 }
@@ -224,7 +225,7 @@ final class FoodDiaryViewController: UIViewController {
                 return EatedFoodView.ViewModel(
                     foodSectionID: id,
                     id: index,
-                    title: model.portion?.product.name ?? model.quickRecord?.name ?? "",
+                    title: model.portion?.product?.name ?? model.quickRecord?.name ?? "",
                     caloriesTitle: model.quickRecord == nil
                     ? "\(model.amount) \(model.portion?.unitType.name ?? "гр") · \(calories) ккал"
                     : "\(calories) ккал"
@@ -528,7 +529,7 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
         case .searchProduct:
             switch FoodSearch(rawValue: id) {
             case .allBase:
-                let viewController = ProductsViewController(title: FoodSections(rawValue: locationProductId ?? .zero)?.getName() ?? "", currentDate: currentDate)
+                let viewController = ProductsViewController(title: seletedFoodSection?.getName() ?? "", currentDate: currentDate)
                 viewController.delegate = self
                 let navigation = MainNavigationController(rootViewController: viewController)
                 self.navigationController?.present(navigation, animated: true)

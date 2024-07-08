@@ -12,18 +12,18 @@ struct CreateQuickFoodEventRecord {
     var date = ""
     var mealTypeId: Int? = nil
     var calories: Int? = nil
-    var proteins: Int? = nil
-    var fats: Int? = nil
-    var carbohydrates: Int? = nil
+    var proteins: Float? = nil
+    var fats: Float? = nil
+    var carbohydrates: Float? = nil
     
     init(
         name: String = "",
         date: String = "",
         mealTypeId: Int? = nil,
         calories: Int? = nil,
-        proteins: Int? = nil,
-        fats: Int? = nil,
-        carbohydrates: Int? = nil
+        proteins: Float? = nil,
+        fats: Float? = nil,
+        carbohydrates: Float? = nil
     ) {
         self.name = name
         self.date = date

@@ -37,12 +37,14 @@ final class ProductDetailsViewController: UIViewController {
     private var currentDate: Date
     private var eating: FoodSections = .breakfast
     private var product: ProductDTO
+    private var portionId: Int
     
     // MARK: - Init
     
-    init(title: String, product: ProductDTO, currentDate: Date) {
+    init(title: String, product: ProductDTO, currentDate: Date, portionId: Int) {
         self.navigationTitle = title
         self.product = product
+        self.portionId = portionId
         self.currentDate = currentDate
         super.init(nibName: nil, bundle: nil)
     }
@@ -196,7 +198,7 @@ extension ProductDetailsViewController: ProductDetailsViewEventsRespondable {
         foodDiaryNetwork.obtainAddFoodEvents(
             date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
             mealTypeId: eating.rawValue,
-            portionId: product.id,
+            portionId: portionId,
             amount: Int(quantity) ?? .zero
         ) { [weak self] result in
             switch result {

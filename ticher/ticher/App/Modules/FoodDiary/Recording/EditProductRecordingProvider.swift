@@ -6,26 +6,19 @@ final class EditProductRecordingProvider: RecordingProtocol {
     weak var providerDelegate: RecordingProviderDelegate?
     
     internal var type: RecordingType
-    private var nameProduct = String()
-    private var nameMaker = String()
-    private var country = String()
-    private var barcode = String()
-    private var nutritionalValue: Int = .zero
-    private var calories = String()
-    private var proteins = String()
-    private var fats = String()
-    private var carbohydrates = String()
+    private var model = CreateProduct()
     
-    init(type: RecordingType) {
+    init(type: RecordingType, model: CreateProduct = CreateProduct()) {
         self.type = type
+        self.model = model
     }
     
     func isSaveButtonEnabled() -> Bool {
         switch type {
         case .personEditProduct:
-            !nameProduct.isEmpty && !calories.isEmpty
+            !model.name.isEmpty && model.calories != nil
         case .doneEditProduct:
-            !nameProduct.isEmpty && !calories.isEmpty && !nameMaker.isEmpty && !country.isEmpty && !barcode.isEmpty
+            !model.name.isEmpty && model.calories != nil && model.brand != nil  && model.countryId != nil && !(model.barcode?.isEmpty ?? true)
         default:
             false
         }
@@ -35,50 +28,74 @@ final class EditProductRecordingProvider: RecordingProtocol {
         guard let id = id else { return true }
         switch fields()[safe: id] {
         case .nameProduct:
-            return !nameProduct.isEmpty
+            return !model.name.isEmpty
         case .calories:
-            return !calories.isEmpty
+            return model.calories != nil
         case .nameMaker:
-            return !nameMaker.isEmpty
+            return model.brand != nil
         case .country:
-            return !country.isEmpty
+            return model.countryId != nil
         case .barcode:
-            return !barcode.isEmpty
+            return !(model.barcode?.isEmpty ?? true)
         default:
             return nil
         }
     }
     
+    func getProductDate() -> CreateProduct {
+        model
+    }
+    
     func clearData() {
-        nameProduct = ""
-        calories = ""
-        proteins = ""
-        fats = ""
-        carbohydrates = ""
+        model.name = ""
+        model.calories = nil
+        model.proteins = nil
+        model.fats = nil
+        model.carbohydrates = nil
     }
     
     func saveData(id: Int, text: String) {
         switch fields()[safe: id] {
         case .nameProduct:
-            nameProduct = text
+            model.name = text
         case .calories:
-            calories = text
+            model.calories = Int(text)
         case .proteins:
-            proteins = text
+            model.proteins = Int(text)
         case .fats:
-            fats = text
+            model.fats = Int(text)
         case .carbohydrates:
-            carbohydrates = text
-        case .nameMaker:
-            nameMaker = text
-        case .country:
-            country = text
-        case .barcode:
-            barcode = text
+            model.carbohydrates = Int(text)
         case .nutritionalValue:
-            nutritionalValue = Int(text) ?? .zero
+            model.unit = Int(text) == .zero ? "g" : "m"
+        case .barcode:
+            model.barcode = text
         default: break
         }
+    }
+    
+    func saveDataWithId(id: Int, selectId: Int, text: String) {
+        switch fields()[safe: id] {
+        case .typeProduct:
+            model.typeId = selectId
+            model.type = Int(text) == .zero ? "home" : "shop"
+        case .nutritionalValue:
+            model.unitId = selectId
+            model.unit = Int(text) == .zero ? "g" : "ml"
+        case .country:
+            model.countryId = selectId
+            model.countryName = text
+        default:
+            break
+        }
+    }
+    
+    func saveBrand(brand: CreateBrand) {
+        model.brand = brand
+    }
+   
+    func savePublicValue(isPublic: Bool) {
+        model.isPublic = isPublic
     }
     
     func getType() -> RecordingType {
@@ -106,7 +123,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .nameProduct } ?? .zero,
                         keyboardType: .default,
                         title: "Название продукта*",
-                        text: nameProduct.isEmpty ? nil : nameProduct,
+                        text: model.name.isEmpty ? nil : model.name,
                         placeholder: ". . .",
                         validationText: "Введите продукт",
                         delegate: delegate
@@ -119,7 +136,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .calories } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Калорийность, ккал*",
-                        text: calories.isEmpty ? nil : calories,
+                        text: model.calories == nil ? nil : "\(model.calories ?? .zero)",
                         placeholder: ". . .",
                         validationText: "Введите калорийность продукта",
                         delegate: delegate
@@ -132,7 +149,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .proteins } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Белки, г",
-                        text: proteins.isEmpty ? nil : proteins,
+                        text: model.proteins == nil ? nil : "\(model.proteins ?? .zero)",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -144,7 +161,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .fats } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Жиры, г",
-                        text: fats.isEmpty ? nil : fats,
+                        text: model.fats == nil ? nil : "\(model.fats ?? .zero)",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -156,7 +173,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Углеводы, г",
-                        text: carbohydrates.isEmpty ? nil : carbohydrates,
+                        text: model.carbohydrates == nil ? nil : "\(model.carbohydrates ?? .zero)",
                         placeholder: ". . .",
                         delegate: delegate
                     ),
@@ -168,10 +185,15 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .nameMaker } ?? .zero,
                         keyboardType: .default,
                         title: "Название производителя*",
-                        text: nameMaker.isEmpty ? nil : nameMaker,
+                        text: model.brand?.name == nil ? nil : model.brand?.name,
                         placeholder: ". . .",
                         validationText: "Введите производителя",
-                        delegate: delegate
+                        rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
+                        leftViewImage: UIImage(named: "search")?.withTintColor(.lightGray),
+                        delegate: delegate,
+                        onSelectRightView: {
+                            
+                        }
                     ),
                     isValid: isValidField(id: id) ?? false
                 )))
@@ -181,11 +203,15 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .country } ?? .zero,
                         keyboardType: .default,
                         title: "Cтрана покупки*",
-                        text: country.isEmpty ? nil : country,
+                        text: model.countryName?.isEmpty == true ? nil : model.countryName,
                         placeholder: ". . .",
                         validationText: "Введите страну",
+                        rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
                         leftViewImage: UIImage(named: "search")?.withTintColor(.lightGray),
-                        delegate: delegate
+                        delegate: delegate,
+                        onSelectRightView: {
+                            
+                        }
                     ),
                     isValid: isValidField(id: id) ?? false
                 )))
@@ -195,7 +221,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         id: fields().firstIndex { $0 == .barcode } ?? .zero,
                         keyboardType: .numberPad,
                         title: "Штрих-код*",
-                        text: barcode.isEmpty ? nil : barcode,
+                        text: model.barcode?.isEmpty == true ? nil : model.barcode,
                         placeholder: ". . .",
                         validationText: "Введите штрих-код",
                         delegate: delegate
@@ -207,8 +233,8 @@ final class EditProductRecordingProvider: RecordingProtocol {
                     field: .nutritionalValue,
                     title: "Расчет пищевой ценности",
                     firstSelectableView: OnboardingSelectableView.ViewModel(id: .zero, title: "100 гр"),
-                    secondSelectableView: OnboardingSelectableView.ViewModel(id: 1, title: "100 мл"), 
-                    selectedId: nutritionalValue
+                    secondSelectableView: OnboardingSelectableView.ViewModel(id: 1, title: "100 мл"),
+                    selectedId: model.unitId ?? .zero
                 )))
             default: break
             }

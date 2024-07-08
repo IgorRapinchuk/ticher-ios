@@ -46,6 +46,7 @@ final class RecordingViewController: UIViewController {
     // MARK: - Private Properties
     
     private let foodDiaryNetwork = FoodDiaryNetwork()
+    private let productNetwork = ProductsNetwork()
     private var recording: RecordingProtocol
     private var navigationTitle: String
     private let foodEventsId: Int
@@ -180,14 +181,37 @@ extension RecordingViewController: RecordingViewEventsRespondable {
                     self.alert(error: error)
                 }
             }
-        case .personEditProduct:
-            break
-        case .doneEditProduct:
-            break
-        case .personAddProduct:
-            break
-        case .doneAddProduct:
-            break
+        case .personEditProduct, .doneEditProduct:
+            productNetwork.editProducts(
+                id: productId,
+                model: recording.getProductDate()
+            ) { [weak self] result in
+                guard let self = self else { return }
+                self.hideSpinner()
+                switch result {
+                case .success(_):
+                    self.dismiss(animated: true) {
+                        self.delegate?.showSuccessSave(type: .personEditProduct)
+                    }
+                case .failure(let error):
+                    self.alert(error: error)
+                }
+            }
+        case .personAddProduct, .doneAddProduct:
+            productNetwork.createProducts(
+                model: recording.getProductDate()
+            ) { [weak self] result in
+                guard let self = self else { return }
+                self.hideSpinner()
+                switch result {
+                case .success(_):
+                    self.dismiss(animated: true) {
+                        self.delegate?.showSuccessSave(type: .personAddProduct)
+                    }
+                case .failure(let error):
+                    self.alert(error: error)
+                }
+            }
         }
     }
 }
@@ -221,7 +245,45 @@ extension RecordingViewController: InputViewDelegate {
 // MARK: - RecordingProviderDelegate
 
 extension RecordingViewController: RecordingProviderDelegate {
-    
+    func didTapBrandAndCountryView(type: BrandAndCountrySearchViewController.ScreenType) {
+        let viewController = BrandAndCountrySearchViewController()
+        viewController.type = type
+        viewController.delegate = self
+        let floatingPanel = MainFloatingPanel<FullInitialState>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .bgGray
+            }
+        )
+        floatingPanel.set(contentViewController: viewController)
+        present(floatingPanel, animated: true, completion: nil)
+    }
+}
+
+// MARK: - BrandSearchViewControllerDelegate
+
+extension RecordingViewController: BrandAndCountrySearchViewControllerDelegate {
+    func didTapView(type: BrandAndCountrySearchViewController.ScreenType, id: Int, name: String) {
+        switch type {
+        case .country:
+            recording.saveDataWithId(fieldId: recording.fields().firstIndex { $0 == .country } ?? .zero, selectId: id, text: name)
+            contentView.updateRows(
+                with: RecordingView.ViewModel(
+                    title: navigationTitle,
+                    tableSections: [recording.getTableSections(delegate: self, id: nil)]
+                ),
+                indexPath: IndexPath(row: recording.fields().firstIndex { $0 == .country } ?? .zero, section: .zero)
+            )
+        case .brand:
+            recording.saveBrand(brand: CreateBrand(id: id, name: name))
+            contentView.updateRows(
+                with: RecordingView.ViewModel(
+                    title: navigationTitle,
+                    tableSections: [recording.getTableSections(delegate: self, id: nil)]
+                ),
+                indexPath: IndexPath(row: recording.fields().firstIndex { $0 == .nameMaker } ?? .zero, section: .zero)
+            )
+        }
+    }
 }
 
 // MARK: - TableViewEventsRespondable
@@ -258,13 +320,14 @@ extension RecordingViewController: SelectableModalViewViewDelegate {
 
 extension RecordingViewController: HorizontalSelectableRecordingCellEventsRespondable {
     func tapHorizontalView(field: RecordingFields?, id: Int) {
+        view.endEditing(true)
         var index = Int()
         switch field {
         case .nutritionalValue:
             index = recording.fields().firstIndex { $0 == .nutritionalValue } ?? .zero
         default: break
         }
-        recording.saveData(id: index, text: "\(id)")
+        recording.saveDataWithId(fieldId: index, selectId: id, text: "\(id)")
         contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: index, section: .zero))
     }
 }
@@ -273,15 +336,27 @@ extension RecordingViewController: HorizontalSelectableRecordingCellEventsRespon
 
 extension RecordingViewController: VerticalSelectableRecordingCellEventsRespondable {
     func tapVerticalView(field: RecordingFields?, id: Int) {
+        view.endEditing(true)
         var index = Int()
         switch field {
         case .typeProduct:
             index = recording.fields().firstIndex { $0 == .typeProduct } ?? .zero
             recording.type = recording.type == .doneAddProduct ? .personAddProduct : .doneAddProduct
-            recording.saveData(id: index, text: "\(id)")
+            recording.saveDataWithId(fieldId: index, selectId: id, text: "\(id)")
+            if recording.type == .doneAddProduct {
+                recording.savePublicValue(isPublic: false)
+            }
             contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
         default: break
         }
+    }
+}
+
+// MARK: - RecordingSwitchCellEventsRespondable
+
+extension RecordingViewController: RecordingSwitchCellEventsRespondable {
+    func changeState(isOn: Bool) {
+        recording.savePublicValue(isPublic: isOn)
     }
 }
 

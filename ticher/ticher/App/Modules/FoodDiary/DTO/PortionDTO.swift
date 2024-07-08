@@ -6,7 +6,7 @@ struct PortionDTO: Codable {
     let id: Int
     let unitType: UnitType
     let amount: Int
-    let product: ProductDTO
+    let product: ProductDTO?
 }
 
 struct UnitType: Codable {

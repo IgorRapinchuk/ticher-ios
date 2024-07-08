@@ -23,7 +23,7 @@ final class RecordingCell: UITableViewCell {
     }
     
     private func addSubviews() {
-        contentView.add(insets: .zero) {
+        contentView.add(insets: UIEdgeInsets(top: grid.space12, left: .zero, bottom: .zero, right: .zero)) {
             textView
         }
     }

@@ -26,6 +26,8 @@
 		BB2190032C187B7500F2B332 /* MainAlertViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2190022C187B7500F2B332 /* MainAlertViewController.swift */; };
 		BB2190072C1A158800F2B332 /* SelectableModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2190062C1A158800F2B332 /* SelectableModalViewController.swift */; };
 		BB2190092C1A159400F2B332 /* SelectableModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2190082C1A159400F2B332 /* SelectableModalView.swift */; };
+		BB228E1C2C3C0D2100AECEDF /* BrandAndCountrySearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB228E1B2C3C0D2100AECEDF /* BrandAndCountrySearchViewController.swift */; };
+		BB228E1E2C3C11D000AECEDF /* BrandAndCountrySearchCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB228E1D2C3C11D000AECEDF /* BrandAndCountrySearchCell.swift */; };
 		BB3739292BEE1D4B0097B92D /* UIFont+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */; };
 		BB3739342BEE29E70097B92D /* StartViewControllerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739302BEE29E70097B92D /* StartViewControllerProtocol.swift */; };
 		BB3739352BEE29E70097B92D /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739312BEE29E70097B92D /* StartView.swift */; };
@@ -91,6 +93,7 @@
 		BBF478BB2C34615000F705CD /* CreateProduct.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478BA2C34614F00F705CD /* CreateProduct.swift */; };
 		BBF478BE2C34A29C00F705CD /* PortionDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478BC2C34A29B00F705CD /* PortionDTO.swift */; };
 		BBF478BF2C34A29C00F705CD /* QuickRecordDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478BD2C34A29B00F705CD /* QuickRecordDTO.swift */; };
+		BBF478C32C35F78C00F705CD /* BrandDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478C12C35F78B00F705CD /* BrandDTO.swift */; };
 		BBFCBE4A2C21B142004E66CD /* QickRecordingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE472C21B142004E66CD /* QickRecordingProvider.swift */; };
 		BBFCBE4B2C21B142004E66CD /* RecordingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE482C21B142004E66CD /* RecordingViewController.swift */; };
 		BBFCBE4C2C21B142004E66CD /* RecordingProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE492C21B142004E66CD /* RecordingProtocol.swift */; };
@@ -255,6 +258,8 @@
 		BB2190022C187B7500F2B332 /* MainAlertViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainAlertViewController.swift; sourceTree = "<group>"; };
 		BB2190062C1A158800F2B332 /* SelectableModalViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SelectableModalViewController.swift; sourceTree = "<group>"; };
 		BB2190082C1A159400F2B332 /* SelectableModalView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SelectableModalView.swift; sourceTree = "<group>"; };
+		BB228E1B2C3C0D2100AECEDF /* BrandAndCountrySearchViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrandAndCountrySearchViewController.swift; sourceTree = "<group>"; };
+		BB228E1D2C3C11D000AECEDF /* BrandAndCountrySearchCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrandAndCountrySearchCell.swift; sourceTree = "<group>"; };
 		BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFont+Extension.swift"; sourceTree = "<group>"; };
 		BB3739302BEE29E70097B92D /* StartViewControllerProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StartViewControllerProtocol.swift; sourceTree = "<group>"; };
 		BB3739312BEE29E70097B92D /* StartView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
@@ -320,6 +325,7 @@
 		BBF478BA2C34614F00F705CD /* CreateProduct.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CreateProduct.swift; sourceTree = "<group>"; };
 		BBF478BC2C34A29B00F705CD /* PortionDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PortionDTO.swift; sourceTree = "<group>"; };
 		BBF478BD2C34A29B00F705CD /* QuickRecordDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QuickRecordDTO.swift; sourceTree = "<group>"; };
+		BBF478C12C35F78B00F705CD /* BrandDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrandDTO.swift; sourceTree = "<group>"; };
 		BBFCBE472C21B142004E66CD /* QickRecordingProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QickRecordingProvider.swift; sourceTree = "<group>"; };
 		BBFCBE482C21B142004E66CD /* RecordingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingViewController.swift; sourceTree = "<group>"; };
 		BBFCBE492C21B142004E66CD /* RecordingProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingProtocol.swift; sourceTree = "<group>"; };
@@ -1013,6 +1019,7 @@
 		BBFCBE552C22ED52004E66CD /* DTO */ = {
 			isa = PBXGroup;
 			children = (
+				BBF478C12C35F78B00F705CD /* BrandDTO.swift */,
 				BBF478B82C345F3200F705CD /* ProductDTO.swift */,
 			);
 			path = DTO;
@@ -1049,6 +1056,7 @@
 		BBFCBE702C2456B1004E66CD /* ProductDetails */ = {
 			isa = PBXGroup;
 			children = (
+				BB228E1B2C3C0D2100AECEDF /* BrandAndCountrySearchViewController.swift */,
 				BBFCBE7D2C2457A0004E66CD /* ProductDetailsViewController.swift */,
 				BBFCBE712C24572F004E66CD /* Views */,
 			);
@@ -1058,6 +1066,7 @@
 		BBFCBE712C24572F004E66CD /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB228E1D2C3C11D000AECEDF /* BrandAndCountrySearchCell.swift */,
 				BBFCBE812C245C91004E66CD /* ProductNutritionalValueDetailsView.swift */,
 				BBFCBE7F2C2457A6004E66CD /* ProductDetailsView.swift */,
 			);
@@ -1634,11 +1643,13 @@
 				FFC227532BEBB720006D1F0B /* UIView+Shadow.swift in Sources */,
 				FFC2273A2BEBB720006D1F0B /* Date+Helpers.swift in Sources */,
 				BBF478A72C2C458800F705CD /* RecordingSwitchCell.swift in Sources */,
+				BB228E1C2C3C0D2100AECEDF /* BrandAndCountrySearchViewController.swift in Sources */,
 				BBF478BB2C34615000F705CD /* CreateProduct.swift in Sources */,
 				FFC2272A2BEBB720006D1F0B /* Blocks.swift in Sources */,
 				FFC228452BEBB80C006D1F0B /* CollectionViewDirector.swift in Sources */,
 				FFC227272BEBB720006D1F0B /* Validator.swift in Sources */,
 				BBF478B32C34322800F705CD /* CreateQuickFoodEventRecord.swift in Sources */,
+				BB228E1E2C3C11D000AECEDF /* BrandAndCountrySearchCell.swift in Sources */,
 				BB6211262C11EFE4002319DD /* PulsatingGreyView.swift in Sources */,
 				BB3739422BEE41F20097B92D /* RegistrationRoleViewController.swift in Sources */,
 				FFC2274F2BEBB720006D1F0B /* UIButton+Font.swift in Sources */,
@@ -1753,6 +1764,7 @@
 				BBF478B62C345CD000F705CD /* ProductsNetwork.swift in Sources */,
 				FFC2273F2BEBB720006D1F0B /* UIDevice+Extensions.swift in Sources */,
 				BBFCBE612C22F414004E66CD /* ProductsType.swift in Sources */,
+				BBF478C32C35F78C00F705CD /* BrandDTO.swift in Sources */,
 				BB37393B2BEE3DDD0097B92D /* SplashScreenViewController.swift in Sources */,
 				BB3739342BEE29E70097B92D /* StartViewControllerProtocol.swift in Sources */,
 				FFC227362BEBB720006D1F0B /* MainError.swift in Sources */,

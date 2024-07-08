@@ -52,6 +52,8 @@ final class ProductsViewController: UIViewController {
 
     // MARK: - Private Properties
     
+    private var productNetwork = ProductsNetwork()
+    private var productId: Int?
     private var currentDate: Date
     private var type: ProductsType = .all
     private var navigationTitle: String
@@ -127,7 +129,20 @@ final class ProductsViewController: UIViewController {
     }
     
     private func deleteProduct() {
-        //TODO
+        productNetwork.deleteProduct(
+            id: productId ?? .zero
+        ) { [weak self] result in
+            guard let self = self else { return }
+            self.hideSpinner()
+            switch result {
+            case .success(_):
+                self.dismiss(animated: true) {
+                    self.searchVC.obtainProducts()
+                }
+            case .failure(let error):
+                self.alert(error: error)
+            }
+        }
     }
     
     @objc private func onBaseButtonTapped() {
@@ -171,27 +186,33 @@ extension ProductsViewController: CustomNavigationViewEventsRespondable {
 
 extension ProductsViewController: RecordingViewDelegate {
     func showSuccessSave(type: RecordingType) {
-        let viewController = MainAlertViewController().then {
-            $0.delegate = self
+        switch type {
+        case .personEditProduct:
+            break
+        default:
+            let viewController = MainAlertViewController().then {
+                $0.delegate = self
+            }
+            
+            viewController.type = .successAddProduct
+            viewController.configure(with: .init(
+                image: UIImage(named: "success"),
+                title: "Продукт успешно создан!",
+                description: nil,
+                buttonsTitle: ["Ок"]
+            ))
+            
+            viewController.modalPresentationStyle = .overFullScreen
+            present(viewController, animated: false)
         }
-        
-        viewController.type = .successAddProduct
-        viewController.configure(with: .init(
-            image: UIImage(named: "success"),
-            title: "Продукт успешно создан!",
-            description: nil,
-            buttonsTitle: ["Ок"]
-        ))
-        
-        viewController.modalPresentationStyle = .overFullScreen
-        present(viewController, animated: false)
     }
 }
 
 // MARK: - ProductsSearchViewControllerDelegate
 
 extension ProductsViewController: ProductsSearchViewControllerDelegate {
-    func openDeleteScreen() {
+    func openDeleteScreen(productId: Int) {
+        self.productId = productId
         let viewController = MainAlertViewController().then {
             $0.delegate = self
             $0.type = .deleteFood
@@ -207,7 +228,8 @@ extension ProductsViewController: ProductsSearchViewControllerDelegate {
         present(viewController, animated: false, completion: nil)
     }
     
-    func openRecordingScreen() {
+    func openRecordingScreen(productId: Int) {
+        self.productId = productId
         let provider = EditProductRecordingProvider(type: .doneEditProduct)
         let viewController = RecordingViewController(
             recordingProtocol: provider,

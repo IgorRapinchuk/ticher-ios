@@ -49,7 +49,7 @@ final class HorizontalSelectableRecordingCell: UITableViewCell {
     }
     
     private func addSubviews() {
-        contentView.add(insets: UIEdgeInsets(top: grid.space8, left: .zero, bottom: grid.space2, right: .zero)) {
+        contentView.add(insets: UIEdgeInsets(top: grid.space16, left: .zero, bottom: grid.space2, right: .zero)) {
             stackView.add {
                 titleLabel
                 selectableStackView.add {

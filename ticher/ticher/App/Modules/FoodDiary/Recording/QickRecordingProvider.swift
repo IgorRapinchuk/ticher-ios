@@ -64,11 +64,11 @@ final class QickRecordingProvider: RecordingProtocol {
         case .calories:
             model.calories = Int(text)
         case .proteins:
-            model.proteins = Int(text)
+            model.proteins = Float(text)
         case .fats:
-            model.fats = Int(text)
+            model.fats = Float(text)
         case .carbohydrates:
-            model.carbohydrates = Int(text)
+            model.carbohydrates = Float(text)
         default:
             break
         }

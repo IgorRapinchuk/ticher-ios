@@ -12,8 +12,8 @@ private extension Grid {
 }
 
 protocol ProductsSearchViewControllerDelegate: AnyObject {
-    func openRecordingScreen()
-    func openDeleteScreen()
+    func openRecordingScreen(productId: Int)
+    func openDeleteScreen(productId: Int)
     func updateFavourites()
     func updateFoodEvents()
 }
@@ -160,7 +160,17 @@ final class ProductsSearchViewController: UIViewController {
         }
     }
     
-    private func obtainProducts() {
+    @objc private func onClearTapped() { 
+        searchBar.text = ""
+    }
+    
+    @objc private func onEmptyViewTapped() {
+        view.endEditing(true)
+    }
+    
+    // MARK: - Public Methods
+    
+    func obtainProducts() {
         showSpinner()
         productsNetwork.getProducts(
             offset: offset,
@@ -178,16 +188,6 @@ final class ProductsSearchViewController: UIViewController {
             }
         }
     }
-    
-    @objc private func onClearTapped() { 
-        searchBar.text = ""
-    }
-    
-    @objc private func onEmptyViewTapped() {
-        view.endEditing(true)
-    }
-    
-    // MARK: - Public Methods
     
     func selectSegmnt(type: ProductsType) {
         products.removeAll()
@@ -222,15 +222,32 @@ extension ProductsSearchViewController: UISearchBarDelegate {
 
 extension ProductsSearchViewController: TableViewEventsRespondable {
     func didSelect(_ row: AnyTableRow, index: Int) {
-        let viewController = ProductDetailsViewController(title: "Творог обезжиренный", product: products[index], currentDate: currentDate)
-        viewController.delegate = self
-        let floatingPanel = MainFloatingPanel<FullInitialState>(
-            surfaceAppearance: SurfaceAppearance().then {
-                $0.backgroundColor = .bgGray
+        showSpinner()
+        productsNetwork.getPortions(
+            id: products[index].id
+        ) { [weak self] result in
+            self?.hideSpinner()
+            switch result {
+            case let .success(portion):
+                guard let self = self else { return }
+                let viewController = ProductDetailsViewController(
+                    title: self.products[index].name,
+                    product: self.products[index],
+                    currentDate: currentDate,
+                    portionId: portion.first?.id ?? .zero
+                )
+                viewController.delegate = self
+                let floatingPanel = MainFloatingPanel<FullInitialState>(
+                    surfaceAppearance: SurfaceAppearance().then {
+                        $0.backgroundColor = .bgGray
+                    }
+                )
+                floatingPanel.set(contentViewController: viewController)
+                present(floatingPanel, animated: true, completion: nil)
+            case .failure(let error):
+                self?.alert(error: error)
             }
-        )
-        floatingPanel.set(contentViewController: viewController)
-        present(floatingPanel, animated: true, completion: nil)
+        }
     }
     
     func tableWillDisplay(_ scrollView: UITableView, index: Int) {
@@ -301,9 +318,9 @@ extension ProductsSearchViewController: SelectableModalViewViewDelegate {
     func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
         switch id {
         case .zero:
-            delegate?.openRecordingScreen()
+            delegate?.openRecordingScreen(productId: products[safe: id]?.id ?? .zero)
         case 1:
-            delegate?.openDeleteScreen()
+            delegate?.openDeleteScreen(productId: products[safe: id]?.id ?? .zero)
         default:
             break
         }

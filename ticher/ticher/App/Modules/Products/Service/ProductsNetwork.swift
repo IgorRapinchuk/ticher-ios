@@ -16,14 +16,38 @@ final class ProductsNetwork: BaseNetwork {
         }
     }
     
+    func editProducts(id: Int, model: CreateProduct, completion: @escaping (Result<ProductDTO, Error>) -> Void) {
+        provider.request(.editProducts(id: id, model: model)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
     func getProducts(offset: Int, limit: Int, search: String, type: String, completion: @escaping (Result<ProductLimitDTO, Error>) -> Void) {
         provider.request(.products(offset: offset, limit: limit, search: search, type: type)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
     
+    func getBrands(offset: Int, limit: Int, search: String, completion: @escaping (Result<BrandDTO, Error>) -> Void) {
+        provider.request(.brands(offset: offset, limit: limit, search: search)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
+    func getCountries(search: String, completion: @escaping (Result<[ProductCountryDTO], Error>) -> Void) {
+        provider.request(.countries(search: search)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
     func getProductsProfile(id: Int, completion: @escaping (Result<ProductDTO, Error>) -> Void) {
         provider.request(.getProductsProfile(id: id)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
+    func getPortions(id: Int, completion: @escaping (Result<[PortionDTO], Error>) -> Void) {
+        provider.request(.portions(id: id)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
