@@ -12,6 +12,7 @@ final class QickRecordingProvider: RecordingProtocol {
         self.type = type
         self.currentDate = currentDate
         self.model = model
+        self.model.date = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
     }
     
     func isSaveButtonEnabled() -> Bool {
