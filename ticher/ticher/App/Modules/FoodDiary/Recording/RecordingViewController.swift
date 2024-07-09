@@ -354,11 +354,32 @@ extension RecordingViewController: InputViewDelegate {
 
 }
 
+// MARK: - ScannerViewControllerDelegate
+
+extension RecordingViewController: ScannerViewControllerDelegate {
+    func onNumberFound(_ code: String) {
+        let id = recording.fields().firstIndex { $0 == .barcode }
+        recording.saveData(id: id ?? .zero, text: code)
+        contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
+        contentView.updateRows(
+            with: RecordingView.ViewModel(
+                title: navigationTitle,
+                tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
+            ),
+            indexPath: IndexPath(row: id ?? .zero, section: .zero)
+        )
+    }
+}
+
 // MARK: - RecordingProviderDelegate
 
 extension RecordingViewController: RecordingProviderDelegate {
     func didTapBarcode() {
-        //TODO
+        let vc = ScannerViewController()
+        vc.delegate = self
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true)
     }
     
     func didTapBrandAndCountryView(type: BrandAndCountrySearchViewController.ScreenType) {

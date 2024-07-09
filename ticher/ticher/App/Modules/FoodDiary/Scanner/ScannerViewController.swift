@@ -32,7 +32,8 @@ final class ScannerViewController: UIViewController {
         $0.textAlignment = .center
     }
     
-    private let inputScannerLabel = BaseButton<VioletButtonStyle>().then {
+    private let inputScannerButton = BaseButton<VioletButtonStyle>().then {
+        $0.setTitle("Ввести код вручную", for: .normal)
         $0.addTarget(self, action: #selector(onButtonTapped), for: .touchUpInside)
     }
 
@@ -72,8 +73,6 @@ final class ScannerViewController: UIViewController {
         previewLayer.frame = view.bounds
         previewLayer.videoGravity = .resizeAspect
         commonInit()
-        let gestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(onInputTapped))
-        inputScannerLabel.addGestureRecognizer(gestureRecognizer)
         DispatchQueue.global().async { [weak self] in
             self?.captureSession.startRunning()
         }
@@ -99,8 +98,7 @@ final class ScannerViewController: UIViewController {
             blurView
             maskView
             titleLabel
-            inputScannerLabel
-            animationView
+            inputScannerButton
         }
     }
     
@@ -128,23 +126,14 @@ final class ScannerViewController: UIViewController {
 //        }
         
         titleLabel.snp.makeConstraints {
-            $0.top.equalTo(maskView.snp.bottom).offset(grid.space48)
+            $0.top.equalTo(maskView.snp.bottom)
             $0.leading.trailing.equalTo(maskView)
         }
         
-        animationView.snp.makeConstraints {
-            $0.top.trailing.equalToSuperview().inset(grid.space16)
-            $0.size.equalTo(grid.space24)
-        }
-        
-        inputScannerLabel.snp.makeConstraints {
+        inputScannerButton.snp.makeConstraints {
             $0.bottom.equalTo(view.safeAreaLayoutGuide).inset(grid.space16)
             $0.leading.trailing.equalToSuperview().inset(grid.space36)
         }
-    }
-    
-    @objc private func onButtonTapped() {
-        
     }
     
     private func startSession() {
@@ -192,15 +181,18 @@ final class ScannerViewController: UIViewController {
     }
     
     private func updateBlurViewHole() {
-        let size = UIScreen.main.bounds.width - 40
-        let halfSize = size / 2
         let maskView = UIView(frame: blurView.bounds)
         maskView.clipsToBounds = true
         maskView.backgroundColor = UIColor.clear
 
         let outerbezierPath = UIBezierPath.init(roundedRect: blurView.bounds, cornerRadius: 0)
-        let rect = CGRect(x: 20, y: view.center.y - halfSize, width: size, height: size)
-        let innerCirclepath = UIBezierPath.init(roundedRect:rect, cornerRadius: 11)
+        let rect = CGRect(
+            x: .zero,
+            y: view.center.y - UIScreen.main.bounds.width / 2,
+            width: UIScreen.main.bounds.width,
+            height: UIScreen.main.bounds.width * 2 / 3
+        )
+        let innerCirclepath = UIBezierPath.init(roundedRect:rect, cornerRadius: .zero)
         outerbezierPath.append(innerCirclepath)
         outerbezierPath.usesEvenOddFillRule = true
 
@@ -222,6 +214,7 @@ final class ScannerViewController: UIViewController {
     }
 
     private func found(code: String) {
+        dismiss(animated: true)
         delegate?.onNumberFound(code)
     }
     
@@ -259,7 +252,7 @@ final class ScannerViewController: UIViewController {
         toggleTorch()
     }
     
-    @objc private func onInputTapped() {
+    @objc private func onButtonTapped() {
         let floatingController = KeyboardFloatingPanelController()
         floating = floatingController
         let viewController = FoodDiaryEditViewController(
@@ -285,7 +278,7 @@ final class ScannerViewController: UIViewController {
 
 extension ScannerViewController: InputViewDelegate {
     func onEditingChanged(with text: String, id: Int) {
-        
+        delegate?.onNumberFound(text)
     }
 }
 
@@ -295,6 +288,7 @@ extension ScannerViewController: FoodDiaryEditViewDelegate {
     func doneButtonTapped(to value: Int?) {
         captureSession.stopRunning()
         found(code: "\(value ?? .zero)")
+        dismiss(animated: true)
     }
     
     func heightUpdate(to value: CGFloat) {

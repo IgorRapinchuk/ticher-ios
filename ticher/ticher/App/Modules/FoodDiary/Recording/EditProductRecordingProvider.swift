@@ -228,7 +228,11 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         text: model.barcode?.isEmpty == true ? nil : model.barcode,
                         placeholder: ". . .",
                         validationText: "Введите штрих-код",
-                        delegate: delegate
+                        rightViewType: .image(image: UIImage(named: "barcode")),
+                        delegate: delegate,
+                        onSelectRightView: {
+                            self.providerDelegate?.didTapBarcode()
+                        }
                     ),
                     isValid: isValidField(id: id) ?? false
                 )))
