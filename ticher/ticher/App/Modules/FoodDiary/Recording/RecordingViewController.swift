@@ -61,7 +61,13 @@ final class RecordingViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
-        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
+        contentView.configure(
+            with: RecordingView.ViewModel(
+                title: navigationTitle,
+                tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
+            )
+        )
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -151,7 +157,8 @@ final class RecordingViewController: UIViewController {
                 self.contentView.updateRows(
                     with: RecordingView.ViewModel(
                         title: navigationTitle,
-                        tableSections: [recording.getTableSections(delegate: self, id: nil)]
+                        tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                        isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
                     ),
                     indexPath: IndexPath(row: id, section: .zero)
                 )
@@ -183,7 +190,8 @@ final class RecordingViewController: UIViewController {
                 self.contentView.updateRows(
                     with: RecordingView.ViewModel(
                         title: navigationTitle,
-                        tableSections: [recording.getTableSections(delegate: self, id: nil)]
+                        tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                        isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
                     ),
                     indexPath: IndexPath(row: id, section: .zero)
                 )
@@ -214,7 +222,13 @@ extension RecordingViewController: RecordingViewEventsRespondable {
     func onClearButtonTapped() {
         recording.clearData()
         contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
-        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
+        contentView.configure(
+            with: RecordingView.ViewModel(
+                title: navigationTitle,
+                tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
+            )
+        )
     }
     
     func onSaveButtonTapped() {
@@ -328,7 +342,14 @@ extension RecordingViewController: InputViewDelegate {
     }
     
     func textFieldDidEndEditing(id: Int) {
-        contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: id, section: .zero))
+        contentView.updateRows(
+            with: RecordingView.ViewModel(
+                title: navigationTitle,
+                tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
+            ),
+            indexPath: IndexPath(row: id, section: .zero)
+        )
     }
 
 }
@@ -336,11 +357,15 @@ extension RecordingViewController: InputViewDelegate {
 // MARK: - RecordingProviderDelegate
 
 extension RecordingViewController: RecordingProviderDelegate {
+    func didTapBarcode() {
+        //TODO
+    }
+    
     func didTapBrandAndCountryView(type: BrandAndCountrySearchViewController.ScreenType) {
         let viewController = BrandAndCountrySearchViewController()
         viewController.type = type
         viewController.delegate = self
-        let floatingPanel = MainFloatingPanel<FullInitialState>(
+        let floatingPanel = MainFloatingPanel<SuperviewIntrinsicStyle>(
             surfaceAppearance: SurfaceAppearance().then {
                 $0.backgroundColor = .bgGray
             }
@@ -360,7 +385,8 @@ extension RecordingViewController: BrandAndCountrySearchViewControllerDelegate {
             contentView.updateRows(
                 with: RecordingView.ViewModel(
                     title: navigationTitle,
-                    tableSections: [recording.getTableSections(delegate: self, id: nil)]
+                    tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                    isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
                 ),
                 indexPath: IndexPath(row: recording.fields().firstIndex { $0 == .country } ?? .zero, section: .zero)
             )
@@ -369,7 +395,8 @@ extension RecordingViewController: BrandAndCountrySearchViewControllerDelegate {
             contentView.updateRows(
                 with: RecordingView.ViewModel(
                     title: navigationTitle,
-                    tableSections: [recording.getTableSections(delegate: self, id: nil)]
+                    tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                    isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
                 ),
                 indexPath: IndexPath(row: recording.fields().firstIndex { $0 == .nameMaker } ?? .zero, section: .zero)
             )
@@ -400,7 +427,14 @@ extension RecordingViewController: SelectableModalViewViewDelegate {
             contentView.configureTitle(text: navigationTitle)
             recording.saveData(id: .zero, text: "\(id)")
             contentView.configureSaveButton(isEnabled: recording.isSaveButtonEnabled())
-            contentView.updateRows(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]), indexPath: IndexPath(row: .zero, section: .zero))
+            contentView.updateRows(
+                with: RecordingView.ViewModel(
+                    title: navigationTitle,
+                    tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                    isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
+                ),
+                indexPath: IndexPath(row: .zero, section: .zero)
+            )
         default:
             break
         }
@@ -419,7 +453,13 @@ extension RecordingViewController: HorizontalSelectableRecordingCellEventsRespon
         default: break
         }
         recording.saveDataWithId(fieldId: index, selectId: id, text: "\(id)")
-        contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
+        contentView.configure(
+            with: RecordingView.ViewModel(
+                title: navigationTitle,
+                tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
+            )
+        )
     }
 }
 
@@ -437,7 +477,13 @@ extension RecordingViewController: VerticalSelectableRecordingCellEventsResponda
             if recording.type == .doneAddProduct {
                 recording.savePublicValue(isPublic: false)
             }
-            contentView.configure(with: RecordingView.ViewModel(title: navigationTitle, tableSections: [recording.getTableSections(delegate: self, id: nil)]))
+            contentView.configure(
+                with: RecordingView.ViewModel(
+                    title: navigationTitle,
+                    tableSections: [recording.getTableSections(delegate: self, id: nil)],
+                    isBackButtonHidden: recording.type != .doneEditProduct && recording.type != .personEditProduct
+                )
+            )
         default: break
         }
     }

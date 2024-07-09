@@ -29,6 +29,17 @@ struct ProductDTO: Codable {
     let country: ProductCountryDTO?
     let brand: ProductBrandDTO?
     let isFavorited: Bool
+    
+    func getUnitValue() -> String {
+        switch unit {
+        case "ml":
+            return "мл"
+        case "g":
+            return "гр"
+        default:
+            return ""
+        }
+    }
 }
 
 struct ProductCountryDTO: Codable {

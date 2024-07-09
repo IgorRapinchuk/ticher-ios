@@ -2,6 +2,7 @@
 
 protocol RecordingProviderDelegate: AnyObject {
     func didTapBrandAndCountryView(type: BrandAndCountrySearchViewController.ScreenType)
+    func didTapBarcode()
 }
 
 protocol RecordingProtocol {

@@ -148,7 +148,7 @@ final class ProductsSearchViewController: UIViewController {
                     viewModel: SearchedProductCell.ViewModel(
                         id: index,
                         title: model.name,
-                        caloriesTitle: "100г · \(model.calories) ккал",
+                        caloriesTitle: "100\(model.getUnitValue()) · \(model.calories) ккал",
                         isMenuButtonHidden: type != .myProducts
                     )
                 )

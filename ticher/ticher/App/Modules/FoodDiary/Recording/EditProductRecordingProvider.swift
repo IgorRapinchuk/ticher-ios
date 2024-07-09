@@ -56,6 +56,10 @@ final class EditProductRecordingProvider: RecordingProtocol {
         model.proteins = nil
         model.fats = nil
         model.carbohydrates = nil
+        model.barcode = ""
+        model.countryId = nil
+        model.countryName = ""
+        model.brand = nil
     }
     
     func saveData(id: Int, text: String) {

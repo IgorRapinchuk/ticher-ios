@@ -97,7 +97,7 @@ final class ProductDetailsViewController: UIViewController {
             InputView.ViewModel(
                 id: .zero,
                 keyboardType: .numberPad,
-                title: "Количество, \(product.unit)",
+                title: "Количество, \(product.getUnitValue())",
                 text: quantity,
                 placeholder: ". . .",
                 validationText: "Введите количество",

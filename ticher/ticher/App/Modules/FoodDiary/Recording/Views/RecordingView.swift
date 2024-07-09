@@ -137,6 +137,7 @@ extension RecordingView: Configurable {
     struct ViewModel {
         let title: String
         let tableSections: [TableSection]
+        let isBackButtonHidden: Bool
     }
     
     func configure(with viewModel: ViewModel) {
@@ -144,7 +145,7 @@ extension RecordingView: Configurable {
             title: viewModel.title,
             titleColor: .black,
             backTintColor: .black, 
-            isBackButtonHidden: false,
+            isBackButtonHidden: viewModel.isBackButtonHidden,
             closeTintColor: .black
         ))
         tableDirector.update(with: viewModel.tableSections, animated: false)

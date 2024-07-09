@@ -52,6 +52,10 @@ final class AddProductRecordingProvider: RecordingProtocol {
         model.proteins = nil
         model.fats = nil
         model.carbohydrates = nil
+        model.barcode = ""
+        model.countryId = nil
+        model.countryName = ""
+        model.brand = nil
     }
     
     func saveData(id: Int, text: String) {
@@ -224,7 +228,11 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         text: model.barcode?.isEmpty == true ? nil : model.barcode,
                         placeholder: ". . .",
                         validationText: "Введите штрих-код",
-                        delegate: delegate
+                        rightViewType: .image(image: UIImage(named: "barcode")),
+                        delegate: delegate,
+                        onSelectRightView: {
+                            self.providerDelegate?.didTapBarcode()
+                        }
                     ),
                     isValid: isValidField(id: id) ?? false
                 )))

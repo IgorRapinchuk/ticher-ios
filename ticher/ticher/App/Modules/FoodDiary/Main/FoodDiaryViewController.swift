@@ -204,7 +204,9 @@ final class FoodDiaryViewController: UIViewController {
     }
     
     private func calculateNutritional(amount: Int, portion: Int, nutritionalValue: Float) -> Float {
-        return Float(amount) * Float(portion) * nutritionalValue / Float(100)
+        let currentValue = Float(amount) * Float(portion) * nutritionalValue / Float(100)
+        let roundedValue = round(currentValue * 100)/100
+        return roundedValue
     }
     
     private func configureFood() {
