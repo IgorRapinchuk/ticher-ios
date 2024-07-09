@@ -37,6 +37,7 @@ final class FoodDiaryViewController: UIViewController {
     
     private let dispatchGroup = DispatchGroup()
     private let foodDiaryNetwork = FoodDiaryNetwork()
+    private var keyboardFloating: KeyboardFloatingPanelController?
     private var currentDate = Date()
     private var nutritionalIndicators: NutritionalIndicatorsDTO?
     private var foodEvents: [FoodEventDTO]?
@@ -54,8 +55,10 @@ final class FoodDiaryViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        //TODO: - Добавить сохранение в UD на проверку открытия после первого входа
-        showFoodDiaryInfo()
+        if !FoodDiaryStorage.isInfoFoodDiaryWatched {
+            showFoodDiaryInfo()
+            FoodDiaryStorage.isInfoFoodDiaryWatched = true
+        }
         obtainData()
     }
     
@@ -326,6 +329,7 @@ private extension FoodDiaryViewController {
             switch result {
             case let .success(foodEvents):
                 self?.foodEvents = foodEvents
+                // Сделано для того чтоб айдишник фуд ивентов начинался с нуля
                 foodEvents.enumerated().forEach { (index, model) in
                     let id = model.mealType.id - 1
                     self?.foodEvents?[index].mealType.id = id
@@ -464,16 +468,20 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                     let navigation = MainNavigationController(rootViewController: viewController)
                     self.navigationController?.present(navigation, animated: true)
                 } else {
-                    let viewController = FoodDiaryEditViewController()
-                    viewController.delegate = self
-                    let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
-                        surfaceAppearance: SurfaceAppearance().then {
-                            $0.backgroundColor = .white
-                        }
+                    keyboardFloating = KeyboardFloatingPanelController()
+                    let viewController = FoodDiaryEditViewController(
+                        title: "Изменить порцию",
+                        inputViewModel: InputView.ViewModel(
+                            id: .zero,
+                            keyboardType: .numberPad,
+                            title: "Вес, гр",
+                            placeholder: ". . ."
+                          )
                     )
-                    floatingPanel.contentInsetAdjustmentBehavior = .never
-                    floatingPanel.set(contentViewController: viewController)
-                    present(floatingPanel, animated: true, completion: nil)
+                    viewController.delegate = self
+
+                    keyboardFloating?.set(contentViewController: viewController)
+                    present(keyboardFloating ?? UIViewController(), animated: true, completion: nil)
                 }
             case .move:
                 let viewController = SelectableModalViewController()
@@ -570,8 +578,8 @@ extension FoodDiaryViewController: ProductsViewDelegate {
 // MARK: - FoodDiaryEditViewDelegate
 
 extension FoodDiaryViewController: FoodDiaryEditViewDelegate {
-    func editWeight(to weight: Int?) {
-        currentAmount = weight
+    func doneButtonTapped(to value: Int?) {
+        currentAmount = value
         let product = foodEvents?.first { $0.portion?.id == getProductId(locationId: locationProductId ?? .zero) }
         foodDiaryNetwork.editFoodEvents(id: product?.id ?? .zero, mealTypeId: seletedFoodSection?.rawValue ?? .zero, amount: currentAmount ?? .zero) { [weak self] result in
             switch result {
@@ -581,6 +589,10 @@ extension FoodDiaryViewController: FoodDiaryEditViewDelegate {
                 self?.alert(error: error)
             }
         }
+    }
+    
+    func heightUpdate(to value: CGFloat) {
+        keyboardFloating?.updateHeight(height: value)
     }
 }
 

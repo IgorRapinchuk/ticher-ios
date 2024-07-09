@@ -51,6 +51,6 @@ struct CreateProduct {
 }
 
 struct CreateBrand {
-    let id: Int
+    let id: Int?
     let name: String
 }

@@ -28,6 +28,11 @@
 		BB2190092C1A159400F2B332 /* SelectableModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2190082C1A159400F2B332 /* SelectableModalView.swift */; };
 		BB228E1C2C3C0D2100AECEDF /* BrandAndCountrySearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB228E1B2C3C0D2100AECEDF /* BrandAndCountrySearchViewController.swift */; };
 		BB228E1E2C3C11D000AECEDF /* BrandAndCountrySearchCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB228E1D2C3C11D000AECEDF /* BrandAndCountrySearchCell.swift */; };
+		BB228E272C3D2B4400AECEDF /* FoodDiaryStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB228E262C3D2B4400AECEDF /* FoodDiaryStorage.swift */; };
+		BB228E2C2C3D2FFA00AECEDF /* torchOnOff.json in Resources */ = {isa = PBXBuildFile; fileRef = BB228E292C3D2FFA00AECEDF /* torchOnOff.json */; };
+		BB228E2D2C3D2FFA00AECEDF /* torchOffOn.json in Resources */ = {isa = PBXBuildFile; fileRef = BB228E2A2C3D2FFA00AECEDF /* torchOffOn.json */; };
+		BB228E2E2C3D2FFA00AECEDF /* ScannerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB228E2B2C3D2FFA00AECEDF /* ScannerViewController.swift */; };
+		BB228E302C3D307D00AECEDF /* KeyboardFloatingPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB228E2F2C3D307D00AECEDF /* KeyboardFloatingPanelController.swift */; };
 		BB3739292BEE1D4B0097B92D /* UIFont+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */; };
 		BB3739342BEE29E70097B92D /* StartViewControllerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739302BEE29E70097B92D /* StartViewControllerProtocol.swift */; };
 		BB3739352BEE29E70097B92D /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739312BEE29E70097B92D /* StartView.swift */; };
@@ -260,6 +265,11 @@
 		BB2190082C1A159400F2B332 /* SelectableModalView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SelectableModalView.swift; sourceTree = "<group>"; };
 		BB228E1B2C3C0D2100AECEDF /* BrandAndCountrySearchViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrandAndCountrySearchViewController.swift; sourceTree = "<group>"; };
 		BB228E1D2C3C11D000AECEDF /* BrandAndCountrySearchCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrandAndCountrySearchCell.swift; sourceTree = "<group>"; };
+		BB228E262C3D2B4400AECEDF /* FoodDiaryStorage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodDiaryStorage.swift; sourceTree = "<group>"; };
+		BB228E292C3D2FFA00AECEDF /* torchOnOff.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = torchOnOff.json; sourceTree = "<group>"; };
+		BB228E2A2C3D2FFA00AECEDF /* torchOffOn.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = torchOffOn.json; sourceTree = "<group>"; };
+		BB228E2B2C3D2FFA00AECEDF /* ScannerViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScannerViewController.swift; sourceTree = "<group>"; };
+		BB228E2F2C3D307D00AECEDF /* KeyboardFloatingPanelController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = KeyboardFloatingPanelController.swift; sourceTree = "<group>"; };
 		BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFont+Extension.swift"; sourceTree = "<group>"; };
 		BB3739302BEE29E70097B92D /* StartViewControllerProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StartViewControllerProtocol.swift; sourceTree = "<group>"; };
 		BB3739312BEE29E70097B92D /* StartView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
@@ -570,6 +580,16 @@
 				BB2190082C1A159400F2B332 /* SelectableModalView.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		BB228E282C3D2FE600AECEDF /* Scanner */ = {
+			isa = PBXGroup;
+			children = (
+				BB228E2B2C3D2FFA00AECEDF /* ScannerViewController.swift */,
+				BB228E2A2C3D2FFA00AECEDF /* torchOffOn.json */,
+				BB228E292C3D2FFA00AECEDF /* torchOnOff.json */,
+			);
+			path = Scanner;
 			sourceTree = "<group>";
 		};
 		BB3738EE2BEE1BAE0097B92D /* Resources */ = {
@@ -929,6 +949,7 @@
 		BB8C1E072C109EF000F95789 /* FoodDiary */ = {
 			isa = PBXGroup;
 			children = (
+				BB228E282C3D2FE600AECEDF /* Scanner */,
 				BBFCBE452C21AFFA004E66CD /* Recording */,
 				BB218FEA2C179AE900F2B332 /* Info */,
 				BB218FE22C17882200F2B332 /* Edit */,
@@ -1165,6 +1186,7 @@
 		FFC226C02BEBB720006D1F0B /* Storages */ = {
 			isa = PBXGroup;
 			children = (
+				BB228E262C3D2B4400AECEDF /* FoodDiaryStorage.swift */,
 				FFC226C22BEBB720006D1F0B /* TokenKeychainStorage.swift */,
 				FFC226C82BEBB720006D1F0B /* SessionStorage.swift */,
 			);
@@ -1287,6 +1309,7 @@
 		FFC2271A2BEBB720006D1F0B /* Factory */ = {
 			isa = PBXGroup;
 			children = (
+				BB228E2F2C3D307D00AECEDF /* KeyboardFloatingPanelController.swift */,
 				FFC2271B2BEBB720006D1F0B /* FloatingPannelFactory.swift */,
 			);
 			path = Factory;
@@ -1548,6 +1571,8 @@
 				FF00A0DC2BF4F56C009411CD /* Geologica_Auto-SemiBold.ttf in Resources */,
 				FF00A0DE2BF4F56C009411CD /* Geologica_Cursive-Thin.ttf in Resources */,
 				FF00A0CF2BF4F56C009411CD /* Geologica-ExtraBold.ttf in Resources */,
+				BB228E2D2C3D2FFA00AECEDF /* torchOffOn.json in Resources */,
+				BB228E2C2C3D2FFA00AECEDF /* torchOnOff.json in Resources */,
 				FF00A0E32BF4F56C009411CD /* Geologica_Cursive-Black.ttf in Resources */,
 				FF00A0E42BF4F56C009411CD /* Geologica_Auto-Thin.ttf in Resources */,
 				FF00A0E12BF4F56C009411CD /* Geologica-Bold.ttf in Resources */,
@@ -1681,6 +1706,7 @@
 				FFC2273D2BEBB720006D1F0B /* UIImageView+Color.swift in Sources */,
 				FFC227562BEBB720006D1F0B /* UIView+Mask.swift in Sources */,
 				FFC2285A2BEBB80C006D1F0B /* IntrinsicTableView.swift in Sources */,
+				BB228E2E2C3D2FFA00AECEDF /* ScannerViewController.swift in Sources */,
 				BB218FE72C1788F800F2B332 /* FoodDiaryEditViewController.swift in Sources */,
 				BB6C08922BFD2A0D006932A2 /* UserOnboardingDTO.swift in Sources */,
 				FFC228762BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallClipRotate.swift in Sources */,
@@ -1696,6 +1722,7 @@
 				BB3739352BEE29E70097B92D /* StartView.swift in Sources */,
 				BB218FFE2C18674F00F2B332 /* SelectableView.swift in Sources */,
 				BB218FF92C18525000F2B332 /* FoodSections.swift in Sources */,
+				BB228E302C3D307D00AECEDF /* KeyboardFloatingPanelController.swift in Sources */,
 				BB218FD92C177E1100F2B332 /* FoodTypeView.swift in Sources */,
 				BB4AB48F2BF7788C00292A40 /* OtpPasswordController.swift in Sources */,
 				BB3ECFE12BF4C45100AACC08 /* SignInView.swift in Sources */,
@@ -1743,6 +1770,7 @@
 				BBFCBE7E2C2457A0004E66CD /* ProductDetailsViewController.swift in Sources */,
 				BB2190092C1A159400F2B332 /* SelectableModalView.swift in Sources */,
 				BB218FE52C1788DE00F2B332 /* FoodDiaryEditView.swift in Sources */,
+				BB228E272C3D2B4400AECEDF /* FoodDiaryStorage.swift in Sources */,
 				BB6C08942BFD3A39006932A2 /* OnboardingStep.swift in Sources */,
 				BB50D1952BF8F28F001A9F33 /* NewPasswordInputType.swift in Sources */,
 				FFC2274D2BEBB720006D1F0B /* String+Phone.swift in Sources */,

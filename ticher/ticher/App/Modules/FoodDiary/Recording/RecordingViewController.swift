@@ -146,7 +146,7 @@ final class RecordingViewController: UIViewController {
                 if let brand = brands.items.first {
                     self.recording.saveBrand(brand: CreateBrand(id: brand.id, name: brand.name))
                 } else {
-                    self.recording.saveBrand(brand: CreateBrand(id: .zero, name: text))
+                    self.recording.saveBrand(brand: CreateBrand(id: nil, name: text))
                 }
                 self.contentView.updateRows(
                     with: RecordingView.ViewModel(

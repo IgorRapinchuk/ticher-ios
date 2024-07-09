@@ -36,7 +36,7 @@ extension Error {
             networkErrors.contains(underlyingCode ?? (self as NSError).code) {
             return "Пожалуйста, проверьте подключение к Интернету"
         } else {
-            return (self as? MainError)?.message ?? localizedDescription
+            return (self as? MainError)?.message?.text ?? localizedDescription
         }
     }
 }

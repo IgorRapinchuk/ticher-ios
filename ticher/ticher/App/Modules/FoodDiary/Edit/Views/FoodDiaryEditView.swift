@@ -20,6 +20,7 @@ private extension Constants {
 
 protocol FoodDiaryEditViewEventsRespondable {
     func selectWeight(text: String)
+    func heightUpdate(to value: CGFloat)
 }
 
 final class FoodDiaryEditView: UIView {
@@ -28,7 +29,6 @@ final class FoodDiaryEditView: UIView {
 
     private lazy var titleLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
-        $0.text = "Изменить порцию"
         $0.textAlignment = .center
     }
     
@@ -60,7 +60,6 @@ final class FoodDiaryEditView: UIView {
         backgroundColor = .white
         addSubviews()
         makeConstraints()
-        weightTextView.beginEditingTextField()
     }
     
     private func addSubviews() {
@@ -73,7 +72,7 @@ final class FoodDiaryEditView: UIView {
     
     private func makeConstraints() {
         snp.makeConstraints { make in
-            make.height.equalTo(530)
+            make.height.equalTo(grid.space260)
         }
         
         titleLabel.snp.makeConstraints { make in
@@ -98,6 +97,9 @@ final class FoodDiaryEditView: UIView {
             guard let self  = self else { return }
             snp.updateConstraints { make in
                 make.height.equalTo(size.height > .zero ? self.grid.space260 + size.height : self.grid.space260)
+                self.responder.object?.heightUpdate(
+                    to: size.height > .zero ? self.grid.space260 + size.height : self.grid.space260
+                )
             }
         }
     }
@@ -112,10 +114,12 @@ final class FoodDiaryEditView: UIView {
 
 extension FoodDiaryEditView: Configurable {
     struct ViewModel {
+        let title: String
         let weightViewModel: InputView.ViewModel
     }
     
     func configure(with viewModel: ViewModel) {
+        titleLabel.text = viewModel.title
         weightTextView.configure(with: viewModel.weightViewModel)
     }
 }

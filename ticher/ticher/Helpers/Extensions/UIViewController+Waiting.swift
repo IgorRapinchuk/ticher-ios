@@ -51,7 +51,10 @@ extension UIViewController: Waiting {
     }
     
     func alert(error: Error, title: String? = "Ошибка") {
-        alert(title, message: (error as? MainError)?.message ?? error.userFriendlyMessage)
+        alert(title, message: (error as? MainError)?.message?.details?.name?.first ??
+                              (error as? MainError)?.message?.text ??
+                               error.userFriendlyMessage
+        )
     }
     
     /*!

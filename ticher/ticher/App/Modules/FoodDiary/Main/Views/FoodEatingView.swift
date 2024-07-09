@@ -79,8 +79,11 @@ extension FoodEatingView: Configurable {
         layer.add(fadeTransion, forKey: nil)
         stackView.removeAllArrangedViews()
         let view = FoodTypeView()
-        stackView.add { view }
-        view.setLoadingState()
+        for _ in 0...3 {
+            let view = FoodTypeView()
+            stackView.add { view }
+            view.setLoadingState()
+        }
     }
     
     func setFoodEatingLoadingRow(foodSectionID: Int, id: Int) {

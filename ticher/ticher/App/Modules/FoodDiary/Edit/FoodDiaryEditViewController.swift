@@ -19,7 +19,8 @@ private extension Appearance {
 }
 
 protocol FoodDiaryEditViewDelegate: AnyObject {
-    func editWeight(to weight: Int?)
+    func doneButtonTapped(to value: Int?)
+    func heightUpdate(to: CGFloat)
 }
 
 
@@ -32,7 +33,9 @@ final class FoodDiaryEditViewController: UIViewController {
     
     // MARK: - Init
     
-    init() {
+    init(title: String, inputViewModel: InputView.ViewModel) {
+        self.titleLabel = title
+        self.inputViewModel = inputViewModel
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -42,6 +45,8 @@ final class FoodDiaryEditViewController: UIViewController {
     
     private let foodDiaryNetwork = FoodDiaryNetwork()
     weak var delegate: FoodDiaryEditViewDelegate?
+    private let titleLabel: String
+    private let inputViewModel: InputView.ViewModel
     
     override func loadView() {
         super.loadView()
@@ -50,13 +55,10 @@ final class FoodDiaryEditViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        contentView.configure(with: FoodDiaryEditView.ViewModel(weightViewModel: InputView.ViewModel(
-            id: .zero,
-            keyboardType: .numberPad,
-            title: "Вес, гр",
-            placeholder: ". . .",
-            delegate: nil
-        )))
+        contentView.configure(with: FoodDiaryEditView.ViewModel(
+            title: titleLabel,
+            weightViewModel: inputViewModel
+        ))
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -72,10 +74,14 @@ final class FoodDiaryEditViewController: UIViewController {
 }
 
 extension FoodDiaryEditViewController: FoodDiaryEditViewEventsRespondable {
+    func heightUpdate(to value: CGFloat) {
+        delegate?.heightUpdate(to: value)
+    }
+    
     func selectWeight(text: String) {
         view.endEditing(true)
         dismiss(animated: true)
-        delegate?.editWeight(to: Int(text))
+        delegate?.doneButtonTapped(to: Int(text))
     }
 }
 

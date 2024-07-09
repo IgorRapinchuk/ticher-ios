@@ -192,7 +192,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         leftViewImage: UIImage(named: "search")?.withTintColor(.lightGray),
                         delegate: delegate,
                         onSelectRightView: {
-                            
+                            self.providerDelegate?.didTapBrandAndCountryView(type: .brand)
                         }
                     ),
                     isValid: isValidField(id: id) ?? false
@@ -210,7 +210,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         leftViewImage: UIImage(named: "search")?.withTintColor(.lightGray),
                         delegate: delegate,
                         onSelectRightView: {
-                            
+                            self.providerDelegate?.didTapBrandAndCountryView(type: .country)
                         }
                     ),
                     isValid: isValidField(id: id) ?? false
