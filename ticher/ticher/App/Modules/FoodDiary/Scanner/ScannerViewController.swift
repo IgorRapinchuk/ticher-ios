@@ -56,22 +56,23 @@ final class ScannerViewController: UIViewController {
     private var isLightOn = false
     private let impactGenerator = TapticImpactGenerator.createLightImpactGenerator()
     
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        if AVCaptureDevice.authorizationStatus(for: .video) == .denied {
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        if AVCaptureDevice.authorizationStatus(for: .video) == .denied ||
+            AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined
+        {
             maskView.backgroundColor = .black
         } else {
             updateBlurViewHole()
         }
     }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+    }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        if AVCaptureDevice.authorizationStatus(for: .video) == .denied {
-            maskView.backgroundColor = .black
-        } else {
-            updateBlurViewHole()
-        }
     }
 
     override func viewDidLoad() {
