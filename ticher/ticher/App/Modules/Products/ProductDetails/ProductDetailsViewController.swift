@@ -35,14 +35,14 @@ final class ProductDetailsViewController: UIViewController {
     
     private var quantity: String = "100"
     private var currentDate: Date
-    private var eating: FoodSections = .breakfast
+    private var foodSection: FoodSections
     private var product: ProductDTO
     private var portionId: Int
     
     // MARK: - Init
     
-    init(title: String, product: ProductDTO, currentDate: Date, portionId: Int) {
-        self.navigationTitle = title
+    init(foodSection: FoodSections, product: ProductDTO, currentDate: Date, portionId: Int) {
+        self.foodSection = foodSection
         self.product = product
         self.portionId = portionId
         self.currentDate = currentDate
@@ -56,7 +56,6 @@ final class ProductDetailsViewController: UIViewController {
     private let foodDiaryNetwork = FoodDiaryNetwork()
     private let productsNetwork = ProductsNetwork()
     weak var delegate: ProductDetailsViewDelegate?
-    private let navigationTitle: String
     
     override func loadView() {
         super.loadView()
@@ -66,7 +65,7 @@ final class ProductDetailsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         contentView.configure(with: ProductDetailsView.ViewModel(
-            title: navigationTitle,
+            title: foodSection.getName(),
             caloriesViewModel: ProductNutritionalValueDetailsView.ViewModel(
                 id: NutritionalValueType.calories.rawValue,
                 image: UIImage(named: "caloriesBg"),
@@ -76,19 +75,19 @@ final class ProductDetailsViewController: UIViewController {
             proteinsViewModel: ProductNutritionalValueDetailsView.ViewModel(
                 id: NutritionalValueType.proteins.rawValue,
                 image: UIImage(named: "proteinsBg"),
-                title: "\(product.proteins)",
+                title: "\(product.proteins.clean ?? "")",
                 caloriesTitle: NutritionalValueType.proteins.getName()
             ),
             fatsViewModel: ProductNutritionalValueDetailsView.ViewModel(
                 id: NutritionalValueType.fats.rawValue,
                 image: UIImage(named: "fatsBg"),
-                title: "\(product.fats)",
+                title: "\(product.fats.clean ?? "")",
                 caloriesTitle: NutritionalValueType.fats.getName()
             ),
             carbohydratesViewModel: ProductNutritionalValueDetailsView.ViewModel(
                 id: NutritionalValueType.carbohydrates.rawValue,
                 image: UIImage(named: "carbohydratesBg"),
-                title: "\(product.carbohydrates)",
+                title: "\(product.carbohydrates.clean ?? "")",
                 caloriesTitle: NutritionalValueType.carbohydrates.getName()
             )
         ))
@@ -110,7 +109,7 @@ final class ProductDetailsViewController: UIViewController {
                 id: 1,
                 keyboardType: .default,
                 title: "Прием пищи*",
-                text: eating.getName(),
+                text: foodSection.getName(),
                 placeholder: ". . .",
                 validationText: "Выберите прием пищи",
                 rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
@@ -167,7 +166,7 @@ final class ProductDetailsViewController: UIViewController {
     }
     
     func isAddButtonEnabled() -> Bool {
-        !quantity.isEmpty && eating != nil
+        !quantity.isEmpty
     }
 }
 
@@ -175,8 +174,9 @@ final class ProductDetailsViewController: UIViewController {
 
 extension ProductDetailsViewController: SelectableModalViewViewDelegate {
     func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
-        eating = FoodSections(rawValue: id) ?? .breakfast
-        contentView.configureText(eating.getName(), id: 1)
+        foodSection = FoodSections(rawValue: id) ?? .breakfast
+        contentView.configureText(foodSection.getName(), id: 1)
+        contentView.configureNavigationTitle(title: foodSection.getName())
         contentView.configureAddButton(isEnabled: isAddButtonEnabled())
     }
 }
@@ -197,7 +197,7 @@ extension ProductDetailsViewController: ProductDetailsViewEventsRespondable {
     func addButtonTapped() {
         foodDiaryNetwork.obtainAddFoodEvents(
             date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
-            mealTypeId: eating.rawValue,
+            mealTypeId: foodSection.rawValue,
             portionId: portionId,
             amount: Int(quantity) ?? .zero
         ) { [weak self] result in

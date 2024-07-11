@@ -353,6 +353,7 @@ private extension FoodDiaryViewController {
             switch result {
             case let .success(mealType):
                 self?.mealType =  mealType
+                // Сделано для того чтоб айдишник фуд ивентов начинался с нуля
                 mealType.enumerated().forEach { (index, model) in
                     let id = model.id - 1
                     self?.mealType?[index].id = id
@@ -539,7 +540,7 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
         case .searchProduct:
             switch FoodSearch(rawValue: id) {
             case .allBase:
-                let viewController = ProductsViewController(title: seletedFoodSection?.getName() ?? "", currentDate: currentDate)
+                let viewController = ProductsViewController(foodSection: seletedFoodSection ?? .breakfast, currentDate: currentDate)
                 viewController.delegate = self
                 let navigation = MainNavigationController(rootViewController: viewController)
                 self.navigationController?.present(navigation, animated: true)
@@ -548,11 +549,15 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                 let provider = QickRecordingProvider(
                     type: .quickAddProduct,
                     currentDate: currentDate,
-                    model: CreateQuickFoodEventRecord(date: MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd))
+                    model: CreateQuickFoodEventRecord(
+                        date: MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd),
+                        mealTypeId: mealType?[seletedFoodSection.rawValue].id
+                    )
                 )
                 let viewController = RecordingViewController(
                     recordingProtocol: provider,
-                    title: seletedFoodSection.getName()
+                    title: seletedFoodSection.getName(),
+                    foodEventsId: seletedFoodSection.rawValue
                 )
                 viewController.delegate = self
                 provider.providerDelegate = viewController

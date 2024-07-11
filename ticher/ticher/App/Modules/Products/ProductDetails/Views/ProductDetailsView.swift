@@ -191,6 +191,16 @@ extension ProductDetailsView: Configurable {
         carbohydratesView.configure(with: viewModel.carbohydratesViewModel)
     }
     
+    func configureNavigationTitle(title: String) {
+        navigationView.configure(with: CustomNavigationView.ViewModel(
+            title: title,
+            titleColor: .black,
+            backTintColor: .lightGray,
+            isBackButtonHidden: true,
+            closeTintColor: .lightGray
+        ))
+    }
+    
     func configureText(_ text: String, id: Int) {
         switch id {
         case .zero:

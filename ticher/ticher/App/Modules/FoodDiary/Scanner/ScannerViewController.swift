@@ -43,10 +43,10 @@ final class ScannerViewController: UIViewController {
         $0.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(onLightTapped)))
     }
     
-//    private let topLeftImageView = UIImageView(image: UIImage(named: "leftBar") ?? UIImage())
-//    private let topRightImageView = UIImageView(image: UIImage(named: "rightBar") ?? UIImage())
-//    private let bottomLeftImageView = UIImageView(image: UIImage(named: "leftBottomBar") ?? UIImage())
-//    private let bottomRightImageView = UIImageView(image: UIImage(named: "rightBottomBar") ?? UIImage())
+    private let topLeftImageView = UIImageView(image: UIImage(named: "leftBar") ?? UIImage())
+    private let topRightImageView = UIImageView(image: UIImage(named: "rightBar") ?? UIImage())
+    private let bottomLeftImageView = UIImageView(image: UIImage(named: "leftBottomBar") ?? UIImage())
+    private let bottomRightImageView = UIImageView(image: UIImage(named: "rightBottomBar") ?? UIImage())
     
     private let blurView = UIVisualEffectView(effect: UIBlurEffect(style: .dark))
     private let maskView = UIView().then {
@@ -58,12 +58,20 @@ final class ScannerViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        updateBlurViewHole()
+        if AVCaptureDevice.authorizationStatus(for: .video) == .denied {
+            maskView.backgroundColor = .black
+        } else {
+            updateBlurViewHole()
+        }
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        updateBlurViewHole()
+        if AVCaptureDevice.authorizationStatus(for: .video) == .denied {
+            maskView.backgroundColor = .black
+        } else {
+            updateBlurViewHole()
+        }
     }
 
     override func viewDidLoad() {
@@ -100,33 +108,45 @@ final class ScannerViewController: UIViewController {
             titleLabel
             inputScannerButton
         }
+        
+        maskView.add {
+            topLeftImageView
+            topRightImageView
+            bottomLeftImageView
+            bottomRightImageView
+        }
     }
     
     private func makeConstraints() {
         maskView.snp.makeConstraints {
-            let size = UIScreen.main.bounds.width - 40
-            $0.center.equalToSuperview()
-            $0.size.equalTo(size)
+            $0.centerY.equalToSuperview().offset(-UIScreen.main.bounds.width / 6)
+            $0.centerX.equalToSuperview()
+            $0.width.equalTo(UIScreen.main.bounds.width)
+            $0.height.equalTo(UIScreen.main.bounds.width * 2 / 3)
         }
         
-//        topLeftImageView.snp.makeConstraints {
-//            $0.top.leading.equalToSuperview()
-//        }
-//        
-//        bottomLeftImageView.snp.makeConstraints {
-//            $0.bottom.leading.equalToSuperview()
-//        }
-//        
-//        topRightImageView.snp.makeConstraints {
-//            $0.top.trailing.equalToSuperview()
-//        }
-//        
-//        bottomRightImageView.snp.makeConstraints {
-//            $0.bottom.trailing.equalToSuperview()
-//        }
+        topLeftImageView.snp.makeConstraints {
+            $0.top.equalToSuperview().inset(grid.space24)
+            $0.leading.equalToSuperview().inset(grid.space8)
+        }
+        
+        bottomLeftImageView.snp.makeConstraints {
+            $0.bottom.equalToSuperview().inset(grid.space24)
+            $0.leading.equalToSuperview().inset(grid.space8)
+        }
+        
+        topRightImageView.snp.makeConstraints {
+            $0.top.equalToSuperview().inset(grid.space24)
+            $0.trailing.equalToSuperview().inset(grid.space8)
+        }
+        
+        bottomRightImageView.snp.makeConstraints {
+            $0.bottom.equalToSuperview().inset(grid.space24)
+            $0.trailing.equalToSuperview().inset(grid.space8)
+        }
         
         titleLabel.snp.makeConstraints {
-            $0.top.equalTo(maskView.snp.bottom)
+            $0.top.equalTo(maskView.snp.bottom).offset(grid.space42 )
             $0.leading.trailing.equalTo(maskView)
         }
         
@@ -158,6 +178,19 @@ final class ScannerViewController: UIViewController {
             videoInput = try AVCaptureDeviceInput(device: videoCaptureDevice)
         } catch {
             return
+        }
+        
+        if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined {
+            AVCaptureDevice.requestAccess(for: .video, completionHandler: { (videoGranted: Bool) -> Void in
+
+                // User clicked ok
+                if (videoGranted) {
+
+                // User clicked don't allow
+                } else {
+                    
+                }
+            })
         }
 
         if (captureSession.canAddInput(videoInput)) {

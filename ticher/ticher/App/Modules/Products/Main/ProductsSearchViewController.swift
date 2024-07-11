@@ -67,6 +67,7 @@ final class ProductsSearchViewController: UIViewController {
     var products = [ProductDTO]()
     
     private var currentDate: Date
+    private var foodSection: FoodSections
     private let productsNetwork = ProductsNetwork()
     private var type: ProductsType = .all
     private var locationProductId: Int?
@@ -75,8 +76,9 @@ final class ProductsSearchViewController: UIViewController {
     private var offset: Int = .zero
     private var limit: Int = 20
     
-    init(currentDate: Date) {
+    init(currentDate: Date, foodSection: FoodSections) {
         self.currentDate = currentDate
+        self.foodSection = foodSection
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -87,7 +89,7 @@ final class ProductsSearchViewController: UIViewController {
         view.backgroundColor = .white
         addSubviews()
         makeConstraints()
-        obtainProducts()
+        obtainProducts(isOffsetReload: false)
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -190,7 +192,10 @@ final class ProductsSearchViewController: UIViewController {
         )
     }
     
-    func obtainProducts() {
+    func obtainProducts(isOffsetReload: Bool) {
+        if isOffsetReload {
+            offset = .zero
+        }
         showSpinner()
         productsNetwork.getProducts(
             offset: offset,
@@ -214,12 +219,12 @@ final class ProductsSearchViewController: UIViewController {
         self.type = type
         switch type {
         case .all:
-            obtainProducts()
+            obtainProducts(isOffsetReload: true)
         case .myProducts:
-            obtainProducts()
+            obtainProducts(isOffsetReload: true)
             searchBar.resignFirstResponder()
         case .favourites:
-            obtainProducts()
+            obtainProducts(isOffsetReload: true)
             searchBar.resignFirstResponder()
         }
     }
@@ -232,7 +237,7 @@ extension ProductsSearchViewController: UISearchBarDelegate {
         throttler.throttle { [weak self] in
             DispatchQueue.main.async {
                 self?.products.removeAll()
-                self?.obtainProducts()
+                self?.obtainProducts(isOffsetReload: true)
             }
         }
     }
@@ -251,7 +256,7 @@ extension ProductsSearchViewController: TableViewEventsRespondable {
             case let .success(portion):
                 guard let self = self else { return }
                 let viewController = ProductDetailsViewController(
-                    title: self.products[index].name,
+                    foodSection: foodSection,
                     product: self.products[index],
                     currentDate: currentDate,
                     portionId: portion.first?.id ?? .zero
@@ -271,9 +276,9 @@ extension ProductsSearchViewController: TableViewEventsRespondable {
     }
     
     func tableWillDisplay(_ scrollView: UITableView, index: Int) {
-        if index == offset + 20 {
-            offset += 20
-            obtainProducts()
+        if index == offset + 19 {
+            offset += 19
+            obtainProducts(isOffsetReload: false)
         }
     }
 }
@@ -283,7 +288,7 @@ extension ProductsSearchViewController: TableViewEventsRespondable {
 extension ProductsSearchViewController: ProductDetailsViewDelegate {
     func updateFavourites() {
         products.removeAll()
-        obtainProducts()
+        obtainProducts(isOffsetReload: true)
     }
     
     func updateFoodEvents() {

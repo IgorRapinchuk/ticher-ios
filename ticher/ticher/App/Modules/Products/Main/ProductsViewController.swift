@@ -46,7 +46,7 @@ final class ProductsViewController: UIViewController {
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
-    private lazy var searchVC = ProductsSearchViewController(currentDate: currentDate).then {
+    private lazy var searchVC = ProductsSearchViewController(currentDate: currentDate, foodSection: foodSection).then {
         $0.delegate = self
     }
 
@@ -56,13 +56,13 @@ final class ProductsViewController: UIViewController {
     private var productId: Int?
     private var currentDate: Date
     private var type: ProductsType = .all
-    private var navigationTitle: String
+    private var foodSection: FoodSections
     weak var delegate: ProductsViewDelegate?
     
     // MARK: - Init
     
-    init(title: String, currentDate: Date) {
-        self.navigationTitle = title
+    init(foodSection: FoodSections, currentDate: Date) {
+        self.foodSection = foodSection
         self.currentDate = currentDate
         super.init(nibName: nil, bundle: nil)
     }
@@ -78,7 +78,7 @@ final class ProductsViewController: UIViewController {
         view.backgroundColor = .white
         addSubviews()
         makeConstraints()
-        navigationView.configure(with: ProductsNavigationView.ViewModel(title: navigationTitle))
+        navigationView.configure(with: ProductsNavigationView.ViewModel(title: foodSection.getName()))
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -136,7 +136,7 @@ final class ProductsViewController: UIViewController {
             self.hideSpinner()
             switch result {
             case .success(_):
-                self.searchVC.obtainProducts()
+                self.searchVC.obtainProducts(isOffsetReload: true)
             case .failure(let error):
                 self.alert(error: error)
             }
@@ -187,7 +187,8 @@ extension ProductsViewController: RecordingViewDelegate {
         switch type {
         case .personEditProduct, .doneEditProduct:
             self.searchVC.products.removeAll()
-            self.searchVC.obtainProducts()
+            self.searchVC.obtainProducts(isOffsetReload: true)
+            self.updateFoodEvents()
         default:
             let viewController = MainAlertViewController().then {
                 $0.delegate = self
@@ -269,7 +270,7 @@ extension ProductsViewController: MainAlertViewControllerDelegate {
         case .successAddProduct, .successEditProduct:
             self.dismiss(animated: false) {
                 self.searchVC.products.removeAll()
-                self.searchVC.obtainProducts()
+                self.searchVC.obtainProducts(isOffsetReload: true)
             }
         }
     }

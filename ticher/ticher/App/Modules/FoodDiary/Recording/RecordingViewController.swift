@@ -378,7 +378,7 @@ extension RecordingViewController: RecordingProviderDelegate {
     func didTapBarcode() {
         let vc = ScannerViewController()
         vc.delegate = self
-        vc.modalPresentationStyle = .overFullScreen
+//        vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true)
     }
     
