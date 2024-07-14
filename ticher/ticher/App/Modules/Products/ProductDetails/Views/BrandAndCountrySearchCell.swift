@@ -15,6 +15,7 @@ private extension Appearance {
 }
 
 protocol BrandAndCountrySearchEventsRespondable: AnyObject {
+    func tapView(id: Int)
 }
 
 final class BrandAndCountrySearchCell: UITableViewCell {
@@ -38,7 +39,7 @@ final class BrandAndCountrySearchCell: UITableViewCell {
     private lazy var responder = Weak(firstResponder(of: BrandAndCountrySearchEventsRespondable.self))
     
     private func commonInit() {
-//        addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(viewTapped)))
+        addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(viewTapped)))
         addSubviews()
         makeConstraints()
     }
@@ -62,6 +63,11 @@ final class BrandAndCountrySearchCell: UITableViewCell {
             make.trailing.equalToSuperview().inset(grid.space8)
             make.leading.equalTo(nameLabel.snp.trailing).offset(grid.space16)
         }
+    }
+    
+    @objc private func viewTapped() {
+        guard let id = id else { return }
+        responder.object?.tapView(id: id)
     }
 }
 

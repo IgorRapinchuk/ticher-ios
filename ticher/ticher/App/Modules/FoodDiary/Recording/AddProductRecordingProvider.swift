@@ -98,7 +98,7 @@ final class AddProductRecordingProvider: RecordingProtocol {
         model.brand = brand
     }
    
-    func savePublicValue(isPublic: Bool) {
+    func savePublicValue(isPublic: Bool?) {
         model.isPublic = isPublic
     }
     
@@ -132,7 +132,8 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         validationText: "Введите продукт",
                         delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .calories:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -145,7 +146,8 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         validationText: "Введите калорийность продукта",
                         delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .proteins:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -157,7 +159,8 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         placeholder: ". . .",
                         delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .fats:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -169,7 +172,8 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         placeholder: ". . .",
                         delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .carbohydrates:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -181,7 +185,8 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         placeholder: ". . .",
                         delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .nameMaker:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -192,14 +197,11 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         text: model.brand?.name == nil ? nil : model.brand?.name,
                         placeholder: ". . .",
                         validationText: "Введите производителя",
-                        rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
                         leftViewImage: UIImage(named: "search")?.withTintColor(.lightGray),
-                        delegate: delegate,
-                        onSelectRightView: {
-                            self.providerDelegate?.didTapBrandAndCountryView(type: .brand)
-                        }
+                        delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: providerDelegate?.getBrands(search: model.brand?.name ?? "")
                 )))
             case .country:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -215,9 +217,11 @@ final class AddProductRecordingProvider: RecordingProtocol {
                         delegate: delegate,
                         onSelectRightView: {
                             self.providerDelegate?.didTapBrandAndCountryView(type: .country)
-                        }
+                        },
+                        isEditingEnabled: false
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .barcode:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -234,7 +238,8 @@ final class AddProductRecordingProvider: RecordingProtocol {
                             self.providerDelegate?.didTapBarcode()
                         }
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .nutritionalValue:
                 rows.append(TableRow<HorizontalSelectableRecordingCell>(viewModel: .init(

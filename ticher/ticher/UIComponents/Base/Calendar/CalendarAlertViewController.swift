@@ -58,6 +58,13 @@ final class CalendarAlertViewController: UIViewController {
         $0.addTarget(self, action: #selector(onButtonTapped), for: .touchUpInside)
     }
     
+    private lazy var selectCurrentDayButton = UIButton().then {
+        $0.setTitle("Выбрать сегодняшний день", for: .normal)
+        $0.setTitleColor(.black, for: .normal)
+        $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
+        $0.addTarget(self, action: #selector(onSelectCurrentDateButtonTap), for: .touchUpInside)
+    }
+    
     private lazy var prevButton = UIButton().then {
         $0.setImage(UIImage(named: "arrowLeft")?.withTintColor(.lightGray), for: .normal)
         $0.addTarget(self, action: #selector(prevTapped), for: .touchUpInside)
@@ -95,6 +102,7 @@ final class CalendarAlertViewController: UIViewController {
                 prevButton
                 nextButton
             }
+            selectCurrentDayButton
             button
         }
     }
@@ -118,8 +126,13 @@ final class CalendarAlertViewController: UIViewController {
             make.size.equalTo(grid.space20)
         }
         
+        selectCurrentDayButton.snp.makeConstraints {
+            $0.top.equalTo(calendarView.snp.bottom).offset(grid.space16)
+            $0.centerX.equalToSuperview()
+        }
+        
         button.snp.makeConstraints { make in
-            make.top.equalTo(calendarView.snp.bottom).offset(grid.space32)
+            make.top.equalTo(selectCurrentDayButton.snp.bottom).offset(grid.space32)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
             make.bottom.equalToSuperview().inset(grid.space40)
         }

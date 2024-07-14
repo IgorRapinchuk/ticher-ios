@@ -267,11 +267,11 @@ extension BrandAndCountrySearchViewController: CustomNavigationViewEventsRespond
 
 // MARK: - TableViewEventsRespondable
 
-extension BrandAndCountrySearchViewController: TableViewEventsRespondable {
-    func didSelect(_ row: AnyTableRow, index: Int) {
-        selectedId = type == .brand ? brand[index].id : countries[index].id
-        let name = type == .brand ? brand[index].name : countries[index].name
-        delegate?.didTapView(type: type ?? .brand, id: selectedId ?? .zero, name: name)
+extension BrandAndCountrySearchViewController: BrandAndCountrySearchEventsRespondable {
+    func tapView(id: Int) {
+        selectedId = id
+        let name = type == .brand ? brand.first { $0.id == id }?.name : countries.first { $0.id == id }?.name
+        delegate?.didTapView(type: type ?? .brand, id: selectedId ?? .zero, name: name ?? "")
         dismiss(animated: true)
     }
 }

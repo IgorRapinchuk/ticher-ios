@@ -149,7 +149,9 @@ final class ProductsSearchViewController: UIViewController {
                 return TableRow<SearchedProductCell>(
                     viewModel: SearchedProductCell.ViewModel(
                         id: index,
-                        title: model.name,
+                        title: model.brand?.name == nil 
+                        ? "\(model.name)"
+                        : "\(model.name), \(model.brand?.name ?? "")",
                         caloriesTitle: "100\(model.getUnitValue()) · \(model.calories) ккал",
                         isMenuButtonHidden: type != .myProducts
                     )
@@ -291,7 +293,10 @@ extension ProductsSearchViewController: ProductDetailsViewDelegate {
         obtainProducts(isOffsetReload: true)
     }
     
-    func updateFoodEvents() {
+    func updateFoodEvents(isDismissSearch: Bool) {
+        if isDismissSearch {
+            dismiss(animated: true)
+        }
         delegate?.updateFoodEvents()
     }
 }
@@ -313,11 +318,18 @@ extension ProductsSearchViewController: SearchedProductCellEventsRespondable {
         viewController.type = .settingsMyProduct
         viewController.viewModel = SelectableModalView.ViewModel(
             title: nil,
-            selectableViewModel: [
+            selectableViewModel: products[safe: id]?.status == "private"
+            ? [
                 SelectableModalView.SelectableType(
                     title: "Редактировать",
                     image: UIImage(named: "editFoodDairy") ?? UIImage()
                 ),
+                SelectableModalView.SelectableType(
+                    title: "Удалить",
+                    image: UIImage(named: "deleteFoodDairy") ?? UIImage()
+                )
+            ]
+            : [
                 SelectableModalView.SelectableType(
                     title: "Удалить",
                     image: UIImage(named: "deleteFoodDairy") ?? UIImage()

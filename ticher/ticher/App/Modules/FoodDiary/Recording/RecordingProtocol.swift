@@ -3,6 +3,7 @@
 protocol RecordingProviderDelegate: AnyObject {
     func didTapBrandAndCountryView(type: BrandAndCountrySearchViewController.ScreenType)
     func didTapBarcode()
+    func getBrands(search: String) -> TableSection?
 }
 
 protocol RecordingProtocol {
@@ -17,13 +18,13 @@ protocol RecordingProtocol {
     func getQuickRecordData() -> CreateQuickFoodEventRecord
     func getCreateProduct() -> CreateProduct
     func saveBrand(brand: CreateBrand)
-    func savePublicValue(isPublic: Bool)
+    func savePublicValue(isPublic: Bool?)
 }
 
 extension RecordingProtocol {
     func getQuickRecordData() -> CreateQuickFoodEventRecord { CreateQuickFoodEventRecord() }
     func getCreateProduct() -> CreateProduct { CreateProduct() }
     func saveBrand(brand: CreateBrand) {}
-    func savePublicValue(isPublic: Bool) {}
+    func savePublicValue(isPublic: Bool?) {}
     func saveDataWithId(fieldId: Int, selectId: Int, text: String) {}
 }

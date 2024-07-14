@@ -102,7 +102,8 @@ final class QickRecordingProvider: RecordingProtocol {
                         delegate: delegate,
                         isEditingEnabled: false
                     ),
-                    isValid: isValidField(id: id) ?? true
+                    isValid: isValidField(id: id) ?? true, 
+                    tableSection: nil
                 )))
             case .nameProduct:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -115,7 +116,8 @@ final class QickRecordingProvider: RecordingProtocol {
                         validationText: "Введите продукт",
                         delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .calories:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -128,7 +130,8 @@ final class QickRecordingProvider: RecordingProtocol {
                         validationText: "Введите калорийность продукта",
                         delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .proteins:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -140,7 +143,8 @@ final class QickRecordingProvider: RecordingProtocol {
                         placeholder: ". . .",
                         delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .fats:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -152,7 +156,8 @@ final class QickRecordingProvider: RecordingProtocol {
                         placeholder: ". . .",
                         delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             case .carbohydrates:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -164,7 +169,8 @@ final class QickRecordingProvider: RecordingProtocol {
                         placeholder: ". . .",
                         delegate: delegate
                     ),
-                    isValid: isValidField(id: id) ?? false
+                    isValid: isValidField(id: id) ?? false,
+                    tableSection: nil
                 )))
             default: break
             }

@@ -20,7 +20,7 @@ private extension Appearance {
 
 protocol ProductDetailsViewDelegate: AnyObject {
     func updateFavourites()
-    func updateFoodEvents()
+    func updateFoodEvents(isDismissSearch: Bool)
 }
 
 
@@ -204,7 +204,7 @@ extension ProductDetailsViewController: ProductDetailsViewEventsRespondable {
             switch result {
             case let .success(_):
                 self?.presentingViewController?.dismiss(animated: true)
-                self?.delegate?.updateFoodEvents()
+                self?.delegate?.updateFoodEvents(isDismissSearch: true)
             case .failure(let error):
                 self?.alert(error: error)
             }

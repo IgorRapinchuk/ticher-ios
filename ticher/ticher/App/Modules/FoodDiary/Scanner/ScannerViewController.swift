@@ -320,9 +320,8 @@ extension ScannerViewController: InputViewDelegate {
 
 extension ScannerViewController: FoodDiaryEditViewDelegate {
     func doneButtonTapped(to value: Int?) {
-        captureSession.stopRunning()
         found(code: "\(value ?? .zero)")
-        dismiss(animated: true)
+        captureSession.stopRunning()
     }
     
     func heightUpdate(to value: CGFloat) {
