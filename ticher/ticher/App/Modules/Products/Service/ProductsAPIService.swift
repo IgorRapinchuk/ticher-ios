@@ -77,7 +77,8 @@ extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "proteins": model.proteins,
                 "fats": model.fats,
                 "carbohydrates": model.carbohydrates,
-                "isPublic": model.isPublic
+                "isPublic": model.isPublic,
+                "barcode": model.barcode
             ]
             if let brand = model.brand {
                 let parametersBrand: [String : Any] = [
@@ -90,11 +91,6 @@ extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
             if let countryId = model.countryId {
                 parameters["countryId"] = countryId
             }
-            
-            if let barcode = model.barcode {
-                parameters["barcode"] = barcode
-            }
-            
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
         case let .editProducts(_, model):
             var parameters: [String : Any] = [
@@ -104,7 +100,8 @@ extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "calories": model.calories,
                 "proteins": model.proteins,
                 "fats": model.fats,
-                "carbohydrates": model.carbohydrates
+                "carbohydrates": model.carbohydrates,
+                "barcode": model.barcode
             ]
             if let brand = model.brand {
                 let parametersBrand: [String : Any] = [
@@ -117,11 +114,6 @@ extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
             if let countryId = model.countryId {
                 parameters["countryId"] = countryId
             }
-            
-            if let barcode = model.barcode {
-                parameters["barcode"] = barcode
-            }
-            
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
         case let .countries(search):
             let parameters: [String : Any] = [

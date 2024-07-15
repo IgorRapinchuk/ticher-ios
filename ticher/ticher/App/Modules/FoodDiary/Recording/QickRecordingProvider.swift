@@ -18,10 +18,7 @@ final class QickRecordingProvider: RecordingProtocol {
     func isSaveButtonEnabled() -> Bool {
         model.mealTypeId != nil &&
         !model.name.isEmpty &&
-        model.calories != nil &&
-        model.proteins != nil &&
-        model.fats != nil &&
-        model.carbohydrates != nil
+        model.calories != nil
     }
     
     func isValidField(id: Int?) -> Bool? {
@@ -33,12 +30,6 @@ final class QickRecordingProvider: RecordingProtocol {
             return !model.name.isEmpty
         case .calories:
             return model.calories != nil
-        case .proteins:
-            return model.proteins != nil
-        case .fats:
-            return model.fats != nil
-        case .carbohydrates:
-            return model.carbohydrates != nil
         default:
             return nil
         }
@@ -138,7 +129,7 @@ final class QickRecordingProvider: RecordingProtocol {
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .proteins } ?? .zero,
                         keyboardType: .numberPad,
-                        title: "Белки, г*",
+                        title: "Белки, г",
                         text: model.proteins == nil ? nil : "\(model.proteins?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
@@ -151,7 +142,7 @@ final class QickRecordingProvider: RecordingProtocol {
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .fats } ?? .zero,
                         keyboardType: .numberPad,
-                        title: "Жиры, г*",
+                        title: "Жиры, г",
                         text: model.fats == nil ? nil : "\(model.fats?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
@@ -164,7 +155,7 @@ final class QickRecordingProvider: RecordingProtocol {
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
                         keyboardType: .numberPad,
-                        title: "Углеводы, г*",
+                        title: "Углеводы, г",
                         text: model.carbohydrates == nil ? nil : "\(model.carbohydrates?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate

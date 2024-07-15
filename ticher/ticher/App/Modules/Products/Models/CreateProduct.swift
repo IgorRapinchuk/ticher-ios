@@ -41,6 +41,7 @@ struct CreateProduct {
         self.countryId = countryId
         self.countryName = countryName
         self.barcode = barcode
+        self.unitId = unitId
         self.unit = unit
         self.calories = calories
         self.proteins = proteins

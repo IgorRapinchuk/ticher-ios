@@ -16,9 +16,19 @@ final class AddProductRecordingProvider: RecordingProtocol {
     func isSaveButtonEnabled() -> Bool {
         switch type {
         case .doneAddProduct:
-            !model.name.isEmpty && model.calories != nil && model.brand != nil  && model.countryId != nil && !(model.barcode?.isEmpty ?? true)
+            !model.name.isEmpty && 
+            model.calories != nil &&
+            model.brand != nil  &&
+            model.countryId != nil &&
+            model.proteins != nil &&
+            model.fats != nil &&
+            model.carbohydrates != nil
         case .personAddProduct:
-            !model.name.isEmpty && model.calories != nil
+            !model.name.isEmpty &&
+            model.calories != nil &&
+            model.proteins != nil &&
+            model.fats != nil &&
+            model.carbohydrates != nil
         default:
             false
         }
@@ -35,8 +45,12 @@ final class AddProductRecordingProvider: RecordingProtocol {
             return model.brand != nil
         case .country:
             return model.countryId != nil
-        case .barcode:
-            return !(model.barcode?.isEmpty ?? true)
+        case .proteins:
+            return model.proteins != nil
+        case .fats:
+            return model.fats != nil
+        case .carbohydrates:
+            return model.carbohydrates != nil
         default:
             return nil
         }
@@ -154,7 +168,7 @@ final class AddProductRecordingProvider: RecordingProtocol {
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .proteins } ?? .zero,
                         keyboardType: .numberPad,
-                        title: "Белки, г",
+                        title: "Белки, г*",
                         text: model.proteins == nil ? nil : "\(model.proteins?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
@@ -167,7 +181,7 @@ final class AddProductRecordingProvider: RecordingProtocol {
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .fats } ?? .zero,
                         keyboardType: .numberPad,
-                        title: "Жиры, г",
+                        title: "Жиры, г*",
                         text: model.fats == nil ? nil : "\(model.fats?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
@@ -180,7 +194,7 @@ final class AddProductRecordingProvider: RecordingProtocol {
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .carbohydrates } ?? .zero,
                         keyboardType: .numberPad,
-                        title: "Углеводы, г",
+                        title: "Углеводы, г*",
                         text: model.carbohydrates == nil ? nil : "\(model.carbohydrates?.clean ?? "")",
                         placeholder: ". . .",
                         delegate: delegate
@@ -228,7 +242,7 @@ final class AddProductRecordingProvider: RecordingProtocol {
                     textViewModel: InputView.ViewModel(
                         id: fields().firstIndex { $0 == .barcode } ?? .zero,
                         keyboardType: .numberPad,
-                        title: "Штрих-код*",
+                        title: "Штрих-код",
                         text: model.barcode?.isEmpty == true ? nil : model.barcode,
                         placeholder: ". . .",
                         validationText: "Введите штрих-код",

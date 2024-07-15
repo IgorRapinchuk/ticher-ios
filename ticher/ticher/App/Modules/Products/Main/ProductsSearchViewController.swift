@@ -38,7 +38,7 @@ final class ProductsSearchViewController: UIViewController {
         
         $0.searchTextField.textColor = .black
         $0.searchTextField.font = UIFont(font: FontFamily.Geologica.medium, size: 13)
-        $0.searchTextField.attributedPlaceholder = NSAttributedString.init(string: "Поиск по названию или баркоду", attributes: [NSAttributedString.Key.font : UIFont(font: FontFamily.Geologica.medium, size: 13)])
+        $0.searchTextField.attributedPlaceholder = NSAttributedString.init(string: "Поиск по названию", attributes: [NSAttributedString.Key.font : UIFont(font: FontFamily.Geologica.medium, size: 13)])
 
         $0.searchTextField.leftView = UIImageView(image: UIImage(named: "search")?.withTintColor(.lightGray))
         let button = UIButton().then {
