@@ -104,8 +104,8 @@ final class AccountCreatedView: UIView {
         }
         
         startButton.snp.makeConstraints {
-            $0.top.equalTo(descriptionLabel.snp.bottom).offset(grid.space40)
-            $0.bottom.equalToSuperview().inset(grid.space48).priority(.low)
+            $0.top.greaterThanOrEqualTo(descriptionLabel.snp.bottom).offset(grid.space40)
+            $0.bottom.equalTo(safeAreaLayoutGuide).inset(grid.space48)
             $0.leading.trailing.equalToSuperview().inset(grid.space16)
         }
     }
