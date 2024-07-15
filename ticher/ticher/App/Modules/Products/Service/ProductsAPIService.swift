@@ -78,7 +78,7 @@ extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "fats": model.fats,
                 "carbohydrates": model.carbohydrates,
                 "isPublic": model.isPublic,
-                "barcode": model.barcode
+                "barcode": model.barcode?.isEmpty == true ? nil : model.barcode
             ]
             if let brand = model.brand {
                 let parametersBrand: [String : Any] = [
@@ -101,7 +101,7 @@ extension ProductsAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "proteins": model.proteins,
                 "fats": model.fats,
                 "carbohydrates": model.carbohydrates,
-                "barcode": model.barcode
+                "barcode": model.barcode?.isEmpty == true ? nil : model.barcode
             ]
             if let brand = model.brand {
                 let parametersBrand: [String : Any] = [

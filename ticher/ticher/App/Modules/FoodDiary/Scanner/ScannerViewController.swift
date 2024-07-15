@@ -63,6 +63,7 @@ final class ScannerViewController: UIViewController {
         {
             maskView.backgroundColor = .black
         } else {
+            maskView.backgroundColor = .clear
             updateBlurViewHole()
         }
     }
@@ -183,13 +184,15 @@ final class ScannerViewController: UIViewController {
         
         if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined {
             AVCaptureDevice.requestAccess(for: .video, completionHandler: { (videoGranted: Bool) -> Void in
-
                 // User clicked ok
-                if (videoGranted) {
-
-                // User clicked don't allow
-                } else {
-                    
+                DispatchQueue.main.async {
+                    if (videoGranted) {
+                        self.maskView.backgroundColor = .clear
+                        self.updateBlurViewHole()
+                        // User clicked don't allow
+                    } else {
+                        self.maskView.backgroundColor = .black
+                    }
                 }
             })
         }

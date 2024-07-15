@@ -215,7 +215,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         }
                     ),
                     isValid: isValidField(id: id) ?? false,
-                    tableSection: nil
+                    tableSection: providerDelegate?.getBrands(search: model.brand?.name ?? "")
                 )))
             case .country:
                 rows.append(TableRow<RecordingCell>(viewModel: .init(
@@ -231,7 +231,8 @@ final class EditProductRecordingProvider: RecordingProtocol {
                         delegate: delegate,
                         onSelectRightView: {
                             self.providerDelegate?.didTapBrandAndCountryView(type: .country)
-                        }
+                        },
+                        isEditingEnabled: false
                     ),
                     isValid: isValidField(id: id) ?? false,
                     tableSection: nil

@@ -135,10 +135,10 @@ final class FoodDiaryViewController: UIViewController {
             name: product?.quickRecord?.name ?? "",
             date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
             mealTypeId: newMealTypeID ?? seletedFoodSection?.rawValue ?? .zero,
-            calories: product?.quickRecord?.calories ?? .zero,
-            proteins: product?.quickRecord?.proteins ?? .zero,
-            fats: product?.quickRecord?.fats ?? .zero,
-            carbohydrates: product?.quickRecord?.carbohydrates ?? .zero
+            calories: product?.quickRecord?.calories,
+            proteins: product?.quickRecord?.proteins,
+            fats: product?.quickRecord?.fats,
+            carbohydrates: product?.quickRecord?.carbohydrates
         )
     }
     
