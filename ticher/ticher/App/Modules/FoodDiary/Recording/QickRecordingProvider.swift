@@ -56,20 +56,20 @@ final class QickRecordingProvider: RecordingProtocol {
         model
     }
     
-    func saveData(id: Int, text: String) {
+    func saveData(id: Int, text: String?) {
         switch fields()[safe: id] {
         case .eating:
-            model.mealTypeId = Int(text)
+            model.mealTypeId = Int(text ?? "")
         case .nameProduct:
-            model.name = text
+            model.name = text ?? ""
         case .calories:
-            model.calories = Int(text)
+            model.calories = Int(text ?? "")
         case .proteins:
-            model.proteins = Float(text)
+            model.proteins = Float(text ?? "")
         case .fats:
-            model.fats = Float(text)
+            model.fats = Float(text ?? "")
         case .carbohydrates:
-            model.carbohydrates = Float(text)
+            model.carbohydrates = Float(text ?? "")
         default:
             break
         }

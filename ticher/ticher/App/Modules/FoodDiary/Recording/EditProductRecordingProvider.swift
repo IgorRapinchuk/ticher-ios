@@ -62,34 +62,34 @@ final class EditProductRecordingProvider: RecordingProtocol {
         model.brand = nil
     }
     
-    func saveData(id: Int, text: String) {
+    func saveData(id: Int, text: String?) {
         switch fields()[safe: id] {
         case .nameProduct:
-            model.name = text
+            model.name = text ?? ""
         case .calories:
-            model.calories = Int(text)
+            model.calories = Int(text ?? "")
         case .proteins:
-            model.proteins = Float(text)
+            model.proteins = Float(text ?? "")
         case .fats:
-            model.fats = Float(text)
+            model.fats = Float(text ?? "")
         case .carbohydrates:
-            model.carbohydrates = Float(text)
+            model.carbohydrates = Float(text ?? "")
         case .nutritionalValue:
-            model.unit = Int(text) == .zero ? "g" : "m"
+            model.unit = Int(text ?? "") == .zero ? "g" : "m"
         case .barcode:
             model.barcode = text
         default: break
         }
     }
     
-    func saveDataWithId(fieldId: Int, selectId: Int, text: String) {
+    func saveDataWithId(fieldId: Int, selectId: Int?, text: String?) {
         switch fields()[safe: fieldId] {
         case .typeProduct:
             model.typeId = selectId
-            model.type = Int(text) == .zero ? "home" : "shop"
+            model.type = Int(text ?? "") == .zero ? "home" : "shop"
         case .nutritionalValue:
             model.unitId = selectId
-            model.unit = Int(text) == .zero ? "g" : "ml"
+            model.unit = Int(text ?? "") == .zero ? "g" : "ml"
         case .country:
             model.countryId = selectId
             model.countryName = text
@@ -98,7 +98,7 @@ final class EditProductRecordingProvider: RecordingProtocol {
         }
     }
     
-    func saveBrand(brand: CreateBrand) {
+    func saveBrand(brand: CreateBrand?) {
         model.brand = brand
     }
     

@@ -71,7 +71,7 @@ final class ProductsSearchViewController: UIViewController {
     private let productsNetwork = ProductsNetwork()
     private var type: ProductsType = .all
     private var locationProductId: Int?
-    private var throttler = CallDebouncer(delay: 0.5)
+    private var throttler = CallDebouncer(delay: 1)
     
     private var offset: Int = .zero
     private var limit: Int = 20
@@ -355,7 +355,9 @@ extension ProductsSearchViewController: SelectableModalViewViewDelegate {
     func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
         switch id {
         case .zero:
-            delegate?.openRecordingScreen(productId: products[safe: locationProductId ?? .zero]?.id ?? .zero)
+            products[safe: locationProductId ?? .zero]?.status == "private"
+            ? delegate?.openRecordingScreen(productId: products[safe: locationProductId ?? .zero]?.id ?? .zero)
+            : delegate?.openDeleteScreen(productId: products[safe: locationProductId ?? .zero]?.id ?? .zero)
         case 1:
             delegate?.openDeleteScreen(productId: products[safe: locationProductId ?? .zero]?.id ?? .zero)
         default:

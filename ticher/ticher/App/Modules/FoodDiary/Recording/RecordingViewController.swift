@@ -485,6 +485,9 @@ extension RecordingViewController: VerticalSelectableRecordingCellEventsResponda
                 recording.savePublicValue(isPublic: false)
             } else {
                 recording.savePublicValue(isPublic: nil)
+                recording.saveBrand(brand: nil)
+                recording.saveDataWithId(fieldId: recording.fields().firstIndex { $0 == .country } ?? .zero, selectId: nil, text: nil)
+                recording.saveData(id: recording.fields().firstIndex { $0 == .barcode } ?? .zero, text: nil)
             }
             contentView.configure(
                 with: RecordingView.ViewModel(

@@ -143,6 +143,11 @@ final class CalendarAlertViewController: UIViewController {
         calendarView.select(Date())
         calendarView.appearance.titleSelectionColor = UIColor.white
         calendarView.appearance.selectionColor = UIColor.violet
+        guard
+            let selectedDate = selectedDate,
+            let id = id
+        else { return }
+        delegate?.onButtonTapped(selectedDate: selectedDate, id: id)
     }
     
     @objc private func onButtonTapped() {
