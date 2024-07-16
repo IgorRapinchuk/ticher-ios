@@ -87,15 +87,15 @@ final class OnboardingSelectableViewController: UIViewController {
 extension OnboardingSelectableViewController: Configurable {
     struct ViewModel {
         let title: String
-        let checkboxViewModels: [OnboardingSelectableView.ViewModel]
+        let checkboxViewModels: [RadioSelectView.ViewModel]
     }
     
     func configure(with viewModel: ViewModel) {
         titleLabel.text = viewModel.title
         checkboxStackView.removeAllArrangedViews()
         viewModel.checkboxViewModels.forEach {
-            let view = OnboardingSelectableView()
-            view.configure(with: OnboardingSelectableView.ViewModel(id: $0.id, title: $0.title))
+            let view = RadioSelectView()
+            view.configure(with: RadioSelectView.ViewModel(id: $0.id, title: $0.title))
             checkboxStackView.addArrangedSubview(view)
         }
     }
@@ -103,12 +103,12 @@ extension OnboardingSelectableViewController: Configurable {
 
 // MARK: - OnboardingSelectableViewEventsRespondable
 
-extension OnboardingSelectableViewController: OnboardingSelectableViewEventsRespondable {
+extension OnboardingSelectableViewController: RadioSelectViewEventsRespondable {
     func tapView(id: Int) {
         self.id = id
-        let view = checkboxStackView.arrangedSubviews[id] as? OnboardingSelectableView
+        let view = checkboxStackView.arrangedSubviews[id] as? RadioSelectView
         checkboxStackView.arrangedSubviews.forEach {
-            ($0 as? OnboardingSelectableView)?.setSelected(isSelected: false)
+            ($0 as? RadioSelectView)?.setSelected(isSelected: false)
         }
         view?.setSelected(isSelected: true)
         selectButton.isEnabled = true

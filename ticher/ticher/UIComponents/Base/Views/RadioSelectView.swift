@@ -15,11 +15,11 @@ private extension Appearance {
     var cornerRadius: CGFloat { 24 }
 }
 
-protocol OnboardingSelectableViewEventsRespondable {
+protocol RadioSelectViewEventsRespondable {
     func tapView(id: Int)
 }
  
-final class OnboardingSelectableView: UIView {
+final class RadioSelectView: UIView {
     
     // MARK: - Subview Properties
         
@@ -49,7 +49,7 @@ final class OnboardingSelectableView: UIView {
     
     // MARK: - Private Properties
     
-    private lazy var responder = Weak(firstResponder(of: OnboardingSelectableViewEventsRespondable.self))
+    private lazy var responder = Weak(firstResponder(of: RadioSelectViewEventsRespondable.self))
 
     // MARK: - Private Methods
     
@@ -92,7 +92,7 @@ final class OnboardingSelectableView: UIView {
 
 // MARK: - Configurable
 
-extension OnboardingSelectableView: Configurable {
+extension RadioSelectView: Configurable {
     
     struct ViewModel {
         let id: Int

@@ -99,8 +99,8 @@ final class OnboardingViewController: UIViewController {
             $0.configure(with: OnboardingSelectableViewController.ViewModel(
                 title: "Ваш пол",
                 checkboxViewModels: [
-                    OnboardingSelectableView.ViewModel(id: .zero, title: "Женщина"),
-                    OnboardingSelectableView.ViewModel(id: 1, title: "Мужчина")
+                    RadioSelectView.ViewModel(id: .zero, title: "Женщина"),
+                    RadioSelectView.ViewModel(id: 1, title: "Мужчина")
                 ]
             ))
         }

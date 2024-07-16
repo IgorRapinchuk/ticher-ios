@@ -472,14 +472,15 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                     self.navigationController?.present(navigation, animated: true)
                 } else {
                     keyboardFloating = KeyboardFloatingPanelController()
-                    let viewController = FoodDiaryEditViewController(
+                    let viewController = InputModalViewController(
                         title: "Изменить порцию",
                         inputViewModel: InputView.ViewModel(
                             id: .zero,
                             keyboardType: .numberPad,
                             title: "Вес, гр",
                             placeholder: ". . ."
-                          )
+                          ),
+                        buttonTitle: "Сохранить"
                     )
                     viewController.delegate = self
 
@@ -584,7 +585,7 @@ extension FoodDiaryViewController: ProductsViewDelegate {
 
 // MARK: - FoodDiaryEditViewDelegate
 
-extension FoodDiaryViewController: FoodDiaryEditViewDelegate {
+extension FoodDiaryViewController: InputModalViewDelegate {
     func doneButtonTapped(to value: Int?) {
         currentAmount = value
         let product = foodEvents?.first { $0.portion?.id == getProductId(locationId: locationProductId ?? .zero) }

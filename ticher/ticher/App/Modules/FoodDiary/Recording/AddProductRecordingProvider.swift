@@ -259,8 +259,8 @@ final class AddProductRecordingProvider: RecordingProtocol {
                 rows.append(TableRow<HorizontalSelectableRecordingCell>(viewModel: .init(
                     field: .nutritionalValue,
                     title: "Расчет пищевой ценности",
-                    firstSelectableView: OnboardingSelectableView.ViewModel(id: .zero, title: "100 гр"),
-                    secondSelectableView: OnboardingSelectableView.ViewModel(id: 1, title: "100 мл"), 
+                    firstSelectableView: RadioSelectView.ViewModel(id: .zero, title: "100 гр"),
+                    secondSelectableView: RadioSelectView.ViewModel(id: 1, title: "100 мл"),
                     selectedId: model.unitId ?? .zero
                 )))
             case .typeProduct:
@@ -268,11 +268,11 @@ final class AddProductRecordingProvider: RecordingProtocol {
                     field: .typeProduct,
                     title: "Выберите тип продукции*",
                     selectableViewModels: [
-                        OnboardingSelectableView.ViewModel(
+                        RadioSelectView.ViewModel(
                             id: .zero,
                             title: "Собственная (домашняя выпечка, выпечка, выренье и т.п.)"
                         ),
-                        OnboardingSelectableView.ViewModel(
+                        RadioSelectView.ViewModel(
                             id: 1,
                             title: "Купленная продукция (магазинная или ресторанная)"
                         )

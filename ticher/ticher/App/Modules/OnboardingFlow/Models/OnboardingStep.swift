@@ -86,133 +86,133 @@ enum OnboardingType: Int {
         }
     }
     
-    func getVariants() -> [OnboardingSelectableView.ViewModel]? {
+    func getVariants() -> [RadioSelectView.ViewModel]? {
         switch self {
         case .activity:
             return [
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 0,
                     title: "Активен как пчела, вечно в движении"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 1,
                     title: "Как у всех, работа-дом, пешком до остановки"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 2,
                     title: "Работаю из дома, лежу чаще, чем стою"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 3,
                     title: "Я люблю батонить, активность минимальная"
                 )
             ]
         case .want:
             return [
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 0,
                     title: "Больше 10.000"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 1,
                     title: "2.000 - 10.000"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 2,
                     title: "Меньше 2.000"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 3,
                     title: "У меня нет трекера / Нет данных о кол-ве шагов в день"
                 )
             ]
         case .sport:
             return [
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 0,
                     title: "Не хожу"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 1,
                     title: "Выкладываюсь на все 200%"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 2,
                     title: "Редкие тренировки"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 3,
                     title: "Хожу, только чтобы поделать фоточки и пообщаться"
                 )
             ]
         case .sleep:
             return [
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 0,
                     title: "Сплю как младенец по 7-8 часов в сутки"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 1,
                     title: "Ложусь поздно, встаю рано, в среднем сплю по 5-6 часов"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 2,
                     title: "Сплю всего лишь 4-5 часов в сутки"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 3,
                     title: "Что такое сон? Сплю по 3-4 часов в сутки"
                 )
             ]
         case .health:
             return [
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 0,
                     title: "Да"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 1,
                     title: "Нет"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 2,
                     title: "Затрудняюсь ответить"
                 )
             ]
         case .stress:
             return [
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 0,
                     title: "Не пробиваем(а) как удав"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 1,
                     title: "Средний уровень, раздражающие факторы на работе/учебе"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 2,
                     title: "Сильный стресс, напряженная работа/учеба, много всего и сразу"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 3,
                     title: "Постоянный стресс, другого состояния уже давно не было"
                 )
             ]
         case .goal:
             return [
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 0,
                     title: "Похудеть к лету"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 1,
                     title: "Попробовать новую диету"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 2,
                     title: "Обрести новые привычки и знания"
                 ),
-                OnboardingSelectableView.ViewModel(
+                RadioSelectView.ViewModel(
                     id: 3,
                     title: "Набрать массу тела"
                 )

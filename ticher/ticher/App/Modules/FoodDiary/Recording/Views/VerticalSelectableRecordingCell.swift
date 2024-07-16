@@ -26,9 +26,9 @@ final class VerticalSelectableRecordingCell: UITableViewCell {
         $0.spacing = grid.space24
     }
     
-    private lazy var firstSelectableView = OnboardingSelectableView()
+    private lazy var firstSelectableView = RadioSelectView()
     
-    private lazy var secondSelectableView = OnboardingSelectableView()
+    private lazy var secondSelectableView = RadioSelectView()
     
     private lazy var responder = Weak(firstResponder(of: VerticalSelectableRecordingCellEventsRespondable.self))
     private var field: RecordingFields?
@@ -63,10 +63,10 @@ final class VerticalSelectableRecordingCell: UITableViewCell {
 
     }
     
-    private func configureStackView(viewModels: [OnboardingSelectableView.ViewModel]) {
+    private func configureStackView(viewModels: [RadioSelectView.ViewModel]) {
         selectableStackView.removeAllArrangedViews()
         viewModels.forEach { model in
-            let view = OnboardingSelectableView()
+            let view = RadioSelectView()
             view.configure(with: model)
             selectableStackView.add { view }
         }
@@ -79,7 +79,7 @@ extension VerticalSelectableRecordingCell: Configurable {
     struct ViewModel {
         let field: RecordingFields
         let title: String
-        let selectableViewModels: [OnboardingSelectableView.ViewModel]
+        let selectableViewModels: [RadioSelectView.ViewModel]
         let selectedId: Int
     }
     
@@ -89,9 +89,9 @@ extension VerticalSelectableRecordingCell: Configurable {
         titleLabel.text = viewModel.title
         configureStackView(viewModels: viewModel.selectableViewModels)
         
-        let view = selectableStackView.arrangedSubviews[viewModel.selectedId] as? OnboardingSelectableView
+        let view = selectableStackView.arrangedSubviews[viewModel.selectedId] as? RadioSelectView
         selectableStackView.arrangedSubviews.forEach {
-            ($0 as? OnboardingSelectableView)?.setSelected(isSelected: false)
+            ($0 as? RadioSelectView)?.setSelected(isSelected: false)
         }
         view?.setSelected(isSelected: true)
     }
@@ -99,7 +99,7 @@ extension VerticalSelectableRecordingCell: Configurable {
 
 // MARK: - OnboardingSelectableViewEventsRespondable
 
-extension VerticalSelectableRecordingCell: OnboardingSelectableViewEventsRespondable {
+extension VerticalSelectableRecordingCell: RadioSelectViewEventsRespondable {
     func tapView(id: Int) {
         selectedId = id
         responder.object?.tapVerticalView(field: field, id: selectedId ?? .zero)

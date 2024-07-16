@@ -16,8 +16,6 @@
 		BB218FD72C177E1100F2B332 /* FoodEatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB218FD22C177E1100F2B332 /* FoodEatingView.swift */; };
 		BB218FD82C177E1100F2B332 /* FoodDiaryProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB218FD32C177E1100F2B332 /* FoodDiaryProgressView.swift */; };
 		BB218FD92C177E1100F2B332 /* FoodTypeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB218FD42C177E1100F2B332 /* FoodTypeView.swift */; };
-		BB218FE52C1788DE00F2B332 /* FoodDiaryEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB218FE42C1788DE00F2B332 /* FoodDiaryEditView.swift */; };
-		BB218FE72C1788F800F2B332 /* FoodDiaryEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB218FE62C1788F800F2B332 /* FoodDiaryEditViewController.swift */; };
 		BB218FF12C17B1E600F2B332 /* UserProfileDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB218FF02C17B1E600F2B332 /* UserProfileDTO.swift */; };
 		BB218FF32C17C0AC00F2B332 /* FoodDiaryInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB218FF22C17C0AC00F2B332 /* FoodDiaryInfoView.swift */; };
 		BB218FF52C17C0B100F2B332 /* FoodDiaryInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB218FF42C17C0B100F2B332 /* FoodDiaryInfoViewController.swift */; };
@@ -32,7 +30,6 @@
 		BB228E2C2C3D2FFA00AECEDF /* torchOnOff.json in Resources */ = {isa = PBXBuildFile; fileRef = BB228E292C3D2FFA00AECEDF /* torchOnOff.json */; };
 		BB228E2D2C3D2FFA00AECEDF /* torchOffOn.json in Resources */ = {isa = PBXBuildFile; fileRef = BB228E2A2C3D2FFA00AECEDF /* torchOffOn.json */; };
 		BB228E2E2C3D2FFA00AECEDF /* ScannerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB228E2B2C3D2FFA00AECEDF /* ScannerViewController.swift */; };
-		BB228E302C3D307D00AECEDF /* KeyboardFloatingPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB228E2F2C3D307D00AECEDF /* KeyboardFloatingPanelController.swift */; };
 		BB3739292BEE1D4B0097B92D /* UIFont+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */; };
 		BB3739342BEE29E70097B92D /* StartViewControllerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739302BEE29E70097B92D /* StartViewControllerProtocol.swift */; };
 		BB3739352BEE29E70097B92D /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3739312BEE29E70097B92D /* StartView.swift */; };
@@ -74,7 +71,6 @@
 		BB6C08922BFD2A0D006932A2 /* UserOnboardingDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C08912BFD2A0D006932A2 /* UserOnboardingDTO.swift */; };
 		BB6C08942BFD3A39006932A2 /* OnboardingStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C08932BFD3A39006932A2 /* OnboardingStep.swift */; };
 		BB855ADF2BFE698200DDDC79 /* OnboardingSelectableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855ADE2BFE698200DDDC79 /* OnboardingSelectableViewController.swift */; };
-		BB855AE12BFE698900DDDC79 /* OnboardingSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855AE02BFE698900DDDC79 /* OnboardingSelectableView.swift */; };
 		BB855AE32BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */; };
 		BB855AE52BFE8A9000DDDC79 /* OnboardingFirstStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */; };
 		BB8C0EF12C07733900F13E43 /* TabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8C0EF02C07733900F13E43 /* TabBarViewController.swift */; };
@@ -99,6 +95,14 @@
 		BBF478BE2C34A29C00F705CD /* PortionDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478BC2C34A29B00F705CD /* PortionDTO.swift */; };
 		BBF478BF2C34A29C00F705CD /* QuickRecordDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478BD2C34A29B00F705CD /* QuickRecordDTO.swift */; };
 		BBF478C32C35F78C00F705CD /* BrandDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478C12C35F78B00F705CD /* BrandDTO.swift */; };
+		BBFB95BC2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95BB2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift */; };
+		BBFB95C02C46DDDA00D235B3 /* InputModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95BF2C46DDDA00D235B3 /* InputModalView.swift */; };
+		BBFB95C22C46DDE000D235B3 /* InputModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95C12C46DDE000D235B3 /* InputModalViewController.swift */; };
+		BBFB95C42C46DEF100D235B3 /* RadioSelectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95C32C46DEF100D235B3 /* RadioSelectView.swift */; };
+		BBFB95CC2C46F58500D235B3 /* TrainingTypeModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95CB2C46F58500D235B3 /* TrainingTypeModalViewController.swift */; };
+		BBFB95CE2C46F58B00D235B3 /* TrainingTypeModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95CD2C46F58B00D235B3 /* TrainingTypeModalView.swift */; };
+		BBFB95D22C46F65C00D235B3 /* PremiumVersionStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95D12C46F65C00D235B3 /* PremiumVersionStorage.swift */; };
+		BBFB95D42C46F90500D235B3 /* TrainingTypeSelectableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95D32C46F90500D235B3 /* TrainingTypeSelectableView.swift */; };
 		BBFCBE4A2C21B142004E66CD /* QickRecordingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE472C21B142004E66CD /* QickRecordingProvider.swift */; };
 		BBFCBE4B2C21B142004E66CD /* RecordingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE482C21B142004E66CD /* RecordingViewController.swift */; };
 		BBFCBE4C2C21B142004E66CD /* RecordingProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFCBE492C21B142004E66CD /* RecordingProtocol.swift */; };
@@ -253,8 +257,6 @@
 		BB218FD22C177E1100F2B332 /* FoodEatingView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodEatingView.swift; sourceTree = "<group>"; };
 		BB218FD32C177E1100F2B332 /* FoodDiaryProgressView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodDiaryProgressView.swift; sourceTree = "<group>"; };
 		BB218FD42C177E1100F2B332 /* FoodTypeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodTypeView.swift; sourceTree = "<group>"; };
-		BB218FE42C1788DE00F2B332 /* FoodDiaryEditView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodDiaryEditView.swift; sourceTree = "<group>"; };
-		BB218FE62C1788F800F2B332 /* FoodDiaryEditViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodDiaryEditViewController.swift; sourceTree = "<group>"; };
 		BB218FF02C17B1E600F2B332 /* UserProfileDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserProfileDTO.swift; sourceTree = "<group>"; };
 		BB218FF22C17C0AC00F2B332 /* FoodDiaryInfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodDiaryInfoView.swift; sourceTree = "<group>"; };
 		BB218FF42C17C0B100F2B332 /* FoodDiaryInfoViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FoodDiaryInfoViewController.swift; sourceTree = "<group>"; };
@@ -269,7 +271,6 @@
 		BB228E292C3D2FFA00AECEDF /* torchOnOff.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = torchOnOff.json; sourceTree = "<group>"; };
 		BB228E2A2C3D2FFA00AECEDF /* torchOffOn.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = torchOffOn.json; sourceTree = "<group>"; };
 		BB228E2B2C3D2FFA00AECEDF /* ScannerViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScannerViewController.swift; sourceTree = "<group>"; };
-		BB228E2F2C3D307D00AECEDF /* KeyboardFloatingPanelController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = KeyboardFloatingPanelController.swift; sourceTree = "<group>"; };
 		BB3739282BEE1D4B0097B92D /* UIFont+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFont+Extension.swift"; sourceTree = "<group>"; };
 		BB3739302BEE29E70097B92D /* StartViewControllerProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StartViewControllerProtocol.swift; sourceTree = "<group>"; };
 		BB3739312BEE29E70097B92D /* StartView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
@@ -311,7 +312,6 @@
 		BB6C08912BFD2A0D006932A2 /* UserOnboardingDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserOnboardingDTO.swift; sourceTree = "<group>"; };
 		BB6C08932BFD3A39006932A2 /* OnboardingStep.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingStep.swift; sourceTree = "<group>"; };
 		BB855ADE2BFE698200DDDC79 /* OnboardingSelectableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingSelectableViewController.swift; sourceTree = "<group>"; };
-		BB855AE02BFE698900DDDC79 /* OnboardingSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingSelectableView.swift; sourceTree = "<group>"; };
 		BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingNavigationBarView.swift; sourceTree = "<group>"; };
 		BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingFirstStepView.swift; sourceTree = "<group>"; };
 		BB8C0EF02C07733900F13E43 /* TabBarViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TabBarViewController.swift; sourceTree = "<group>"; };
@@ -336,6 +336,14 @@
 		BBF478BC2C34A29B00F705CD /* PortionDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PortionDTO.swift; sourceTree = "<group>"; };
 		BBF478BD2C34A29B00F705CD /* QuickRecordDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QuickRecordDTO.swift; sourceTree = "<group>"; };
 		BBF478C12C35F78B00F705CD /* BrandDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrandDTO.swift; sourceTree = "<group>"; };
+		BBFB95BB2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = KeyboardFloatingPanelController.swift; sourceTree = "<group>"; };
+		BBFB95BF2C46DDDA00D235B3 /* InputModalView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InputModalView.swift; sourceTree = "<group>"; };
+		BBFB95C12C46DDE000D235B3 /* InputModalViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InputModalViewController.swift; sourceTree = "<group>"; };
+		BBFB95C32C46DEF100D235B3 /* RadioSelectView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RadioSelectView.swift; sourceTree = "<group>"; };
+		BBFB95CB2C46F58500D235B3 /* TrainingTypeModalViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrainingTypeModalViewController.swift; sourceTree = "<group>"; };
+		BBFB95CD2C46F58B00D235B3 /* TrainingTypeModalView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrainingTypeModalView.swift; sourceTree = "<group>"; };
+		BBFB95D12C46F65C00D235B3 /* PremiumVersionStorage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PremiumVersionStorage.swift; sourceTree = "<group>"; };
+		BBFB95D32C46F90500D235B3 /* TrainingTypeSelectableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrainingTypeSelectableView.swift; sourceTree = "<group>"; };
 		BBFCBE472C21B142004E66CD /* QickRecordingProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QickRecordingProvider.swift; sourceTree = "<group>"; };
 		BBFCBE482C21B142004E66CD /* RecordingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingViewController.swift; sourceTree = "<group>"; };
 		BBFCBE492C21B142004E66CD /* RecordingProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecordingProtocol.swift; sourceTree = "<group>"; };
@@ -519,23 +527,6 @@
 				BB218FD02C177E1100F2B332 /* FoodDiaryView.swift */,
 				BB218FD22C177E1100F2B332 /* FoodEatingView.swift */,
 				BB218FD42C177E1100F2B332 /* FoodTypeView.swift */,
-			);
-			path = Views;
-			sourceTree = "<group>";
-		};
-		BB218FE22C17882200F2B332 /* Edit */ = {
-			isa = PBXGroup;
-			children = (
-				BB218FE62C1788F800F2B332 /* FoodDiaryEditViewController.swift */,
-				BB218FE32C17882A00F2B332 /* Views */,
-			);
-			path = Edit;
-			sourceTree = "<group>";
-		};
-		BB218FE32C17882A00F2B332 /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				BB218FE42C1788DE00F2B332 /* FoodDiaryEditView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -932,7 +923,6 @@
 				BB18A6322BFF71E200B2758A /* OnboardingSelectableStepView.swift */,
 				BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */,
 				BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */,
-				BB855AE02BFE698900DDDC79 /* OnboardingSelectableView.swift */,
 				BB6C08892BFD289E006932A2 /* OnboardingView.swift */,
 			);
 			path = Views;
@@ -952,7 +942,6 @@
 				BB228E282C3D2FE600AECEDF /* Scanner */,
 				BBFCBE452C21AFFA004E66CD /* Recording */,
 				BB218FEA2C179AE900F2B332 /* Info */,
-				BB218FE22C17882200F2B332 /* Edit */,
 				BB218FCC2C177DCE00F2B332 /* Main */,
 				BB8C1E0B2C109F3300F95789 /* DTO */,
 				BB8C1E0A2C109F2C00F95789 /* Models */,
@@ -996,6 +985,73 @@
 			isa = PBXGroup;
 			children = (
 				BBB34B822BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BBFB95BD2C46DD7E00D235B3 /* InputModal */ = {
+			isa = PBXGroup;
+			children = (
+				BBFB95C12C46DDE000D235B3 /* InputModalViewController.swift */,
+				BBFB95BE2C46DD9C00D235B3 /* Views */,
+			);
+			path = InputModal;
+			sourceTree = "<group>";
+		};
+		BBFB95BE2C46DD9C00D235B3 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BBFB95BF2C46DDDA00D235B3 /* InputModalView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BBFB95C52C46F45A00D235B3 /* Measurements */ = {
+			isa = PBXGroup;
+			children = (
+				BBFB95C92C46F48500D235B3 /* TrainingType */,
+				BBFB95C82C46F47200D235B3 /* Service */,
+				BBFB95C72C46F46C00D235B3 /* Models */,
+				BBFB95C62C46F46600D235B3 /* DTO */,
+			);
+			path = Measurements;
+			sourceTree = "<group>";
+		};
+		BBFB95C62C46F46600D235B3 /* DTO */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = DTO;
+			sourceTree = "<group>";
+		};
+		BBFB95C72C46F46C00D235B3 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		BBFB95C82C46F47200D235B3 /* Service */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Service;
+			sourceTree = "<group>";
+		};
+		BBFB95C92C46F48500D235B3 /* TrainingType */ = {
+			isa = PBXGroup;
+			children = (
+				BBFB95CB2C46F58500D235B3 /* TrainingTypeModalViewController.swift */,
+				BBFB95CA2C46F53300D235B3 /* Views */,
+			);
+			path = TrainingType;
+			sourceTree = "<group>";
+		};
+		BBFB95CA2C46F53300D235B3 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BBFB95D32C46F90500D235B3 /* TrainingTypeSelectableView.swift */,
+				BBFB95CD2C46F58B00D235B3 /* TrainingTypeModalView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1155,6 +1211,7 @@
 		FFC226AB2BEBB5FA006D1F0B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				BBFB95C52C46F45A00D235B3 /* Measurements */,
 				BBFCBE532C22ED36004E66CD /* Products */,
 				BB8C1E072C109EF000F95789 /* FoodDiary */,
 				BB8C0EEF2C07731C00F13E43 /* TabBar */,
@@ -1186,6 +1243,7 @@
 		FFC226C02BEBB720006D1F0B /* Storages */ = {
 			isa = PBXGroup;
 			children = (
+				BBFB95D12C46F65C00D235B3 /* PremiumVersionStorage.swift */,
 				BB228E262C3D2B4400AECEDF /* FoodDiaryStorage.swift */,
 				FFC226C22BEBB720006D1F0B /* TokenKeychainStorage.swift */,
 				FFC226C82BEBB720006D1F0B /* SessionStorage.swift */,
@@ -1196,6 +1254,7 @@
 		FFC226C92BEBB720006D1F0B /* Classes */ = {
 			isa = PBXGroup;
 			children = (
+				BBFB95BB2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift */,
 				FFC226CB2BEBB720006D1F0B /* Throttler.swift */,
 				FFC226CC2BEBB720006D1F0B /* CodableExplicitNull.swift */,
 				FFC226CD2BEBB720006D1F0B /* MainFloatingPannel.swift */,
@@ -1309,7 +1368,6 @@
 		FFC2271A2BEBB720006D1F0B /* Factory */ = {
 			isa = PBXGroup;
 			children = (
-				BB228E2F2C3D307D00AECEDF /* KeyboardFloatingPanelController.swift */,
 				FFC2271B2BEBB720006D1F0B /* FloatingPannelFactory.swift */,
 			);
 			path = Factory;
@@ -1328,6 +1386,7 @@
 		FFC227B92BEBB80C006D1F0B /* Base */ = {
 			isa = PBXGroup;
 			children = (
+				BBFB95BD2C46DD7E00D235B3 /* InputModal */,
 				BB2190042C1A150800F2B332 /* SelectableModal */,
 				BB2190012C187B3A00F2B332 /* Alert */,
 				BB62112F2C171E78002319DD /* Calendar */,
@@ -1428,6 +1487,7 @@
 		FFC227E12BEBB80C006D1F0B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BBFB95C32C46DEF100D235B3 /* RadioSelectView.swift */,
 				BBF478A02C2C3CCD00F705CD /* CustomNavigationView.swift */,
 				BBFCBE5E2C22F1D7004E66CD /* MainSegmentControl.swift */,
 				BB218FFD2C18674F00F2B332 /* SelectableView.swift */,
@@ -1640,10 +1700,12 @@
 				FFC228582BEBB80C006D1F0B /* TableViewDirector.swift in Sources */,
 				FFC227222BEBB720006D1F0B /* SessionStorage.swift in Sources */,
 				FFC227412BEBB720006D1F0B /* UIResponder+Extensions.swift in Sources */,
+				BBFB95C02C46DDDA00D235B3 /* InputModalView.swift in Sources */,
 				BB218FF32C17C0AC00F2B332 /* FoodDiaryInfoView.swift in Sources */,
 				BB50D1992BF8F710001A9F33 /* AccountCreatedViewController.swift in Sources */,
 				FFC227492BEBB720006D1F0B /* UIStackView+Extension.swift in Sources */,
 				BB3739412BEE41F20097B92D /* RegistrationRoleView.swift in Sources */,
+				BBFB95D42C46F90500D235B3 /* TrainingTypeSelectableView.swift in Sources */,
 				FFC2272E2BEBB720006D1F0B /* ScreenShotable.swift in Sources */,
 				BB6484F02BF7638900B47078 /* RecoveryPasswordView.swift in Sources */,
 				FFC227292BEBB720006D1F0B /* MainDateFormatter.swift in Sources */,
@@ -1672,6 +1734,7 @@
 				BBF478BB2C34615000F705CD /* CreateProduct.swift in Sources */,
 				FFC2272A2BEBB720006D1F0B /* Blocks.swift in Sources */,
 				FFC228452BEBB80C006D1F0B /* CollectionViewDirector.swift in Sources */,
+				BBFB95CE2C46F58B00D235B3 /* TrainingTypeModalView.swift in Sources */,
 				FFC227272BEBB720006D1F0B /* Validator.swift in Sources */,
 				BBF478B32C34322800F705CD /* CreateQuickFoodEventRecord.swift in Sources */,
 				BB228E1E2C3C11D000AECEDF /* BrandAndCountrySearchCell.swift in Sources */,
@@ -1694,7 +1757,6 @@
 				FFC227522BEBB720006D1F0B /* UIView+Add.swift in Sources */,
 				BB3ECFD42BF4B3D300AACC08 /* RegistrationInputType.swift in Sources */,
 				BB855AE52BFE8A9000DDDC79 /* OnboardingFirstStepView.swift in Sources */,
-				BB855AE12BFE698900DDDC79 /* OnboardingSelectableView.swift in Sources */,
 				FFC228552BEBB80C006D1F0B /* MainNavigationController.swift in Sources */,
 				FFC2285B2BEBB80C006D1F0B /* UIColor+HEX.swift in Sources */,
 				FFC2284D2BEBB80C006D1F0B /* ButtonStyle.swift in Sources */,
@@ -1707,7 +1769,6 @@
 				FFC227562BEBB720006D1F0B /* UIView+Mask.swift in Sources */,
 				FFC2285A2BEBB80C006D1F0B /* IntrinsicTableView.swift in Sources */,
 				BB228E2E2C3D2FFA00AECEDF /* ScannerViewController.swift in Sources */,
-				BB218FE72C1788F800F2B332 /* FoodDiaryEditViewController.swift in Sources */,
 				BB6C08922BFD2A0D006932A2 /* UserOnboardingDTO.swift in Sources */,
 				FFC228762BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallClipRotate.swift in Sources */,
 				FFC228642BEBB80C006D1F0B /* DashedView.swift in Sources */,
@@ -1722,7 +1783,7 @@
 				BB3739352BEE29E70097B92D /* StartView.swift in Sources */,
 				BB218FFE2C18674F00F2B332 /* SelectableView.swift in Sources */,
 				BB218FF92C18525000F2B332 /* FoodSections.swift in Sources */,
-				BB228E302C3D307D00AECEDF /* KeyboardFloatingPanelController.swift in Sources */,
+				BBFB95BC2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift in Sources */,
 				BB218FD92C177E1100F2B332 /* FoodTypeView.swift in Sources */,
 				BB4AB48F2BF7788C00292A40 /* OtpPasswordController.swift in Sources */,
 				BB3ECFE12BF4C45100AACC08 /* SignInView.swift in Sources */,
@@ -1734,6 +1795,7 @@
 				BB6211282C123D07002319DD /* CircularProgressSubheaderView.swift in Sources */,
 				FFC227402BEBB720006D1F0B /* UIViewController+Navigation.swift in Sources */,
 				FFC2285D2BEBB80C006D1F0B /* LinkPreviewViewController.swift in Sources */,
+				BBFB95C22C46DDE000D235B3 /* InputModalViewController.swift in Sources */,
 				FFC2285C2BEBB80C006D1F0B /* UIColor+Colors.swift in Sources */,
 				FFC2274A2BEBB720006D1F0B /* UIBarButtonItem+Extensions.swift in Sources */,
 				FFC227692BEBB720006D1F0B /* Appearance.swift in Sources */,
@@ -1762,6 +1824,7 @@
 				BB50D1932BF8EC90001A9F33 /* NewPasswordView.swift in Sources */,
 				FFC2287B2BEBB80C006D1F0B /* ImpassableWindow.swift in Sources */,
 				FFC2274C2BEBB720006D1F0B /* Double+UserFriendly.swift in Sources */,
+				BBFB95CC2C46F58500D235B3 /* TrainingTypeModalViewController.swift in Sources */,
 				BB8C1E152C109FF100F95789 /* FoodDiaryNetwork.swift in Sources */,
 				FFC2273E2BEBB720006D1F0B /* String+Numbers.swift in Sources */,
 				BB3ECFD22BF4B06F00AACC08 /* InputView.swift in Sources */,
@@ -1769,11 +1832,11 @@
 				BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */,
 				BBFCBE7E2C2457A0004E66CD /* ProductDetailsViewController.swift in Sources */,
 				BB2190092C1A159400F2B332 /* SelectableModalView.swift in Sources */,
-				BB218FE52C1788DE00F2B332 /* FoodDiaryEditView.swift in Sources */,
 				BB228E272C3D2B4400AECEDF /* FoodDiaryStorage.swift in Sources */,
 				BB6C08942BFD3A39006932A2 /* OnboardingStep.swift in Sources */,
 				BB50D1952BF8F28F001A9F33 /* NewPasswordInputType.swift in Sources */,
 				FFC2274D2BEBB720006D1F0B /* String+Phone.swift in Sources */,
+				BBFB95D22C46F65C00D235B3 /* PremiumVersionStorage.swift in Sources */,
 				BB218FC02C172AA400F2B332 /* NutritionalIndicatorsDTO.swift in Sources */,
 				FFC227462BEBB720006D1F0B /* UIResponder+KeyboardCache.swift in Sources */,
 				BBF478B02C3419DE00F705CD /* FoodEventDTO.swift in Sources */,
@@ -1784,6 +1847,7 @@
 				FFC227662BEBB720006D1F0B /* BaseAPIService.swift in Sources */,
 				BBF478A42C2C3FC200F705CD /* HorizontalSelectableRecordingCell.swift in Sources */,
 				BBB34B832BEFAB5000ECF9EE /* RegistrationPrivateInfoView.swift in Sources */,
+				BBFB95C42C46DEF100D235B3 /* RadioSelectView.swift in Sources */,
 				BBB34B852BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift in Sources */,
 				FFC228592BEBB80C006D1F0B /* PagingCollectionViewLayout.swift in Sources */,
 				FFC228732BEBB80C006D1F0B /* NVActivityIndicatorShape.swift in Sources */,

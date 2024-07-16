@@ -259,8 +259,8 @@ final class EditProductRecordingProvider: RecordingProtocol {
                 rows.append(TableRow<HorizontalSelectableRecordingCell>(viewModel: .init(
                     field: .nutritionalValue,
                     title: "Расчет пищевой ценности",
-                    firstSelectableView: OnboardingSelectableView.ViewModel(id: .zero, title: "100 гр"),
-                    secondSelectableView: OnboardingSelectableView.ViewModel(id: 1, title: "100 мл"),
+                    firstSelectableView: RadioSelectView.ViewModel(id: .zero, title: "100 гр"),
+                    secondSelectableView: RadioSelectView.ViewModel(id: 1, title: "100 мл"),
                     selectedId: model.unitId ?? .zero
                 )))
             default: break

@@ -27,9 +27,9 @@ final class HorizontalSelectableRecordingCell: UITableViewCell {
         $0.distribution = .fillEqually
     }
     
-    private lazy var firstSelectableView = OnboardingSelectableView()
+    private lazy var firstSelectableView = RadioSelectView()
     
-    private lazy var secondSelectableView = OnboardingSelectableView()
+    private lazy var secondSelectableView = RadioSelectView()
 
     private lazy var responder = Weak(firstResponder(of: HorizontalSelectableRecordingCellEventsRespondable.self))
     private var field: RecordingFields?
@@ -71,8 +71,8 @@ extension HorizontalSelectableRecordingCell: Configurable {
     struct ViewModel {
         let field: RecordingFields
         let title: String
-        let firstSelectableView: OnboardingSelectableView.ViewModel
-        let secondSelectableView: OnboardingSelectableView.ViewModel
+        let firstSelectableView: RadioSelectView.ViewModel
+        let secondSelectableView: RadioSelectView.ViewModel
         let selectedId: Int
     }
     
@@ -94,7 +94,7 @@ extension HorizontalSelectableRecordingCell: Configurable {
 
 // MARK: - OnboardingSelectableViewEventsRespondable
 
-extension HorizontalSelectableRecordingCell: OnboardingSelectableViewEventsRespondable {
+extension HorizontalSelectableRecordingCell: RadioSelectViewEventsRespondable {
     func tapView(id: Int) {
         selectedId = id
         responder.object?.tapHorizontalView(field: field, id: selectedId ?? .zero)

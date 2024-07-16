@@ -292,7 +292,7 @@ final class ScannerViewController: UIViewController {
     @objc private func onButtonTapped() {
         let floatingController = KeyboardFloatingPanelController()
         floating = floatingController
-        let viewController = FoodDiaryEditViewController(
+        let viewController = InputModalViewController(
             title: "Ввести код вручную",
             inputViewModel: InputView.ViewModel(
                 id: .zero,
@@ -301,7 +301,8 @@ final class ScannerViewController: UIViewController {
                 placeholder: ". . .",
                 validationText: "Проверьте правильность штрих-кода",
                 delegate: self
-            )
+            ),
+            buttonTitle: "Сохранить"
         )
         
         viewController.delegate = self
@@ -321,7 +322,7 @@ extension ScannerViewController: InputViewDelegate {
 
 // MARK: - FoodDiaryEditViewDelegate
 
-extension ScannerViewController: FoodDiaryEditViewDelegate {
+extension ScannerViewController: InputModalViewDelegate {
     func doneButtonTapped(to value: Int?) {
         found(code: "\(value ?? .zero)")
         captureSession.stopRunning()

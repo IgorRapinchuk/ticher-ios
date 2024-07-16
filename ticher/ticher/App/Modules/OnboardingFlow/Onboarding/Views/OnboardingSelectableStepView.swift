@@ -90,9 +90,9 @@ final class OnboardingSelectableStepView: UIView {
     }
     
     func setSelected(id: Int) {
-        let view = selectStackView.arrangedSubviews[id] as? OnboardingSelectableView
+        let view = selectStackView.arrangedSubviews[id] as? RadioSelectView
         selectStackView.arrangedSubviews.forEach {
-            ($0 as? OnboardingSelectableView)?.setSelected(isSelected: false)
+            ($0 as? RadioSelectView)?.setSelected(isSelected: false)
         }
         view?.setSelected(isSelected: true)
     }
@@ -104,7 +104,7 @@ extension OnboardingSelectableStepView: Configurable {
     struct ViewModel {
         let type: OnboardingType
         let title: String
-        let selectViewModels: [OnboardingSelectableView.ViewModel]?
+        let selectViewModels: [RadioSelectView.ViewModel]?
     }
     
     func configure(with viewModel: ViewModel) {
@@ -112,8 +112,8 @@ extension OnboardingSelectableStepView: Configurable {
         titleLabel.text = viewModel.title
         selectStackView.removeAllArrangedViews()
         viewModel.selectViewModels?.forEach {
-            let view = OnboardingSelectableView()
-            view.configure(with: OnboardingSelectableView.ViewModel(id: $0.id, title: $0.title))
+            let view = RadioSelectView()
+            view.configure(with: RadioSelectView.ViewModel(id: $0.id, title: $0.title))
             selectStackView.addArrangedSubview(view)
         }
     }
@@ -121,7 +121,7 @@ extension OnboardingSelectableStepView: Configurable {
 
 // MARK: - OnboardingSelectableViewEventsRespondable
 
-extension OnboardingSelectableStepView: OnboardingSelectableViewEventsRespondable {
+extension OnboardingSelectableStepView: RadioSelectViewEventsRespondable {
     func tapView(id: Int) {
         setSelected(id: id)
         responder.object?.selectedPosition(type: type, selectedVariant: id)

@@ -18,12 +18,12 @@ private extension Appearance {
 private extension Constants {
 }
 
-protocol FoodDiaryEditViewEventsRespondable {
+protocol InputModalViewEventsRespondable {
     func selectWeight(text: String)
     func heightUpdate(to value: CGFloat)
 }
 
-final class FoodDiaryEditView: UIView {
+final class InputModalView: UIView {
     
     // MARK: - Subview Properties
 
@@ -32,17 +32,16 @@ final class FoodDiaryEditView: UIView {
         $0.textAlignment = .center
     }
     
-    private lazy var weightTextView = InputView()
+    private lazy var textView = InputView()
     
     private lazy var button = BaseButton<VioletButtonStyle>().then {
-        $0.setTitle("Сохранить", for: .normal)
         $0.addTarget(self, action: #selector(onButtonTapped), for: .touchUpInside)
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
     // MARK: - Private Properties
         
-    private lazy var responder = Weak(firstResponder(of: FoodDiaryEditViewEventsRespondable.self))
+    private lazy var responder = Weak(firstResponder(of: InputModalViewEventsRespondable.self))
     private var keyboardHelper: KeyboardHelper?
     
     override init(frame: CGRect) {
@@ -65,7 +64,7 @@ final class FoodDiaryEditView: UIView {
     private func addSubviews() {
         add {
             titleLabel
-            weightTextView
+            textView
             button
         }
     }
@@ -80,13 +79,13 @@ final class FoodDiaryEditView: UIView {
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
 
-        weightTextView.snp.makeConstraints { make in
+        textView.snp.makeConstraints { make in
             make.top.equalTo(titleLabel.snp.bottom).offset(grid.space16)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
         button.snp.makeConstraints { make in
-            make.top.equalTo(weightTextView.snp.bottom).offset(grid.space16)
+            make.top.equalTo(textView.snp.bottom).offset(grid.space16)
 //            make.bottom.equalToSuperview().inset(grid.space48)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
@@ -105,28 +104,30 @@ final class FoodDiaryEditView: UIView {
     }
     
     @objc private func onButtonTapped() {
-        responder.object?.selectWeight(text: weightTextView.textField.text ?? "")
+        responder.object?.selectWeight(text: textView.textField.text ?? "")
     }
     
 }
 
 // MARK: - Configurable
 
-extension FoodDiaryEditView: Configurable {
+extension InputModalView: Configurable {
     struct ViewModel {
         let title: String
-        let weightViewModel: InputView.ViewModel
+        let inputViewModal: InputView.ViewModel
+        let buttonTitle: String
     }
     
     func configure(with viewModel: ViewModel) {
         titleLabel.text = viewModel.title
-        weightTextView.configure(with: viewModel.weightViewModel)
+        textView.configure(with: viewModel.inputViewModal)
+        button.setTitle(viewModel.buttonTitle, for: .normal)
     }
 }
 
 // MARK: - InputViewDelegate
 
-extension FoodDiaryEditView: InputViewDelegate {
+extension InputModalView: InputViewDelegate {
     func onEditingChanged(with text: String, id: Int) {}
     
     func textFieldDidEndEditing(id: Int) {}

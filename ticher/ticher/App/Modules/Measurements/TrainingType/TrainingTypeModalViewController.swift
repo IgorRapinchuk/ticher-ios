@@ -18,24 +18,26 @@ private extension Appearance {
     }
 }
 
-protocol FoodDiaryEditViewDelegate: AnyObject {
-    func doneButtonTapped(to value: Int?)
-    func heightUpdate(to: CGFloat)
+protocol TrainingTypeModalViewDelegate: AnyObject {
+    func didTapView(type: TrainingTypeModalViewController.SelectableModalType, id: Int)
 }
 
-
-final class FoodDiaryEditViewController: UIViewController {
+final class TrainingTypeModalViewController: UIViewController {
     // MARK: - Types
+    
+    enum SelectableModalType {
+        case isTrainingToday
+        case trainigType
+        case sportUniform
+    }
     
     // MARK: - Subview Properties
     
-    private let contentView = FoodDiaryEditView()
+    private let contentView = TrainingTypeModalView()
     
     // MARK: - Init
     
-    init(title: String, inputViewModel: InputView.ViewModel) {
-        self.titleLabel = title
-        self.inputViewModel = inputViewModel
+    init() {
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -43,10 +45,9 @@ final class FoodDiaryEditViewController: UIViewController {
     
     // MARK: - Private Properties
     
-    private let foodDiaryNetwork = FoodDiaryNetwork()
-    weak var delegate: FoodDiaryEditViewDelegate?
-    private let titleLabel: String
-    private let inputViewModel: InputView.ViewModel
+    weak var delegate: TrainingTypeModalViewDelegate?
+    var type: SelectableModalType?
+    var viewModel: TrainingTypeModalView.ViewModel?
     
     override func loadView() {
         super.loadView()
@@ -55,10 +56,8 @@ final class FoodDiaryEditViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        contentView.configure(with: FoodDiaryEditView.ViewModel(
-            title: titleLabel,
-            weightViewModel: inputViewModel
-        ))
+        guard let viewModel = viewModel else { return }
+        contentView.configure(with: viewModel)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -73,15 +72,13 @@ final class FoodDiaryEditViewController: UIViewController {
     
 }
 
-extension FoodDiaryEditViewController: FoodDiaryEditViewEventsRespondable {
-    func heightUpdate(to value: CGFloat) {
-        delegate?.heightUpdate(to: value)
-    }
-    
-    func selectWeight(text: String) {
-        view.endEditing(true)
+// MARK: - SelectableModalViewEventsRespondable
+
+extension TrainingTypeModalViewController: TrainingTypeModalViewEventsRespondable {
+    func doneTapped(id: Int?) {
         dismiss(animated: true)
-        delegate?.doneButtonTapped(to: Int(text))
+        guard let type = type else { return }
+        delegate?.didTapView(type: type, id: id ?? .zero)
     }
 }
 
