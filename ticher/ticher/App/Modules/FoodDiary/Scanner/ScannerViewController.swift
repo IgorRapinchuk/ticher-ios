@@ -323,7 +323,7 @@ extension ScannerViewController: InputViewDelegate {
 // MARK: - FoodDiaryEditViewDelegate
 
 extension ScannerViewController: InputModalViewDelegate {
-    func doneButtonTapped(to value: Int?) {
+    func doneButtonTapped(to value: Int?, id: Int) {
         found(code: "\(value ?? .zero)")
         captureSession.stopRunning()
     }

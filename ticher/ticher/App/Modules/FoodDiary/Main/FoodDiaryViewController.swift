@@ -55,9 +55,9 @@ final class FoodDiaryViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        if !FoodDiaryStorage.isInfoFoodDiaryWatched {
+        if !ScreenInfoStorage.isInfoFoodDiaryWatched {
             showFoodDiaryInfo()
-            FoodDiaryStorage.isInfoFoodDiaryWatched = true
+            ScreenInfoStorage.isInfoFoodDiaryWatched = true
         }
         obtainData()
     }
@@ -253,19 +253,14 @@ final class FoodDiaryViewController: UIViewController {
         ))
     }
     
-    private func showFoodDiaryInfoView() {
-        let viewController = OnboardingSelectableViewController()
-        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
-            surfaceAppearance: SurfaceAppearance().then {
-                $0.backgroundColor = .bgGray
-            }
-        )
-        floatingPanel.set(contentViewController: viewController)
-        present(floatingPanel, animated: true, completion: nil)
-    }
-    
     private func showFoodDiaryInfo() {
-        let viewController = FoodDiaryInfoViewController()
+        let viewController = FoodDiaryInfoViewController(
+            model: FoodDiaryInfoView.ViewModel(
+                title: "Пищевой дневник",
+                description: "В этом разделе вам необходимо ежедневно вносить информацию о количестве употребленной пищи за день. Это поможет отследить потребляемые калории и сформировать рекомендации.",
+                image: UIImage(named: "foodDiaryInfo") ?? UIImage()
+            )
+        )
         
         let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
             surfaceAppearance: SurfaceAppearance().then {
@@ -586,7 +581,7 @@ extension FoodDiaryViewController: ProductsViewDelegate {
 // MARK: - FoodDiaryEditViewDelegate
 
 extension FoodDiaryViewController: InputModalViewDelegate {
-    func doneButtonTapped(to value: Int?) {
+    func doneButtonTapped(to value: Int?, id: Int) {
         currentAmount = value
         let product = foodEvents?.first { $0.portion?.id == getProductId(locationId: locationProductId ?? .zero) }
         foodDiaryNetwork.editFoodEvents(id: product?.id ?? .zero, mealTypeId: seletedFoodSection?.rawValue ?? .zero, amount: currentAmount ?? .zero) { [weak self] result in

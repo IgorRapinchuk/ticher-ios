@@ -19,7 +19,7 @@ private extension Appearance {
 }
 
 protocol InputModalViewDelegate: AnyObject {
-    func doneButtonTapped(to value: Int?)
+    func doneButtonTapped(to value: Int?, id: Int)
     func heightUpdate(to: CGFloat)
 }
 
@@ -30,10 +30,12 @@ final class InputModalViewController: UIViewController {
     // MARK: - Subview Properties
     
     private let contentView = InputModalView()
+    private let id: Int
     
     // MARK: - Init
     
-    init(title: String, inputViewModel: InputView.ViewModel, buttonTitle: String) {
+    init(id: Int = .zero, title: String, inputViewModel: InputView.ViewModel, buttonTitle: String) {
+        self.id = id
         self.titleLabel = title
         self.inputViewModel = inputViewModel
         self.buttonTitle = buttonTitle
@@ -81,10 +83,10 @@ extension InputModalViewController: InputModalViewEventsRespondable {
         delegate?.heightUpdate(to: value)
     }
     
-    func selectWeight(text: String) {
+    func select(text: String) {
         view.endEditing(true)
         dismiss(animated: true)
-        delegate?.doneButtonTapped(to: Int(text))
+        delegate?.doneButtonTapped(to: Int(text), id: id)
     }
 }
 

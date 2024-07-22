@@ -117,8 +117,7 @@ final class TabBarController: UITabBarController {
             viewController = UIViewController()
             viewController.view.backgroundColor = .green
         case .measurements:
-            viewController = UIViewController()
-            viewController.view.backgroundColor = .blue
+            viewController = MeasureViewController()
         case .recommendations:
             viewController = UIViewController()
             viewController.view.backgroundColor = .blue

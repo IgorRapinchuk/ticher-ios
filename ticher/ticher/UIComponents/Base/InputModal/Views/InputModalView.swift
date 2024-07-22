@@ -19,7 +19,7 @@ private extension Constants {
 }
 
 protocol InputModalViewEventsRespondable {
-    func selectWeight(text: String)
+    func select(text: String)
     func heightUpdate(to value: CGFloat)
 }
 
@@ -104,7 +104,7 @@ final class InputModalView: UIView {
     }
     
     @objc private func onButtonTapped() {
-        responder.object?.selectWeight(text: textView.textField.text ?? "")
+        responder.object?.select(text: textView.textField.text ?? "")
     }
     
 }

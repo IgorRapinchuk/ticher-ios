@@ -31,12 +31,6 @@ final class TrainingTypeModalView: UIView {
     }
     
     // MARK: - Subview Properties
-    
-    private lazy var contentStackView = UIStackView().then {
-        $0.backgroundColor = .white
-        $0.axis = .vertical
-        $0.spacing = grid.space16
-    }
 
     private lazy var titleLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.medium, size: 16)
@@ -44,7 +38,6 @@ final class TrainingTypeModalView: UIView {
     }
     
     private lazy var selectableStackView = UIStackView().then {
-        $0.backgroundColor = .white
         $0.axis = .vertical
         $0.distribution = .fillEqually
         $0.spacing = grid.space8
@@ -52,7 +45,7 @@ final class TrainingTypeModalView: UIView {
     
     // MARK: - Private Properties
         
-    private lazy var responder = Weak(firstResponder(of: SelectableModalViewEventsRespondable.self))
+    private lazy var responder = Weak(firstResponder(of: TrainingTypeModalViewEventsRespondable.self))
     private var keyboardHelper: KeyboardHelper?
     private var id: Int?
     private var viewModel: ViewModel?
@@ -68,23 +61,26 @@ final class TrainingTypeModalView: UIView {
     // MARK: - Private Methods
     
     private func commonInit() {
-        backgroundColor = .minGray.withAlphaComponent(0.6)
+        backgroundColor = .minGray
         addSubviews()
         makeConstraints()
     }
     
     private func addSubviews() {
         add {
-            contentStackView.add {
-                titleLabel
-                selectableStackView
-            }
+            titleLabel
+            selectableStackView
         }
     }
     
     private func makeConstraints() {
-        contentStackView.snp.makeConstraints { make in
+        titleLabel.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space24)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        selectableStackView.snp.makeConstraints { make in
+            make.top.equalTo(titleLabel.snp.bottom).offset(grid.space24)
             make.bottom.equalToSuperview().inset(grid.space48)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
@@ -96,11 +92,11 @@ final class TrainingTypeModalView: UIView {
     
     private func configureSelectableViews(selectableViewModel: [SelectableType]) {
         selectableViewModel.enumerated().forEach { (index, model) in
-            let view = SelectableView()
-            view.configure(with: SelectableView.ViewModel(
+            let view = TrainingTypeSelectableView()
+            view.configure(with: TrainingTypeSelectableView.ViewModel(
                 id: index,
                 title: model.title,
-                rightImage: model.image
+                leftImage: model.image
             ))
             selectableStackView.addArrangedSubview(view)
         }

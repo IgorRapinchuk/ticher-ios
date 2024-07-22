@@ -18,7 +18,6 @@ final class FoodDiaryInfoView: UIView {
 
         
     private lazy var imageView = UIImageView().then {
-        $0.image = UIImage(named: "foodDiaryInfo")
         $0.contentMode = .scaleAspectFill
     }
     
@@ -32,14 +31,12 @@ final class FoodDiaryInfoView: UIView {
         $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 20)
         $0.textAlignment = .left
         $0.numberOfLines = .zero
-        $0.text = "Пищевой дневник"
     }
     
     private lazy var descriptionLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
         $0.textAlignment = .left
         $0.numberOfLines = .zero
-        $0.text = "В этом разделе вам необходимо ежедневно вносить информацию о количестве употребленной пищи за день. Это поможет отследить потребляемые калории и сформировать рекомендации."
     }
     
     override init(frame: CGRect) {
@@ -89,5 +86,21 @@ final class FoodDiaryInfoView: UIView {
     
     @objc private func onReadyButtonTapped() {
         delegate?.readyTapped()
+    }
+}
+
+// MARK: - Configurable
+
+extension FoodDiaryInfoView: Configurable {
+    struct ViewModel {
+        let title: String
+        let description: String
+        let image: UIImage
+    }
+    
+    func configure(with viewModel: ViewModel) {
+        titleLabel.text = viewModel.title
+        descriptionLabel.text = viewModel.description
+        imageView.image = viewModel.image
     }
 }

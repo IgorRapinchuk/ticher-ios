@@ -12,10 +12,13 @@ final class FoodDiaryInfoViewController: UIViewController {
         emptyView: nil,
         loadingView: nil
     )
+    
+    private let model: FoodDiaryInfoView.ViewModel
         
     // MARK: - Public Properties
     
-    init() {
+    init(model: FoodDiaryInfoView.ViewModel) {
+        self.model = model
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -28,6 +31,7 @@ final class FoodDiaryInfoViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         backingView.showContent()
+        contentView.configure(with: model)
     }
     
     override func viewWillAppear(_ animated: Bool) {

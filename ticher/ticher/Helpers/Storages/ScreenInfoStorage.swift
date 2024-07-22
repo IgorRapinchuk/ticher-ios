@@ -1,0 +1,43 @@
+//
+//  TrainingStorage.swift
+//  FKN
+//
+//  Created by Евгений Король on 11.11.2022.
+//
+
+import Foundation
+
+final class ScreenInfoStorage {
+    private enum Keys {
+        static let infoFoodDiary = "Info Food Diary"
+        static let infoMeasure = "Info Measure"
+        static let infoPremiumMesaure = "Info Premium Measure"
+    }
+    
+    static var isInfoFoodDiaryWatched: Bool {
+        get {
+            return UserDefaults.standard.bool(forKey: Keys.infoFoodDiary)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Keys.infoFoodDiary)
+        }
+    }
+    
+    static var isInfoMeasureWatched: Bool {
+        get {
+            return UserDefaults.standard.bool(forKey: Keys.infoMeasure)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Keys.infoMeasure)
+        }
+    }
+    
+    static var isInfoPremiumMeasureWatched: Bool {
+        get {
+            return UserDefaults.standard.bool(forKey: Keys.infoPremiumMesaure)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Keys.infoPremiumMesaure)
+        }
+    }
+}

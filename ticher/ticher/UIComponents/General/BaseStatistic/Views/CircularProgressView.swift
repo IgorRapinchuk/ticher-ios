@@ -26,12 +26,15 @@ final class CircularProgressView: UIView {
     enum CircularSizeType {
         case caloriesMain
         case foodMain
+        case measure
         
         var lineWidth: CGFloat {
             switch self {
             case .caloriesMain:
                 return 10
             case .foodMain:
+                return 6
+            case .measure:
                 return 6
             }
         }

@@ -12,7 +12,7 @@ private extension Grid {
 // MARK: - Appearance
 
 private extension Appearance {
-    var cornerRadius: CGFloat { 16 }
+    var cornerRadius: CGFloat { 24 }
 }
 
 protocol TrainingTypeSelectableViewEventsRespondable {
@@ -23,11 +23,15 @@ final class TrainingTypeSelectableView: UIView {
     
     // MARK: - Subview Properties
         
-    private lazy var contentView = UIView().then {
+    private lazy var contentView = UIView()
+    
+    private lazy var cornerView = UIView().then {
+        $0.backgroundColor = .white
+        $0.clipsToBounds = true
         $0.layer.cornerRadius = appearance.cornerRadius
     }
     
-    private lazy var rightImageView = UIImageView()
+    private lazy var leftImageView = UIImageView()
         
     private let title = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
@@ -53,32 +57,34 @@ final class TrainingTypeSelectableView: UIView {
     private func commonInit() {
         addSubviews()
         makeConstraints()
-        backgroundColor = .white
+        backgroundColor = .clear
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
         addGestureRecognizer(tapGesture)
     }
     
     private func addSubviews() {
         add(insets: .zero) {
-            contentView.add {
-                rightImageView
-                title
+            contentView.add(insets: .zero) {
+                cornerView.add {
+                    leftImageView
+                    title
+                }
             }
         }
     }
     
     private func makeConstraints() {
-        
-        rightImageView.snp.makeConstraints {
+        leftImageView.snp.makeConstraints {
             $0.centerY.equalToSuperview()
-            $0.leading.equalToSuperview().inset(grid.space8)
+            $0.leading.equalToSuperview().inset(grid.space16)
+            $0.size.equalTo(grid.space24)
         }
         
         title.snp.makeConstraints { make in
             make.top.bottom.equalToSuperview().inset(grid.space16)
             make.centerY.equalToSuperview()
-            make.trailing.equalToSuperview().inset(grid.space8)
-            make.leading.equalTo(rightImageView.snp.trailing).offset(grid.space8)
+            make.trailing.equalToSuperview().inset(grid.space16)
+            make.leading.equalTo(leftImageView.snp.trailing).offset(grid.space8)
         }
     }
     
@@ -94,22 +100,22 @@ extension TrainingTypeSelectableView: Configurable {
     struct ViewModel {
         let id: Int
         var title: String
-        var rightImage: UIImage
+        var leftImage: UIImage
     }
     
     func configure(with viewModel: ViewModel) {
         id = viewModel.id
         title.text = viewModel.title
-        rightImageView.image = viewModel.rightImage
+        leftImageView.image = viewModel.leftImage
     }
     
     func setSelected(isSelected: Bool) {
         if isSelected {
-            contentView.layer.borderWidth = 2
-            contentView.layer.borderColor = UIColor.violet.cgColor
+            cornerView.layer.borderWidth = 2
+            cornerView.layer.borderColor = UIColor.violet.cgColor
         } else {
-            contentView.layer.borderWidth = .zero
-            contentView.layer.borderColor = UIColor.violet.cgColor
+            cornerView.layer.borderWidth = .zero
+            cornerView.layer.borderColor = UIColor.violet.cgColor
         }
     }
 }
