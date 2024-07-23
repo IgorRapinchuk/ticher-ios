@@ -4,7 +4,6 @@ import Moya
 import AuthenticationServices
 import FloatingPanel
 
-
 private extension Appearance {
     var navigationBarConfiguration: UIViewController.NavigationBarConfiguration {
         .init(
@@ -36,11 +35,17 @@ final class MeasureViewController: UIViewController {
     // MARK: - Private Properties
     
     private let dispatchGroup = DispatchGroup()
+    private lazy var imagePickerController = UIImagePickerController().then {
+        $0.delegate = self
+        $0.sourceType = .photoLibrary
+        $0.allowsEditing = true
+    }
+    private var selectedMeasurePhoto: MeasurePhotoType?
     //    private let foodDiaryNetwork = FoodDiaryNetwork()
     private var keyboardFloating: KeyboardFloatingPanelController?
     private var currentDate = Date()
     private var measure = Measure()
-    private var gender: MeasureGender?
+    private var gender: MeasureGender = .male
     
     private var selectedTrainingId: Int?
     
@@ -257,6 +262,68 @@ final class MeasureViewController: UIViewController {
             }
         }
         
+        // TODO: - Добавить проверку на день недели и отправку фото
+        
+        rows.append(TableRow<MeasureAdditionalTaskCell>(viewModel: MeasureAdditionalTaskCell.ViewModel(
+            isShowHips: gender == .female,
+            infoText: "Внимание: Загрузите три фотографии формата .jpg или .png весом не более 5 MБ каждая. Фотографии должны быть выполнены в полный рост в белье или облегающей одежде при хорошем освещении. Ваши данные надежно защищены и хранятся только у нас политика конфиденциальности.",
+            infoColor: .customGreen.withAlphaComponent(0.2),
+            title: "Дополнительное задание",
+            neck: InputView.ViewModel(
+                id: MeasureField.neck.rawValue,
+                keyboardType: .default,
+                title: "Объем шеи, см",
+                text: measure.neck == nil ? nil : "\(measure.neck ?? .zero)",
+                placeholder: ". . .",
+                hintText: "Измеряется самое узкое место ближе к челюсти",
+                isEditingEnabled: false
+            ),
+            waist: InputView.ViewModel(
+                id: MeasureField.waist.rawValue,
+                keyboardType: .default,
+                title: "Объем талии, см",
+                text: measure.waist == nil ? nil : "\(measure.waist ?? .zero)",
+                placeholder: ". . .",
+                hintText: "Измеряется вокруг талии в точке с наименьшим объемом",
+                isEditingEnabled: false
+            ),
+            hips: InputView.ViewModel(
+                id: MeasureField.hips.rawValue,
+                keyboardType: .default,
+                title: "Объем бедер, см",
+                text: measure.hips == nil ? nil : "\(measure.hips ?? .zero)",
+                placeholder: ". . .",
+                isEditingEnabled: false
+            ),
+            frontPhoto: InputView.ViewModel(
+                id: MeasureField.frontPhoto.rawValue,
+                keyboardType: .default,
+                title: "Фотография спереди",
+                text: measure.photo.frontPhoto == nil ? nil : measure.photo.frontPhoto,
+                placeholder: "",
+                rightViewType: .image(image: UIImage(named: measure.photo.frontPhoto == nil ? "plusBlack" : "close")?.withTintColor(.black)),
+                isEditingEnabled: false
+            ),
+            sidePhoto: InputView.ViewModel(
+                id: MeasureField.sidePhoto.rawValue,
+                keyboardType: .default,
+                title: "Фотография cбоку",
+                text: measure.photo.sidePhoto == nil ? nil : measure.photo.sidePhoto,
+                placeholder: "",
+                rightViewType: .image(image: UIImage(named: measure.photo.sidePhoto == nil ? "plusBlack" : "close")?.withTintColor(.black)),
+                isEditingEnabled: false
+            ),
+            backPhoto: InputView.ViewModel(
+                id: MeasureField.backPhoto.rawValue,
+                keyboardType: .default,
+                title: "Фотография сзади",
+                text: measure.photo.backPhoto == nil ? nil : measure.photo.backPhoto,
+                placeholder: "",
+                rightViewType: .image(image: UIImage(named: measure.photo.backPhoto == nil ? "plusBlack" : "close")?.withTintColor(.black)),
+                isEditingEnabled: false
+            )
+        )))
+        
         rows.append(TableRow<MeasureSaveCell>(viewModel: .init(isButtonEnabled: isSaveButtonEnabled)))
     
         return [TableSection(rows: rows)]
@@ -375,6 +442,12 @@ extension MeasureViewController: InputModalViewDelegate {
             measure.step = value
         case .timeTraining:
             measure.trainingSection[selectedTrainingId ?? .zero].timeTraining = value
+        case .neck:
+            measure.neck = value
+        case .waist:
+            measure.waist = value
+        case .hips:
+            measure.hips = value
         default:
             break
         }
@@ -608,6 +681,110 @@ extension MeasureViewController: TrainingCellEventsRespondable {
     func tapAddTraining() {
         measure.trainingSection.append(Training())
         configure()
+    }
+}
+
+// MARK: - MeasureAdditionalTaskCellEventsRespondable
+
+extension MeasureViewController: MeasureAdditionalTaskCellEventsRespondable {
+    func tapNeck() {
+        let floatingController = KeyboardFloatingPanelController()
+        keyboardFloating = floatingController
+        let viewController = InputModalViewController(
+            id: MeasureField.neck.rawValue,
+            title: "",
+            inputViewModel: InputView.ViewModel(
+                id: MeasureField.neck.rawValue,
+                keyboardType: .numberPad,
+                title: "Объем шеи, см",
+                placeholder: ". . ."
+            ),
+            buttonTitle: "Готово"
+        )
+        
+        viewController.delegate = self
+
+        floatingController.set(contentViewController: viewController)
+        present(floatingController, animated: true, completion: nil)
+    }
+    
+    func tapWaist() {
+        let floatingController = KeyboardFloatingPanelController()
+        keyboardFloating = floatingController
+        let viewController = InputModalViewController(
+            id: MeasureField.waist.rawValue,
+            title: "",
+            inputViewModel: InputView.ViewModel(
+                id: MeasureField.waist.rawValue,
+                keyboardType: .numberPad,
+                title: "Объем талии, см",
+                placeholder: ". . ."
+            ),
+            buttonTitle: "Готово"
+        )
+        
+        viewController.delegate = self
+
+        floatingController.set(contentViewController: viewController)
+        present(floatingController, animated: true, completion: nil)
+    }
+    
+    func tapHips() {
+        let floatingController = KeyboardFloatingPanelController()
+        keyboardFloating = floatingController
+        let viewController = InputModalViewController(
+            id: MeasureField.hips.rawValue,
+            title: "",
+            inputViewModel: InputView.ViewModel(
+                id: MeasureField.hips.rawValue,
+                keyboardType: .numberPad,
+                title: "Объем бедер, см",
+                placeholder: ". . ."
+            ),
+            buttonTitle: "Готово"
+        )
+        
+        viewController.delegate = self
+
+        floatingController.set(contentViewController: viewController)
+        present(floatingController, animated: true, completion: nil)
+    }
+    
+    func tapFrontPhoto() {
+        selectedMeasurePhoto = .frontPhoto
+        present(imagePickerController, animated: true)
+    }
+    
+    func tapSidePhoto() {
+        selectedMeasurePhoto = .sidePhoto
+        present(imagePickerController, animated: true)
+    }
+    
+    func tapBackPhoto() {
+        selectedMeasurePhoto = .backPhoto
+        present(imagePickerController, animated: true)
+    }
+}
+
+// MARK: - UIImagePickerControllerDelegate
+
+extension MeasureViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        
+        if let imageURL = info[UIImagePickerController.InfoKey.imageURL] as? URL {
+            switch selectedMeasurePhoto {
+            case .frontPhoto:
+                measure.photo.frontPhoto = imageURL.lastPathComponent
+            case .sidePhoto:
+                measure.photo.sidePhoto = imageURL.lastPathComponent
+            case .backPhoto:
+                measure.photo.backPhoto = imageURL.lastPathComponent
+            default:
+                break
+            }
+        }
+        configure()
+        dismiss(animated: true)
     }
 }
 
