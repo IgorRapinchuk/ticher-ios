@@ -96,7 +96,8 @@ final class MeasureViewController: UIViewController {
     // MARK: - Private func
     
     private func obtainData() {
-        configure()
+        configureProgress()
+        configureMeasure()
         //        obtainCalories(group: dispatchGroup)
         //        dispatchGroup.notify(queue: .main) {
         //
@@ -122,64 +123,61 @@ final class MeasureViewController: UIViewController {
         setNavigationBarTint(with: appearance.navigationBarConfiguration, coordinatedTransition: false)
     }
     
-    private func configure() {
-        contentView.configure(with: MeasureView.ViewModel(
-            measureProgress: [
-                MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
-                    day: "Пн",
-                    dayColor: .black,
-                    progress: 0.3,
-                    progressColor: .customGreen,
-                    trackColor: .bgGray
-                )),
-                MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
-                    day: "Вт",
-                    dayColor: .black,
-                    progress: 0.55,
-                    progressColor: .customGreen,
-                    trackColor: .bgGray
-                )),
-                MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
-                    day: "Ср",
-                    dayColor: .black,
-                    progress: 0.9,
-                    progressColor: .customGreen,
-                    trackColor: .bgGray
-                )),
-                MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
-                    day: "Чт",
-                    dayColor: .black,
-                    progress: 0.8,
-                    progressColor: .customGreen,
-                    trackColor: .bgGray
-                )),
-                MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
-                    day: "Пт",
-                    dayColor: .black,
-                    progress: 0.1,
-                    progressColor: .customGreen,
-                    trackColor: .bgGray
-                )),
-                MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
-                    day: "Сб",
-                    dayColor: .black,
-                    progress: 0.4,
-                    progressColor: .violet,
-                    trackColor: .bgGray
-                )),
-                MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
-                    day: "Вс",
-                    dayColor: .lightGray,
-                    progress: .zero,
-                    progressColor: .violet,
-                    trackColor: .bgGray
-                ))
-            ],
-            tableSections: configureMeasure()
-        ))
+    private func configureProgress() {
+        contentView.configureProgress(measureProgress: [
+            MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
+                day: "Пн",
+                dayColor: .black,
+                progress: 0.3,
+                progressColor: .customGreen,
+                trackColor: .bgGray
+            )),
+            MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
+                day: "Вт",
+                dayColor: .black,
+                progress: 0.55,
+                progressColor: .customGreen,
+                trackColor: .bgGray
+            )),
+            MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
+                day: "Ср",
+                dayColor: .black,
+                progress: 0.9,
+                progressColor: .customGreen,
+                trackColor: .bgGray
+            )),
+            MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
+                day: "Чт",
+                dayColor: .black,
+                progress: 0.8,
+                progressColor: .customGreen,
+                trackColor: .bgGray
+            )),
+            MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
+                day: "Пт",
+                dayColor: .black,
+                progress: 0.1,
+                progressColor: .customGreen,
+                trackColor: .bgGray
+            )),
+            MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
+                day: "Сб",
+                dayColor: .black,
+                progress: 0.4,
+                progressColor: .violet,
+                trackColor: .bgGray
+            )),
+            MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
+                day: "Вс",
+                dayColor: .lightGray,
+                progress: .zero,
+                progressColor: .violet,
+                trackColor: .bgGray
+            ))
+        ])
     }
     
-    private func configureMeasure() -> [TableSection] {
+    private func configureMeasure() {
         var rows = [TableRowRepresentable]()
         
         rows.append(TableRow<MeasureCell>(viewModel: .init(
@@ -266,7 +264,6 @@ final class MeasureViewController: UIViewController {
         
         rows.append(TableRow<MeasureAdditionalTaskCell>(viewModel: MeasureAdditionalTaskCell.ViewModel(
             isShowHips: gender == .female,
-            infoText: "Внимание: Загрузите три фотографии формата .jpg или .png весом не более 5 MБ каждая. Фотографии должны быть выполнены в полный рост в белье или облегающей одежде при хорошем освещении. Ваши данные надежно защищены и хранятся только у нас политика конфиденциальности.",
             infoColor: .customGreen.withAlphaComponent(0.2),
             title: "Дополнительное задание",
             neck: InputView.ViewModel(
@@ -326,7 +323,7 @@ final class MeasureViewController: UIViewController {
         
         rows.append(TableRow<MeasureSaveCell>(viewModel: .init(isButtonEnabled: isSaveButtonEnabled)))
     
-        return [TableSection(rows: rows)]
+        contentView.configure(with: MeasureView.ViewModel(tableSections: [TableSection(rows: rows)]))
     }
     
     private func showMeasureInfo() {
@@ -451,7 +448,7 @@ extension MeasureViewController: InputModalViewDelegate {
         default:
             break
         }
-        configure()
+        configureMeasure()
     }
     
     func heightUpdate(to value: CGFloat) {
@@ -574,7 +571,7 @@ extension MeasureViewController: TrainingTypeModalViewDelegate {
         default:
             break
         }
-        configure()
+        configureMeasure()
     }
 }
 
@@ -591,7 +588,7 @@ extension MeasureViewController: MeasureSaveCellEventsRespondable {
         measure.training = nil
         measure.trainigId = nil
         measure.trainingSection = []
-        configure()
+        configureMeasure()
     }
 }
 
@@ -680,7 +677,7 @@ extension MeasureViewController: TrainingCellEventsRespondable {
     
     func tapAddTraining() {
         measure.trainingSection.append(Training())
-        configure()
+        configureMeasure()
     }
 }
 
@@ -783,7 +780,7 @@ extension MeasureViewController: UIImagePickerControllerDelegate, UINavigationCo
                 break
             }
         }
-        configure()
+        configureMeasure()
         dismiss(animated: true)
     }
 }

@@ -55,9 +55,11 @@ final class MeasureAdditionalTaskCell: UITableViewCell {
         $0.layer.cornerRadius = grid.space16
     }
     
-    private lazy var infoLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 13)
-        $0.numberOfLines = .zero
+    private lazy var infoLabel = LinkActionTextView().then {
+        $0.isUserInteractionEnabled = true
+        $0.selectionHandler = { [weak self] name in
+            // TODO
+        }
     }
     
     private lazy var frontPhotoInputView = InputView().then {
@@ -90,6 +92,7 @@ final class MeasureAdditionalTaskCell: UITableViewCell {
         contentView.backgroundColor = .minGray
         addSubviews()
         makeConstraints()
+        setupInfoText()
     }
     
     private func addSubviews() {
@@ -109,6 +112,28 @@ final class MeasureAdditionalTaskCell: UITableViewCell {
                 }
             }
         }
+    }
+    
+    private func setupInfoText() {
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: UIFont(font: FontFamily.Geologica.regular, size: 13),
+            .foregroundColor: UIColor.black
+        ]
+        
+        let linkAttributes: [NSAttributedString.Key: Any] = [
+            .font: UIFont(font: FontFamily.Geologica.regular, size: 13),
+            .foregroundColor: UIColor.violet
+        ]
+        
+        infoLabel.linkTextAttributes = linkAttributes
+        infoLabel.actionTextAttributes = linkAttributes
+        let text = "Внимание: Загрузите три фотографии формата .jpg или .png весом не более 5 MБ каждая. Фотографии должны быть выполнены в полный рост в белье или облегающей одежде при хорошем освещении. Ваши данные надежно защищены и хранятся только у нас политика конфиденциальности."
+        let hint = NSAttributedString(string: text, attributes: attributes)
+            .addAction(
+                Notification.Name.privacy,
+                forText: "политика конфиденциальности"
+            )
+        infoLabel.configure(with: hint)
     }
     
     private func makeConstraints() {
@@ -144,7 +169,6 @@ final class MeasureAdditionalTaskCell: UITableViewCell {
 extension MeasureAdditionalTaskCell: Configurable {
     struct ViewModel {
         let isShowHips: Bool
-        let infoText: String
         let infoColor: UIColor
         let title: String
         let neck: InputView.ViewModel
@@ -158,10 +182,9 @@ extension MeasureAdditionalTaskCell: Configurable {
     func configure(with viewModel: ViewModel) {
         titleLabel.text = viewModel.title
         cornerInfoView.backgroundColor = viewModel.infoColor
-        infoLabel.text = viewModel.infoText
         neckInputView.configure(with: viewModel.neck)
         waistInputView.configure(with: viewModel.waist)
-        hipsInputView.isHidden = viewModel.hips == nil
+        hipsInputView.isHidden = !viewModel.isShowHips
         if let hips = viewModel.hips {
             hipsInputView.configure(with: hips)
         }

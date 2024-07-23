@@ -125,13 +125,15 @@ final class MeasureView: UIView {
 
 extension MeasureView: Configurable {
     struct ViewModel {
-        let measureProgress: [MeasureProgressView.ViewModel]
         let tableSections: [TableSection]
     }
     
     func configure(with viewModel: ViewModel) {
-        configureProgressView(models: viewModel.measureProgress)
         tableDirector.update(with: viewModel.tableSections, animated: false)
+    }
+    
+    func configureProgress(measureProgress: [MeasureProgressView.ViewModel]) {
+        configureProgressView(models: measureProgress)
     }
     
     func updateRows(with viewModel: ViewModel, indexPath: IndexPath) {
