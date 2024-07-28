@@ -380,6 +380,22 @@ final class MeasureViewController: UIViewController {
         present(floatingPanel, animated: true, completion: nil)
     }
     
+    private func showKeyboardInputView(id: Int, inputViewModel: InputView.ViewModel) {
+        let floatingController = KeyboardFloatingPanelController()
+        keyboardFloating = floatingController
+        let viewController = InputModalViewController(
+            id: id,
+            title: "",
+            inputViewModel: inputViewModel,
+            buttonTitle: "Готово"
+        )
+        
+        viewController.delegate = self
+
+        floatingController.set(contentViewController: viewController)
+        present(floatingController, animated: true, completion: nil)
+    }
+    
     @objc private func tapCalendarButton() {
         let viewController = CalendarAlertViewController().then {
             $0.delegate = self
@@ -472,45 +488,27 @@ extension MeasureViewController: MeasureCellEventsRespondable {
     }
     
     func tapWeight() {
-        let floatingController = KeyboardFloatingPanelController()
-        keyboardFloating = floatingController
-        let viewController = InputModalViewController(
+        showKeyboardInputView(
             id: MeasureField.weight.rawValue,
-            title: "",
             inputViewModel: InputView.ViewModel(
                 id: MeasureField.weight.rawValue,
                 keyboardType: .numberPad,
                 title: "Утренний вес, кг",
                 placeholder: ". . ."
-            ),
-            buttonTitle: "Готово"
+            )
         )
-        
-        viewController.delegate = self
-
-        floatingController.set(contentViewController: viewController)
-        present(floatingController, animated: true, completion: nil)
     }
     
     func tapStep() {
-        let floatingController = KeyboardFloatingPanelController()
-        keyboardFloating = floatingController
-        let viewController = InputModalViewController(
+        showKeyboardInputView(
             id: MeasureField.step.rawValue,
-            title: "",
             inputViewModel: InputView.ViewModel(
                 id: MeasureField.step.rawValue,
                 keyboardType: .numberPad,
                 title: "Сколько шагов прошли? (цель 10.000)",
                 placeholder: ". . ."
-            ),
-            buttonTitle: "Готово"
+            )
         )
-        
-        viewController.delegate = self
-
-        floatingController.set(contentViewController: viewController)
-        present(floatingController, animated: true, completion: nil)
     }
     
     func tapTraining() {
@@ -546,6 +544,7 @@ extension MeasureViewController: TrainingTypeModalViewDelegate {
     func didTapView(type: TrainingTypeModalViewController.SelectableModalType, id: Int) {
         switch type {
         case .isTrainingToday:
+            selectedTrainingId = nil
             measure.trainigId = id
             measure.training = id == .zero ? "Да, сегодня была тренировка" : "Нет, сегодня я батонил(а)"
             if id == .zero {
@@ -588,6 +587,7 @@ extension MeasureViewController: MeasureSaveCellEventsRespondable {
         measure.training = nil
         measure.trainigId = nil
         measure.trainingSection = []
+        selectedTrainingId = nil
         configureMeasure()
     }
 }
@@ -624,24 +624,15 @@ extension MeasureViewController: TrainingCellEventsRespondable {
     
     func tapTime(id: Int) {
         selectedTrainingId = id
-        let floatingController = KeyboardFloatingPanelController()
-        keyboardFloating = floatingController
-        let viewController = InputModalViewController(
+        showKeyboardInputView(
             id: MeasureField.timeTraining.rawValue,
-            title: "",
             inputViewModel: InputView.ViewModel(
                 id: MeasureField.weight.rawValue,
                 keyboardType: .numberPad,
                 title: "Продолжительность, мин",
                 placeholder: ". . ."
-            ),
-            buttonTitle: "Готово"
+            )
         )
-        
-        viewController.delegate = self
-
-        floatingController.set(contentViewController: viewController)
-        present(floatingController, animated: true, completion: nil)
     }
     
     func tapUniform(id: Int) {
@@ -685,66 +676,39 @@ extension MeasureViewController: TrainingCellEventsRespondable {
 
 extension MeasureViewController: MeasureAdditionalTaskCellEventsRespondable {
     func tapNeck() {
-        let floatingController = KeyboardFloatingPanelController()
-        keyboardFloating = floatingController
-        let viewController = InputModalViewController(
+        showKeyboardInputView(
             id: MeasureField.neck.rawValue,
-            title: "",
             inputViewModel: InputView.ViewModel(
                 id: MeasureField.neck.rawValue,
                 keyboardType: .numberPad,
                 title: "Объем шеи, см",
                 placeholder: ". . ."
-            ),
-            buttonTitle: "Готово"
+            )
         )
-        
-        viewController.delegate = self
-
-        floatingController.set(contentViewController: viewController)
-        present(floatingController, animated: true, completion: nil)
     }
     
     func tapWaist() {
-        let floatingController = KeyboardFloatingPanelController()
-        keyboardFloating = floatingController
-        let viewController = InputModalViewController(
+        showKeyboardInputView(
             id: MeasureField.waist.rawValue,
-            title: "",
             inputViewModel: InputView.ViewModel(
                 id: MeasureField.waist.rawValue,
                 keyboardType: .numberPad,
                 title: "Объем талии, см",
                 placeholder: ". . ."
-            ),
-            buttonTitle: "Готово"
+            )
         )
-        
-        viewController.delegate = self
-
-        floatingController.set(contentViewController: viewController)
-        present(floatingController, animated: true, completion: nil)
     }
     
     func tapHips() {
-        let floatingController = KeyboardFloatingPanelController()
-        keyboardFloating = floatingController
-        let viewController = InputModalViewController(
+        showKeyboardInputView(
             id: MeasureField.hips.rawValue,
-            title: "",
             inputViewModel: InputView.ViewModel(
                 id: MeasureField.hips.rawValue,
                 keyboardType: .numberPad,
                 title: "Объем бедер, см",
                 placeholder: ". . ."
-            ),
-            buttonTitle: "Готово"
+            )
         )
-        
-        viewController.delegate = self
-
-        floatingController.set(contentViewController: viewController)
-        present(floatingController, animated: true, completion: nil)
     }
     
     func tapFrontPhoto() {

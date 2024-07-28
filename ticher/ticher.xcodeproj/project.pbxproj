@@ -105,6 +105,16 @@
 		BBF478BE2C34A29C00F705CD /* PortionDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478BC2C34A29B00F705CD /* PortionDTO.swift */; };
 		BBF478BF2C34A29C00F705CD /* QuickRecordDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478BD2C34A29B00F705CD /* QuickRecordDTO.swift */; };
 		BBF478C32C35F78C00F705CD /* BrandDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478C12C35F78B00F705CD /* BrandDTO.swift */; };
+		BBF812752C569C5F00623CD5 /* AllMeasurmentIndicatorsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF812712C569C5F00623CD5 /* AllMeasurmentIndicatorsDTO.swift */; };
+		BBF812762C569C5F00623CD5 /* MeasurmentDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF812722C569C5F00623CD5 /* MeasurmentDTO.swift */; };
+		BBF812772C569C5F00623CD5 /* MeasurmentAdditionalTaskDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF812732C569C5F00623CD5 /* MeasurmentAdditionalTaskDTO.swift */; };
+		BBF812782C569C5F00623CD5 /* FullMeasurmentDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF812742C569C5F00623CD5 /* FullMeasurmentDTO.swift */; };
+		BBF8127A2C569D4A00623CD5 /* TrainingSessionDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF812792C569D4A00623CD5 /* TrainingSessionDTO.swift */; };
+		BBF8127C2C569F7200623CD5 /* MeasurmentMediaDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF8127B2C569F7200623CD5 /* MeasurmentMediaDTO.swift */; };
+		BBF8127F2C56A10300623CD5 /* MeasurmentsNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF8127D2C56A10300623CD5 /* MeasurmentsNetwork.swift */; };
+		BBF812802C56A10300623CD5 /* MeasurmentsAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF8127E2C56A10300623CD5 /* MeasurmentsAPIService.swift */; };
+		BBF812832C56A32300623CD5 /* MeasurmentEventDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF812812C56A32300623CD5 /* MeasurmentEventDTO.swift */; };
+		BBF812842C56A32300623CD5 /* CreateMeasurmentEventDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF812822C56A32300623CD5 /* CreateMeasurmentEventDTO.swift */; };
 		BBFB95BC2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95BB2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift */; };
 		BBFB95C02C46DDDA00D235B3 /* InputModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95BF2C46DDDA00D235B3 /* InputModalView.swift */; };
 		BBFB95C22C46DDE000D235B3 /* InputModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95C12C46DDE000D235B3 /* InputModalViewController.swift */; };
@@ -356,6 +366,16 @@
 		BBF478BC2C34A29B00F705CD /* PortionDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PortionDTO.swift; sourceTree = "<group>"; };
 		BBF478BD2C34A29B00F705CD /* QuickRecordDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QuickRecordDTO.swift; sourceTree = "<group>"; };
 		BBF478C12C35F78B00F705CD /* BrandDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrandDTO.swift; sourceTree = "<group>"; };
+		BBF812712C569C5F00623CD5 /* AllMeasurmentIndicatorsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AllMeasurmentIndicatorsDTO.swift; sourceTree = "<group>"; };
+		BBF812722C569C5F00623CD5 /* MeasurmentDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeasurmentDTO.swift; sourceTree = "<group>"; };
+		BBF812732C569C5F00623CD5 /* MeasurmentAdditionalTaskDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeasurmentAdditionalTaskDTO.swift; sourceTree = "<group>"; };
+		BBF812742C569C5F00623CD5 /* FullMeasurmentDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FullMeasurmentDTO.swift; sourceTree = "<group>"; };
+		BBF812792C569D4A00623CD5 /* TrainingSessionDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrainingSessionDTO.swift; sourceTree = "<group>"; };
+		BBF8127B2C569F7200623CD5 /* MeasurmentMediaDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeasurmentMediaDTO.swift; sourceTree = "<group>"; };
+		BBF8127D2C56A10300623CD5 /* MeasurmentsNetwork.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeasurmentsNetwork.swift; sourceTree = "<group>"; };
+		BBF8127E2C56A10300623CD5 /* MeasurmentsAPIService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeasurmentsAPIService.swift; sourceTree = "<group>"; };
+		BBF812812C56A32300623CD5 /* MeasurmentEventDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeasurmentEventDTO.swift; sourceTree = "<group>"; };
+		BBF812822C56A32300623CD5 /* CreateMeasurmentEventDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CreateMeasurmentEventDTO.swift; sourceTree = "<group>"; };
 		BBFB95BB2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = KeyboardFloatingPanelController.swift; sourceTree = "<group>"; };
 		BBFB95BF2C46DDDA00D235B3 /* InputModalView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InputModalView.swift; sourceTree = "<group>"; };
 		BBFB95C12C46DDE000D235B3 /* InputModalViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InputModalViewController.swift; sourceTree = "<group>"; };
@@ -1063,6 +1083,14 @@
 		BBFB95C62C46F46600D235B3 /* DTO */ = {
 			isa = PBXGroup;
 			children = (
+				BBF812822C56A32300623CD5 /* CreateMeasurmentEventDTO.swift */,
+				BBF812812C56A32300623CD5 /* MeasurmentEventDTO.swift */,
+				BBF8127B2C569F7200623CD5 /* MeasurmentMediaDTO.swift */,
+				BBF812792C569D4A00623CD5 /* TrainingSessionDTO.swift */,
+				BBF812712C569C5F00623CD5 /* AllMeasurmentIndicatorsDTO.swift */,
+				BBF812742C569C5F00623CD5 /* FullMeasurmentDTO.swift */,
+				BBF812732C569C5F00623CD5 /* MeasurmentAdditionalTaskDTO.swift */,
+				BBF812722C569C5F00623CD5 /* MeasurmentDTO.swift */,
 			);
 			path = DTO;
 			sourceTree = "<group>";
@@ -1080,6 +1108,8 @@
 		BBFB95C82C46F47200D235B3 /* Service */ = {
 			isa = PBXGroup;
 			children = (
+				BBF8127E2C56A10300623CD5 /* MeasurmentsAPIService.swift */,
+				BBF8127D2C56A10300623CD5 /* MeasurmentsNetwork.swift */,
 			);
 			path = Service;
 			sourceTree = "<group>";
@@ -1762,8 +1792,10 @@
 				BB6C088A2BFD289E006932A2 /* OnboardingView.swift in Sources */,
 				FFC227392BEBB720006D1F0B /* Error+Extension.swift in Sources */,
 				FFC2284C2BEBB80C006D1F0B /* ButtonStyles.swift in Sources */,
+				BBF812842C56A32300623CD5 /* CreateMeasurmentEventDTO.swift in Sources */,
 				BB4839862C00AA1A003EE628 /* OnboardingHealthStepView.swift in Sources */,
 				FFC2287A2BEBB80C006D1F0B /* EmptyView.swift in Sources */,
+				BBF812782C569C5F00623CD5 /* FullMeasurmentDTO.swift in Sources */,
 				FFC227322BEBB720006D1F0B /* Weak.swift in Sources */,
 				BB3ECFD92BF4BDF700AACC08 /* AuthorizationAPIService.swift in Sources */,
 				FFC227472BEBB720006D1F0B /* NSMutableAttributedString.swift in Sources */,
@@ -1836,11 +1868,13 @@
 				BBFB95BC2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift in Sources */,
 				BB8BC1DF2C4EA0A40032E94A /* MeasureAdditionalTaskCell.swift in Sources */,
 				BB218FD92C177E1100F2B332 /* FoodTypeView.swift in Sources */,
+				BBF8127A2C569D4A00623CD5 /* TrainingSessionDTO.swift in Sources */,
 				BB4AB48F2BF7788C00292A40 /* OtpPasswordController.swift in Sources */,
 				BB3ECFE12BF4C45100AACC08 /* SignInView.swift in Sources */,
 				BB218FD62C177E1100F2B332 /* EatedFoodView.swift in Sources */,
 				FFC2271D2BEBB720006D1F0B /* TokenKeychainStorage.swift in Sources */,
 				BB6C088E2BFD294C006932A2 /* OnboardingAPIService.swift in Sources */,
+				BBF812762C569C5F00623CD5 /* MeasurmentDTO.swift in Sources */,
 				BB855ADF2BFE698200DDDC79 /* OnboardingSelectableViewController.swift in Sources */,
 				BB8C0EF12C07733900F13E43 /* TabBarViewController.swift in Sources */,
 				BB6211282C123D07002319DD /* CircularProgressSubheaderView.swift in Sources */,
@@ -1858,6 +1892,7 @@
 				FFC227382BEBB720006D1F0B /* UIView+Animations.swift in Sources */,
 				BBFCBE7C2C245797004E66CD /* SearchedProductCell.swift in Sources */,
 				FFC228782BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallRotateChase.swift in Sources */,
+				BBF812772C569C5F00623CD5 /* MeasurmentAdditionalTaskDTO.swift in Sources */,
 				BB8C1E142C109FF100F95789 /* FoodDiaryAPIService.swift in Sources */,
 				FFC227612BEBB720006D1F0B /* IsProd.swift in Sources */,
 				BB3ECFE52BF4C7CB00AACC08 /* AuthorizationInputType.swift in Sources */,
@@ -1882,6 +1917,8 @@
 				BB3ECFD22BF4B06F00AACC08 /* InputView.swift in Sources */,
 				FFC2272B2BEBB720006D1F0B /* ApplicationKeyWindowGetter.swift in Sources */,
 				BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */,
+				BBF8127C2C569F7200623CD5 /* MeasurmentMediaDTO.swift in Sources */,
+				BBF8127F2C56A10300623CD5 /* MeasurmentsNetwork.swift in Sources */,
 				BBFCBE7E2C2457A0004E66CD /* ProductDetailsViewController.swift in Sources */,
 				BB2190092C1A159400F2B332 /* SelectableModalView.swift in Sources */,
 				BB6C08942BFD3A39006932A2 /* OnboardingStep.swift in Sources */,
@@ -1901,6 +1938,7 @@
 				BB8BC1E22C4EA0A40032E94A /* TrainingCell.swift in Sources */,
 				BBFB95C42C46DEF100D235B3 /* RadioSelectView.swift in Sources */,
 				BBB34B852BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift in Sources */,
+				BBF812752C569C5F00623CD5 /* AllMeasurmentIndicatorsDTO.swift in Sources */,
 				FFC228592BEBB80C006D1F0B /* PagingCollectionViewLayout.swift in Sources */,
 				FFC228732BEBB80C006D1F0B /* NVActivityIndicatorShape.swift in Sources */,
 				BB8BC1E02C4EA0A40032E94A /* MeasureView.swift in Sources */,
@@ -1913,6 +1951,7 @@
 				BBF478C32C35F78C00F705CD /* BrandDTO.swift in Sources */,
 				BB37393B2BEE3DDD0097B92D /* SplashScreenViewController.swift in Sources */,
 				BB8BC1E72C4EAB650032E94A /* MeasureProgressView.swift in Sources */,
+				BBF812802C56A10300623CD5 /* MeasurmentsAPIService.swift in Sources */,
 				BB3739342BEE29E70097B92D /* StartViewControllerProtocol.swift in Sources */,
 				FFC227362BEBB720006D1F0B /* MainError.swift in Sources */,
 				BB218FD82C177E1100F2B332 /* FoodDiaryProgressView.swift in Sources */,
@@ -1941,6 +1980,7 @@
 				BB3ECFE32BF4C45600AACC08 /* SignInViewController.swift in Sources */,
 				FFC2272F2BEBB720006D1F0B /* TapticImpactGenerator.swift in Sources */,
 				FFC227452BEBB720006D1F0B /* String+Time.swift in Sources */,
+				BBF812832C56A32300623CD5 /* MeasurmentEventDTO.swift in Sources */,
 				FFC2287C2BEBB80C006D1F0B /* ShadowAppearance.swift in Sources */,
 				FFC226972BEBB2AB006D1F0B /* AppDelegate.swift in Sources */,
 				BBFCBE4A2C21B142004E66CD /* QickRecordingProvider.swift in Sources */,

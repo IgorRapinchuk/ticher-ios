@@ -34,7 +34,7 @@ enum BarItem: Int {
         case .materials:
             UIImage(named: "yogaTabBar") ?? UIImage()
         case .measurements:
-            UIImage(named: "materialsTabBar") ?? UIImage()
+            UIImage(named: "plusBlack") ?? UIImage()
         case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
         case .chat:

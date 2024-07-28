@@ -133,6 +133,7 @@ extension TrainingCell: Configurable {
         self.id = viewModel.id
         button.isHidden = viewModel.isButtonHidden
         button.isEnabled = viewModel.isButtonEnabled
+        button.layer.borderColor = viewModel.isButtonEnabled ? UIColor.violet.cgColor : UIColor.lightGray.cgColor
         titleLabel.text = viewModel.title
         typeInputView.configure(with: viewModel.type)
         timeInputView.configure(with: viewModel.time)
