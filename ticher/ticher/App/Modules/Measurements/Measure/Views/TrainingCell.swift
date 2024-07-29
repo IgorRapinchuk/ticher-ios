@@ -56,8 +56,10 @@ final class TrainingCell: UITableViewCell {
     }
     
     private lazy var button = BaseButton<VioletBorderButtonStyle>().then {
-        $0.setImage(UIImage(named: "plusWhite")?.withTintColor(.black), for: .normal)
+        $0.setImage(UIImage(named: "plusWhite")?.withTintColor(.violet), for: .normal)
         $0.setImage(UIImage(named: "plusWhite")?.withTintColor(.lightGray), for: .disabled)
+        $0.setTitleColor(.violet, for: .normal)
+        $0.setTitleColor(.lightGray, for: .disabled)
         $0.setTitle("Тренировка", for: .normal)
         $0.imageEdgeInsets = appearance.imageEdgeInsets
         $0.addTarget(self, action: #selector(tapAddTraining), for: .touchUpInside)

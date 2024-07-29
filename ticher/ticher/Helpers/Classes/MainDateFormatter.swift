@@ -94,6 +94,8 @@ final class MainDateFormatter {
         case formatEEEdMMMM = "EEE, d MMMM"
         /// 06 апреля, cб
         case formatddMMMME = "dd MMMM, E"
+        /// cб
+        case formatE = "E"
         /// 06/2019
         case formatMMyyyy = "MM/yyyy"
         /// 01.12

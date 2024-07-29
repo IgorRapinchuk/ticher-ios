@@ -49,12 +49,15 @@ extension MeasurmentsAPIService: BaseAPIService, AccessTokenAuthorizable {
 //        case .deleteFoodEvents:
 //            return .requestParameters(parameters: [:], encoding: parameterEncoding)
         case .updateMeasurmentEvent(_, let model):
-            let trainingSession: [String : Any] = [
-                "id": model.trainingSession.id,
-                "type": model.trainingSession.type,
-                "duration": model.trainingSession.duration,
-                "intensity": model.trainingSession.intensity
-            ]
+            var trainingSession: [[String : Any]] = [[String : Any]]()
+            model.trainingSession.forEach { training in
+                trainingSession.append([
+                    "id": training.id,
+                    "type": training.type,
+                    "duration": training.duration,
+                    "intensity": training.intensity
+                ])
+            }
             
             let parameters: [String : Any] = [
                 "steps": model.steps,
@@ -64,11 +67,15 @@ extension MeasurmentsAPIService: BaseAPIService, AccessTokenAuthorizable {
 
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
         case .measurmentEvent(model: let model):
-            let trainingSession: [String : Any] = [
-                "type": model.trainingSession.type,
-                "duration": model.trainingSession.duration,
-                "intensity": model.trainingSession.intensity
-            ]
+            var trainingSession: [[String : Any]] = [[String : Any]]()
+            model.trainingSession.forEach { training in
+                trainingSession.append([
+                    "id": training.id,
+                    "type": training.type,
+                    "duration": training.duration,
+                    "intensity": training.intensity
+                ])
+            }
             
             let parameters: [String : Any] = [
                 "date": model.date,
@@ -83,9 +90,9 @@ extension MeasurmentsAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "neck": model.neck,
                 "hips": model.hips,
                 "waist": model.waist,
-                "neckMedia": model.neckMedia.uri,
-                "hipsMedia": model.hipsMedia.uri,
-                "waistMedia": model.waistMedia.uri,
+                "neckMedia": model.neckMedia?.url,
+                "hipsMedia": model.hipsMedia?.url,
+                "waistMedia": model.waistMedia?.url,
             ]
             
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)

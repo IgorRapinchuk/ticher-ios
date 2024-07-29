@@ -16,5 +16,6 @@ struct UserProfileDTO: Codable {
     let isConfirmed: Bool
     let isOnboarded: Bool
     let isBlocked: Bool
+    let isPaid:Bool
     let onboarding: UserOnboardingDTO?
 }

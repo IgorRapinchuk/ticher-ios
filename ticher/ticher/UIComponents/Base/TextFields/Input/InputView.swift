@@ -310,7 +310,7 @@ extension InputView: Configurable {
         titleLabel.text = viewModel.title
         textField.text = viewModel.text
         textField.attributedPlaceholder = NSAttributedString(
-            string: viewModel.placeholder,
+            string: viewModel.placeholder ?? "",
             attributes: [
                 NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.semibold, size: 16)
             ]

@@ -168,28 +168,42 @@ final class MeasureAdditionalTaskCell: UITableViewCell {
 
 extension MeasureAdditionalTaskCell: Configurable {
     struct ViewModel {
-        let isShowHips: Bool
         let infoColor: UIColor
         let title: String
-        let neck: InputView.ViewModel
-        let waist: InputView.ViewModel
+        let neck: InputView.ViewModel?
+        let waist: InputView.ViewModel?
         let hips: InputView.ViewModel?
-        let frontPhoto: InputView.ViewModel
-        let sidePhoto: InputView.ViewModel
-        let backPhoto: InputView.ViewModel
+        let frontPhoto: InputView.ViewModel?
+        let sidePhoto: InputView.ViewModel?
+        let backPhoto: InputView.ViewModel?
     }
     
     func configure(with viewModel: ViewModel) {
         titleLabel.text = viewModel.title
         cornerInfoView.backgroundColor = viewModel.infoColor
-        neckInputView.configure(with: viewModel.neck)
-        waistInputView.configure(with: viewModel.waist)
-        hipsInputView.isHidden = !viewModel.isShowHips
+        neckInputView.isHidden = viewModel.neck == nil
+        if let neck = viewModel.neck {
+            neckInputView.configure(with: neck)
+        }
+        waistInputView.isHidden = viewModel.waist == nil
+        if let waist = viewModel.waist {
+            waistInputView.configure(with: waist)
+        }
+        hipsInputView.isHidden = viewModel.hips == nil
         if let hips = viewModel.hips {
             hipsInputView.configure(with: hips)
         }
-        frontPhotoInputView.configure(with: viewModel.frontPhoto)
-        sidePhotoInputView.configure(with: viewModel.sidePhoto)
-        backPhotoInputView.configure(with: viewModel.backPhoto)
+        frontPhotoInputView.isHidden = viewModel.frontPhoto == nil
+        if let frontPhoto = viewModel.frontPhoto {
+            frontPhotoInputView.configure(with: frontPhoto)
+        }
+        sidePhotoInputView.isHidden = viewModel.frontPhoto == nil
+        if let sidePhoto = viewModel.sidePhoto {
+            sidePhotoInputView.configure(with: sidePhoto)
+        }
+        backPhotoInputView.isHidden = viewModel.backPhoto == nil
+        if let backPhoto = viewModel.backPhoto {
+            backPhotoInputView.configure(with: backPhoto)
+        }
     }
 }

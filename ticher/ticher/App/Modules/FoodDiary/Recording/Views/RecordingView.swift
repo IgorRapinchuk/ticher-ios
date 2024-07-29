@@ -40,7 +40,8 @@ final class RecordingView: UIView {
     }
     
     private lazy var saveButton = BaseButton<VioletButtonStyle>().then {
-        $0.setImage(UIImage(named: "save"), for: .normal)
+        $0.setImage(UIImage(named: "save")?.withTintColor(.white), for: .normal)
+        $0.setImage(UIImage(named: "save")?.withTintColor(.bgGray), for: .disabled)
         $0.imageEdgeInsets = appearance.imageEdgeInsets
         $0.setTitle("Сохранить", for: .normal)
         $0.addTarget(self, action: #selector(onSaveButtonTapped), for: .touchUpInside)

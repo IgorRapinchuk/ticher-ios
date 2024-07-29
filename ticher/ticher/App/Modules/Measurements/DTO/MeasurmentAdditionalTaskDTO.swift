@@ -3,12 +3,23 @@ import Foundation
 import UIKit
 
 struct MeasurmentAdditionalTaskDTO: Codable {
-    let id: Int
-    let date: String
-    let neck: Int
-    let waist: Int
-    let hips: Int
-    let neckMedia: MeasurmentMediaDTO
-    let waistMedia: MeasurmentMediaDTO
-    let hipsMedia: MeasurmentMediaDTO
+    var id: Int = .zero
+    var date: String = ""
+    var neck: Int? = nil
+    var waist: Int? = nil
+    var hips: Int? = nil
+    var neckMedia: MeasurmentMediaDTO? = nil
+    var waistMedia: MeasurmentMediaDTO? = nil
+    var hipsMedia: MeasurmentMediaDTO? = nil
+    
+    init(id: Int = .zero, date: String = "", neck: Int? = nil, waist: Int? = nil, hips: Int? = nil, neckMedia: MeasurmentMediaDTO? = nil, waistMedia: MeasurmentMediaDTO? = nil, hipsMedia: MeasurmentMediaDTO? = nil) {
+        self.id = id
+        self.date = date
+        self.neck = neck
+        self.waist = waist
+        self.hips = hips
+        self.neckMedia = neckMedia
+        self.waistMedia = waistMedia
+        self.hipsMedia = hipsMedia
+    }
 }

@@ -1,0 +1,27 @@
+
+import Foundation
+
+final class UserStorage {
+    private enum Keys {
+        static let isPremiumVersion = "Premium Version"
+        static let isMale = "Gender"
+    }
+    
+    static var isPremiumVersion: Bool {
+        get {
+            return UserDefaults.standard.bool(forKey: Keys.isPremiumVersion)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Keys.isPremiumVersion)
+        }
+    }
+    
+    static var isMale: Bool {
+        get {
+            return UserDefaults.standard.bool(forKey: Keys.isMale)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Keys.isMale)
+        }
+    }
+}
