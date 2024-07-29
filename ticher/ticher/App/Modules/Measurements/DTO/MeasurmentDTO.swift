@@ -5,10 +5,10 @@ import UIKit
 struct MeasurmentDTO: Codable {
     let id: Int?
     let date: String
-    let percentage: Int
+    let percentage: Float
     let indicators: AllMeasurmentIndicatorsDTO
     let calories: Int?
     let weight: Int?
     let steps: Int?
-    let trainingSession: [TrainingSessionDTO]
+    let trainingSessions: [TrainingSessionDTO]
 }

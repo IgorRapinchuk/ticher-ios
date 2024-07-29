@@ -24,6 +24,7 @@ final class MainAlertViewController: UIViewController {
         case deleteProduct
         case successAddProduct
         case successEditProduct
+        case successSaveMeasure
     }
     
     private lazy var contentView = UIView().then {

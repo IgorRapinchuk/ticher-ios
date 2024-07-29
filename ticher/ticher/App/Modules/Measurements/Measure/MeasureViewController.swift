@@ -51,7 +51,8 @@ final class MeasureViewController: UIViewController {
     private var selectedTrainingId: Int?
     
     private var isSaveButtonEnabled: Bool {
-        true
+        createMeasure.weight != nil &&
+        createMeasure.steps != nil
     }
     
     private var isTrainingButtonEnabled: Bool {
@@ -78,16 +79,15 @@ final class MeasureViewController: UIViewController {
         } else if !ScreenInfoStorage.isInfoPremiumMeasureWatched && UserStorage.isPremiumVersion {
             showPremiumMeasureInfo()
             ScreenInfoStorage.isInfoPremiumMeasureWatched = true
-            // TODO: - Так же добавить проверку заполнил ли клиент доп инфо и премиум ли
-        } else if currentDate.dayNumberOfWeek() == 7 {
+        } else if !additionalTask.isFull() && UserStorage.isPremiumVersion {
             showAdditionalTaskInfo()
         }
-        obtainData()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         configureNavigation()
+        obtainData()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -121,10 +121,10 @@ final class MeasureViewController: UIViewController {
     
     private func configureProgress() {
         let model = measure?.measurments.map {
-            var date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMdd)
+            var date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
             var progressColor = UIColor()
             var dayColor = UIColor()
-            if $0.date == MainDateFormatter.string(from: Date(), with: .formatE) {
+            if MainDateFormatter.string(from: date ?? Date(), with: .formatE) == MainDateFormatter.string(from: currentDate, with: .formatE) {
                 progressColor = .violet
                 dayColor = .black
             } else if $0.id == nil {
@@ -153,14 +153,22 @@ final class MeasureViewController: UIViewController {
     private func configureMeasure() {
         var rows = [TableRowRepresentable]()
         
-        let isWeightEditingEnabled = currentDate == Date() && UserStorage.isPremiumVersion
-        let date = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
-        let isStepEditingEnabled = ((measure?.measurments.map { $0.date })?.contains(date) ?? false) && UserStorage.isPremiumVersion
+        let currentDateString = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+        let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
+        
+        let isWeightEditingEnabled = currentDateString == todayDateString && UserStorage.isPremiumVersion
+        let isStepEditingEnabled = ((measure?.measurments.map {
+            let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd)
+        })?.contains(currentDateString) ?? false) && UserStorage.isPremiumVersion
         
         let weightText = createMeasure.weight == nil ? nil : "\(createMeasure.weight ?? .zero)"
         let stepsText = createMeasure.steps == nil ? nil : "\(createMeasure.steps ?? .zero)"
         
-        let currentMeasure = measure?.measurments.first { $0.date == MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd) }
+        let currentMeasure = measure?.measurments.first {
+            let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd) == MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+        }
         
         rows.append(TableRow<MeasureCell>(viewModel: .init(
             isShowBanner: !UserStorage.isPremiumVersion,
@@ -172,7 +180,7 @@ final class MeasureViewController: UIViewController {
                 title: "Утренний вес, кг",
                 text: isWeightEditingEnabled ? weightText : nil,
                 placeholder: (isWeightEditingEnabled ? ". . ." : weightText) ?? "",
-                isEditingEnabled: isWeightEditingEnabled
+                isEditingEnabled: false
             ),
             step: InputView.ViewModel(
                 id: MeasureField.step.rawValue,
@@ -180,7 +188,7 @@ final class MeasureViewController: UIViewController {
                 title: "Сколько шагов прошли? (цель \(currentMeasure?.indicators.steps ?? .zero))",
                 text: isStepEditingEnabled ? stepsText : nil,
                 placeholder: (isStepEditingEnabled ? ". . ." : stepsText) ?? "",
-                isEditingEnabled: isStepEditingEnabled
+                isEditingEnabled: false
             ),
             calories: InputView.ViewModel(
                 id: MeasureField.step.rawValue,
@@ -201,8 +209,24 @@ final class MeasureViewController: UIViewController {
             )
         )))
         
-        
         createMeasure.trainingSession.enumerated().forEach { (index, model) in
+            
+            let typeName = model.type == "cardio"
+            ? "Кардио"
+            : "Гипертрофированная"
+            
+            var intensityName = String()
+            switch model.intensity {
+            case 0:
+                intensityName = "Осталась сухой"
+            case 1:
+                intensityName = "Еле намокла"
+            case 2:
+                intensityName = "Промокла от пота"
+            default:
+                break
+            }
+            
             rows.append(TableRow<TrainingCell>(viewModel: TrainingCell.ViewModel(
                 id: index,
                 isButtonHidden: createMeasure.trainingSession.count - 1 != index,
@@ -212,7 +236,7 @@ final class MeasureViewController: UIViewController {
                     id: MeasureField.typeTraining.rawValue,
                     keyboardType: .default,
                     title: "Какой тип тренировки был?",
-                    text: model.type == "" ? nil : model.typeName,
+                    text: model.type == "" ? nil : typeName,
                     placeholder: ". . .",
                     rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
                     isEditingEnabled: false
@@ -231,7 +255,7 @@ final class MeasureViewController: UIViewController {
                     id: MeasureField.step.rawValue,
                     keyboardType: .default,
                     title: "Спортивная форма",
-                    text: model.intensity == .zero ? nil : model.intensityName,
+                    text: model.intensity == nil ? nil : intensityName,
                     placeholder: ". . .",
                     rightViewType: .image(image: UIImage(named: "arrowRight")?.withTintColor(.lightGray)),
                     isEditingEnabled: false
@@ -239,67 +263,97 @@ final class MeasureViewController: UIViewController {
             )))
         }
         
-        //        // TODO: - Добавить проверку на день недели и отправку фото и премиум ли
-        //
-        //        rows.append(TableRow<MeasureAdditionalTaskCell>(viewModel: MeasureAdditionalTaskCell.ViewModel(
-        //            infoColor: .customGreen.withAlphaComponent(0.2),
-        //            title: "Дополнительное задание",
-        //            neck: InputView.ViewModel(
-        //                id: MeasureField.neck.rawValue,
-        //                keyboardType: .default,
-        //                title: "Объем шеи, см",
-        //                text: measure.neck == nil ? nil : "\(measure.neck ?? .zero)",
-        //                placeholder: ". . .",
-        //                hintText: "Измеряется самое узкое место ближе к челюсти",
-        //                isEditingEnabled: false
-        //            ),
-        //            waist: InputView.ViewModel(
-        //                id: MeasureField.waist.rawValue,
-        //                keyboardType: .default,
-        //                title: "Объем талии, см",
-        //                text: measure.waist == nil ? nil : "\(measure.waist ?? .zero)",
-        //                placeholder: ". . .",
-        //                hintText: "Измеряется вокруг талии в точке с наименьшим объемом",
-        //                isEditingEnabled: false
-        //            ),
-        //            hips: !UserStorage.isMale
-        //            ? InputView.ViewModel(
-        //                id: MeasureField.hips.rawValue,
-        //                keyboardType: .default,
-        //                title: "Объем бедер, см",
-        //                text: measure.hips == nil ? nil : "\(measure.hips ?? .zero)",
-        //                placeholder: ". . .",
-        //                isEditingEnabled: false
-        //            )
-        //            : nil,
-        //            frontPhoto: InputView.ViewModel(
-        //                id: MeasureField.frontPhoto.rawValue,
-        //                keyboardType: .default,
-        //                title: "Фотография спереди",
-        //                text: measure.photo.frontPhoto == nil ? nil : measure.photo.frontPhoto,
-        //                placeholder: "",
-        //                rightViewType: .image(image: UIImage(named: measure.photo.frontPhoto == nil ? "plusBlack" : "close")?.withTintColor(.black)),
-        //                isEditingEnabled: false
-        //            ),
-        //            sidePhoto: InputView.ViewModel(
-        //                id: MeasureField.sidePhoto.rawValue,
-        //                keyboardType: .default,
-        //                title: "Фотография cбоку",
-        //                text: measure.photo.sidePhoto == nil ? nil : measure.photo.sidePhoto,
-        //                placeholder: "",
-        //                rightViewType: .image(image: UIImage(named: measure.photo.sidePhoto == nil ? "plusBlack" : "close")?.withTintColor(.black)),
-        //                isEditingEnabled: false
-        //            ),
-        //            backPhoto: InputView.ViewModel(
-        //                id: MeasureField.backPhoto.rawValue,
-        //                keyboardType: .default,
-        //                title: "Фотография сзади",
-        //                text: measure.photo.backPhoto == nil ? nil : measure.photo.backPhoto,
-        //                placeholder: "",
-        //                rightViewType: .image(image: UIImage(named: measure.photo.backPhoto == nil ? "plusBlack" : "close")?.withTintColor(.black)),
-        //                isEditingEnabled: false
-        //            )
-        //        )))
+        if UserStorage.isPremiumVersion && !additionalTask.isFull() {
+            
+            rows.append(TableRow<MeasureAdditionalTaskCell>(viewModel: MeasureAdditionalTaskCell.ViewModel(
+                infoColor: .customGreen.withAlphaComponent(0.2),
+                title: "Дополнительное задание",
+                neck: measure?.additionalTask?.neck == nil
+                ? InputView.ViewModel(
+                    id: MeasureField.neck.rawValue,
+                    keyboardType: .default,
+                    title: "Объем шеи, см",
+                    text: additionalTask.neck == nil ? nil : "\(additionalTask.neck ?? .zero)",
+                    placeholder: ". . .",
+                    hintText: "Измеряется самое узкое место ближе к челюсти",
+                    isEditingEnabled: false
+                )
+                : nil,
+                waist: InputView.ViewModel(
+                    id: MeasureField.waist.rawValue,
+                    keyboardType: .default,
+                    title: "Объем талии, см",
+                    text: additionalTask.waist == nil ? nil : "\(additionalTask.waist ?? .zero)",
+                    placeholder: ". . .",
+                    hintText: "Измеряется вокруг талии в точке с наименьшим объемом",
+                    isEditingEnabled: false
+                ),
+                hips: !UserStorage.isMale
+                ? InputView.ViewModel(
+                    id: MeasureField.hips.rawValue,
+                    keyboardType: .default,
+                    title: "Объем бедер, см",
+                    text: additionalTask.hips == nil ? nil : "\(additionalTask.hips ?? .zero)",
+                    placeholder: ". . .",
+                    isEditingEnabled: false
+                )
+                : nil,
+                frontPhoto: InputView.ViewModel(
+                    id: MeasureField.frontPhoto.rawValue,
+                    keyboardType: .default,
+                    title: "Фотография спереди",
+                    text: additionalTask.neckMedia.url == "" ? nil : additionalTask.neckMedia.url,
+                    placeholder: "",
+                    rightViewType: .image(image: UIImage(named: additionalTask.neckMedia.url == "" ? "plusBlack" : "close")?.withTintColor(.black)),
+                    onSelect: {
+                        self.tapFrontPhoto()
+                    },
+                    onSelectRightView: {
+                        guard self.additionalTask.neckMedia.url != "" else { return }
+                        self.additionalTask.neckMedia.url = ""
+                        self.additionalTask.neckData = nil
+                        self.configureMeasure()
+                    },
+                    isEditingEnabled: true
+                ),
+                sidePhoto: InputView.ViewModel(
+                    id: MeasureField.sidePhoto.rawValue,
+                    keyboardType: .default,
+                    title: "Фотография cбоку",
+                    text: additionalTask.waistMedia.url == "" ? nil : additionalTask.waistMedia.url,
+                    placeholder: "",
+                    rightViewType: .image(image: UIImage(named: additionalTask.waistMedia.url == "" ? "plusBlack" : "close")?.withTintColor(.black)),
+                    onSelect: {
+                        self.tapSidePhoto()
+                    },
+                    onSelectRightView: {
+                        guard self.additionalTask.waistMedia.url != "" else { return }
+                        self.additionalTask.waistMedia.url = ""
+                        self.additionalTask.waistData = nil
+                        self.configureMeasure()
+                    },
+                    isEditingEnabled: true
+                ),
+                backPhoto: InputView.ViewModel(
+                    id: MeasureField.backPhoto.rawValue,
+                    keyboardType: .default,
+                    title: "Фотография сзади",
+                    text: additionalTask.hipsMedia.url == "" ? nil : additionalTask.hipsMedia.url,
+                    placeholder: "",
+                    rightViewType: .image(image: UIImage(named: additionalTask.hipsMedia.url == "" ? "plusBlack" : "close")?.withTintColor(.black)),
+                    onSelect: {
+                        self.tapBackPhoto()
+                    },
+                    onSelectRightView: {
+                        guard self.additionalTask.hipsMedia.url != "" else { return }
+                        self.additionalTask.hipsMedia.url = ""
+                        self.additionalTask.hipsData = nil
+                        self.configureMeasure()
+                    },
+                    isEditingEnabled: true
+                )
+            )))
+        }
         
         rows.append(TableRow<MeasureSaveCell>(viewModel: .init(isButtonEnabled: isSaveButtonEnabled)))
         
@@ -376,6 +430,27 @@ final class MeasureViewController: UIViewController {
         present(floatingController, animated: true, completion: nil)
     }
     
+    private func convertSaveModel() {
+        let currentMeasure = measure?.measurments.first {
+            let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return MainDateFormatter.string(
+                from: date ?? Date(), with: .formatyyyyMMdd
+            ) == MainDateFormatter.string(from: currentDate ?? Date(), with: .formatyyyyMMdd)
+        }
+        createMeasure.date = currentMeasure?.date ?? ""
+        createMeasure.weight = currentMeasure?.weight
+        createMeasure.steps = currentMeasure?.steps
+        createMeasure.trainingSession = currentMeasure?.trainingSessions ?? []
+        additionalTask.id = measure?.additionalTask?.id ?? .zero
+        additionalTask.date = measure?.additionalTask?.date ?? ""
+        additionalTask.neck = measure?.additionalTask?.neck
+        additionalTask.waist = measure?.additionalTask?.waist
+        additionalTask.hips = measure?.additionalTask?.hips
+        additionalTask.neckMedia = measure?.additionalTask?.neckMedia ?? MeasurmentMediaDTO()
+        additionalTask.waistMedia = measure?.additionalTask?.waistMedia ?? MeasurmentMediaDTO()
+        additionalTask.hipsMedia = measure?.additionalTask?.hipsMedia ?? MeasurmentMediaDTO()
+    }
+    
     @objc private func tapCalendarButton() {
         let viewController = CalendarAlertViewController().then {
             $0.delegate = self
@@ -408,39 +483,92 @@ private extension MeasureViewController {
     private func obtainMeasurments() {
         showSpinner()
         measurmentsNetwork.getMeasurments(
-            date: MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
+            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
         ) { [weak self] result in
+            self?.hideSpinner()
             switch result {
             case let .success(measurments):
                 self?.measure = measurments
-                let currentMeasure = measurments.measurments.first { $0.date == MainDateFormatter.string(from: self?.currentDate ?? Date(), with: .formatyyyyMMdd) }
-                self?.createMeasure.date = currentMeasure?.date ?? ""
-                self?.createMeasure.weight = currentMeasure?.weight
-                self?.createMeasure.steps = currentMeasure?.steps
-                self?.createMeasure.trainingSession = currentMeasure?.trainingSession ?? []
-                self?.additionalTask.id = measurments.additionalTask?.id ?? .zero
-                self?.additionalTask.date = measurments.additionalTask?.date ?? ""
-                self?.additionalTask.neck = measurments.additionalTask?.neck
-                self?.additionalTask.waist = measurments.additionalTask?.waist
-                self?.additionalTask.hips = measurments.additionalTask?.hips
-                self?.additionalTask.neckMedia = measurments.additionalTask?.neckMedia
-                self?.additionalTask.waistMedia = measurments.additionalTask?.waistMedia
-                self?.additionalTask.hipsMedia = measurments.additionalTask?.hipsMedia
+                self?.convertSaveModel()
                 self?.configureProgress()
                 self?.configureMeasure()
-                //                let viewController = MainAlertViewController().then {
-                //                    $0.delegate = self
-                //                }
-                //                viewController.type = .successAddProduct
-                //                viewController.configure(with: .init(
-                //                    image: UIImage(named: "success"),
-                //                    title: "Данные сохранены",
-                //                    description: nil,
-                //                    buttonsTitle: ["Ок"]
-                //                ))
-                //
-                //                viewController.modalPresentationStyle = .overFullScreen
-                //                self?.present(viewController, animated: false)
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func measurmentEvent() {
+        dispatchGroup.enter()
+        showSpinner()
+        measurmentsNetwork.measurmentEvents(
+            model: createMeasure
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(_):
+                let viewController = MainAlertViewController().then {
+                    $0.delegate = self
+                }
+                viewController.type = .successSaveMeasure
+                viewController.configure(with: .init(
+                    image: UIImage(named: "success"),
+                    title: "Данные сохранены",
+                    description: nil,
+                    buttonsTitle: ["Ок"]
+                ))
+                
+                viewController.modalPresentationStyle = .overFullScreen
+                self?.present(viewController, animated: false)
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func updateMeasurmentEvent(id: String) {
+        dispatchGroup.enter()
+        showSpinner()
+        measurmentsNetwork.updateMeasurmentEvents(
+            id: id,
+            model: createMeasure
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(_):
+                let viewController = MainAlertViewController().then {
+                    $0.delegate = self
+                }
+                viewController.type = .successSaveMeasure
+                viewController.configure(with: .init(
+                    image: UIImage(named: "success"),
+                    title: "Данные сохранены",
+                    description: nil,
+                    buttonsTitle: ["Ок"]
+                ))
+                
+                viewController.modalPresentationStyle = .overFullScreen
+                self?.present(viewController, animated: false)
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func measurmentAdditionalTasks() {
+        dispatchGroup.enter()
+        showSpinner()
+        measurmentsNetwork.measurmentAdditionalTasks(
+            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
+            model: additionalTask
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(_):
+                break
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -490,14 +618,6 @@ extension MeasureViewController: InputModalViewDelegate {
     }
 }
 
-// MARK: - MainAlertViewControllerDelegate
-
-extension MeasureViewController: MainAlertViewControllerDelegate {
-    func onButtonTapped(type: MainAlertViewController.AlertType, id: Int) {
-        
-    }
-}
-
 // MARK: - MeasureCellEventsRespondable
 
 extension MeasureViewController: MeasureCellEventsRespondable {
@@ -506,6 +626,11 @@ extension MeasureViewController: MeasureCellEventsRespondable {
     }
     
     func tapWeight() {
+        let currentDateString = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+        let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
+        
+        let isWeightEditingEnabled = currentDateString == todayDateString && UserStorage.isPremiumVersion
+        guard isWeightEditingEnabled else { return }
         showKeyboardInputView(
             id: MeasureField.weight.rawValue,
             inputViewModel: InputView.ViewModel(
@@ -518,6 +643,14 @@ extension MeasureViewController: MeasureCellEventsRespondable {
     }
     
     func tapStep() {
+        let currentDateString = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+        let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
+        
+        let isStepEditingEnabled = ((measure?.measurments.map {
+            let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd)
+        })?.contains(currentDateString) ?? false) && UserStorage.isPremiumVersion
+        guard isStepEditingEnabled else { return }
         showKeyboardInputView(
             id: MeasureField.step.rawValue,
             inputViewModel: InputView.ViewModel(
@@ -563,26 +696,17 @@ extension MeasureViewController: TrainingTypeModalViewDelegate {
         switch type {
         case .isTrainingToday:
             selectedTrainingId = nil
-            createMeasure.trainingSession = id == .zero ? [TrainingSessionDTO()] : []
+            if id == .zero {
+                createMeasure.trainingSession.append(TrainingSessionDTO())
+            } else {
+                createMeasure.trainingSession.removeAll()
+            }
         case .trainigType:
-            createMeasure.trainingSession[selectedTrainingId ?? .zero].typeName = id == .zero
+            createMeasure.trainingSession[selectedTrainingId ?? .zero].type = id == .zero
             ? "cardio"
-            : "Гипертрофированная"
-            createMeasure.trainingSession[selectedTrainingId ?? .zero].typeName = id == .zero
-            ? "Кардио"
-            : "Гипертрофированная"
+            : "hypertrophied"
         case .sportUniform:
             createMeasure.trainingSession[selectedTrainingId ?? .zero].intensity = id
-            switch id {
-            case .zero:
-                createMeasure.trainingSession[selectedTrainingId ?? .zero].intensityName = "Осталась сухой"
-            case 1:
-                createMeasure.trainingSession[selectedTrainingId ?? .zero].intensityName = "Еле намокла"
-            case 2:
-                createMeasure.trainingSession[selectedTrainingId ?? .zero].intensityName = "Промокла от пота"
-            default:
-                break
-            }
         default:
             break
         }
@@ -590,11 +714,55 @@ extension MeasureViewController: TrainingTypeModalViewDelegate {
     }
 }
 
+// MARK: - MainAlertViewControllerDelegate
+
+extension MeasureViewController: MainAlertViewControllerDelegate {
+    func onButtonTapped(type: MainAlertViewController.AlertType, id: Int) {
+        switch type {
+        case .successSaveMeasure:
+            self.dismiss(animated: false) {
+                self.obtainMeasurments()
+            }
+        default:
+            break
+        }
+    }
+}
+
 // MARK: - MeasureAdditionalTaskCellEventsRespondable
 
 extension MeasureViewController: MeasureSaveCellEventsRespondable {
     func onSaveButtonTapped() {
-        // TODO
+        let currentMeasure = measure?.measurments.first {
+            let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd) == MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+        }
+        
+        if let id = currentMeasure?.id {
+            updateMeasurmentEvent(id: "\(id)")
+        } else {
+            measurmentEvent()
+        }
+        
+        if !additionalTask.isFull() && UserStorage.isPremiumVersion {
+            measurmentAdditionalTasks()
+        }
+        
+        dispatchGroup.notify(queue: .main) {
+            let viewController = MainAlertViewController().then {
+                $0.delegate = self
+            }
+            viewController.type = .successSaveMeasure
+            viewController.configure(with: .init(
+                image: UIImage(named: "success"),
+                title: "Данные сохранены",
+                description: nil,
+                buttonsTitle: ["Ок"]
+            ))
+            
+            viewController.modalPresentationStyle = .overFullScreen
+            self.present(viewController, animated: false)
+        }
     }
     
     func onClearButtonTapped() {
@@ -746,20 +914,25 @@ extension MeasureViewController: MeasureAdditionalTaskCellEventsRespondable {
 extension MeasureViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         
-//        if let imageURL = info[UIImagePickerController.InfoKey.imageURL] as? URL {
-//            switch selectedMeasurePhoto {
-//            case .frontPhoto:
-//                measure.photo.frontPhoto = imageURL.lastPathComponent
-//            case .sidePhoto:
-//                measure.photo.sidePhoto = imageURL.lastPathComponent
-//            case .backPhoto:
-//                measure.photo.backPhoto = imageURL.lastPathComponent
-//            default:
-//                break
-//            }
-//        }
-//        configureMeasure()
-//        dismiss(animated: true)
+        if let pickedImage = info[UIImagePickerController.InfoKey.editedImage] as? UIImage
+            ?? info[UIImagePickerController.InfoKey.originalImage] as? UIImage,
+            let imageURL = info[UIImagePickerController.InfoKey.imageURL] as? URL {
+            switch selectedMeasurePhoto {
+            case .frontPhoto:
+                additionalTask.neckData = pickedImage.jpegData(compressionQuality: 0.8)
+                additionalTask.neckMedia.url = imageURL.lastPathComponent
+            case .sidePhoto:
+                additionalTask.waistData = pickedImage.jpegData(compressionQuality: 0.8)
+                additionalTask.waistMedia.url = imageURL.lastPathComponent
+            case .backPhoto:
+                additionalTask.hipsData = pickedImage.jpegData(compressionQuality: 0.8)
+                additionalTask.hipsMedia.url = imageURL.lastPathComponent
+            default:
+                break
+            }
+        }
+        configureMeasure()
+        dismiss(animated: true)
     }
 }
 

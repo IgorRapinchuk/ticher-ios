@@ -3,8 +3,15 @@ import Foundation
 import UIKit
 
 struct MeasurmentMediaDTO: Codable {
-    let id: Int
-    let type: String
-    let url: String
-    let size: Int
+    var id: Int = .zero
+    var type: String = ""
+    var url: String = ""
+    var size: Int = .zero
+    
+    init(id: Int = .zero, type: String = "", url: String = "", size: Int = .zero) {
+        self.id = id
+        self.type = type
+        self.url = url
+        self.size = size
+    }
 }

@@ -272,6 +272,8 @@ extension ProductsViewController: MainAlertViewControllerDelegate {
                 self.searchVC.products.removeAll()
                 self.searchVC.obtainProducts(isOffsetReload: true)
             }
+        default:
+            break
         }
     }
 }

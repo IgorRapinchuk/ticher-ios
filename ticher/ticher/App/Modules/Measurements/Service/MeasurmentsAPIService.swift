@@ -46,56 +46,86 @@ extension MeasurmentsAPIService: BaseAPIService, AccessTokenAuthorizable {
         switch self {
         case .getMeasurments:
             return .requestPlain
-//        case .deleteFoodEvents:
-//            return .requestParameters(parameters: [:], encoding: parameterEncoding)
         case .updateMeasurmentEvent(_, let model):
             var trainingSession: [[String : Any]] = [[String : Any]]()
             model.trainingSession.forEach { training in
-                trainingSession.append([
+                var params = [
                     "id": training.id,
                     "type": training.type,
                     "duration": training.duration,
-                    "intensity": training.intensity
-                ])
+                ]
+                if let intensity = training.intensity {
+                    params["intensity"] = intensity
+                }
+                trainingSession.append(params)
             }
             
-            let parameters: [String : Any] = [
-                "steps": model.steps,
-                "weight": model.weight,
+            var parameters: [String : Any] = [
                 "trainingSessions":trainingSession
             ]
+            
+            if let steps = model.steps {
+                parameters["steps"] = steps
+            }
+            
+            if let weight = model.weight {
+                parameters["weight"] = weight
+            }
 
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
         case .measurmentEvent(model: let model):
             var trainingSession: [[String : Any]] = [[String : Any]]()
             model.trainingSession.forEach { training in
-                trainingSession.append([
-                    "id": training.id,
+                var params = [
                     "type": training.type,
                     "duration": training.duration,
-                    "intensity": training.intensity
-                ])
+                ]
+                if let intensity = training.intensity {
+                    params["intensity"] = intensity
+                }
+                trainingSession.append(params)
             }
             
-            let parameters: [String : Any] = [
+            var parameters: [String : Any] = [
                 "date": model.date,
-                "steps": model.steps,
-                "weight": model.weight,
                 "trainingSessions":trainingSession
             ]
+            
+            if let steps = model.steps {
+                parameters["steps"] = steps
+            }
+            
+            if let weight = model.weight {
+                parameters["weight"] = weight
+            }
             
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
         case let .measurmentAdditionalTask(date, model):
             let parameters: [String : Any] = [
                 "neck": model.neck,
                 "hips": model.hips,
-                "waist": model.waist,
-                "neckMedia": model.neckMedia?.url,
-                "hipsMedia": model.hipsMedia?.url,
-                "waistMedia": model.waistMedia?.url,
+                "waist": model.waist
             ]
             
-            return .requestParameters(parameters: parameters, encoding: parameterEncoding)
+            var formData = [Moya.MultipartFormData]()
+            
+            if let neckData = model.neckData {
+                formData.append(Moya.MultipartFormData(provider: .data(neckData), name: "neckMedia", fileName: "neck.jpeg", mimeType: "image/jpeg"))
+            }
+            
+            if let hipsData = model.hipsData {
+                formData.append(Moya.MultipartFormData(provider: .data(hipsData), name: "hipsMedia", fileName: "hips.jpeg", mimeType: "image/jpeg"))
+            }
+            
+            if let waistData = model.waistData {
+                formData.append(Moya.MultipartFormData(provider: .data(waistData), name: "waistMedia", fileName: "waist.jpeg", mimeType: "image/jpeg"))
+            }
+                
+            if !formData.isEmpty {
+                return .uploadCompositeMultipart(formData, urlParameters: parameters)
+            } else {
+                return .requestParameters(parameters: parameters, encoding: parameterEncoding)
+            }
         }
     }
     

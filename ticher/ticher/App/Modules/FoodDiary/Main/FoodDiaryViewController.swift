@@ -633,6 +633,8 @@ extension FoodDiaryViewController: MainAlertViewControllerDelegate {
             self.dismiss(animated: false) {
                 self.obtainFoodEvents()
             }
+        default:
+            break
         }
     }
 }
