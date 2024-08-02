@@ -100,32 +100,61 @@ extension MeasurmentsAPIService: BaseAPIService, AccessTokenAuthorizable {
             }
             
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
-        case let .measurmentAdditionalTask(date, model):
-            let parameters: [String : Any] = [
-                "neck": model.neck,
-                "hips": model.hips,
-                "waist": model.waist
-            ]
-            
+        case let .measurmentAdditionalTask(_, model):
             var formData = [Moya.MultipartFormData]()
             
+            if let neck = model.neck {
+                formData.append(Moya.MultipartFormData(
+                    provider: .data(neck.description.data(using: .utf8) ?? Data()),
+                    name: "neck",
+                    mimeType: "text/plain"
+                ))
+            }
+            
+            if let hips = model.hips {
+                formData.append(Moya.MultipartFormData(
+                    provider: .data(hips.description.data(using: .utf8) ?? Data()),
+                    name: "hips",
+                    mimeType: "text/plain"
+                ))
+            }
+            
+            if let waist = model.waist {
+                formData.append(Moya.MultipartFormData(
+                    provider: .data(waist.description.data(using: .utf8) ?? Data()),
+                    name: "waist",
+                    mimeType: "text/plain"
+                ))
+            }
+            
             if let neckData = model.neckData {
-                formData.append(Moya.MultipartFormData(provider: .data(neckData), name: "neckMedia", fileName: "neck.jpeg", mimeType: "image/jpeg"))
+                formData.append(Moya.MultipartFormData(
+                    provider: .data(neckData),
+                    name: "neckMedia",
+                    fileName: model.neckMedia?.url,
+                    mimeType: "image/jpeg"
+                ))
             }
             
             if let hipsData = model.hipsData {
-                formData.append(Moya.MultipartFormData(provider: .data(hipsData), name: "hipsMedia", fileName: "hips.jpeg", mimeType: "image/jpeg"))
+                formData.append(Moya.MultipartFormData(
+                    provider: .data(hipsData),
+                    name: "hipsMedia",
+                    fileName: model.hipsMedia?.url,
+                    mimeType: "image/jpeg"
+                ))
             }
             
             if let waistData = model.waistData {
-                formData.append(Moya.MultipartFormData(provider: .data(waistData), name: "waistMedia", fileName: "waist.jpeg", mimeType: "image/jpeg"))
+                formData.append(Moya.MultipartFormData(
+                    provider: .data(waistData),
+                    name: "waistMedia",
+                    fileName: model.waistMedia?.url,
+                    mimeType: "image/jpeg   "
+                ))
             }
                 
-            if !formData.isEmpty {
-                return .uploadCompositeMultipart(formData, urlParameters: parameters)
-            } else {
-                return .requestParameters(parameters: parameters, encoding: parameterEncoding)
-            }
+            return .uploadMultipart(formData)
         }
     }
     

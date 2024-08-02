@@ -21,6 +21,7 @@ private extension Constants {
 }
 
 protocol MeasureProgressViewEventsRespondable {
+    func tapContentView(id: Int)
 }
 
 final class MeasureProgressView: UIView {
@@ -39,6 +40,7 @@ final class MeasureProgressView: UIView {
     private lazy var responder = Weak(firstResponder(of: MeasureProgressViewEventsRespondable.self))
     
     private var currentProgress: Float = .zero
+    private var id: Int?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -54,6 +56,8 @@ final class MeasureProgressView: UIView {
         backgroundColor = .white
         addSubviews()
         makeConstraints()
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
+        addGestureRecognizer(tapGesture)
     }
     
     private func addSubviews() {
@@ -75,16 +79,22 @@ final class MeasureProgressView: UIView {
             make.size.equalTo(grid.space36)
         }
     }
+    
+    @objc private func tapContentView() {
+        responder.object?.tapContentView(id: id ?? .zero)
+    }
 }
 
 // MARK: - Configurable
 
 extension MeasureProgressView: Configurable {
     struct ViewModel {
+        let id: Int
         let measureProgress: MeasureProgress
     }
     
     func configure(with viewModel: ViewModel) {
+        id = viewModel.id
         dayLabel.text = viewModel.measureProgress.day
         dayLabel.textColor = viewModel.measureProgress.dayColor
         progressView.trackColor = viewModel.measureProgress.trackColor

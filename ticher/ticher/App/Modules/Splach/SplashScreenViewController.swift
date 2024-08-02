@@ -77,7 +77,7 @@ final class SplashScreenViewController: UIViewController {
 
 private extension SplashScreenViewController {
     private func obtainRefresh() {
-//        TokenKeychainStorage.clearTokens()
+        TokenKeychainStorage.clearTokens()
         guard
             let userID = Int(TokenKeychainStorage.userID ?? ""),
             let clientID = TokenKeychainStorage.clientID,

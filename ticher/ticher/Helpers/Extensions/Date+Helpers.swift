@@ -97,6 +97,12 @@ extension Date {
             options: []
         )!
     }
+    
+    /// Получаем предыдущее воскресенье от даты
+    func lastWeekSunday() -> Date {
+        let thisWeekMonday = self.thisWeekMonday()
+        return thisWeekMonday.dateByAddingDays(-1)
+    }
 
     /// Получаем воскресенье той недели, в которую попадает дата
     func thisWeekSunday() -> Date {

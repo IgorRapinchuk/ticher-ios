@@ -5,6 +5,7 @@ final class UserStorage {
     private enum Keys {
         static let isPremiumVersion = "Premium Version"
         static let isMale = "Gender"
+        static let sentWeight = "Sent Weight"
     }
     
     static var isPremiumVersion: Bool {
@@ -22,6 +23,15 @@ final class UserStorage {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Keys.isMale)
+        }
+    }
+    
+    static var sentWeight: [String] {
+        get {
+            return UserDefaults.standard.stringArray(forKey: Keys.sentWeight) ?? []
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Keys.sentWeight)
         }
     }
 }

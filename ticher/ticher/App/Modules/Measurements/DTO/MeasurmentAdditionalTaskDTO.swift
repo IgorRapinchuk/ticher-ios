@@ -11,9 +11,9 @@ struct MeasurmentAdditionalTaskDTO: Codable {
     var neckData: Data? = nil
     var waistData: Data? = nil
     var hipsData: Data? = nil
-    var neckMedia: MeasurmentMediaDTO = MeasurmentMediaDTO()
-    var waistMedia: MeasurmentMediaDTO = MeasurmentMediaDTO()
-    var hipsMedia: MeasurmentMediaDTO = MeasurmentMediaDTO()
+    var neckMedia: MeasurmentMediaDTO? = nil
+    var waistMedia: MeasurmentMediaDTO? = nil
+    var hipsMedia: MeasurmentMediaDTO? = nil
     
     init(
         id: Int = .zero,
@@ -21,9 +21,9 @@ struct MeasurmentAdditionalTaskDTO: Codable {
         neck: Int? = nil,
         waist: Int? = nil,
         hips: Int? = nil,
-        neckMedia: MeasurmentMediaDTO = MeasurmentMediaDTO(),
-        waistMedia: MeasurmentMediaDTO = MeasurmentMediaDTO(),
-        hipsMedia: MeasurmentMediaDTO = MeasurmentMediaDTO()
+        neckMedia: MeasurmentMediaDTO? = nil,
+        waistMedia: MeasurmentMediaDTO? = nil,
+        hipsMedia: MeasurmentMediaDTO? = nil
     ) {
         self.id = id
         self.date = date

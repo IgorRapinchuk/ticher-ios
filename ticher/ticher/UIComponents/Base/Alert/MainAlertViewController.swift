@@ -22,6 +22,7 @@ final class MainAlertViewController: UIViewController {
     
     enum AlertType {
         case deleteProduct
+        case notSaveMeasure
         case successAddProduct
         case successEditProduct
         case successSaveMeasure

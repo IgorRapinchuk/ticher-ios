@@ -64,6 +64,9 @@ final class MeasureViewController: UIViewController {
         createMeasure.trainingSession.last?.intensity != nil
     }
     
+    private var isSavedData: Bool = false
+    private var selectedIndexTabBar: Int?
+    
     override func loadView() {
         super.loadView()
         view = contentView
@@ -71,6 +74,7 @@ final class MeasureViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.tabBarController?.delegate = self
         view.backgroundColor = .minGray
         contentView.backgroundColor = .minGray
         if !ScreenInfoStorage.isInfoMeasureWatched && !UserStorage.isPremiumVersion {
@@ -120,14 +124,14 @@ final class MeasureViewController: UIViewController {
     }
     
     private func configureProgress() {
-        let model = measure?.measurments.map {
-            var date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+        let model = measure?.measurments.enumerated().map { (index, model) in
+            var date = MainDateFormatter.date(from: model.date, with: .formatyyyyMMddTHHmmssSSSZ)
             var progressColor = UIColor()
             var dayColor = UIColor()
             if MainDateFormatter.string(from: date ?? Date(), with: .formatE) == MainDateFormatter.string(from: currentDate, with: .formatE) {
                 progressColor = .violet
                 dayColor = .black
-            } else if $0.id == nil {
+            } else if model.id == nil {
                 progressColor = .lightGray
                 dayColor = .lightGray
             } else {
@@ -135,10 +139,12 @@ final class MeasureViewController: UIViewController {
                 dayColor = .black
             }
             
-            return MeasureProgressView.ViewModel(measureProgress: MeasureProgress(
+            return MeasureProgressView.ViewModel(
+                id: index,
+                measureProgress: MeasureProgress(
                 day: MainDateFormatter.string(from: date ?? Date(), with: .formatE),
                 dayColor: dayColor,
-                progress: Float($0.calories ?? .zero) / Float($0.indicators.calories),
+                progress: Float(model.calories ?? .zero) / Float(model.indicators.calories),
                 progressColor: progressColor,
                 trackColor: .bgGray
             ))
@@ -156,7 +162,9 @@ final class MeasureViewController: UIViewController {
         let currentDateString = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
         let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
         
-        let isWeightEditingEnabled = currentDateString == todayDateString && UserStorage.isPremiumVersion
+        let isWeightEditingEnabled = currentDateString == todayDateString &&
+        UserStorage.isPremiumVersion &&
+        !UserStorage.sentWeight.contains(MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd))
         let isStepEditingEnabled = ((measure?.measurments.map {
             let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
             return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd)
@@ -178,16 +186,16 @@ final class MeasureViewController: UIViewController {
                 id: MeasureField.weight.rawValue,
                 keyboardType: .default,
                 title: "Утренний вес, кг",
-                text: isWeightEditingEnabled ? weightText : nil,
-                placeholder: (isWeightEditingEnabled ? ". . ." : weightText) ?? "",
+                text: isWeightEditingEnabled || !UserStorage.isPremiumVersion ? weightText : nil,
+                placeholder: (isWeightEditingEnabled || !UserStorage.isPremiumVersion ? ". . ." : weightText) ?? "",
                 isEditingEnabled: false
             ),
             step: InputView.ViewModel(
                 id: MeasureField.step.rawValue,
                 keyboardType: .default,
                 title: "Сколько шагов прошли? (цель \(currentMeasure?.indicators.steps ?? .zero))",
-                text: isStepEditingEnabled ? stepsText : nil,
-                placeholder: (isStepEditingEnabled ? ". . ." : stepsText) ?? "",
+                text: isStepEditingEnabled || !UserStorage.isPremiumVersion ? stepsText : nil,
+                placeholder: (isStepEditingEnabled || !UserStorage.isPremiumVersion ? ". . ." : stepsText) ?? "",
                 isEditingEnabled: false
             ),
             calories: InputView.ViewModel(
@@ -263,7 +271,7 @@ final class MeasureViewController: UIViewController {
             )))
         }
         
-        if UserStorage.isPremiumVersion && !additionalTask.isFull() {
+        if UserStorage.isPremiumVersion && !(measure?.additionalTask?.isFull() ?? false) {
             
             rows.append(TableRow<MeasureAdditionalTaskCell>(viewModel: MeasureAdditionalTaskCell.ViewModel(
                 infoColor: .customGreen.withAlphaComponent(0.2),
@@ -302,15 +310,19 @@ final class MeasureViewController: UIViewController {
                     id: MeasureField.frontPhoto.rawValue,
                     keyboardType: .default,
                     title: "Фотография спереди",
-                    text: additionalTask.neckMedia.url == "" ? nil : additionalTask.neckMedia.url,
+                    text: additionalTask.neckMedia == nil ? nil : URL(string: additionalTask.neckMedia?.url ?? "")?
+                        .lastPathComponent,
                     placeholder: "",
-                    rightViewType: .image(image: UIImage(named: additionalTask.neckMedia.url == "" ? "plusBlack" : "close")?.withTintColor(.black)),
+                    rightViewType: .image(image: UIImage(named: additionalTask.neckMedia == nil ? "plusBlack" : "close")?.withTintColor(.black)),
                     onSelect: {
                         self.tapFrontPhoto()
                     },
                     onSelectRightView: {
-                        guard self.additionalTask.neckMedia.url != "" else { return }
-                        self.additionalTask.neckMedia.url = ""
+                        guard self.additionalTask.neckMedia != nil else {
+                            self.tapFrontPhoto()
+                            return
+                        }
+                        self.additionalTask.neckMedia = nil
                         self.additionalTask.neckData = nil
                         self.configureMeasure()
                     },
@@ -320,15 +332,19 @@ final class MeasureViewController: UIViewController {
                     id: MeasureField.sidePhoto.rawValue,
                     keyboardType: .default,
                     title: "Фотография cбоку",
-                    text: additionalTask.waistMedia.url == "" ? nil : additionalTask.waistMedia.url,
+                    text: additionalTask.waistMedia == nil ? nil : URL(string: additionalTask.waistMedia?.url ?? "")?
+                        .lastPathComponent,
                     placeholder: "",
-                    rightViewType: .image(image: UIImage(named: additionalTask.waistMedia.url == "" ? "plusBlack" : "close")?.withTintColor(.black)),
+                    rightViewType: .image(image: UIImage(named: additionalTask.waistMedia == nil ? "plusBlack" : "close")?.withTintColor(.black)),
                     onSelect: {
                         self.tapSidePhoto()
                     },
                     onSelectRightView: {
-                        guard self.additionalTask.waistMedia.url != "" else { return }
-                        self.additionalTask.waistMedia.url = ""
+                        guard self.additionalTask.waistMedia != nil else {
+                            self.tapSidePhoto()
+                            return
+                        }
+                        self.additionalTask.waistMedia = nil
                         self.additionalTask.waistData = nil
                         self.configureMeasure()
                     },
@@ -338,15 +354,19 @@ final class MeasureViewController: UIViewController {
                     id: MeasureField.backPhoto.rawValue,
                     keyboardType: .default,
                     title: "Фотография сзади",
-                    text: additionalTask.hipsMedia.url == "" ? nil : additionalTask.hipsMedia.url,
+                    text: additionalTask.hipsMedia == nil ? nil : URL(string: additionalTask.hipsMedia?.url ?? "")?
+                        .lastPathComponent,
                     placeholder: "",
-                    rightViewType: .image(image: UIImage(named: additionalTask.hipsMedia.url == "" ? "plusBlack" : "close")?.withTintColor(.black)),
+                    rightViewType: .image(image: UIImage(named: additionalTask.hipsMedia == nil ? "plusBlack" : "close")?.withTintColor(.black)),
                     onSelect: {
                         self.tapBackPhoto()
                     },
                     onSelectRightView: {
-                        guard self.additionalTask.hipsMedia.url != "" else { return }
-                        self.additionalTask.hipsMedia.url = ""
+                        guard self.additionalTask.hipsMedia != nil else {
+                            self.tapBackPhoto()
+                            return
+                        }
+                        self.additionalTask.hipsMedia = nil
                         self.additionalTask.hipsData = nil
                         self.configureMeasure()
                     },
@@ -446,9 +466,26 @@ final class MeasureViewController: UIViewController {
         additionalTask.neck = measure?.additionalTask?.neck
         additionalTask.waist = measure?.additionalTask?.waist
         additionalTask.hips = measure?.additionalTask?.hips
-        additionalTask.neckMedia = measure?.additionalTask?.neckMedia ?? MeasurmentMediaDTO()
-        additionalTask.waistMedia = measure?.additionalTask?.waistMedia ?? MeasurmentMediaDTO()
-        additionalTask.hipsMedia = measure?.additionalTask?.hipsMedia ?? MeasurmentMediaDTO()
+        additionalTask.neckMedia = measure?.additionalTask?.neckMedia
+        additionalTask.waistMedia = measure?.additionalTask?.waistMedia
+        additionalTask.hipsMedia = measure?.additionalTask?.hipsMedia
+    }
+    
+    private func showNotSendData() {
+        guard !isSavedData else { return }
+        let viewController = MainAlertViewController().then {
+            $0.delegate = self
+            $0.type = .notSaveMeasure
+            $0.configure(with: .init(
+                image: nil,
+                title: "Покинуть страницу?",
+                description: "У вас есть несохраненные данные. Вы действительно хотите покинуть страницу?",
+                buttonsTitle: ["Отменить", "Покинуть"]
+            ))
+        }
+        
+        viewController.modalPresentationStyle = .overFullScreen
+        present(viewController, animated: false, completion: nil)
     }
     
     @objc private func tapCalendarButton() {
@@ -508,19 +545,8 @@ private extension MeasureViewController {
             self?.hideSpinner()
             switch result {
             case let .success(_):
-                let viewController = MainAlertViewController().then {
-                    $0.delegate = self
-                }
-                viewController.type = .successSaveMeasure
-                viewController.configure(with: .init(
-                    image: UIImage(named: "success"),
-                    title: "Данные сохранены",
-                    description: nil,
-                    buttonsTitle: ["Ок"]
-                ))
-                
-                viewController.modalPresentationStyle = .overFullScreen
-                self?.present(viewController, animated: false)
+                UserStorage.sentWeight.append(MainDateFormatter.string(from: self?.currentDate ?? Date(), with: .formatyyyyMMdd))
+                self?.isSavedData = true
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -538,19 +564,7 @@ private extension MeasureViewController {
             self?.hideSpinner()
             switch result {
             case let .success(_):
-                let viewController = MainAlertViewController().then {
-                    $0.delegate = self
-                }
-                viewController.type = .successSaveMeasure
-                viewController.configure(with: .init(
-                    image: UIImage(named: "success"),
-                    title: "Данные сохранены",
-                    description: nil,
-                    buttonsTitle: ["Ок"]
-                ))
-                
-                viewController.modalPresentationStyle = .overFullScreen
-                self?.present(viewController, animated: false)
+                break
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -561,7 +575,7 @@ private extension MeasureViewController {
         dispatchGroup.enter()
         showSpinner()
         measurmentsNetwork.measurmentAdditionalTasks(
-            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
+            date: MainDateFormatter.string(from: currentDate.lastWeekSunday(), with: .formatyyyyMMdd),
             model: additionalTask
         ) { [weak self] result in
             self?.dispatchGroup.leave()
@@ -626,11 +640,12 @@ extension MeasureViewController: MeasureCellEventsRespondable {
     }
     
     func tapWeight() {
+        guard !UserStorage.sentWeight.contains(MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)) else { return }
         let currentDateString = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
         let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
         
         let isWeightEditingEnabled = currentDateString == todayDateString && UserStorage.isPremiumVersion
-        guard isWeightEditingEnabled else { return }
+        guard isWeightEditingEnabled || !UserStorage.isPremiumVersion else { return }
         showKeyboardInputView(
             id: MeasureField.weight.rawValue,
             inputViewModel: InputView.ViewModel(
@@ -650,7 +665,7 @@ extension MeasureViewController: MeasureCellEventsRespondable {
             let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
             return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd)
         })?.contains(currentDateString) ?? false) && UserStorage.isPremiumVersion
-        guard isStepEditingEnabled else { return }
+        guard isStepEditingEnabled || !UserStorage.isPremiumVersion else { return }
         showKeyboardInputView(
             id: MeasureField.step.rawValue,
             inputViewModel: InputView.ViewModel(
@@ -723,9 +738,34 @@ extension MeasureViewController: MainAlertViewControllerDelegate {
             self.dismiss(animated: false) {
                 self.obtainMeasurments()
             }
+        case .notSaveMeasure:
+            switch id {
+            case .zero:
+                self.dismiss(animated: false)
+            case 1:
+                self.dismiss(animated: false) {
+                    self.tabBarController?.selectedIndex = self.selectedIndexTabBar ?? .zero
+                }
+            default:
+                break
+            }
         default:
             break
         }
+    }
+}
+
+// MARK: - MeasureProgressViewEventsRespondable
+
+extension MeasureViewController: MeasureProgressViewEventsRespondable {
+    func tapContentView(id: Int) {
+        let dateString = measure?.measurments[safe: id]?.date ?? ""
+        let date = MainDateFormatter.date(from: dateString, with: .formatyyyyMMddTHHmmssSSSZ) ?? Date()
+        guard MainDateFormatter.string(from: date,with: .formatyyyyMMdd)
+                <= MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
+        else { return }
+        currentDate = MainDateFormatter.date(from: dateString, with: .formatyyyyMMddTHHmmssSSSZ) ?? Date()
+        obtainMeasurments()
     }
 }
 
@@ -744,7 +784,7 @@ extension MeasureViewController: MeasureSaveCellEventsRespondable {
             measurmentEvent()
         }
         
-        if !additionalTask.isFull() && UserStorage.isPremiumVersion {
+        if !(measure?.additionalTask?.isFull() ?? false) && UserStorage.isPremiumVersion {
             measurmentAdditionalTasks()
         }
         
@@ -909,6 +949,21 @@ extension MeasureViewController: MeasureAdditionalTaskCellEventsRespondable {
     }
 }
 
+// MARK: -
+
+extension MeasureViewController: UITabBarControllerDelegate {
+    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
+        guard !((viewController as? MainNavigationController)?.topViewController is MeasureViewController) else { return true }
+        selectedIndexTabBar = tabBarController.viewControllers?.firstIndex(of: viewController)
+        if isSavedData {
+            return true
+        } else {
+            showNotSendData()
+            return false
+        }
+    }
+}
+
 // MARK: - UIImagePickerControllerDelegate
 
 extension MeasureViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
@@ -920,13 +975,16 @@ extension MeasureViewController: UIImagePickerControllerDelegate, UINavigationCo
             switch selectedMeasurePhoto {
             case .frontPhoto:
                 additionalTask.neckData = pickedImage.jpegData(compressionQuality: 0.8)
-                additionalTask.neckMedia.url = imageURL.lastPathComponent
+                additionalTask.neckMedia = MeasurmentMediaDTO()
+                additionalTask.neckMedia?.url = imageURL.lastPathComponent
             case .sidePhoto:
                 additionalTask.waistData = pickedImage.jpegData(compressionQuality: 0.8)
-                additionalTask.waistMedia.url = imageURL.lastPathComponent
+                additionalTask.waistMedia = MeasurmentMediaDTO()
+                additionalTask.waistMedia?.url = imageURL.lastPathComponent
             case .backPhoto:
                 additionalTask.hipsData = pickedImage.jpegData(compressionQuality: 0.8)
-                additionalTask.hipsMedia.url = imageURL.lastPathComponent
+                additionalTask.hipsMedia = MeasurmentMediaDTO()
+                additionalTask.hipsMedia?.url = imageURL.lastPathComponent
             default:
                 break
             }
