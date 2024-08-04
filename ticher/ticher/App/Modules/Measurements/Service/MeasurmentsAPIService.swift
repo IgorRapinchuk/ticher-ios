@@ -153,7 +153,7 @@ extension MeasurmentsAPIService: BaseAPIService, AccessTokenAuthorizable {
                     mimeType: "image/jpeg   "
                 ))
             }
-                
+            
             return .uploadMultipart(formData)
         }
     }

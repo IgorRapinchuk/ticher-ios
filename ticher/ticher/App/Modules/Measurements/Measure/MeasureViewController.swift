@@ -50,11 +50,6 @@ final class MeasureViewController: UIViewController {
     
     private var selectedTrainingId: Int?
     
-    private var isSaveButtonEnabled: Bool {
-        createMeasure.weight != nil &&
-        createMeasure.steps != nil
-    }
-    
     private var isTrainingButtonEnabled: Bool {
         createMeasure.trainingSession[selectedTrainingId ?? .zero].type == "cardio"
         ? createMeasure.trainingSession.last?.type != nil &&
@@ -131,9 +126,6 @@ final class MeasureViewController: UIViewController {
             if MainDateFormatter.string(from: date ?? Date(), with: .formatE) == MainDateFormatter.string(from: currentDate, with: .formatE) {
                 progressColor = .violet
                 dayColor = .black
-            } else if model.id == nil {
-                progressColor = .lightGray
-                dayColor = .lightGray
             } else {
                 progressColor = .customGreen
                 dayColor = .black
@@ -271,7 +263,7 @@ final class MeasureViewController: UIViewController {
             )))
         }
         
-        if UserStorage.isPremiumVersion && !(measure?.additionalTask?.isFull() ?? false) {
+        if UserStorage.isPremiumVersion && !additionalTask.isFull() {
             
             rows.append(TableRow<MeasureAdditionalTaskCell>(viewModel: MeasureAdditionalTaskCell.ViewModel(
                 infoColor: .customGreen.withAlphaComponent(0.2),
@@ -287,7 +279,8 @@ final class MeasureViewController: UIViewController {
                     isEditingEnabled: false
                 )
                 : nil,
-                waist: InputView.ViewModel(
+                waist: measure?.additionalTask?.waist == nil
+                ? InputView.ViewModel(
                     id: MeasureField.waist.rawValue,
                     keyboardType: .default,
                     title: "Объем талии, см",
@@ -295,8 +288,9 @@ final class MeasureViewController: UIViewController {
                     placeholder: ". . .",
                     hintText: "Измеряется вокруг талии в точке с наименьшим объемом",
                     isEditingEnabled: false
-                ),
-                hips: !UserStorage.isMale
+                )
+                : nil,
+                hips: !UserStorage.isMale && measure?.additionalTask?.hips == nil
                 ? InputView.ViewModel(
                     id: MeasureField.hips.rawValue,
                     keyboardType: .default,
@@ -306,7 +300,8 @@ final class MeasureViewController: UIViewController {
                     isEditingEnabled: false
                 )
                 : nil,
-                frontPhoto: InputView.ViewModel(
+                frontPhoto: measure?.additionalTask?.neckMedia == nil
+                ? InputView.ViewModel(
                     id: MeasureField.frontPhoto.rawValue,
                     keyboardType: .default,
                     title: "Фотография спереди",
@@ -327,8 +322,10 @@ final class MeasureViewController: UIViewController {
                         self.configureMeasure()
                     },
                     isEditingEnabled: true
-                ),
-                sidePhoto: InputView.ViewModel(
+                )
+                : nil,
+                sidePhoto: measure?.additionalTask?.waistMedia == nil
+                ? InputView.ViewModel(
                     id: MeasureField.sidePhoto.rawValue,
                     keyboardType: .default,
                     title: "Фотография cбоку",
@@ -349,8 +346,10 @@ final class MeasureViewController: UIViewController {
                         self.configureMeasure()
                     },
                     isEditingEnabled: true
-                ),
-                backPhoto: InputView.ViewModel(
+                )
+                : nil,
+                backPhoto: measure?.additionalTask?.hipsMedia == nil
+                ? InputView.ViewModel(
                     id: MeasureField.backPhoto.rawValue,
                     keyboardType: .default,
                     title: "Фотография сзади",
@@ -372,10 +371,11 @@ final class MeasureViewController: UIViewController {
                     },
                     isEditingEnabled: true
                 )
+                : nil
             )))
         }
         
-        rows.append(TableRow<MeasureSaveCell>(viewModel: .init(isButtonEnabled: isSaveButtonEnabled)))
+        rows.append(TableRow<MeasureSaveCell>(viewModel: .init(isButtonEnabled: true)))
         
         contentView.configure(with: MeasureView.ViewModel(tableSections: [TableSection(rows: rows)]))
     }
@@ -564,7 +564,8 @@ private extension MeasureViewController {
             self?.hideSpinner()
             switch result {
             case let .success(_):
-                break
+                UserStorage.sentWeight.append(MainDateFormatter.string(from: self?.currentDate ?? Date(), with: .formatyyyyMMdd))
+                self?.isSavedData = true
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -765,6 +766,8 @@ extension MeasureViewController: MeasureProgressViewEventsRespondable {
                 <= MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
         else { return }
         currentDate = MainDateFormatter.date(from: dateString, with: .formatyyyyMMddTHHmmssSSSZ) ?? Date()
+        navigationController?.topViewController?.navigationItem.title =
+        MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
         obtainMeasurments()
     }
 }
@@ -784,7 +787,7 @@ extension MeasureViewController: MeasureSaveCellEventsRespondable {
             measurmentEvent()
         }
         
-        if !(measure?.additionalTask?.isFull() ?? false) && UserStorage.isPremiumVersion {
+        if !additionalTask.isFull() && UserStorage.isPremiumVersion {
             measurmentAdditionalTasks()
         }
         
@@ -949,7 +952,7 @@ extension MeasureViewController: MeasureAdditionalTaskCellEventsRespondable {
     }
 }
 
-// MARK: -
+// MARK: - UITabBarControllerDelegate
 
 extension MeasureViewController: UITabBarControllerDelegate {
     func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {

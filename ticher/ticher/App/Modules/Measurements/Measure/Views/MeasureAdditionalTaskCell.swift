@@ -197,7 +197,7 @@ extension MeasureAdditionalTaskCell: Configurable {
         if let frontPhoto = viewModel.frontPhoto {
             frontPhotoInputView.configure(with: frontPhoto)
         }
-        sidePhotoInputView.isHidden = viewModel.frontPhoto == nil
+        sidePhotoInputView.isHidden = viewModel.sidePhoto == nil
         if let sidePhoto = viewModel.sidePhoto {
             sidePhotoInputView.configure(with: sidePhoto)
         }
