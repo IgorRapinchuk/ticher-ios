@@ -52,10 +52,10 @@ final class MeasureViewController: UIViewController {
     
     private var isTrainingButtonEnabled: Bool {
         createMeasure.trainingSession[selectedTrainingId ?? .zero].type == "cardio"
-        ? createMeasure.trainingSession.last?.type != nil &&
-        createMeasure.trainingSession.last?.duration != nil
-        : createMeasure.trainingSession.last?.type != nil &&
-        createMeasure.trainingSession.last?.duration != nil &&
+        ? createMeasure.trainingSession.last?.type != "" &&
+        createMeasure.trainingSession.last?.duration != .zero
+        : createMeasure.trainingSession.last?.type != "" &&
+        createMeasure.trainingSession.last?.duration != .zero &&
         createMeasure.trainingSession.last?.intensity != nil
     }
     
@@ -69,7 +69,6 @@ final class MeasureViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.tabBarController?.delegate = self
         view.backgroundColor = .minGray
         contentView.backgroundColor = .minGray
         if !ScreenInfoStorage.isInfoMeasureWatched && !UserStorage.isPremiumVersion {
@@ -86,6 +85,8 @@ final class MeasureViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         configureNavigation()
+        tabBarController?.delegate = self
+        isSavedData = false
         obtainData()
     }
     
@@ -641,7 +642,10 @@ extension MeasureViewController: MeasureCellEventsRespondable {
     }
     
     func tapWeight() {
-        guard !UserStorage.sentWeight.contains(MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)) else { return }
+        guard 
+            !UserStorage.sentWeight.contains(MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)) ||
+            !UserStorage.isPremiumVersion
+        else { return }
         let currentDateString = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
         let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
         
@@ -745,6 +749,7 @@ extension MeasureViewController: MainAlertViewControllerDelegate {
                 self.dismiss(animated: false)
             case 1:
                 self.dismiss(animated: false) {
+                    self.tabBarController?.delegate = nil
                     self.tabBarController?.selectedIndex = self.selectedIndexTabBar ?? .zero
                 }
             default:
@@ -787,7 +792,7 @@ extension MeasureViewController: MeasureSaveCellEventsRespondable {
             measurmentEvent()
         }
         
-        if !additionalTask.isFull() && UserStorage.isPremiumVersion {
+        if !additionalTask.isFull() && UserStorage.isPremiumVersion && !additionalTask.isEmpty() {
             measurmentAdditionalTasks()
         }
         
@@ -956,14 +961,19 @@ extension MeasureViewController: MeasureAdditionalTaskCellEventsRespondable {
 
 extension MeasureViewController: UITabBarControllerDelegate {
     func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
-        guard !((viewController as? MainNavigationController)?.topViewController is MeasureViewController) else { return true }
         selectedIndexTabBar = tabBarController.viewControllers?.firstIndex(of: viewController)
+        guard !((viewController as? MainNavigationController)?.topViewController is MeasureViewController) else { return true }
         if isSavedData {
+            tabBarController.delegate = nil
             return true
         } else {
             showNotSendData()
             return false
         }
+    }
+    
+    func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
+        
     }
 }
 

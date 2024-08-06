@@ -61,16 +61,10 @@ extension MeasurmentsAPIService: BaseAPIService, AccessTokenAuthorizable {
             }
             
             var parameters: [String : Any] = [
-                "trainingSessions":trainingSession
+                "trainingSessions":trainingSession,
+                "steps": model.steps,
+                "weight": model.weight
             ]
-            
-            if let steps = model.steps {
-                parameters["steps"] = steps
-            }
-            
-            if let weight = model.weight {
-                parameters["weight"] = weight
-            }
 
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
         case .measurmentEvent(model: let model):
@@ -88,16 +82,10 @@ extension MeasurmentsAPIService: BaseAPIService, AccessTokenAuthorizable {
             
             var parameters: [String : Any] = [
                 "date": model.date,
-                "trainingSessions":trainingSession
+                "trainingSessions":trainingSession,
+                "steps": model.steps,
+                "weight": model.weight
             ]
-            
-            if let steps = model.steps {
-                parameters["steps"] = steps
-            }
-            
-            if let weight = model.weight {
-                parameters["weight"] = weight
-            }
             
             return .requestParameters(parameters: parameters, encoding: parameterEncoding)
         case let .measurmentAdditionalTask(_, model):

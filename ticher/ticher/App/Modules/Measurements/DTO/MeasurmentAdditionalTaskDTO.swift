@@ -43,4 +43,13 @@ struct MeasurmentAdditionalTaskDTO: Codable {
         waistMedia != nil &&
         hipsMedia != nil
     }
+    
+    func isEmpty() -> Bool {
+        neck == nil &&
+        waist == nil &&
+        hips == nil &&
+        neckMedia == nil &&
+        waistMedia == nil &&
+        hipsMedia == nil
+    }
 }
