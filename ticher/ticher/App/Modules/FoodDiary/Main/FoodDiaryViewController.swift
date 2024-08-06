@@ -38,7 +38,6 @@ final class FoodDiaryViewController: UIViewController {
     private let dispatchGroup = DispatchGroup()
     private let foodDiaryNetwork = FoodDiaryNetwork()
     private var keyboardFloating: KeyboardFloatingPanelController?
-    private var currentDate = Date()
     private var nutritionalIndicators: NutritionalIndicatorsDTO?
     private var foodEvents: [FoodEventDTO]?
     private var seletedFoodSection: FoodSections?
@@ -55,16 +54,17 @@ final class FoodDiaryViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        ScreenInfoStorage.currentDate = Date()
         if !ScreenInfoStorage.isInfoFoodDiaryWatched {
             showFoodDiaryInfo()
             ScreenInfoStorage.isInfoFoodDiaryWatched = true
         }
-        obtainData()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         configureNavigation()
+        obtainData()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -85,7 +85,10 @@ final class FoodDiaryViewController: UIViewController {
     
     private func configureNavigation() {
         navigationController?.setNavigationBarHidden(false, animated: true)
-        navigationController?.topViewController?.navigationItem.title = MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
+        navigationController?.topViewController?.navigationItem.title = MainDateFormatter.userFriendlyString(
+            from: ScreenInfoStorage.currentDate ?? Date(),
+            includeTime: false
+        )
         
         let attrs = [
             NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.medium, size: 16)!
@@ -133,7 +136,10 @@ final class FoodDiaryViewController: UIViewController {
 
         return CreateQuickFoodEventRecord(
             name: product?.quickRecord?.name ?? "",
-            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
+            date: MainDateFormatter.string(
+                from: ScreenInfoStorage.currentDate ?? Date(),
+                with: .formatyyyyMMdd
+            ),
             mealTypeId: newMealTypeID ?? seletedFoodSection?.rawValue ?? .zero,
             calories: product?.quickRecord?.calories,
             proteins: product?.quickRecord?.proteins,
@@ -275,7 +281,7 @@ final class FoodDiaryViewController: UIViewController {
         let viewController = CalendarAlertViewController().then {
             $0.delegate = self
             $0.configure(with: .init(
-                preselectedDate: currentDate,
+                preselectedDate: ScreenInfoStorage.currentDate ?? Date(),
                 actionTitle: "Выбрать",
                 id: .zero,
                 setOnlyMaximumDate: Date()
@@ -290,10 +296,10 @@ final class FoodDiaryViewController: UIViewController {
     }
     
     @objc private func tapBackButton() {
-        currentDate = currentDate.dateByAddingDays(-1)
+        ScreenInfoStorage.currentDate = ScreenInfoStorage.currentDate?.dateByAddingDays(-1)
         obtainData()
         navigationController?.topViewController?.navigationItem.title =
-        MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
+        MainDateFormatter.userFriendlyString(from: ScreenInfoStorage.currentDate ?? Date(), includeTime: false)
     }
 }
 
@@ -304,7 +310,7 @@ private extension FoodDiaryViewController {
         group?.enter()
         contentView.setLoadingState()
         foodDiaryNetwork.getNutritionalIndicators(
-            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+            date: MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
         ) { [weak self] result in
             group?.leave()
             switch result {
@@ -320,7 +326,7 @@ private extension FoodDiaryViewController {
         group?.enter()
         contentView.setLoadingState()
         foodDiaryNetwork.getFoodEvents(
-            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+            date: MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
         ) { [weak self] result in
             group?.leave()
             switch result {
@@ -364,10 +370,10 @@ private extension FoodDiaryViewController {
 
 extension FoodDiaryViewController: CalendarAlertViewControllerDelegate {
     func onButtonTapped(selectedDate: Date, id: Int) {
-        currentDate = selectedDate
+        ScreenInfoStorage.currentDate = selectedDate
         obtainData()
         navigationController?.topViewController?.navigationItem.title =
-        MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
+        MainDateFormatter.userFriendlyString(from: ScreenInfoStorage.currentDate ?? Date(), includeTime: false)
         dismiss(animated: true)
     }
     
@@ -454,7 +460,10 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                 if isQuickRecord {
                     let product = foodEvents?.first { $0.quickRecord?.id == getProductId(locationId: locationProductId ?? .zero) }
                     guard let seletedFoodSection = seletedFoodSection else { return }
-                    let provider = QickRecordingProvider(type: .quickEditProduct, currentDate: currentDate, model: getCreateQuickFoodEventRecord(newMealTypeID: nil))
+                    let provider = QickRecordingProvider(
+                        type: .quickEditProduct,
+                        model: getCreateQuickFoodEventRecord(newMealTypeID: nil)
+                    )
                     let viewController = RecordingViewController(
                         recordingProtocol: provider,
                         title: "Редактирование",
@@ -536,7 +545,7 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
         case .searchProduct:
             switch FoodSearch(rawValue: id) {
             case .allBase:
-                let viewController = ProductsViewController(foodSection: seletedFoodSection ?? .breakfast, currentDate: currentDate)
+                let viewController = ProductsViewController(foodSection: seletedFoodSection ?? .breakfast)
                 viewController.delegate = self
                 let navigation = MainNavigationController(rootViewController: viewController)
                 self.navigationController?.present(navigation, animated: true)
@@ -544,7 +553,6 @@ extension FoodDiaryViewController: SelectableModalViewViewDelegate {
                 guard let seletedFoodSection = seletedFoodSection else { return }
                 let provider = QickRecordingProvider(
                     type: .quickAddProduct,
-                    currentDate: currentDate,
                     model: CreateQuickFoodEventRecord(
                         date: MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd),
                         mealTypeId: mealType?[seletedFoodSection.rawValue].id

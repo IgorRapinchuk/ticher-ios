@@ -48,8 +48,8 @@ struct MeasurmentAdditionalTaskDTO: Codable {
         neck == nil &&
         waist == nil &&
         hips == nil &&
-        neckMedia == nil &&
-        waistMedia == nil &&
-        hipsMedia == nil
+        neckData == nil &&
+        waistData == nil &&
+        hipsData == nil
     }
 }

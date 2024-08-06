@@ -66,7 +66,6 @@ final class ProductsSearchViewController: UIViewController {
     private var isOpenFirst = true
     var products = [ProductDTO]()
     
-    private var currentDate: Date
     private var foodSection: FoodSections
     private let productsNetwork = ProductsNetwork()
     private var type: ProductsType = .all
@@ -76,8 +75,7 @@ final class ProductsSearchViewController: UIViewController {
     private var offset: Int = .zero
     private var limit: Int = 20
     
-    init(currentDate: Date, foodSection: FoodSections) {
-        self.currentDate = currentDate
+    init(foodSection: FoodSections) {
         self.foodSection = foodSection
         super.init(nibName: nil, bundle: nil)
     }
@@ -260,7 +258,6 @@ extension ProductsSearchViewController: TableViewEventsRespondable {
                 let viewController = ProductDetailsViewController(
                     foodSection: foodSection,
                     product: self.products[index],
-                    currentDate: currentDate,
                     portionId: portion.first?.id ?? .zero
                 )
                 viewController.delegate = self

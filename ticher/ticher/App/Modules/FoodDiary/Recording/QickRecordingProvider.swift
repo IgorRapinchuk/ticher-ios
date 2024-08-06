@@ -6,13 +6,12 @@ final class QickRecordingProvider: RecordingProtocol {
     weak var providerDelegate: RecordingProviderDelegate?
     
     internal var type: RecordingType
-    private var currentDate: Date
     private var model = CreateQuickFoodEventRecord()
-    init(type: RecordingType, currentDate: Date, model: CreateQuickFoodEventRecord = CreateQuickFoodEventRecord()) {
+    
+    init(type: RecordingType, model: CreateQuickFoodEventRecord = CreateQuickFoodEventRecord()) {
         self.type = type
-        self.currentDate = currentDate
         self.model = model
-        self.model.date = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+        self.model.date = MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
     }
     
     func isSaveButtonEnabled() -> Bool {

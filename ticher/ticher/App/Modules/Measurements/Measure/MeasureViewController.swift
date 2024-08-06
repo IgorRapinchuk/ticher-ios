@@ -43,7 +43,6 @@ final class MeasureViewController: UIViewController {
     private var selectedMeasurePhoto: MeasurePhotoType?
     private let measurmentsNetwork = MeasurmentsNetwork()
     private var keyboardFloating: KeyboardFloatingPanelController?
-    private var currentDate = Date()
     private var measure: FullMeasurmentDTO?
     private var createMeasure = CreateMeasurmentEventDTO()
     private var additionalTask = MeasurmentAdditionalTaskDTO()
@@ -102,7 +101,10 @@ final class MeasureViewController: UIViewController {
     
     private func configureNavigation() {
         navigationController?.setNavigationBarHidden(false, animated: true)
-        navigationController?.topViewController?.navigationItem.title = MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
+        navigationController?.topViewController?.navigationItem.title = MainDateFormatter.userFriendlyString(
+            from: ScreenInfoStorage.currentDate ?? Date(),
+            includeTime: false
+        )
         
         let attrs = [
             NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.medium, size: 16)!
@@ -124,7 +126,10 @@ final class MeasureViewController: UIViewController {
             var date = MainDateFormatter.date(from: model.date, with: .formatyyyyMMddTHHmmssSSSZ)
             var progressColor = UIColor()
             var dayColor = UIColor()
-            if MainDateFormatter.string(from: date ?? Date(), with: .formatE) == MainDateFormatter.string(from: currentDate, with: .formatE) {
+            if MainDateFormatter.string(from: date ?? Date(), with: .formatE) == MainDateFormatter.string(
+                from: ScreenInfoStorage.currentDate ?? Date(),
+                with: .formatE
+            ) {
                 progressColor = .violet
                 dayColor = .black
             } else {
@@ -152,12 +157,12 @@ final class MeasureViewController: UIViewController {
     private func configureMeasure() {
         var rows = [TableRowRepresentable]()
         
-        let currentDateString = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+        let currentDateString = MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
         let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
         
         let isWeightEditingEnabled = currentDateString == todayDateString &&
         UserStorage.isPremiumVersion &&
-        !UserStorage.sentWeight.contains(MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd))
+        !UserStorage.sentWeight.contains(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd))
         let isStepEditingEnabled = ((measure?.measurments.map {
             let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
             return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd)
@@ -168,7 +173,10 @@ final class MeasureViewController: UIViewController {
         
         let currentMeasure = measure?.measurments.first {
             let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
-            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd) == MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd) == MainDateFormatter.string(
+                from: ScreenInfoStorage.currentDate ?? Date(),
+                with: .formatyyyyMMdd
+            )
         }
         
         rows.append(TableRow<MeasureCell>(viewModel: .init(
@@ -264,8 +272,10 @@ final class MeasureViewController: UIViewController {
             )))
         }
         
-        if UserStorage.isPremiumVersion && !additionalTask.isFull() {
-            
+        if UserStorage.isPremiumVersion && 
+            !additionalTask.isFull() &&
+        ScreenInfoStorage.currentDate ?? Date() >= Date().lastWeekSunday()
+        {
             rows.append(TableRow<MeasureAdditionalTaskCell>(viewModel: MeasureAdditionalTaskCell.ViewModel(
                 infoColor: .customGreen.withAlphaComponent(0.2),
                 title: "Дополнительное задание",
@@ -456,7 +466,7 @@ final class MeasureViewController: UIViewController {
             let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
             return MainDateFormatter.string(
                 from: date ?? Date(), with: .formatyyyyMMdd
-            ) == MainDateFormatter.string(from: currentDate ?? Date(), with: .formatyyyyMMdd)
+            ) == MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
         }
         createMeasure.date = currentMeasure?.date ?? ""
         createMeasure.weight = currentMeasure?.weight
@@ -493,7 +503,7 @@ final class MeasureViewController: UIViewController {
         let viewController = CalendarAlertViewController().then {
             $0.delegate = self
             $0.configure(with: .init(
-                preselectedDate: currentDate,
+                preselectedDate: ScreenInfoStorage.currentDate ?? Date(),
                 actionTitle: "Выбрать",
                 id: .zero,
                 setOnlyMaximumDate: Date()
@@ -508,10 +518,10 @@ final class MeasureViewController: UIViewController {
     }
     
     @objc private func tapBackButton() {
-        currentDate = currentDate.dateByAddingDays(-1)
+        ScreenInfoStorage.currentDate = ScreenInfoStorage.currentDate?.dateByAddingDays(-1)
         obtainData()
         navigationController?.topViewController?.navigationItem.title =
-        MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
+        MainDateFormatter.userFriendlyString(from: ScreenInfoStorage.currentDate ?? Date(), includeTime: false)
     }
 }
 
@@ -521,7 +531,7 @@ private extension MeasureViewController {
     private func obtainMeasurments() {
         showSpinner()
         measurmentsNetwork.getMeasurments(
-            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+            date: MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
         ) { [weak self] result in
             self?.hideSpinner()
             switch result {
@@ -546,7 +556,9 @@ private extension MeasureViewController {
             self?.hideSpinner()
             switch result {
             case let .success(_):
-                UserStorage.sentWeight.append(MainDateFormatter.string(from: self?.currentDate ?? Date(), with: .formatyyyyMMdd))
+                if self?.createMeasure.weight != nil {
+                    UserStorage.sentWeight.append(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd))
+                }
                 self?.isSavedData = true
             case .failure(let error):
                 self?.alert(error: error)
@@ -565,7 +577,9 @@ private extension MeasureViewController {
             self?.hideSpinner()
             switch result {
             case let .success(_):
-                UserStorage.sentWeight.append(MainDateFormatter.string(from: self?.currentDate ?? Date(), with: .formatyyyyMMdd))
+                if self?.createMeasure.weight != nil {
+                    UserStorage.sentWeight.append(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd))
+                }
                 self?.isSavedData = true
             case .failure(let error):
                 self?.alert(error: error)
@@ -577,7 +591,7 @@ private extension MeasureViewController {
         dispatchGroup.enter()
         showSpinner()
         measurmentsNetwork.measurmentAdditionalTasks(
-            date: MainDateFormatter.string(from: currentDate.lastWeekSunday(), with: .formatyyyyMMdd),
+            date: MainDateFormatter.string(from: ScreenInfoStorage.currentDate?.lastWeekSunday() ?? Date(), with: .formatyyyyMMdd),
             model: additionalTask
         ) { [weak self] result in
             self?.dispatchGroup.leave()
@@ -596,10 +610,10 @@ private extension MeasureViewController {
 
 extension MeasureViewController: CalendarAlertViewControllerDelegate {
     func onButtonTapped(selectedDate: Date, id: Int) {
-        currentDate = selectedDate
+        ScreenInfoStorage.currentDate = selectedDate
         obtainData()
         navigationController?.topViewController?.navigationItem.title =
-        MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
+        MainDateFormatter.userFriendlyString(from: ScreenInfoStorage.currentDate ?? Date(), includeTime: false)
         dismiss(animated: true)
     }
     
@@ -643,10 +657,10 @@ extension MeasureViewController: MeasureCellEventsRespondable {
     
     func tapWeight() {
         guard 
-            !UserStorage.sentWeight.contains(MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)) ||
+            !UserStorage.sentWeight.contains(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)) ||
             !UserStorage.isPremiumVersion
         else { return }
-        let currentDateString = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+        let currentDateString = MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
         let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
         
         let isWeightEditingEnabled = currentDateString == todayDateString && UserStorage.isPremiumVersion
@@ -663,7 +677,7 @@ extension MeasureViewController: MeasureCellEventsRespondable {
     }
     
     func tapStep() {
-        let currentDateString = MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+        let currentDateString = MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
         let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
         
         let isStepEditingEnabled = ((measure?.measurments.map {
@@ -770,9 +784,9 @@ extension MeasureViewController: MeasureProgressViewEventsRespondable {
         guard MainDateFormatter.string(from: date,with: .formatyyyyMMdd)
                 <= MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
         else { return }
-        currentDate = MainDateFormatter.date(from: dateString, with: .formatyyyyMMddTHHmmssSSSZ) ?? Date()
+        ScreenInfoStorage.currentDate = MainDateFormatter.date(from: dateString, with: .formatyyyyMMddTHHmmssSSSZ) ?? Date()
         navigationController?.topViewController?.navigationItem.title =
-        MainDateFormatter.userFriendlyString(from: currentDate, includeTime: false)
+        MainDateFormatter.userFriendlyString(from: ScreenInfoStorage.currentDate ?? Date(), includeTime: false)
         obtainMeasurments()
     }
 }
@@ -783,7 +797,10 @@ extension MeasureViewController: MeasureSaveCellEventsRespondable {
     func onSaveButtonTapped() {
         let currentMeasure = measure?.measurments.first {
             let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
-            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd) == MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd)
+            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd) == MainDateFormatter.string(
+                from: ScreenInfoStorage.currentDate ?? Date(),
+                with: .formatyyyyMMdd
+            )
         }
         
         if let id = currentMeasure?.id {
@@ -792,7 +809,10 @@ extension MeasureViewController: MeasureSaveCellEventsRespondable {
             measurmentEvent()
         }
         
-        if !additionalTask.isFull() && UserStorage.isPremiumVersion && !additionalTask.isEmpty() {
+        if !additionalTask.isFull() 
+            && UserStorage.isPremiumVersion &&
+            !additionalTask.isEmpty() &&
+            ScreenInfoStorage.currentDate ?? Date() >= Date().lastWeekSunday() {
             measurmentAdditionalTasks()
         }
         
@@ -814,7 +834,6 @@ extension MeasureViewController: MeasureSaveCellEventsRespondable {
     }
     
     func onClearButtonTapped() {
-        createMeasure.weight = nil
         createMeasure.steps = nil
         createMeasure.trainingSession = []
         selectedTrainingId = nil

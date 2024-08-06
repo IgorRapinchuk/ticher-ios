@@ -46,7 +46,7 @@ final class ProductsViewController: UIViewController {
         $0.titleLabel?.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
     }
     
-    private lazy var searchVC = ProductsSearchViewController(currentDate: currentDate, foodSection: foodSection).then {
+    private lazy var searchVC = ProductsSearchViewController(foodSection: foodSection).then {
         $0.delegate = self
     }
 
@@ -54,16 +54,14 @@ final class ProductsViewController: UIViewController {
     
     private var productNetwork = ProductsNetwork()
     private var productId: Int?
-    private var currentDate: Date
     private var type: ProductsType = .all
     private var foodSection: FoodSections
     weak var delegate: ProductsViewDelegate?
     
     // MARK: - Init
     
-    init(foodSection: FoodSections, currentDate: Date) {
+    init(foodSection: FoodSections) {
         self.foodSection = foodSection
-        self.currentDate = currentDate
         super.init(nibName: nil, bundle: nil)
     }
     

@@ -12,6 +12,7 @@ final class ScreenInfoStorage {
         static let infoFoodDiary = "Info Food Diary"
         static let infoMeasure = "Info Measure"
         static let infoPremiumMesaure = "Info Premium Measure"
+        static let currentDate = "Current Date"
     }
     
     static var isInfoFoodDiaryWatched: Bool {
@@ -38,6 +39,15 @@ final class ScreenInfoStorage {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Keys.infoPremiumMesaure)
+        }
+    }
+    
+    static var currentDate: Date? {
+        get {
+            return UserDefaults.standard.object(forKey: Keys.currentDate) as? Date
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Keys.currentDate)
         }
     }
 }

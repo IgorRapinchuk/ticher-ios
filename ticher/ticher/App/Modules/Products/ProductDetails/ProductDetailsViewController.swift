@@ -34,18 +34,16 @@ final class ProductDetailsViewController: UIViewController {
     // MARK: - Private Properties
     
     private var quantity: String = "100"
-    private var currentDate: Date
     private var foodSection: FoodSections
     private var product: ProductDTO
     private var portionId: Int
     
     // MARK: - Init
     
-    init(foodSection: FoodSections, product: ProductDTO, currentDate: Date, portionId: Int) {
+    init(foodSection: FoodSections, product: ProductDTO, portionId: Int) {
         self.foodSection = foodSection
         self.product = product
         self.portionId = portionId
-        self.currentDate = currentDate
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -196,7 +194,7 @@ extension ProductDetailsViewController: ProductDetailsViewEventsRespondable {
     
     func addButtonTapped() {
         foodDiaryNetwork.obtainAddFoodEvents(
-            date: MainDateFormatter.string(from: currentDate, with: .formatyyyyMMdd),
+            date: MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd),
             mealTypeId: foodSection.rawValue,
             portionId: portionId,
             amount: Int(quantity) ?? .zero
