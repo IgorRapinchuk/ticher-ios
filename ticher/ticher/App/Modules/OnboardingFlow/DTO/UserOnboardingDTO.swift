@@ -18,7 +18,7 @@ struct UserOnboardingDTO: Codable {
     let sport: Int
     let sleep: Int
     let healthProblems: Bool
-    let healthProblemsSecription: String
+    let healthProblemsDescription: String?
     let stress: Int
     let goal: Int
     let desiredWeight: Int

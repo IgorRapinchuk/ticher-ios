@@ -86,7 +86,7 @@ final class SignInViewController: UIViewController {
                     let viewController = TabBarController()
                     self?.navigationController?.setViewControllers([viewController], animated: false)
                     UserStorage.isPremiumVersion = userProfile.isPaid
-                    UserStorage.isMale = userProfile.onboarding?.gender == .zero
+                    UserStorage.isMale = userProfile.userOnboarding?.gender == 1
                 } else {
                     let viewController = OnboardingViewController()
                     self?.navigationController?.pushViewController(viewController, animated: true)

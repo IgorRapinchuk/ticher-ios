@@ -87,9 +87,9 @@ final class MeasureCell: UITableViewCell {
                     bannerView
                     titleLabel
                     descriptionLabel
+                    caloreisInputView
                     weightInputView
                     stepInputView
-                    caloreisInputView
                     trainingInputView
                 }
             }

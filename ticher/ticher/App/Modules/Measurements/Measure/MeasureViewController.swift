@@ -50,7 +50,7 @@ final class MeasureViewController: UIViewController {
     private var selectedTrainingId: Int?
     
     private var isTrainingButtonEnabled: Bool {
-        createMeasure.trainingSession[selectedTrainingId ?? .zero].type == "cardio"
+        createMeasure.trainingSession[safe: selectedTrainingId ?? .zero]?.type == "cardio"
         ? createMeasure.trainingSession.last?.type != "" &&
         createMeasure.trainingSession.last?.duration != .zero
         : createMeasure.trainingSession.last?.type != "" &&
@@ -126,23 +126,26 @@ final class MeasureViewController: UIViewController {
             var date = MainDateFormatter.date(from: model.date, with: .formatyyyyMMddTHHmmssSSSZ)
             var progressColor = UIColor()
             var dayColor = UIColor()
-            if MainDateFormatter.string(from: date ?? Date(), with: .formatE) == MainDateFormatter.string(
+            
+            let isSelectedDate = MainDateFormatter.string(from: date ?? Date(), with: .formatE) == MainDateFormatter.string(
                 from: ScreenInfoStorage.currentDate ?? Date(),
                 with: .formatE
-            ) {
-                progressColor = .violet
-                dayColor = .black
-            } else {
-                progressColor = .customGreen
-                dayColor = .black
-            }
+            )
+            
+            let isToday = MainDateFormatter.string(from: Date(), with: .formatE) == MainDateFormatter.string(
+                from: date ?? Date(),
+                with: .formatE
+            )
+            
+            progressColor = isToday ? .violet : .customGreen
+            dayColor = isSelectedDate ? .black : .lightGray
             
             return MeasureProgressView.ViewModel(
                 id: index,
                 measureProgress: MeasureProgress(
                 day: MainDateFormatter.string(from: date ?? Date(), with: .formatE),
                 dayColor: dayColor,
-                progress: Float(model.calories ?? .zero) / Float(model.indicators.calories),
+                progress: model.percentage,
                 progressColor: progressColor,
                 trackColor: .bgGray
             ))
@@ -160,9 +163,11 @@ final class MeasureViewController: UIViewController {
         let currentDateString = MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
         let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
         
+        let containsWeight = UserStorage.sentWeight[TokenKeychainStorage.userID ?? ""] as? [String] ?? [String]()
+        
         let isWeightEditingEnabled = currentDateString == todayDateString &&
         UserStorage.isPremiumVersion &&
-        !UserStorage.sentWeight.contains(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd))
+        !containsWeight.contains(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd))
         let isStepEditingEnabled = ((measure?.measurments.map {
             let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
             return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd)
@@ -258,7 +263,7 @@ final class MeasureViewController: UIViewController {
                     placeholder: ". . .",
                     isEditingEnabled: false
                 ),
-                uniform: model.type == "cardio"
+                uniform: model.type == "cardio" || model.type == ""
                 ? nil
                 : InputView.ViewModel(
                     id: MeasureField.step.rawValue,
@@ -557,7 +562,9 @@ private extension MeasureViewController {
             switch result {
             case let .success(_):
                 if self?.createMeasure.weight != nil {
-                    UserStorage.sentWeight.append(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd))
+                    UserStorage.sentWeight[TokenKeychainStorage.userID ?? ""] = [String]()
+                    UserStorage.sentWeight[TokenKeychainStorage.userID ?? ""]?
+                        .append(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd))
                 }
                 self?.isSavedData = true
             case .failure(let error):
@@ -578,7 +585,9 @@ private extension MeasureViewController {
             switch result {
             case let .success(_):
                 if self?.createMeasure.weight != nil {
-                    UserStorage.sentWeight.append(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd))
+                    UserStorage.sentWeight[TokenKeychainStorage.userID ?? ""] = [String]()
+                    UserStorage.sentWeight[TokenKeychainStorage.userID ?? ""]?
+                        .append(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd))
                 }
                 self?.isSavedData = true
             case .failure(let error):
@@ -656,8 +665,10 @@ extension MeasureViewController: MeasureCellEventsRespondable {
     }
     
     func tapWeight() {
-        guard 
-            !UserStorage.sentWeight.contains(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)) ||
+        let containsWeight = UserStorage.sentWeight[TokenKeychainStorage.userID ?? ""] as? [String] ?? [String]()
+        
+        guard
+            !containsWeight.contains(MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)) ||
             !UserStorage.isPremiumVersion
         else { return }
         let currentDateString = MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
@@ -671,6 +682,7 @@ extension MeasureViewController: MeasureCellEventsRespondable {
                 id: MeasureField.weight.rawValue,
                 keyboardType: .numberPad,
                 title: "Утренний вес, кг",
+                text: createMeasure.weight == nil ? nil : "\(createMeasure.weight ?? .zero)",
                 placeholder: ". . ."
             )
         )
@@ -679,6 +691,14 @@ extension MeasureViewController: MeasureCellEventsRespondable {
     func tapStep() {
         let currentDateString = MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
         let todayDateString = MainDateFormatter.string(from: Date(), with: .formatyyyyMMdd)
+        
+        let currentMeasure = measure?.measurments.first {
+            let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd) == MainDateFormatter.string(
+                from: ScreenInfoStorage.currentDate ?? Date(),
+                with: .formatyyyyMMdd
+            )
+        }
         
         let isStepEditingEnabled = ((measure?.measurments.map {
             let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
@@ -690,7 +710,8 @@ extension MeasureViewController: MeasureCellEventsRespondable {
             inputViewModel: InputView.ViewModel(
                 id: MeasureField.step.rawValue,
                 keyboardType: .numberPad,
-                title: "Сколько шагов прошли? (цель 10.000)",
+                title: "Сколько шагов прошли? (цель \(currentMeasure?.indicators.steps ?? .zero))",
+                text: createMeasure.steps == nil ? nil : "\(createMeasure.steps ?? .zero)",
                 placeholder: ". . ."
             )
         )
@@ -879,6 +900,9 @@ extension MeasureViewController: TrainingCellEventsRespondable {
                 id: MeasureField.weight.rawValue,
                 keyboardType: .numberPad,
                 title: "Продолжительность, мин",
+                text: createMeasure.trainingSession[safe: selectedTrainingId ?? .zero]?.duration == .zero
+                ? nil
+                : "\(createMeasure.trainingSession[safe: selectedTrainingId ?? .zero]?.duration)",
                 placeholder: ". . ."
             )
         )
@@ -931,6 +955,7 @@ extension MeasureViewController: MeasureAdditionalTaskCellEventsRespondable {
                 id: MeasureField.neck.rawValue,
                 keyboardType: .numberPad,
                 title: "Объем шеи, см",
+                text: additionalTask.neck == nil ? nil : "\(additionalTask.neck ?? .zero)",
                 placeholder: ". . ."
             )
         )
@@ -943,6 +968,7 @@ extension MeasureViewController: MeasureAdditionalTaskCellEventsRespondable {
                 id: MeasureField.waist.rawValue,
                 keyboardType: .numberPad,
                 title: "Объем талии, см",
+                text: additionalTask.waist == nil ? nil : "\(additionalTask.waist ?? .zero)",
                 placeholder: ". . ."
             )
         )
@@ -955,6 +981,7 @@ extension MeasureViewController: MeasureAdditionalTaskCellEventsRespondable {
                 id: MeasureField.hips.rawValue,
                 keyboardType: .numberPad,
                 title: "Объем бедер, см",
+                text: additionalTask.hips == nil ? nil : "\(additionalTask.hips ?? .zero)",
                 placeholder: ". . ."
             )
         )

@@ -26,9 +26,9 @@ final class UserStorage {
         }
     }
     
-    static var sentWeight: [String] {
+    static var sentWeight: [String : [String]] {
         get {
-            return UserDefaults.standard.stringArray(forKey: Keys.sentWeight) ?? []
+            return UserDefaults.standard.dictionary(forKey: Keys.sentWeight) as? [String : [String]] ?? [String : [String]]()
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Keys.sentWeight)

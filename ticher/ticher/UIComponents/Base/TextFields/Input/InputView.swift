@@ -28,7 +28,7 @@ final class InputView: UIView {
     
     private lazy var stackView = UIStackView().then {
         $0.axis = .vertical
-        $0.spacing = grid.space12
+        $0.spacing = grid.space4
     }
     
     private lazy var titleStackView = UIStackView().then {
@@ -67,6 +67,7 @@ final class InputView: UIView {
     }
     
     private(set) lazy var textField = UITextField().then {
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 16)
         $0.autocorrectionType = .no
         $0.addTarget(self, action: #selector(onEditingChanged), for: .editingChanged)
         $0.addTarget(self, action: #selector(onEditingDidEndOnExit), for: .editingDidEndOnExit)
