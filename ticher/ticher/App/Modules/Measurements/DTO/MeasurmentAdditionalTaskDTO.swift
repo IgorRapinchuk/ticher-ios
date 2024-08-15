@@ -36,7 +36,13 @@ struct MeasurmentAdditionalTaskDTO: Codable {
     }
     
     func isFull() -> Bool {
-        neck != nil &&
+        UserStorage.isMale
+        ? neck != nil &&
+        waist != nil &&
+        neckMedia != nil &&
+        waistMedia != nil &&
+        hipsMedia != nil
+        : neck != nil &&
         waist != nil &&
         hips != nil &&
         neckMedia != nil &&
@@ -45,7 +51,13 @@ struct MeasurmentAdditionalTaskDTO: Codable {
     }
     
     func isEmpty() -> Bool {
-        neck == nil &&
+        UserStorage.isMale
+        ? neck == nil &&
+        waist == nil &&
+        neckData == nil &&
+        waistData == nil &&
+        hipsData == nil
+        : neck == nil &&
         waist == nil &&
         hips == nil &&
         neckData == nil &&

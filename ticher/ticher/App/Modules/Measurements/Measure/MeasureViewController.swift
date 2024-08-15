@@ -278,8 +278,7 @@ final class MeasureViewController: UIViewController {
         }
         
         if UserStorage.isPremiumVersion && 
-            !additionalTask.isFull() &&
-        ScreenInfoStorage.currentDate ?? Date() >= Date().lastWeekSunday()
+            !additionalTask.isFull()
         {
             rows.append(TableRow<MeasureAdditionalTaskCell>(viewModel: MeasureAdditionalTaskCell.ViewModel(
                 infoColor: .customGreen.withAlphaComponent(0.2),
@@ -511,6 +510,7 @@ final class MeasureViewController: UIViewController {
                 preselectedDate: ScreenInfoStorage.currentDate ?? Date(),
                 actionTitle: "Выбрать",
                 id: .zero,
+                dates: (dateFrom: ScreenInfoStorage.currentDate?.dateByAddingDays(1).lastWeekSunday() ?? Date(), dateTo: Date()),
                 setOnlyMaximumDate: Date()
             ))
         }
@@ -600,7 +600,7 @@ private extension MeasureViewController {
         dispatchGroup.enter()
         showSpinner()
         measurmentsNetwork.measurmentAdditionalTasks(
-            date: MainDateFormatter.string(from: ScreenInfoStorage.currentDate?.lastWeekSunday() ?? Date(), with: .formatyyyyMMdd),
+            date: MainDateFormatter.string(from: ScreenInfoStorage.currentDate?.dateByAddingDays(1).lastWeekSunday() ?? Date(), with: .formatyyyyMMdd),
             model: additionalTask
         ) { [weak self] result in
             self?.dispatchGroup.leave()
@@ -832,8 +832,7 @@ extension MeasureViewController: MeasureSaveCellEventsRespondable {
         
         if !additionalTask.isFull() 
             && UserStorage.isPremiumVersion &&
-            !additionalTask.isEmpty() &&
-            ScreenInfoStorage.currentDate ?? Date() >= Date().lastWeekSunday() {
+            !additionalTask.isEmpty() {
             measurmentAdditionalTasks()
         }
         

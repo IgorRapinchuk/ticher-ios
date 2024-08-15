@@ -103,7 +103,7 @@ extension UIViewController {
                 appearance.shadowColor = .clear
                 appearance.titleTextAttributes = [
                     NSAttributedString.Key.foregroundColor: UIColor.black,
-                    NSAttributedString.Key.font: UIFont.systemFont(ofSize: 18, weight: .medium)
+                    NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.medium, size: 16)!
                 ]
 
                 navigationBar.standardAppearance = appearance

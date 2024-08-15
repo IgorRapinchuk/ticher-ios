@@ -181,6 +181,9 @@ extension MeasureAdditionalTaskCell: Configurable {
     func configure(with viewModel: ViewModel) {
         titleLabel.text = viewModel.title
         cornerInfoView.backgroundColor = viewModel.infoColor
+        cornerInfoView.isHidden = viewModel.frontPhoto == nil &&
+        viewModel.sidePhoto == nil &&
+        viewModel.backPhoto == nil
         neckInputView.isHidden = viewModel.neck == nil
         if let neck = viewModel.neck {
             neckInputView.configure(with: neck)

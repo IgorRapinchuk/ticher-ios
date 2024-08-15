@@ -213,9 +213,6 @@ extension CalendarAlertViewController: Configurable {
                 nextButton.isEnabled = true
             }
         }
-        if viewModel.dates != nil {
-            calendarView.allowsMultipleSelection = true
-        }
         
         if let preselectedDate = viewModel.preselectedDate {
             let currentDateString = MainDateFormatter.string(from: Date(), with: .formatdMMMMyyyy)

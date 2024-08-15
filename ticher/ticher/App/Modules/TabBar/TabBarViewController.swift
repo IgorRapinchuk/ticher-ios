@@ -3,6 +3,14 @@ import UIKit
 import AVFoundation
 import FloatingPanel
 
+// MARK: - Grid
+
+private extension Grid {
+    var space56: CGFloat { 56 }
+    var space62: CGFloat { 62 }
+    var space31: CGFloat { 31 }
+}
+
 // MARK: - Types
 
 enum BarItem: Int {
@@ -34,7 +42,7 @@ enum BarItem: Int {
         case .materials:
             UIImage(named: "yogaTabBar") ?? UIImage()
         case .measurements:
-            UIImage(named: "plusBlack") ?? UIImage()
+            UIImage()
         case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
         case .chat:
@@ -49,7 +57,7 @@ enum BarItem: Int {
         case .materials:
             UIImage(named: "yogaTabBar") ?? UIImage()
         case .measurements:
-            UIImage(named: "materialsTabBar") ?? UIImage()
+            UIImage()
         case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
         case .chat:
@@ -60,6 +68,20 @@ enum BarItem: Int {
 
 final class TabBarController: UITabBarController {
     
+    // MARK: - Private Properties
+    
+    private lazy var middleButton = UIButton().then {
+        $0.layer.cornerRadius = grid.space62 / 2
+        $0.translatesAutoresizingMaskIntoConstraints = false
+        $0.backgroundColor = .white
+        $0.addTarget(self, action: #selector(didPressMiddleButton), for: .touchUpInside)
+    }
+    
+    private lazy var heartImageView = UIImageView().then {
+        $0.image = UIImage(named: "addMeasurements")
+        $0.tintColor = .white
+        $0.translatesAutoresizingMaskIntoConstraints = false
+    }
     
     // MARK: - Public Properties
     
@@ -84,6 +106,7 @@ final class TabBarController: UITabBarController {
             tabBar.scrollEdgeAppearance = tabBar.standardAppearance
         }
         setupControllers()
+        makeUI()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -94,6 +117,26 @@ final class TabBarController: UITabBarController {
     // MARK: - Public Methods
     
     // MARK: - Private Methods
+    
+    private func makeUI() {
+        tabBar.addSubview(middleButton)
+        middleButton.addSubview(heartImageView)
+        
+        middleButton.snp.makeConstraints { make in
+            make.height.width.equalTo(grid.space62)
+            make.centerX.equalToSuperview()
+            make.top.equalToSuperview().inset(-grid.space31)
+        }
+        
+        heartImageView.snp.makeConstraints { make in
+            make.height.width.equalTo(grid.space56)
+            make.center.equalToSuperview()
+        }
+    }
+    
+    @objc private func didPressMiddleButton() {
+        selectedIndex = 2
+    }
     
     private func setupControllers() {
         let tabBarList = [
