@@ -8,7 +8,7 @@ import FloatingPanel
 private extension Grid {
     var space56: CGFloat { 56 }
     var space62: CGFloat { 62 }
-    var space31: CGFloat { 31 }
+    var space26: CGFloat { 26 }
 }
 
 // MARK: - Types
@@ -125,7 +125,7 @@ final class TabBarController: UITabBarController {
         middleButton.snp.makeConstraints { make in
             make.height.width.equalTo(grid.space62)
             make.centerX.equalToSuperview()
-            make.top.equalToSuperview().inset(-grid.space31)
+            make.top.equalToSuperview().inset(-grid.space26)
         }
         
         heartImageView.snp.makeConstraints { make in
