@@ -157,8 +157,7 @@ final class TabBarController: UITabBarController {
         case .dairy:
             viewController = FoodDiaryViewController()
         case .materials:
-            viewController = UIViewController()
-            viewController.view.backgroundColor = .green
+            viewController = MaterialsMainViewController()
         case .measurements:
             viewController = MeasureViewController()
         case .recommendations:

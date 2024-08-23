@@ -11,6 +11,7 @@ final class ScreenInfoStorage {
     private enum Keys {
         static let infoFoodDiary = "Info Food Diary"
         static let infoMeasure = "Info Measure"
+        static let infoMaterials = "Info Materials"
         static let infoPremiumMesaure = "Info Premium Measure"
         static let currentDate = "Current Date"
     }
@@ -30,6 +31,15 @@ final class ScreenInfoStorage {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Keys.infoMeasure)
+        }
+    }
+    
+    static var isInfoMaterialsWatched: Bool {
+        get {
+            return UserDefaults.standard.bool(forKey: Keys.infoMaterials)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Keys.infoMaterials)
         }
     }
     
