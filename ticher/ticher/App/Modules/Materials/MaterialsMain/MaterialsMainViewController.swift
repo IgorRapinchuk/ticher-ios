@@ -21,6 +21,11 @@ private extension Appearance {
 final class MaterialsMainViewController: UIViewController {
     // MARK: - Types
     
+    enum MaterialsType: Int {
+        case current
+        case completed
+    }
+    
     // MARK: - Subview Properties
     
     private lazy var backingView = BackingView(
@@ -31,6 +36,22 @@ final class MaterialsMainViewController: UIViewController {
         },
         loadingView: nil
     )
+    
+    private lazy var segmentControl = MainSegmentControl(items: ["Текущие", "Завершенные"]).then {
+        $0.addTarget(self, action: #selector(segmentedValueChanged), for: .valueChanged)
+        $0.backgroundColor = .bgGray
+        let normalTextAttributes = [
+            NSAttributedString.Key.foregroundColor: UIColor.lightGray,
+            NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.medium, size: 13)
+        ]
+        $0.setTitleTextAttributes(normalTextAttributes, for:.normal)
+        
+        let selectedTextAttributes1 = [
+            NSAttributedString.Key.foregroundColor: UIColor.black,
+            NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.medium, size: 13)
+        ]
+        $0.setTitleTextAttributes(selectedTextAttributes1, for:.selected)
+    }
     
     private lazy var tableView = UITableView().then {
         $0.showsVerticalScrollIndicator = false
@@ -61,6 +82,7 @@ final class MaterialsMainViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = .white
         if !ScreenInfoStorage.isInfoMaterialsWatched {
             showMaterialsInfo()
             ScreenInfoStorage.isInfoMaterialsWatched = true
@@ -83,20 +105,26 @@ final class MaterialsMainViewController: UIViewController {
     
     private func addSubviews() {
         view.add {
+            segmentControl
             backingView
         }
     }
 
     private func makeConstraints() {
+        segmentControl.snp.makeConstraints {
+            $0.top.equalTo(view.safeAreaLayoutGuide).inset(grid.space16)
+            $0.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
         backingView.snp.makeConstraints {
-            $0.top.equalTo(view.safeAreaLayoutGuide)
+            $0.top.equalTo(segmentControl.snp.bottom).offset(grid.space24)
             $0.bottom.equalToSuperview()
             $0.leading.trailing.equalToSuperview()
         }
     }
     
     private func obtainData() {
-        configureMaterials()
+        configureСurrentMaterials()
     }
     
     private func configureNavigation() {
@@ -129,7 +157,7 @@ final class MaterialsMainViewController: UIViewController {
         present(floatingPanel, animated: true, completion: nil)
     }
     
-    private func configureMaterials() {
+    private func configureСurrentMaterials() {
         var rows = [TableRowRepresentable]()
         
         rows.append(TableRow<MaterialsMainCell>(
@@ -170,8 +198,60 @@ final class MaterialsMainViewController: UIViewController {
         backingView.showContent()
     }
     
+    private func configureCompletedMaterials() {
+        var rows = [TableRowRepresentable]()
+        
+        rows.append(TableRow<MaterialsCompletedMainCell>(
+            viewModel: MaterialsCompletedMainCell.ViewModel(
+                image: UIImage(named: "exampleCompletedMaterials") ?? UIImage(),
+                isInactive: true,
+                dateText: "Доступ до 18.09.2024",
+                title: "Сон",
+                description: "Гибкая диета, 2 кв. 2024",
+                period: "08.07.2024 - 15.07.2024"
+            )
+        ))
+        
+        rows.append(TableRow<MaterialsCompletedMainCell>(
+            viewModel: MaterialsCompletedMainCell.ViewModel(
+                image: UIImage(named: "exampleCompletedMaterials") ?? UIImage(),
+                isInactive: false,
+                dateText: "Доступ до 18.09.2024",
+                title: "Сон",
+                description: "Гибкая диета, 2 кв. 2024",
+                period: "08.07.2024 - 15.07.2024"
+            )
+        ))
+        
+        rows.append(TableRow<MaterialsCompletedMainCell>(
+            viewModel: MaterialsCompletedMainCell.ViewModel(
+                image: UIImage(named: "exampleCompletedMaterials") ?? UIImage(),
+                isInactive: true,
+                dateText: "Доступ до 18.09.2024",
+                title: "Сон",
+                description: "Гибкая диета, 2 кв. 2024",
+                period: "08.07.2024 - 15.07.2024"
+            )
+        ))
+        
+        let tableSection = TableSection(rows: rows)
+        tableViewDirector.update(with: [tableSection])
+        backingView.showContent()
+    }
+    
     @objc private func onEmptyViewTapped() {
         view.endEditing(true)
+    }
+    
+    @objc private func segmentedValueChanged() {
+        switch MaterialsType(rawValue: segmentControl.selectedSegmentIndex) {
+        case .current:
+            configureСurrentMaterials()
+        case .completed:
+            configureCompletedMaterials()
+        case .none:
+            break
+        }
     }
 }
 
@@ -179,6 +259,7 @@ final class MaterialsMainViewController: UIViewController {
 
 extension MaterialsMainViewController: TableViewEventsRespondable {
     func didSelect(_ row: AnyTableRow, index: Int) {
+        // TODO: - Добавить проверку на какую ячейку нажали
 //        showSpinner()
         let viewController = MaterialsDetailsViewController()
         navigationController?.pushViewController(viewController, animated: true)

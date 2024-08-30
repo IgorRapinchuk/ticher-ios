@@ -30,6 +30,17 @@ final class ProductsNavigationView: UIView {
     
     private lazy var segmentControl = MainSegmentControl(items: ["Все", "Мои продукты", "Избранное"]).then {
         $0.addTarget(self, action: #selector(segmentedValueChanged), for: .valueChanged)
+        let normalTextAttributes = [
+            NSAttributedString.Key.foregroundColor: UIColor.white.withAlphaComponent(0.6),
+            NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.medium, size: 13)
+        ]
+        $0.setTitleTextAttributes(normalTextAttributes, for:.normal)
+        
+        let selectedTextAttributes1 = [
+            NSAttributedString.Key.foregroundColor: UIColor.black,
+            NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.medium, size: 13)
+        ]
+        $0.setTitleTextAttributes(selectedTextAttributes1, for:.selected)
     }
     
     // MARK: - Private Properties

@@ -1,9 +1,3 @@
-//
-//  TrainingCardHorizontalCell.swift
-//  FKN
-//
-//  Created by Евгений Король on 03.10.2023.
-//
 
 import UIKit
 
