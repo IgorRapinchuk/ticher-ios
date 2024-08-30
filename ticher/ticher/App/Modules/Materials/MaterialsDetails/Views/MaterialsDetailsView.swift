@@ -6,6 +6,7 @@ private extension Grid {
     var space22: CGFloat { 22 }
     var space40: CGFloat { 40 }
     var space60: CGFloat { 60 }
+    var space80: CGFloat { 80 }
 }
 
 // MARK: - Appearance
@@ -18,9 +19,17 @@ private extension Constants {
 }
 
 protocol MaterialsDetailsViewEventsRespondable {
+    func didTapInputCommentView()
 }
 
 final class MaterialsDetailsView: UIView {
+    // MARK: - Types
+    
+    enum CommentTypes {
+        case disabledComment
+        case firstComment(isCanSendComment: Bool)
+        case comments(model: [MaterialsDetailsCommentsView.ViewModel], isCanSendComment: Bool)
+    }
     
     // MARK: - Subview Properties
     
@@ -79,6 +88,50 @@ final class MaterialsDetailsView: UIView {
         $0.axis = .vertical
         $0.spacing = grid.space8
     }
+    
+    private lazy var commentImage = UIImageView().then {
+        $0.image = UIImage(named: "comments")
+    }
+    
+    private lazy var commentTitle = UILabel().then {
+        $0.numberOfLines = .zero
+        $0.font = UIFont(font: FontFamily.Geologica.semibold, size: 18)
+    }
+    
+    private lazy var commentStackView = UIStackView().then {
+        $0.axis = .vertical
+        $0.spacing = grid.space16
+    }
+    
+    private lazy var inputCommentView = UIView().then {
+        $0.layer.cornerRadius = 16
+        $0.backgroundColor = .bgGray
+    }
+    
+    private lazy var inputCommentLabel = UILabel().then {
+        $0.text = "Введите комментарий..."
+        $0.textColor = .lightGray
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 14)
+    }
+    
+    private lazy var comments = UIStackView().then {
+        $0.axis = .vertical
+        $0.spacing = grid.space16
+    }
+    
+    private lazy var firstCommentLabel = UILabel().then {
+        $0.text = "Оставьте первый комментарий, а остальные подтянутся вслед за вами"
+        $0.textAlignment = .center
+        $0.textColor = .lightGray
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 14)
+    }
+    
+    private lazy var disabledCommentLabel = UILabel().then {
+        $0.text = "Комментарии к этому материалу были отключены администратором"
+        $0.textAlignment = .center
+        $0.textColor = .lightGray
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 14)
+    }
 
     // MARK: - Private Properties
         
@@ -98,6 +151,8 @@ final class MaterialsDetailsView: UIView {
         backgroundColor = .white
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
         addGestureRecognizer(tapGesture)
+        let inputCommentGesture = UITapGestureRecognizer(target: self, action: #selector(tapInputCommentView))
+        inputCommentView.addGestureRecognizer(tapGesture)
         addSubviews()
         makeConstraints()
         configureKeyboardHelper()
@@ -118,6 +173,16 @@ final class MaterialsDetailsView: UIView {
                         questionImage
                         questionTitle
                         questionContentStackView
+                        commentImage
+                        commentTitle
+                        commentStackView.add {
+                            inputCommentView.add {
+                                inputCommentLabel
+                            }
+                            comments
+                            firstCommentLabel
+                            disabledCommentLabel
+                        }
                     }
                 }
             }
@@ -148,7 +213,7 @@ final class MaterialsDetailsView: UIView {
         
         titleLabel.snp.makeConstraints {
             $0.top.equalTo(versionView.snp.bottom).offset(grid.space8)
-            $0.bottom.equalToSuperview().inset(grid.space60)
+            $0.bottom.equalToSuperview().inset(grid.space48)
             $0.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
@@ -158,11 +223,11 @@ final class MaterialsDetailsView: UIView {
         }
         
         contentLabel.snp.makeConstraints { make in
-            make.top.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.top.leading.trailing.equalToSuperview().inset(grid.space24)
         }
         
         questionImage.snp.makeConstraints { make in
-            make.top.equalTo(contentLabel.snp.bottom).offset(grid.space36)
+            make.top.equalTo(contentLabel.snp.bottom).offset(grid.space48)
             make.leading.equalToSuperview().inset(grid.space16)
         }
         
@@ -174,7 +239,32 @@ final class MaterialsDetailsView: UIView {
         
         questionContentStackView.snp.makeConstraints { make in
             make.top.equalTo(questionTitle.snp.bottom).offset(grid.space16)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        commentImage.snp.makeConstraints { make in
+            make.top.equalTo(questionContentStackView.snp.bottom).offset(grid.space48)
+            make.leading.equalToSuperview().inset(grid.space16)
+        }
+        
+        commentTitle.snp.makeConstraints { make in
+            make.trailing.equalToSuperview().inset(grid.space16)
+            make.leading.equalTo(commentImage.snp.trailing).offset(grid.space16)
+            make.centerY.equalTo(commentImage)
+        }
+        
+        commentStackView.snp.makeConstraints { make in
+            make.top.equalTo(commentTitle.snp.bottom).offset(grid.space24)
             make.bottom.equalToSuperview().inset(grid.space40)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        inputCommentView.snp.makeConstraints { make in
+            make.height.equalTo(grid.space80)
+        }
+        
+        inputCommentLabel.snp.makeConstraints { make in
+            make.top.equalToSuperview().inset(grid.space16)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
     }
@@ -190,12 +280,25 @@ final class MaterialsDetailsView: UIView {
         endEditing(true)
     }
     
-    private func configureContentView(viewModel: [MaterialsQuestions]) {
+    @objc private func tapInputCommentView() {
+        responder.object?.didTapInputCommentView()
+    }
+    
+    private func configureQuestionsView(viewModel: [MaterialsQuestions]) {
         questionContentStackView.removeAllArrangedViews()
         viewModel.forEach { model in
             let view = MaterialsDetailsQuestionsView()
             view.configure(with: MaterialsDetailsQuestionsView.ViewModel(model: model))
             questionContentStackView.add { view }
+        }
+    }
+    
+    private func configureCommentsView(viewModel: [MaterialsDetailsCommentsView.ViewModel]) {
+        comments.removeAllArrangedViews()
+        viewModel.forEach { model in
+            let view = MaterialsDetailsCommentsView()
+            view.configure(with: model)
+            comments.add { view }
         }
     }
 }
@@ -218,6 +321,7 @@ extension MaterialsDetailsView: Configurable {
         let image: UIImage
         let contentText: NSAttributedString
         let questionsModel: [MaterialsQuestions]
+        let commentType: CommentTypes
     }
     
     func configure(with viewModel: ViewModel) {
@@ -226,7 +330,28 @@ extension MaterialsDetailsView: Configurable {
         versionLabel.text = viewModel.versionText
         headerView.image = viewModel.image
         contentLabel.attributedText = viewModel.contentText
-        configureContentView(viewModel: viewModel.questionsModel)
+        configureQuestionsView(viewModel: viewModel.questionsModel)
+        switch viewModel.commentType {
+        case .disabledComment:
+            inputCommentView.isHidden = true
+            comments.isHidden = true
+            firstCommentLabel.isHidden = true
+            disabledCommentLabel.isHidden = false
+            commentTitle.text = "Комментарии: 0"
+        case let .firstComment(isCanSendComment):
+            inputCommentView.isHidden = !isCanSendComment
+            comments.isHidden = true
+            firstCommentLabel.isHidden = false
+            disabledCommentLabel.isHidden = true
+            commentTitle.text = "Комментарии: 0"
+        case let .comments(model, isCanSendComment):
+            inputCommentView.isHidden = !isCanSendComment
+            comments.isHidden = false
+            configureCommentsView(viewModel: model)
+            firstCommentLabel.isHidden = true
+            disabledCommentLabel.isHidden = true
+            commentTitle.text = "Комментарии: \(model.count)"
+        }
     }
 }
 

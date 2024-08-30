@@ -71,7 +71,46 @@ final class MaterialsDetailsViewController: UIViewController {
             title: "Питание",
             image: UIImage(named: "onboardingStep1") ?? UIImage(),
             contentText: NSAttributedString(string: "Образ жизни – это совокупность привычек, поведения и повседневной деятельности человека, которые определяют его физическое, эмоциональное и социальное благополучие. Каждый человек, сознательно или подсознательно, выбирает тот или иной образ жизни, который формирует его личность, здоровье и общение с окружающим миром."),
-            questionsModel: materialsQuestions
+            questionsModel: materialsQuestions,
+            commentType: .comments(
+            model: [
+                MaterialsDetailsCommentsView.ViewModel(
+                    role: .admin,
+                    avatar: UIImage(named: "exampleAvatar") ?? UIImage(),
+                    name: "Ангелина Микулина",
+                    time: "1 минуту назад",
+                    comment: NSAttributedString(string: "Что мне делать чтоб нормализовать сон?"),
+                    isMenuViewHidden: false,
+                    isPressedLike: false,
+                    countLike: 1,
+                    answerComments: [
+                        MaterialsDetailsCommentsView.ViewModel(
+                            role: .curator,
+                            avatar: UIImage(named: "exampleAvatar") ?? UIImage(),
+                            name: "Ирина Мягкова",
+                            time: "1 минуту назад",
+                            comment: NSAttributedString(string: "Ничего"),
+                            isMenuViewHidden: false,
+                            isPressedLike: false,
+                            countLike: 0,
+                            answerComments: nil
+                        )
+                    ]
+                ),
+                MaterialsDetailsCommentsView.ViewModel(
+                    role: nil,
+                    avatar: UIImage(named: "exampleAvatar") ?? UIImage(),
+                    name: "Ангелина Микулина",
+                    time: "1 минуту назад",
+                    comment: NSAttributedString(string: "Что мне делать чтоб нормализовать сон?"),
+                    isMenuViewHidden: false,
+                    isPressedLike: true,
+                    countLike: 2,
+                    answerComments: nil
+                )
+            ], 
+            isCanSendComment: true
+            )
         ))
     }
 }

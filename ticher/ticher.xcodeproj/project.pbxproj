@@ -78,6 +78,7 @@
 		BB6CCDE82C77903D00284946 /* MaterialsDetailsQuestionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6CCDE72C77903D00284946 /* MaterialsDetailsQuestionsView.swift */; };
 		BB6CCDEA2C77904400284946 /* MaterialsDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6CCDE92C77904400284946 /* MaterialsDetailsView.swift */; };
 		BB6CCDEC2C7797B100284946 /* MaterialsQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6CCDEB2C7797B100284946 /* MaterialsQuestions.swift */; };
+		BB7F240C2C81EC1700CE5F11 /* MaterialsDetailsCommentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7F240B2C81EC1700CE5F11 /* MaterialsDetailsCommentsView.swift */; };
 		BB855ADF2BFE698200DDDC79 /* OnboardingSelectableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855ADE2BFE698200DDDC79 /* OnboardingSelectableViewController.swift */; };
 		BB855AE32BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */; };
 		BB855AE52BFE8A9000DDDC79 /* OnboardingFirstStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */; };
@@ -347,6 +348,7 @@
 		BB6CCDE72C77903D00284946 /* MaterialsDetailsQuestionsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MaterialsDetailsQuestionsView.swift; sourceTree = "<group>"; };
 		BB6CCDE92C77904400284946 /* MaterialsDetailsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MaterialsDetailsView.swift; sourceTree = "<group>"; };
 		BB6CCDEB2C7797B100284946 /* MaterialsQuestions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MaterialsQuestions.swift; sourceTree = "<group>"; };
+		BB7F240B2C81EC1700CE5F11 /* MaterialsDetailsCommentsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MaterialsDetailsCommentsView.swift; sourceTree = "<group>"; };
 		BB855ADE2BFE698200DDDC79 /* OnboardingSelectableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingSelectableViewController.swift; sourceTree = "<group>"; };
 		BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingNavigationBarView.swift; sourceTree = "<group>"; };
 		BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingFirstStepView.swift; sourceTree = "<group>"; };
@@ -1050,6 +1052,7 @@
 		BB6CCDE62C77901500284946 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB7F240B2C81EC1700CE5F11 /* MaterialsDetailsCommentsView.swift */,
 				BB6CCDE92C77904400284946 /* MaterialsDetailsView.swift */,
 				BB6CCDE72C77903D00284946 /* MaterialsDetailsQuestionsView.swift */,
 			);
@@ -2004,6 +2007,7 @@
 				BB3ECFCF2BF4A8F000AACC08 /* InputViewWrapper.swift in Sources */,
 				BB50D1932BF8EC90001A9F33 /* NewPasswordView.swift in Sources */,
 				FFC2287B2BEBB80C006D1F0B /* ImpassableWindow.swift in Sources */,
+				BB7F240C2C81EC1700CE5F11 /* MaterialsDetailsCommentsView.swift in Sources */,
 				FFC2274C2BEBB720006D1F0B /* Double+UserFriendly.swift in Sources */,
 				BBFB95CC2C46F58500D235B3 /* TrainingTypeModalViewController.swift in Sources */,
 				BB8BC1E52C4EA4820032E94A /* ScreenInfoStorage.swift in Sources */,
