@@ -108,7 +108,7 @@ final class MaterialsDetailsViewController: UIViewController {
                     countLike: 2,
                     answerComments: nil
                 )
-            ], 
+            ],
             isCanSendComment: true
             )
         ))
@@ -156,5 +156,37 @@ extension MaterialsDetailsViewController: MaterialsDetailsQuestionsViewEventsRes
     func tapContentQuestionView(id: Int) {
         materialsQuestions[id].isOpen.toggle()
         configureMaterialsDetails()
+    }
+}
+
+// MARK: - MaterialsDetailsViewEventsRespondable
+
+extension MaterialsDetailsViewController: MaterialsDetailsViewEventsRespondable {
+    func didTapInputCommentView() {
+        // TODO
+        contentView.showInfoView(text: "Ваше сообщение удалено", isShow: true)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            self.contentView.showInfoView(text: "", isShow: false)
+        }
+    }
+    
+    func didTapBackButton() {
+        navigationController?.popViewController(animated: true)
+    }
+}
+
+// MARK: - MaterialsDetailsCommentsViewEventsRespondable
+
+extension MaterialsDetailsViewController: MaterialsDetailsCommentsViewEventsRespondable {
+    func tapLikeView() {
+        // TODO
+    }
+    
+    func tapAnswerButton() {
+        // TODO
+    }
+    
+    func tapMenuButton() {
+        // TODO
     }
 }

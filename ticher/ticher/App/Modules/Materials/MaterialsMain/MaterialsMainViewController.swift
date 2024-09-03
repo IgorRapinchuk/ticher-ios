@@ -31,9 +31,7 @@ final class MaterialsMainViewController: UIViewController {
     private lazy var backingView = BackingView(
         contentView: tableView,
         errorView: nil,
-        emptyView: SearchEmptyView().then {
-            $0.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(onEmptyViewTapped)))
-        },
+        emptyView: MaterialsCompletedEmptyView(),
         loadingView: nil
     )
     
@@ -234,9 +232,14 @@ final class MaterialsMainViewController: UIViewController {
             )
         ))
         
+        // TODO
+        backingView.showEmpty()
+        backingView.emptyView?.configure(with: MaterialsCompletedEmptyView.ViewModel(isInactive: true))
+        return 
+//        backingView.showContent()
+        
         let tableSection = TableSection(rows: rows)
         tableViewDirector.update(with: [tableSection])
-        backingView.showContent()
     }
     
     @objc private func onEmptyViewTapped() {

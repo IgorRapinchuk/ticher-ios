@@ -5,6 +5,7 @@ import SnapKit
 private extension Grid {
     var space22: CGFloat { 22 }
     var space40: CGFloat { 40 }
+    var space52: CGFloat { 52 }
     var space60: CGFloat { 60 }
     var space80: CGFloat { 80 }
 }
@@ -20,6 +21,7 @@ private extension Constants {
 
 protocol MaterialsDetailsViewEventsRespondable {
     func didTapInputCommentView()
+    func didTapBackButton()
 }
 
 final class MaterialsDetailsView: UIView {
@@ -27,7 +29,7 @@ final class MaterialsDetailsView: UIView {
     
     enum CommentTypes {
         case disabledComment
-        case firstComment(isCanSendComment: Bool)
+        case firstComment
         case comments(model: [MaterialsDetailsCommentsView.ViewModel], isCanSendComment: Bool)
     }
     
@@ -46,6 +48,13 @@ final class MaterialsDetailsView: UIView {
     private lazy var headerView = UIImageView().then {
         $0.image = UIImage(named: "onboardingStep1")
         $0.contentMode = .scaleAspectFill
+    }
+    
+    private lazy var backButton = UIButton().then {
+        $0.isEnabled = true
+        $0.isUserInteractionEnabled = true
+        $0.setImage(UIImage(named: "arrowLeft")?.withTintColor(.white), for: .normal)
+        $0.addTarget(self, action: #selector(tapBackButton), for: .touchUpInside)
     }
     
     private lazy var versionView = UIView().then {
@@ -121,6 +130,7 @@ final class MaterialsDetailsView: UIView {
     
     private lazy var firstCommentLabel = UILabel().then {
         $0.text = "Оставьте первый комментарий, а остальные подтянутся вслед за вами"
+        $0.numberOfLines = .zero
         $0.textAlignment = .center
         $0.textColor = .lightGray
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 14)
@@ -128,9 +138,14 @@ final class MaterialsDetailsView: UIView {
     
     private lazy var disabledCommentLabel = UILabel().then {
         $0.text = "Комментарии к этому материалу были отключены администратором"
+        $0.numberOfLines = .zero
         $0.textAlignment = .center
         $0.textColor = .lightGray
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 14)
+    }
+    
+    private lazy var infoView = MaterialsDetailsInfoView().then {
+        $0.isHidden = true
     }
 
     // MARK: - Private Properties
@@ -150,9 +165,9 @@ final class MaterialsDetailsView: UIView {
     private func commonInit() {
         backgroundColor = .white
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
-        addGestureRecognizer(tapGesture)
+        containerView.addGestureRecognizer(tapGesture)
         let inputCommentGesture = UITapGestureRecognizer(target: self, action: #selector(tapInputCommentView))
-        inputCommentView.addGestureRecognizer(tapGesture)
+        inputCommentView.addGestureRecognizer(inputCommentGesture)
         addSubviews()
         makeConstraints()
         configureKeyboardHelper()
@@ -162,12 +177,14 @@ final class MaterialsDetailsView: UIView {
         add(insets: .zero) {
             scrollView.add {
                 containerView.add {
+                    backButton
                     headerView.add {
                         versionView.add {
                             versionLabel
                         }
                         titleLabel
                     }
+                    backButton
                     contentCornerView.add {
                         contentLabel
                         questionImage
@@ -184,6 +201,7 @@ final class MaterialsDetailsView: UIView {
                             disabledCommentLabel
                         }
                     }
+                    infoView
                 }
             }
         }
@@ -198,6 +216,11 @@ final class MaterialsDetailsView: UIView {
         
         headerView.snp.makeConstraints { make in
             make.top.leading.trailing.equalToSuperview()
+        }
+        
+        backButton.snp.makeConstraints { make in
+            make.top.leading.equalToSuperview().inset(grid.space16)
+            make.size.equalTo(grid.space24)
         }
         
         versionView.snp.makeConstraints {
@@ -267,6 +290,12 @@ final class MaterialsDetailsView: UIView {
             make.top.equalToSuperview().inset(grid.space16)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
+        
+        infoView.snp.makeConstraints { make in
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.bottom.equalTo(safeAreaLayoutGuide).inset(grid.space48)
+            make.height.equalTo(grid.space52)
+        }
     }
     
     private func configureKeyboardHelper() {
@@ -278,6 +307,10 @@ final class MaterialsDetailsView: UIView {
     
     @objc private func tapContentView() {
         endEditing(true)
+    }
+    
+    @objc private func tapBackButton() {
+        responder.object?.didTapBackButton()
     }
     
     @objc private func tapInputCommentView() {
@@ -338,8 +371,8 @@ extension MaterialsDetailsView: Configurable {
             firstCommentLabel.isHidden = true
             disabledCommentLabel.isHidden = false
             commentTitle.text = "Комментарии: 0"
-        case let .firstComment(isCanSendComment):
-            inputCommentView.isHidden = !isCanSendComment
+        case .firstComment:
+            inputCommentView.isHidden = false
             comments.isHidden = true
             firstCommentLabel.isHidden = false
             disabledCommentLabel.isHidden = true
@@ -352,6 +385,11 @@ extension MaterialsDetailsView: Configurable {
             disabledCommentLabel.isHidden = true
             commentTitle.text = "Комментарии: \(model.count)"
         }
+    }
+    
+    func showInfoView(text: String, isShow: Bool) {
+        infoView.configure(with: MaterialsDetailsInfoView.ViewModel(title: text))
+        infoView.isHidden = !isShow
     }
 }
 

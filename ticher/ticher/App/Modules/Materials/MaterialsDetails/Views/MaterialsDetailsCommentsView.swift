@@ -40,7 +40,7 @@ final class MaterialsDetailsCommentsView: UIView {
     
     private lazy var commentStackView = UIStackView().then {
         $0.axis = .vertical
-        $0.spacing = grid.space8
+        $0.spacing = grid.space16
     }
     
     private lazy var contentRoleView = UIView()
@@ -201,9 +201,8 @@ final class MaterialsDetailsCommentsView: UIView {
             $0.leading.equalTo(answerButton.snp.trailing).offset(grid.space16)
         }
         
-        commentStackView.setCustomSpacing(grid.space16, after: timeLabel)
-        commentStackView.setCustomSpacing(grid.space16, after: commentLabel)
-        commentStackView.setCustomSpacing(grid.space16, after: menuView)
+        commentStackView.setCustomSpacing(grid.space4, after: nameLabel)
+        commentStackView.setCustomSpacing(grid.space8, after: contentRoleView)
     }
     
     @objc private func tapLikeView() {
@@ -226,7 +225,7 @@ final class MaterialsDetailsCommentsView: UIView {
                 $0.spacing = grid.space16
             }
             let dividerView = UIView().then {
-                $0.backgroundColor = .lightGray
+                $0.backgroundColor = .lightGray.withAlphaComponent(0.4)
             }
             
             dividerView.snp.makeConstraints { make in

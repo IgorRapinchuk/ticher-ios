@@ -10,4 +10,5 @@ import Foundation
 extension Notification.Name {
     static let logout = Notification.Name("NotificationLogout")
     static let privacy = NSAttributedString.ActionName(rawValue: "Privacy")
+    static let courses = NSAttributedString.ActionName(rawValue: "Courses")
 }
