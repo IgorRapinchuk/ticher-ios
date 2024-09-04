@@ -36,6 +36,7 @@ final class MaterialsDetailsViewController: UIViewController {
     
     private let materialsNetwork = MaterialsNetwork()
     private var materialsQuestions = [MaterialsQuestions]()
+    private var keyboardFloating: KeyboardFloatingPanelController?
     
     override func loadView() {
         super.loadView()
@@ -163,11 +164,18 @@ extension MaterialsDetailsViewController: MaterialsDetailsQuestionsViewEventsRes
 
 extension MaterialsDetailsViewController: MaterialsDetailsViewEventsRespondable {
     func didTapInputCommentView() {
-        // TODO
-        contentView.showInfoView(text: "Ваше сообщение удалено", isShow: true)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-            self.contentView.showInfoView(text: "", isShow: false)
-        }
+        let floatingController = KeyboardFloatingPanelController()
+        keyboardFloating = floatingController
+        let viewController = CommentInputModalViewController(
+            answerViewModel: nil,
+            attachImage: nil,
+            textComment: ""
+        )
+        
+        viewController.delegate = self
+        
+        floatingController.set(contentViewController: viewController)
+        present(floatingController, animated: true, completion: nil)
     }
     
     func didTapBackButton() {
@@ -183,10 +191,101 @@ extension MaterialsDetailsViewController: MaterialsDetailsCommentsViewEventsResp
     }
     
     func tapAnswerButton() {
-        // TODO
+        let floatingController = KeyboardFloatingPanelController()
+        keyboardFloating = floatingController
+        let viewController = CommentInputModalViewController(
+            answerViewModel: CommentInputAnswerModalView.ViewModel(
+                image: UIImage(named: "reply") ?? UIImage(),
+                title: "Ангелина Микулина",
+                description: "Что мне делать чтоб нормализовать сон?"
+            ),
+            attachImage: nil,
+            textComment: ""
+        )
+        
+        viewController.delegate = self
+        
+        floatingController.set(contentViewController: viewController)
+        present(floatingController, animated: true, completion: nil)
     }
     
     func tapMenuButton() {
-        // TODO
+        // TODO сделать проверку на мой комментарий и добавить Удаление и Редактирование
+        let viewController = SelectableModalViewController()
+        viewController.delegate = self
+        viewController.type = .complainMaterials
+        viewController.viewModel = SelectableModalView.ViewModel(
+            title: nil,
+            selectableViewModel: [SelectableModalView.SelectableType(
+                title: "Пожаловаться",
+                image: UIImage(named: "complainMaterials") ?? UIImage()
+            )],
+            titleButton: nil,
+            isNeedCheckbox: false
+        )
+        let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+            surfaceAppearance: SurfaceAppearance().then {
+                $0.backgroundColor = .white
+            }
+        )
+        floatingPanel.set(contentViewController: viewController)
+        present(floatingPanel, animated: true, completion: nil)
     }
 }
+
+// MARK: - SelectableModalViewViewDelegate
+
+extension MaterialsDetailsViewController: SelectableModalViewViewDelegate {
+    func didTapView(type: SelectableModalViewController.SelectableModalType, id: Int) {
+        switch type {
+        case .complainMaterials:
+            let viewController = SelectableModalViewController()
+            viewController.delegate = self
+            viewController.type = .variantsComplain
+            viewController.viewModel = SelectableModalView.ViewModel(
+                title: "Укажите приничу жалобы",
+                selectableViewModel: [
+                    SelectableModalView.SelectableType(
+                        title: "Спам и мошенничество",
+                        image: UIImage()
+                    ),
+                    SelectableModalView.SelectableType(
+                        title: "Комментарий оскорбителен",
+                        image: UIImage()
+                    ),
+                    SelectableModalView.SelectableType(
+                        title: "Комментарий неуместен",
+                        image: UIImage()
+                    )
+                ],
+                titleButton: "Отправить жалобу",
+                isNeedCheckbox: true
+            )
+            let floatingPanel = MainFloatingPanel<IntrinsicStyle>(
+                surfaceAppearance: SurfaceAppearance().then {
+                    $0.backgroundColor = .white
+                }
+            )
+            floatingPanel.set(contentViewController: viewController)
+            present(floatingPanel, animated: true, completion: nil)
+        case .variantsComplain:
+            contentView.showInfoView(text: "Ваша жалоба отправлена", isShow: true)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                self.contentView.showInfoView(text: "", isShow: false)
+            }
+        default:
+            break
+        }
+    }
+}
+                                                             
+// MARK: - CommentInputModalViewDelegate
+
+extension MaterialsDetailsViewController: CommentInputModalViewDelegate {
+    func heightUpdate(to value: CGFloat) {
+        keyboardFloating?.updateHeight(height: value)
+    }
+}
+                                                             
+                                                             
+                                                             

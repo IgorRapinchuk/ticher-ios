@@ -31,6 +31,8 @@ final class SelectableModalViewController: UIViewController {
         case settingsFoodEvent
         case settingsMyProduct
         case searchProduct
+        case complainMaterials
+        case variantsComplain
     }
     
     // MARK: - Subview Properties
