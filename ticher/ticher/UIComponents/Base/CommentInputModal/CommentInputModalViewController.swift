@@ -97,7 +97,7 @@ extension CommentInputModalViewController: CommentInputModalViewEventsRespondabl
         textComment = text
     }
     
-    func closeImageTapped() {
+    func attachCloseTapped() {
         attachImage = nil
         contentView.configure(with: CommentInputModalView.ViewModel(
             answerViewModel: answerViewModel,
@@ -124,6 +124,7 @@ extension CommentInputModalViewController: UIImagePickerControllerDelegate, UINa
                 attachImage: attachImage,
                 textComment: textComment
             ))
+            dismiss(animated: true)
         }
     }
 }

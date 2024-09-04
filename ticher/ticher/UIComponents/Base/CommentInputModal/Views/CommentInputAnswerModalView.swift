@@ -26,7 +26,7 @@ final class CommentInputAnswerModalView: UIView {
     }
     
     private lazy var titleLabel = UILabel().then {
-        $0.backgroundColor = .violet
+        $0.textColor = .violet
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 14)
     }
     
@@ -61,9 +61,9 @@ final class CommentInputAnswerModalView: UIView {
     
     private func makeConstraints() {
         imageView.snp.makeConstraints { make in
-            make.leading.equalToSuperview().inset(grid.space16)
+            make.leading.equalToSuperview()
             make.size.equalTo(grid.space20)
-            make.centerY.equalTo(dividerView)
+            make.centerY.equalToSuperview()
         }
         
         dividerView.snp.makeConstraints { make in
@@ -80,7 +80,7 @@ final class CommentInputAnswerModalView: UIView {
         }
         
         descriptionLabel.snp.makeConstraints { make in
-            make.top.greaterThanOrEqualTo(titleLabel.snp.bottom)
+            make.top.equalTo(titleLabel.snp.bottom).offset(grid.space8)
             make.leading.equalTo(dividerView.snp.trailing).offset(grid.space16)
             make.trailing.equalToSuperview().inset(grid.space16)
             make.bottom.equalToSuperview()

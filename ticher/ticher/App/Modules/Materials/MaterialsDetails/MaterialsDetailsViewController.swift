@@ -218,7 +218,7 @@ extension MaterialsDetailsViewController: MaterialsDetailsCommentsViewEventsResp
             title: nil,
             selectableViewModel: [SelectableModalView.SelectableType(
                 title: "Пожаловаться",
-                image: UIImage(named: "complainMaterials") ?? UIImage()
+                image: UIImage(named: "complain") ?? UIImage()
             )],
             titleButton: nil,
             isNeedCheckbox: false

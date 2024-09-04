@@ -6,13 +6,19 @@ import Lottie
 private extension Grid {
     var space50: CGFloat { 50 }
     var space40: CGFloat { 40 }
+    var space44: CGFloat { 44 }
+    var space96: CGFloat { 96 }
+    var space74: CGFloat { 74 }
+    var space120: CGFloat { 120 }
+    var space260: CGFloat { 260 }
 }
 
 protocol CommentInputModalViewEventsRespondable: AnyObject {
     func attachButtonTapped()
     func sendTapped()
     func textInputed(text: String)
-    func closeImageTapped()
+    func attachCloseTapped()
+    func heightUpdate(to value: CGFloat)
 }
 
 final class CommentInputModalView: UIView {
@@ -23,13 +29,16 @@ final class CommentInputModalView: UIView {
     
     private lazy var answerView = CommentInputAnswerModalView()
     
+    private lazy var contentAttachImage = UIView()
+    
     private lazy var attachImage = UIImageView().then {
+        $0.clipsToBounds = true
         $0.layer.cornerRadius = grid.space16
     }
     
-    private var attachCloseButton = UIButton().then {
-        $0.setImage(UIImage(named: "close"), for: .normal)
-        $0.addTarget(self, action: #selector(closeImageTapped), for: .touchUpInside)
+    private lazy var attachCloseButton = UIButton().then {
+        $0.setImage(UIImage(named: "closeRound"), for: .normal)
+        $0.addTarget(self, action: #selector(attachCloseTapped), for: .touchUpInside)
     }
     
     private lazy var inputStackView = UIStackView().then {
@@ -39,7 +48,7 @@ final class CommentInputModalView: UIView {
     
     private lazy var textContainerView = UIView().then {
         $0.layer.cornerRadius = grid.space24
-        $0.layer.borderWidth = grid.space16
+        $0.layer.borderWidth = grid.space1
         $0.layer.borderColor = UIColor.violet.cgColor
         $0.backgroundColor = .white
     }
@@ -65,9 +74,12 @@ final class CommentInputModalView: UIView {
         $0.setImage(image, for: .normal)
     }
     
+    private var keyboardHeight: CGFloat = .zero
+    private var contentHeight: CGFloat = 96
     private let maxTextViewHeight: CGFloat = 107
-    private var oldHeight: CGFloat = .zero
+    private var oldHeightTextView: CGFloat = 32
     private lazy var responder = Weak(firstResponder(of: CommentInputModalViewEventsRespondable.self))
+    private var keyboardHelper: KeyboardHelper?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -81,13 +93,15 @@ final class CommentInputModalView: UIView {
     private func commonInit() {
         addSubviews()
         makeConstraints()
+        configureKeyboardHelper()
     }
     
     private func addSubviews() {
-        add(insets: UIEdgeInsets(top: grid.space16, left: .zero, bottom: grid.space16, right: .zero)) {
+        add() {
             stack.add {
                 answerView
-                attachImage.add {
+                contentAttachImage.add {
+                    attachImage
                     attachCloseButton
                 }
                 inputStackView.add {
@@ -104,28 +118,59 @@ final class CommentInputModalView: UIView {
     }
     
     private func makeConstraints() {
-        inputStackView.snp.makeConstraints { make in
-            make.top.bottom.equalToSuperview()
+        snp.makeConstraints { make in
+            make.height.equalTo(contentHeight)
+        }
+        
+        stack.snp.makeConstraints { make in
+            make.top.equalToSuperview().inset(grid.space32)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
+        attachImage.snp.makeConstraints { make in
+            make.top.bottom.leading.equalToSuperview()
+            make.size.equalTo(grid.space74)
+        }
+        
+        answerView.snp.makeConstraints { make in
+            make.height.equalTo(grid.space40)
+        }
+        
         textView.snp.makeConstraints { make in
-            make.top.bottom.leading.equalToSuperview().inset(grid.space16)
-            make.trailing.equalTo(attachButton.snp.leading).offset(grid.space16)
+            make.top.bottom.equalToSuperview().inset(grid.space8)
+            make.leading.equalToSuperview().inset(grid.space16)
+            make.height.equalTo(grid.space32)
         }
         
         attachButton.snp.makeConstraints { make in
-            make.bottom.trailing.equalToSuperview()
+            make.bottom.equalToSuperview().inset(grid.space12)
+            make.trailing.equalToSuperview().inset(grid.space16)
+            make.leading.equalTo(textView.snp.trailing).offset(grid.space16)
             make.size.equalTo(grid.space24)
         }
         
         sendButton.snp.makeConstraints { make in
-            make.bottom.leading.trailing.equalToSuperview()
+            make.bottom.equalToSuperview().inset(grid.space16)
+            make.leading.trailing.equalToSuperview()
             make.size.equalTo(grid.space24)
         }
         
         attachCloseButton.snp.makeConstraints { make in
-            make.top.trailing.equalToSuperview().inset(grid.space4)
+            make.top.equalTo(attachImage).offset(grid.space4)
+            make.trailing.equalTo(attachImage).offset(-grid.space4)
+        }
+    }
+    
+    private func configureKeyboardHelper() {
+        keyboardHelper = KeyboardHelper { [weak self] size, _, _ in
+            guard let self  = self else { return }
+            snp.updateConstraints { make in
+                self.keyboardHeight = size.height
+                make.height.equalTo(size.height > .zero ? self.contentHeight + size.height : self.contentHeight)
+                self.responder.object?.heightUpdate(
+                    to: size.height > .zero ? self.contentHeight + size.height : self.contentHeight
+                )
+            }
         }
     }
     
@@ -138,8 +183,8 @@ final class CommentInputModalView: UIView {
     }
     
     
-    @objc private func closeImageTapped() {
-        responder.object?.closeImageTapped()
+    @objc private func attachCloseTapped() {
+        responder.object?.attachCloseTapped()
     }
 }
 
@@ -153,17 +198,18 @@ extension CommentInputModalView: UITextViewDelegate {
     
     func textViewDidChange(_ textView: UITextView) {
         let newSize = textView.sizeThatFits(.init(width: textView.bounds.width, height: .greatestFiniteMagnitude))
-        if oldHeight != newSize.height {
+        if oldHeightTextView != newSize.height {
             self.textView.snp.remakeConstraints { make in
-                make.top.bottom.leading.equalToSuperview()
-                make.trailing.equalTo(attachButton.snp.leading)
+                make.top.bottom.equalToSuperview().inset(grid.space8)
+                make.leading.equalToSuperview().inset(grid.space16)
                 make.height.equalTo(min(newSize.height, maxTextViewHeight))
             }
             
             UIView.animate(withDuration: 0.24) {
                 self.superview?.layoutIfNeeded()
             }
-            oldHeight = newSize.height
+            responder.object?.heightUpdate(to: keyboardHeight + contentHeight + min(newSize.height, maxTextViewHeight) - grid.space32)
+            oldHeightTextView = newSize.height
         }
         textView.isScrollEnabled = min(newSize.height, maxTextViewHeight) != newSize.height
         
@@ -190,9 +236,21 @@ extension CommentInputModalView: Configurable {
         
         if let attachImage = viewModel.attachImage {
             self.attachImage.image = attachImage
-            self.attachImage.isHidden = false
+            self.contentAttachImage.isHidden = false
         } else {
-            self.attachImage.isHidden = true
+            self.contentAttachImage.isHidden = true
+        }
+        
+        if viewModel.attachImage != nil && viewModel.answerViewModel == nil {
+            contentHeight = grid.space96 + grid.space16 + grid.space74
+        } else if viewModel.answerViewModel != nil && viewModel.attachImage == nil {
+            contentHeight = grid.space96 + grid.space16 + grid.space44
+        } else if viewModel.answerViewModel != nil && viewModel.attachImage != nil {
+            contentHeight = grid.space96 + grid.space16 * 2 + grid.space44 + grid.space74
+        }
+        
+        snp.updateConstraints { make in
+            make.height.equalTo(contentHeight)
         }
         
         textView.text = viewModel.textComment
