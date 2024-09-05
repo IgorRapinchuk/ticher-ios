@@ -18,7 +18,7 @@ enum BarItem: Int {
     case materials
     case measurements
     case recommendations
-    case chat
+    case settings
     
     var title: String {
         switch self {
@@ -30,8 +30,8 @@ enum BarItem: Int {
             "Измерения"
         case .recommendations:
             "Рекомендации"
-        case .chat:
-            "Чат"
+        case .settings:
+            "Настройки"
         }
     }
     
@@ -45,8 +45,8 @@ enum BarItem: Int {
             UIImage()
         case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
-        case .chat:
-            UIImage(named: "chatTabBar") ?? UIImage()
+        case .settings:
+            UIImage(named: "settings") ?? UIImage()
         }
     }
     
@@ -60,8 +60,8 @@ enum BarItem: Int {
             UIImage()
         case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
-        case .chat:
-            UIImage(named: "chatTabBar") ?? UIImage()
+        case .settings:
+            UIImage(named: "settings") ?? UIImage()
         }
     }
 }
@@ -144,7 +144,7 @@ final class TabBarController: UITabBarController {
             makeViewController(for: .materials),
             makeViewController(for: .measurements),
             makeViewController(for: .recommendations),
-            makeViewController(for: .chat)
+            makeViewController(for: .settings)
         ]
         viewControllers = tabBarList
         selectedIndex = BarItem.dairy.rawValue
@@ -163,7 +163,7 @@ final class TabBarController: UITabBarController {
         case .recommendations:
             viewController = UIViewController()
             viewController.view.backgroundColor = .blue
-        case .chat:
+        case .settings:
             viewController = UIViewController()
             viewController.view.backgroundColor = .yellow
         }

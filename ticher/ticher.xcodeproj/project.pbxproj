@@ -85,6 +85,8 @@
 		BB7F24182C888B7C00CE5F11 /* CommentInputModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7F24172C888B7C00CE5F11 /* CommentInputModalView.swift */; };
 		BB7F241A2C888B8100CE5F11 /* CommentInputModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7F24192C888B8100CE5F11 /* CommentInputModalViewController.swift */; };
 		BB7F241C2C88939900CE5F11 /* CommentInputAnswerModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7F241B2C88939900CE5F11 /* CommentInputAnswerModalView.swift */; };
+		BB7F24232C88F2EA00CE5F11 /* AllChatsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7F24222C88F2EA00CE5F11 /* AllChatsViewController.swift */; };
+		BB7F24252C88F2F000CE5F11 /* AllChatsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7F24242C88F2F000CE5F11 /* AllChatsCell.swift */; };
 		BB855ADF2BFE698200DDDC79 /* OnboardingSelectableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855ADE2BFE698200DDDC79 /* OnboardingSelectableViewController.swift */; };
 		BB855AE32BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */; };
 		BB855AE52BFE8A9000DDDC79 /* OnboardingFirstStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */; };
@@ -361,6 +363,8 @@
 		BB7F24172C888B7C00CE5F11 /* CommentInputModalView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommentInputModalView.swift; sourceTree = "<group>"; };
 		BB7F24192C888B8100CE5F11 /* CommentInputModalViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommentInputModalViewController.swift; sourceTree = "<group>"; };
 		BB7F241B2C88939900CE5F11 /* CommentInputAnswerModalView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommentInputAnswerModalView.swift; sourceTree = "<group>"; };
+		BB7F24222C88F2EA00CE5F11 /* AllChatsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AllChatsViewController.swift; path = ticher/App/Modules/Chat/AllChatsViewController.swift; sourceTree = SOURCE_ROOT; };
+		BB7F24242C88F2F000CE5F11 /* AllChatsCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AllChatsCell.swift; sourceTree = "<group>"; };
 		BB855ADE2BFE698200DDDC79 /* OnboardingSelectableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingSelectableViewController.swift; sourceTree = "<group>"; };
 		BB855AE22BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingNavigationBarView.swift; sourceTree = "<group>"; };
 		BB855AE42BFE8A9000DDDC79 /* OnboardingFirstStepView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingFirstStepView.swift; sourceTree = "<group>"; };
@@ -1070,6 +1074,22 @@
 				BB7F240B2C81EC1700CE5F11 /* MaterialsDetailsCommentsView.swift */,
 				BB6CCDE92C77904400284946 /* MaterialsDetailsView.swift */,
 				BB6CCDE72C77903D00284946 /* MaterialsDetailsQuestionsView.swift */,
+            );
+            path = Views;
+            sourceTree = "<group>";
+        };
+		BB7F241F2C88F21900CE5F11 /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				BB7F24212C88F23600CE5F11 /* AllChats */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		BB7F24202C88F22900CE5F11 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB7F24242C88F2F000CE5F11 /* AllChatsCell.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1090,6 +1110,15 @@
 				BB7F24172C888B7C00CE5F11 /* CommentInputModalView.swift */,
 			);
 			path = Views;
+            sourceTree = "<group>";
+        };
+		BB7F24212C88F23600CE5F11 /* AllChats */ = {
+			isa = PBXGroup;
+			children = (
+				BB7F24222C88F2EA00CE5F11 /* AllChatsViewController.swift */,
+				BB7F24202C88F22900CE5F11 /* Views */,
+			);
+			path = AllChats;
 			sourceTree = "<group>";
 		};
 		BB8BC1D62C4E9F4B0032E94A /* Measure */ = {
@@ -1411,6 +1440,7 @@
 			isa = PBXGroup;
 			children = (
 				BB6CCDCD2C773A0C00284946 /* Materials */,
+				BB7F241F2C88F21900CE5F11 /* Chat */,
 				BBFB95C52C46F45A00D235B3 /* Measurements */,
 				BBFCBE532C22ED36004E66CD /* Products */,
 				BB8C1E072C109EF000F95789 /* FoodDiary */,
@@ -2034,6 +2064,7 @@
 				BBFCBE4C2C21B142004E66CD /* RecordingProtocol.swift in Sources */,
 				FFC228472BEBB80C006D1F0B /* IntrinsicButton.swift in Sources */,
 				BBF478BE2C34A29C00F705CD /* PortionDTO.swift in Sources */,
+				BB7F24232C88F2EA00CE5F11 /* AllChatsViewController.swift in Sources */,
 				BBFCBE502C21B1F7004E66CD /* RecordingType.swift in Sources */,
 				FFC2273B2BEBB720006D1F0B /* UITextView+Extensions.swift in Sources */,
 				BBF478B12C3419DE00F705CD /* MealTypeDTO.swift in Sources */,
@@ -2087,6 +2118,7 @@
 				BB8BC1EB2C4EB8230032E94A /* MeasureProgress.swift in Sources */,
 				BBFCBE612C22F414004E66CD /* ProductsType.swift in Sources */,
 				BBF478C32C35F78C00F705CD /* BrandDTO.swift in Sources */,
+				BB7F24252C88F2F000CE5F11 /* AllChatsCell.swift in Sources */,
 				BB37393B2BEE3DDD0097B92D /* SplashScreenViewController.swift in Sources */,
 				BB8BC1E72C4EAB650032E94A /* MeasureProgressView.swift in Sources */,
 				BBF812802C56A10300623CD5 /* MeasurmentsAPIService.swift in Sources */,

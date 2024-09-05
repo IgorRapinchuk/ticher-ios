@@ -112,12 +112,20 @@ final class MeasureViewController: UIViewController {
         
         UINavigationBar.appearance().titleTextAttributes = attrs
         
-        navigationController?.topViewController?.navigationItem.rightBarButtonItem = UIBarButtonItem(
-            image: UIImage(named: "calendar"),
-            style: .plain,
-            target: self,
-            action: #selector(tapCalendarButton)
-        )
+        navigationController?.topViewController?.navigationItem.rightBarButtonItems = [
+            UIBarButtonItem(
+                image: UIImage(named: "chat"),
+                style: .plain,
+                target: self,
+                action: #selector(tapChatButton)
+            ),
+            UIBarButtonItem(
+                image: UIImage(named: "calendar"),
+                style: .plain,
+                target: self,
+                action: #selector(tapCalendarButton)
+            )
+        ]
         setNavigationBarTint(with: appearance.navigationBarConfiguration, coordinatedTransition: false)
     }
     
@@ -520,6 +528,11 @@ final class MeasureViewController: UIViewController {
         )
         floatingPanel.set(contentViewController: viewController)
         present(floatingPanel, animated: true, completion: nil)
+    }
+    
+    @objc private func tapChatButton() {
+        let viewController = AllChatsViewController()
+        navigationController?.pushViewController(viewController, animated: true)
     }
     
     @objc private func tapBackButton() {
