@@ -13,7 +13,7 @@ private extension Grid {
     var space260: CGFloat { 260 }
 }
 
-protocol CommentInputModalViewEventsRespondable: AnyObject {
+protocol MessageInputViewEventsRespondable: AnyObject {
     func attachButtonTapped()
     func sendTapped()
     func textInputed(text: String)
@@ -21,13 +21,13 @@ protocol CommentInputModalViewEventsRespondable: AnyObject {
     func heightUpdate(to value: CGFloat)
 }
 
-final class CommentInputModalView: UIView {
+final class MessageInputView: UIView {
     private lazy var stack = UIStackView().then {
         $0.axis = .vertical
         $0.spacing = grid.space16
     }
     
-    private lazy var answerView = CommentInputAnswerModalView()
+    private lazy var answerView = MessageInputAnswerView()
     
     private lazy var contentAttachImage = UIView()
     
@@ -78,7 +78,7 @@ final class CommentInputModalView: UIView {
     private var contentHeight: CGFloat = 96
     private let maxTextViewHeight: CGFloat = 107
     private var oldHeightTextView: CGFloat = 32
-    private lazy var responder = Weak(firstResponder(of: CommentInputModalViewEventsRespondable.self))
+    private lazy var responder = Weak(firstResponder(of: MessageInputViewEventsRespondable.self))
     private var keyboardHelper: KeyboardHelper?
     
     override init(frame: CGRect) {
@@ -188,7 +188,7 @@ final class CommentInputModalView: UIView {
     }
 }
 
-extension CommentInputModalView: UITextViewDelegate {
+extension MessageInputView: UITextViewDelegate {
     func textViewDidBeginEditing(_ textView: UITextView) {
 
     }
@@ -219,9 +219,9 @@ extension CommentInputModalView: UITextViewDelegate {
 
 // MARK: - Configurable
 
-extension CommentInputModalView: Configurable {
+extension MessageInputView: Configurable {
     struct ViewModel {
-        let answerViewModel: CommentInputAnswerModalView.ViewModel?
+        let answerViewModel: MessageInputAnswerView.ViewModel?
         let attachImage: UIImage?
         let textComment: String
     }

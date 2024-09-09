@@ -166,7 +166,7 @@ extension MaterialsDetailsViewController: MaterialsDetailsViewEventsRespondable 
     func didTapInputCommentView() {
         let floatingController = KeyboardFloatingPanelController()
         keyboardFloating = floatingController
-        let viewController = CommentInputModalViewController(
+        let viewController = MessageInputViewController(
             answerViewModel: nil,
             attachImage: nil,
             textComment: ""
@@ -193,8 +193,8 @@ extension MaterialsDetailsViewController: MaterialsDetailsCommentsViewEventsResp
     func tapAnswerButton() {
         let floatingController = KeyboardFloatingPanelController()
         keyboardFloating = floatingController
-        let viewController = CommentInputModalViewController(
-            answerViewModel: CommentInputAnswerModalView.ViewModel(
+        let viewController = MessageInputViewController(
+            answerViewModel: MessageInputAnswerView.ViewModel(
                 image: UIImage(named: "reply") ?? UIImage(),
                 title: "Ангелина Микулина",
                 description: "Что мне делать чтоб нормализовать сон?"
@@ -281,7 +281,7 @@ extension MaterialsDetailsViewController: SelectableModalViewViewDelegate {
                                                              
 // MARK: - CommentInputModalViewDelegate
 
-extension MaterialsDetailsViewController: CommentInputModalViewDelegate {
+extension MaterialsDetailsViewController: MessageInputViewDelegate {
     func heightUpdate(to value: CGFloat) {
         keyboardFloating?.updateHeight(height: value)
     }

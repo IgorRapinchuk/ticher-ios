@@ -18,12 +18,12 @@ private extension Appearance {
     }
 }
 
-protocol CommentInputModalViewDelegate: AnyObject {
+protocol MessageInputViewDelegate: AnyObject {
     func heightUpdate(to: CGFloat)
 }
 
 
-final class CommentInputModalViewController: UIViewController {
+final class MessageInputViewController: UIViewController {
     // MARK: - Types
      
     // MARK: - Subview Properties
@@ -34,15 +34,15 @@ final class CommentInputModalViewController: UIViewController {
         $0.allowsEditing = true
     }
     
-    private let contentView = CommentInputModalView()
-    private let answerViewModel: CommentInputAnswerModalView.ViewModel?
+    private let contentView = MessageInputView()
+    private let answerViewModel: MessageInputAnswerView.ViewModel?
     private var attachImage: UIImage?
     private var textComment: String
     
     // MARK: - Init
     
     init(
-        answerViewModel: CommentInputAnswerModalView.ViewModel?,
+        answerViewModel: MessageInputAnswerView.ViewModel?,
         attachImage: UIImage?,
         textComment: String
     ){
@@ -56,7 +56,7 @@ final class CommentInputModalViewController: UIViewController {
     
     // MARK: - Private Properties
     
-    weak var delegate: CommentInputModalViewDelegate?
+    weak var delegate: MessageInputViewDelegate?
     
     override func loadView() {
         super.loadView()
@@ -65,7 +65,7 @@ final class CommentInputModalViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        contentView.configure(with: CommentInputModalView.ViewModel(
+        contentView.configure(with: MessageInputView.ViewModel(
             answerViewModel: answerViewModel,
             attachImage: attachImage,
             textComment: textComment
@@ -84,7 +84,7 @@ final class CommentInputModalViewController: UIViewController {
     
 }
 
-extension CommentInputModalViewController: CommentInputModalViewEventsRespondable {
+extension MessageInputViewController: MessageInputViewEventsRespondable {
     func attachButtonTapped() {
         present(imagePickerController, animated: true)
     }
@@ -99,7 +99,7 @@ extension CommentInputModalViewController: CommentInputModalViewEventsRespondabl
     
     func attachCloseTapped() {
         attachImage = nil
-        contentView.configure(with: CommentInputModalView.ViewModel(
+        contentView.configure(with: MessageInputView.ViewModel(
             answerViewModel: answerViewModel,
             attachImage: attachImage,
             textComment: textComment
@@ -113,13 +113,13 @@ extension CommentInputModalViewController: CommentInputModalViewEventsRespondabl
 
 // MARK: - UIImagePickerControllerDelegate
 
-extension CommentInputModalViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+extension MessageInputViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         if let pickedImage = info[UIImagePickerController.InfoKey.editedImage] as? UIImage
             ?? info[UIImagePickerController.InfoKey.originalImage] as? UIImage,
            let imageURL = info[UIImagePickerController.InfoKey.imageURL] as? URL {
             attachImage = pickedImage
-            contentView.configure(with: CommentInputModalView.ViewModel(
+            contentView.configure(with: MessageInputView.ViewModel(
                 answerViewModel: answerViewModel,
                 attachImage: attachImage,
                 textComment: textComment

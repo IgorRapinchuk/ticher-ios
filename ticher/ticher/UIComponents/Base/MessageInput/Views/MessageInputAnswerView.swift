@@ -14,10 +14,10 @@ private extension Grid {
     var space40: CGFloat { 40 }
 }
 
-protocol CommentInputAnswerModalViewEventsRespondable: AnyObject {
+protocol MessageInputAnswerViewEventsRespondable: AnyObject {
 }
 
-final class CommentInputAnswerModalView: UIView {
+final class MessageInputAnswerView: UIView {
     
     private lazy var imageView = UIImageView()
     
@@ -34,7 +34,7 @@ final class CommentInputAnswerModalView: UIView {
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 14)
     }
     
-    private lazy var responder = Weak(firstResponder(of: CommentInputAnswerModalViewEventsRespondable.self))
+    private lazy var responder = Weak(firstResponder(of: MessageInputAnswerViewEventsRespondable.self))
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -90,7 +90,7 @@ final class CommentInputAnswerModalView: UIView {
 
 // MARK: - Configurable
 
-extension CommentInputAnswerModalView: Configurable {
+extension MessageInputAnswerView: Configurable {
     struct ViewModel {
         let image: UIImage
         let title: String
