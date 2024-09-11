@@ -132,7 +132,7 @@ extension CollectionRow: CollectionRowRepresentable {
 /// Протокол для передачи событий, происходящих с UICollectionView
 protocol CollectionViewEventsRespondable: AnyObject {
     /// Была нажата ячейка
-    func didSelect(_ cell: AnyCollectionRow)
+    func didSelect(_ cell: AnyCollectionRow, id: Int)
 }
 
 protocol CollectionViewScrollEventsRespondable: AnyObject {
@@ -252,7 +252,7 @@ extension CollectionViewDirector: UICollectionViewDataSource {
 extension CollectionViewDirector: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         guard let row = sections.at(indexPath) else { return }
-        collectionView.firstResponder(of: CollectionViewEventsRespondable.self)?.didSelect(row.any)
+        collectionView.firstResponder(of: CollectionViewEventsRespondable.self)?.didSelect(row.any, id: indexPath.row)
     }
 }
 

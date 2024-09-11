@@ -18,7 +18,7 @@ enum BarItem: Int {
     case materials
     case measurements
     case recommendations
-    case chat
+    case statistic
     
     var title: String {
         switch self {
@@ -30,8 +30,8 @@ enum BarItem: Int {
             "Измерения"
         case .recommendations:
             "Рекомендации"
-        case .chat:
-            "Чат"
+        case .statistic:
+            "Cтатистика"
         }
     }
     
@@ -45,8 +45,8 @@ enum BarItem: Int {
             UIImage()
         case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
-        case .chat:
-            UIImage(named: "chatTabBar") ?? UIImage()
+        case .statistic:
+            UIImage(named: "statisticTabBar") ?? UIImage()
         }
     }
     
@@ -60,8 +60,8 @@ enum BarItem: Int {
             UIImage()
         case .recommendations:
             UIImage(named: "materialsTabBar") ?? UIImage()
-        case .chat:
-            UIImage(named: "chatTabBar") ?? UIImage()
+        case .statistic:
+            UIImage(named: "statisticTabBar")?.withTintColor(UIColor("9BA4AC")) ?? UIImage()
         }
     }
 }
@@ -144,7 +144,7 @@ final class TabBarController: UITabBarController {
             makeViewController(for: .materials),
             makeViewController(for: .measurements),
             makeViewController(for: .recommendations),
-            makeViewController(for: .chat)
+            makeViewController(for: .statistic)
         ]
         viewControllers = tabBarList
         selectedIndex = BarItem.dairy.rawValue
@@ -158,15 +158,14 @@ final class TabBarController: UITabBarController {
             viewController = FoodDiaryViewController()
         case .materials:
             viewController = UIViewController()
-            viewController.view.backgroundColor = .green
+            viewController.view.backgroundColor = .blue
         case .measurements:
             viewController = MeasureViewController()
         case .recommendations:
             viewController = UIViewController()
             viewController.view.backgroundColor = .blue
-        case .chat:
-            viewController = UIViewController()
-            viewController.view.backgroundColor = .yellow
+        case .statistic:
+            viewController = StatisticViewController()
         }
         viewController.tabBarItem = tabBarItem
         let navigationController = MainNavigationController(rootViewController: viewController)
