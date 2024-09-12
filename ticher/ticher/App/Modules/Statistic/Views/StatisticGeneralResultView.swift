@@ -220,6 +220,7 @@ extension StatisticGeneralResultView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
+        pointView.isHidden = viewModel.percent == .zero
         percent = viewModel.percent
         percentLabel.text = "\(viewModel.percent.clean ?? "")%"
         descrptionPercentLabel.text = "Неплохой результат!"

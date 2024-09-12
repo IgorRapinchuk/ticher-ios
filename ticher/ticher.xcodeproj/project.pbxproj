@@ -98,6 +98,8 @@
 		BBE750992C91016400D4A86D /* StatisticNutritionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBE750972C91016400D4A86D /* StatisticNutritionView.swift */; };
 		BBE7509B2C91069100D4A86D /* StatisticGeneralResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBE7509A2C91069100D4A86D /* StatisticGeneralResultView.swift */; };
 		BBE7509D2C912D8800D4A86D /* DifferentColorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBE7509C2C912D8700D4A86D /* DifferentColorView.swift */; };
+		BBE7509F2C91B73A00D4A86D /* StatisticGeneralIndexWeightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBE7509E2C91B73A00D4A86D /* StatisticGeneralIndexWeightView.swift */; };
+		BBE750A12C92FA1700D4A86D /* StatisticGeneralNutritionalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBE750A02C92FA1700D4A86D /* StatisticGeneralNutritionalView.swift */; };
 		BBF478A12C2C3CCD00F705CD /* CustomNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478A02C2C3CCD00F705CD /* CustomNavigationView.swift */; };
 		BBF478A42C2C3FC200F705CD /* HorizontalSelectableRecordingCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478A22C2C3FC200F705CD /* HorizontalSelectableRecordingCell.swift */; };
 		BBF478A52C2C3FC200F705CD /* VerticalSelectableRecordingCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478A32C2C3FC200F705CD /* VerticalSelectableRecordingCell.swift */; };
@@ -368,6 +370,8 @@
 		BBE750972C91016400D4A86D /* StatisticNutritionView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticNutritionView.swift; sourceTree = "<group>"; };
 		BBE7509A2C91069100D4A86D /* StatisticGeneralResultView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticGeneralResultView.swift; sourceTree = "<group>"; };
 		BBE7509C2C912D8700D4A86D /* DifferentColorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DifferentColorView.swift; sourceTree = "<group>"; };
+		BBE7509E2C91B73A00D4A86D /* StatisticGeneralIndexWeightView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticGeneralIndexWeightView.swift; sourceTree = "<group>"; };
+		BBE750A02C92FA1700D4A86D /* StatisticGeneralNutritionalView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticGeneralNutritionalView.swift; sourceTree = "<group>"; };
 		BBF478A02C2C3CCD00F705CD /* CustomNavigationView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomNavigationView.swift; sourceTree = "<group>"; };
 		BBF478A22C2C3FC200F705CD /* HorizontalSelectableRecordingCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HorizontalSelectableRecordingCell.swift; sourceTree = "<group>"; };
 		BBF478A32C2C3FC200F705CD /* VerticalSelectableRecordingCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VerticalSelectableRecordingCell.swift; sourceTree = "<group>"; };
@@ -1084,6 +1088,8 @@
 		BBE750862C90AB1B00D4A86D /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BBE750A02C92FA1700D4A86D /* StatisticGeneralNutritionalView.swift */,
+				BBE7509E2C91B73A00D4A86D /* StatisticGeneralIndexWeightView.swift */,
 				BBE7509A2C91069100D4A86D /* StatisticGeneralResultView.swift */,
 				BBE750962C91016400D4A86D /* StatisticGeneralView.swift */,
 				BBE750972C91016400D4A86D /* StatisticNutritionView.swift */,
@@ -1994,6 +2000,7 @@
 				BBF8127F2C56A10300623CD5 /* MeasurmentsNetwork.swift in Sources */,
 				BBFCBE7E2C2457A0004E66CD /* ProductDetailsViewController.swift in Sources */,
 				BB2190092C1A159400F2B332 /* SelectableModalView.swift in Sources */,
+				BBE750A12C92FA1700D4A86D /* StatisticGeneralNutritionalView.swift in Sources */,
 				BB6C08942BFD3A39006932A2 /* OnboardingStep.swift in Sources */,
 				BB50D1952BF8F28F001A9F33 /* NewPasswordInputType.swift in Sources */,
 				FFC2274D2BEBB720006D1F0B /* String+Phone.swift in Sources */,
@@ -2003,6 +2010,7 @@
 				FFC227422BEBB720006D1F0B /* UIApplication+Extensions.swift in Sources */,
 				FFC227642BEBB720006D1F0B /* Configurable.swift in Sources */,
 				FFC227442BEBB720006D1F0B /* NSAttributedString+Extensions.swift in Sources */,
+				BBE7509F2C91B73A00D4A86D /* StatisticGeneralIndexWeightView.swift in Sources */,
 				FFC2285E2BEBB80C006D1F0B /* DividerView.swift in Sources */,
 				FFC227662BEBB720006D1F0B /* BaseAPIService.swift in Sources */,
 				BBF478A42C2C3FC200F705CD /* HorizontalSelectableRecordingCell.swift in Sources */,

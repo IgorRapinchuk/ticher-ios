@@ -32,6 +32,30 @@ final class StatisticGeneralView: UIView {
         $0.layer.cornerRadius = 16
     }
     
+    private lazy var nutritionFirtsStackView = UIStackView().then {
+        $0.axis = .horizontal
+        $0.spacing = grid.space12
+        $0.distribution = .fillEqually
+    }
+    
+    private lazy var nutritionSecondStackView = UIStackView().then {
+        $0.axis = .horizontal
+        $0.spacing = grid.space12
+        $0.distribution = .fillEqually
+    }
+    
+    private lazy var weightView = StatisticGeneralNutritionalView()
+    
+    private lazy var activityView = StatisticGeneralNutritionalView()
+    
+    private lazy var stepView = StatisticGeneralNutritionalView()
+
+    private lazy var caloriesView = StatisticGeneralNutritionalView()
+    
+    private lazy var indexWeightView = StatisticGeneralIndexWeightView().then {
+        $0.layer.cornerRadius = 16
+    }
+    
     // MARK: - Private Properties
         
     private lazy var responder = Weak(firstResponder(of: StatisticGeneralViewEventsRespondable.self))
@@ -54,12 +78,36 @@ final class StatisticGeneralView: UIView {
     private func addSubviews() {
         add {
             statisticGeneralResultView
+            nutritionFirtsStackView.add {
+                weightView
+                activityView
+            }
+            nutritionSecondStackView.add {
+                stepView
+                caloriesView
+            }
+            indexWeightView
         }
     }
     
     private func makeConstraints() {
         statisticGeneralResultView.snp.makeConstraints { make in
-            make.top.equalToSuperview().inset(grid.space32)
+            make.top.equalToSuperview().inset(grid.space24)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+
+        nutritionFirtsStackView.snp.makeConstraints { make in
+            make.top.equalTo(statisticGeneralResultView.snp.bottom).offset(grid.space12)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        nutritionSecondStackView.snp.makeConstraints { make in
+            make.top.equalTo(nutritionFirtsStackView.snp.bottom).offset(grid.space12)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        indexWeightView.snp.makeConstraints { make in
+            make.top.equalTo(nutritionSecondStackView.snp.bottom).offset(grid.space12)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
             make.bottom.equalToSuperview().inset(grid.space2)
         }
@@ -71,10 +119,22 @@ final class StatisticGeneralView: UIView {
 extension StatisticGeneralView: Configurable {
     struct ViewModel {
         let statisticGeneralResultViewModel: StatisticGeneralResultView.ViewModel
+        let weightViewModel: StatisticGeneralNutritionalView.ViewModel
+        let activityViewModel: StatisticGeneralNutritionalView.ViewModel
+        let stepViewModel: StatisticGeneralNutritionalView.ViewModel
+        let caloriesViewModel: StatisticGeneralNutritionalView.ViewModel
+        let indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel
     }
     
     func configure(with viewModel: ViewModel) {
         statisticGeneralResultView.configure(with: viewModel.statisticGeneralResultViewModel)
+        
+        weightView.configure(with: viewModel.weightViewModel)
+        activityView.configure(with: viewModel.activityViewModel)
+        stepView.configure(with: viewModel.stepViewModel)
+        caloriesView.configure(with: viewModel.caloriesViewModel)
+        
+        indexWeightView.configure(with: viewModel.indexWeightViewModel)
     }
 }
 

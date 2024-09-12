@@ -137,7 +137,9 @@ final class StatisticViewController: UIViewController {
                 id: 3
             )
         ))
-                    
+              
+        let weightResultValue: String = "37%"
+        
         contentView.configure(with: StatisticView.ViewModel(
             sectionViewModel: StatisticSectionView.ViewModel(
                 sections: [CollectionSection(rows: rows)],
@@ -145,8 +147,50 @@ final class StatisticViewController: UIViewController {
             ), 
             generalViewModel: StatisticGeneralView.ViewModel(
                 statisticGeneralResultViewModel: StatisticGeneralResultView.ViewModel(
-                    percent: 10
-                )
+                    percent: 14
+                ),
+                weightViewModel: StatisticGeneralNutritionalView.ViewModel(
+                    imageIndicatorView: UIImage(named: "weightStatistic") ?? UIImage(),
+                    titleIndicator: "Вес",
+                    value: "103 кг",
+                    result: NSAttributedString(string: "\(weightResultValue) цель выполнена")
+                        .addDifferentColor(
+                            stringToColor: weightResultValue,
+                            color: .red,
+                            font: UIFont(font: FontFamily.Geologica.regular, size: 12)
+                        )
+                ),
+                activityViewModel: StatisticGeneralNutritionalView.ViewModel(
+                    imageIndicatorView: UIImage(named: "activityStatistic") ?? UIImage(),
+                    titleIndicator: "Активность",
+                    value: "180 мин",
+                    result: NSAttributedString(string: "\(weightResultValue) цель выполнена")
+                        .addDifferentColor(
+                            stringToColor: weightResultValue,
+                            color: .red,
+                            font: UIFont(font: FontFamily.Geologica.regular, size: 12)
+                        )                ),
+                stepViewModel: StatisticGeneralNutritionalView.ViewModel(
+                    imageIndicatorView: UIImage(named: "stepStatistic") ?? UIImage(),
+                    titleIndicator: "Шаги",
+                    value: "10000 шагов",
+                    result: NSAttributedString(string: "\(weightResultValue) цель выполнена")
+                        .addDifferentColor(
+                            stringToColor: weightResultValue,
+                            color: .red,
+                            font: UIFont(font: FontFamily.Geologica.regular, size: 12)
+                        )                ),
+                caloriesViewModel: StatisticGeneralNutritionalView.ViewModel(
+                    imageIndicatorView: UIImage(named: "greenApple") ?? UIImage(),
+                    titleIndicator: "Каллории",
+                    value: "27000",
+                    result: NSAttributedString(string: "\(weightResultValue) цель выполнена")
+                        .addDifferentColor(
+                            stringToColor: weightResultValue,
+                            color: .red,
+                            font: UIFont(font: FontFamily.Geologica.regular, size: 12) 
+                        )                ),
+                indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel(value: 22, progressValueModel: ["15", "20", "25", "30", "35"])
             )
         ))
     }

@@ -27,6 +27,13 @@ final class StatisticView: UIView {
     
     // MARK: - Subview Properties
     
+    private lazy var scrollView = UIScrollView().then {
+        $0.showsVerticalScrollIndicator = false
+        $0.isScrollEnabled = true
+    }
+    
+    private lazy var containerView = UIView()
+    
     private lazy var sectionView = StatisticSectionView()
     
     private lazy var contentScrollView = UIScrollView().then {
@@ -69,33 +76,44 @@ final class StatisticView: UIView {
     }
     
     private func addSubviews() {
-        add {
-            sectionView
-            contentScrollView.add {
-                contentStackView.add {
-                    generalView
-                    nutritionView
-                    activityView
-                    measurementsView
+        add(insets: .zero) {
+            scrollView.add {
+                containerView.add {
+                    sectionView
+                    contentScrollView.add {
+                        contentStackView.add {
+                            generalView
+                            nutritionView
+                            activityView
+                            measurementsView
+                        }
+                    }
                 }
             }
         }
     }
     
     private func makeConstraints() {
+        
+        containerView.snp.makeConstraints { make in
+            make.top.bottom.leading.trailing.equalToSuperview()
+            make.width.equalTo(self)
+            make.height.greaterThanOrEqualToSuperview()
+        }
+        
         sectionView.snp.makeConstraints { make in
-            make.top.equalTo(safeAreaLayoutGuide.snp.top)
+            make.top.equalToSuperview()
             make.leading.trailing.equalToSuperview()
         }
         
         contentScrollView.snp.makeConstraints { make in
             make.top.equalTo(sectionView.snp.bottom)
             make.leading.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
         }
         
         contentStackView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
-            make.height.equalToSuperview()
         }
         
         generalView.snp.makeConstraints { make in
