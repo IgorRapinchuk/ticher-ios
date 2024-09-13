@@ -114,6 +114,7 @@ final class StatisticView: UIView {
         
         contentStackView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
+            make.height.equalToSuperview()
         }
         
         generalView.snp.makeConstraints { make in

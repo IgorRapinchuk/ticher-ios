@@ -70,6 +70,11 @@ final class MeasureViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .minGray
         contentView.backgroundColor = .minGray
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        configureNavigation()
         if !ScreenInfoStorage.isInfoMeasureWatched && !UserStorage.isPremiumVersion {
             showMeasureInfo()
             ScreenInfoStorage.isInfoMeasureWatched = true
@@ -79,11 +84,6 @@ final class MeasureViewController: UIViewController {
         } else if !additionalTask.isFull() && UserStorage.isPremiumVersion {
             showAdditionalTaskInfo()
         }
-    }
-    
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        configureNavigation()
         tabBarController?.delegate = self
         isSavedData = false
         obtainData()

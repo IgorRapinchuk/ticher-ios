@@ -56,6 +56,18 @@ final class StatisticGeneralView: UIView {
         $0.layer.cornerRadius = 16
     }
     
+    private lazy var execitionChartView = StatisticGeneralChartsView().then {
+        $0.layer.cornerRadius = 16
+    }
+    
+    private lazy var stepsChartView = StatisticGeneralChartsView().then {
+        $0.layer.cornerRadius = 16
+    }
+    
+    private lazy var weightChartView = StatisticGeneralChartsView().then {
+        $0.layer.cornerRadius = 16
+    }
+    
     // MARK: - Private Properties
         
     private lazy var responder = Weak(firstResponder(of: StatisticGeneralViewEventsRespondable.self))
@@ -87,6 +99,9 @@ final class StatisticGeneralView: UIView {
                 caloriesView
             }
             indexWeightView
+            execitionChartView
+            stepsChartView
+            weightChartView
         }
     }
     
@@ -109,7 +124,25 @@ final class StatisticGeneralView: UIView {
         indexWeightView.snp.makeConstraints { make in
             make.top.equalTo(nutritionSecondStackView.snp.bottom).offset(grid.space12)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
-            make.bottom.equalToSuperview().inset(grid.space2)
+        }
+        
+        execitionChartView.snp.makeConstraints { make in
+            make.top.equalTo(indexWeightView.snp.bottom).offset(grid.space32)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.height.equalTo(350)
+        }
+        
+        stepsChartView.snp.makeConstraints { make in
+            make.top.equalTo(execitionChartView.snp.bottom).offset(grid.space12)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.height.equalTo(350)
+        }
+        
+        weightChartView.snp.makeConstraints { make in
+            make.top.equalTo(stepsChartView.snp.bottom).offset(grid.space12)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.bottom.equalToSuperview().inset(grid.space40)
+            make.height.equalTo(350)
         }
     }
 }
@@ -124,6 +157,9 @@ extension StatisticGeneralView: Configurable {
         let stepViewModel: StatisticGeneralNutritionalView.ViewModel
         let caloriesViewModel: StatisticGeneralNutritionalView.ViewModel
         let indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel
+        let execitionChart: StatisticGeneralChartsView.ViewModel
+        let stepsChart: StatisticGeneralChartsView.ViewModel
+        let weightChart: StatisticGeneralChartsView.ViewModel
     }
     
     func configure(with viewModel: ViewModel) {
@@ -135,6 +171,9 @@ extension StatisticGeneralView: Configurable {
         caloriesView.configure(with: viewModel.caloriesViewModel)
         
         indexWeightView.configure(with: viewModel.indexWeightViewModel)
+        execitionChartView.configure(with: viewModel.execitionChart)
+        stepsChartView.configure(with: viewModel.stepsChart)
+        weightChartView.configure(with: viewModel.weightChart)
     }
 }
 

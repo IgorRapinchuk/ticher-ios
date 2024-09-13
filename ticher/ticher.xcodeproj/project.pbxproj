@@ -46,6 +46,9 @@
 		BB3ECFE12BF4C45100AACC08 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE02BF4C45100AACC08 /* SignInView.swift */; };
 		BB3ECFE32BF4C45600AACC08 /* SignInViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE22BF4C45600AACC08 /* SignInViewController.swift */; };
 		BB3ECFE52BF4C7CB00AACC08 /* AuthorizationInputType.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE42BF4C7CB00AACC08 /* AuthorizationInputType.swift */; };
+		BB3F7B4B2C935AD800BE2556 /* StatisticGeneralChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B4A2C935AD800BE2556 /* StatisticGeneralChartsView.swift */; };
+		BB3F7B4F2C938C9F00BE2556 /* Double+Rounded.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B4E2C938C9F00BE2556 /* Double+Rounded.swift */; };
+		BB3F7B532C942E5800BE2556 /* LineChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B522C942E5800BE2556 /* LineChartView.swift */; };
 		BB4839862C00AA1A003EE628 /* OnboardingHealthStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */; };
 		BB4AB48F2BF7788C00292A40 /* OtpPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */; };
 		BB4AB4912BF7789600292A40 /* OtpPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */; };
@@ -318,6 +321,9 @@
 		BB3ECFE02BF4C45100AACC08 /* SignInView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 		BB3ECFE22BF4C45600AACC08 /* SignInViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignInViewController.swift; sourceTree = "<group>"; };
 		BB3ECFE42BF4C7CB00AACC08 /* AuthorizationInputType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AuthorizationInputType.swift; sourceTree = "<group>"; };
+		BB3F7B4A2C935AD800BE2556 /* StatisticGeneralChartsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticGeneralChartsView.swift; sourceTree = "<group>"; };
+		BB3F7B4E2C938C9F00BE2556 /* Double+Rounded.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Double+Rounded.swift"; sourceTree = "<group>"; };
+		BB3F7B522C942E5800BE2556 /* LineChartView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LineChartView.swift; sourceTree = "<group>"; };
 		BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingHealthStepView.swift; sourceTree = "<group>"; };
 		BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordController.swift; sourceTree = "<group>"; };
 		BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordView.swift; sourceTree = "<group>"; };
@@ -881,6 +887,7 @@
 		BB50F0352C10CD1300CF8A78 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB3F7B522C942E5800BE2556 /* LineChartView.swift */,
 				BB6211272C123D07002319DD /* CircularProgressSubheaderView.swift */,
 				BB6211232C11EE35002319DD /* CircularProgressHeaderView.swift */,
 				BB50F0362C10CD3C00CF8A78 /* CircularProgressView.swift */,
@@ -1088,6 +1095,7 @@
 		BBE750862C90AB1B00D4A86D /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB3F7B4A2C935AD800BE2556 /* StatisticGeneralChartsView.swift */,
 				BBE750A02C92FA1700D4A86D /* StatisticGeneralNutritionalView.swift */,
 				BBE7509E2C91B73A00D4A86D /* StatisticGeneralIndexWeightView.swift */,
 				BBE7509A2C91069100D4A86D /* StatisticGeneralResultView.swift */,
@@ -1438,6 +1446,7 @@
 		FFC226E02BEBB720006D1F0B /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				BB3F7B4E2C938C9F00BE2556 /* Double+Rounded.swift */,
 				FFC226E12BEBB720006D1F0B /* UIView+BackgroundImage.swift */,
 				FFC226E22BEBB720006D1F0B /* UIView+Animations.swift */,
 				FFC226E32BEBB720006D1F0B /* Error+Extension.swift */,
@@ -2051,9 +2060,11 @@
 				BB2190072C1A158800F2B332 /* SelectableModalViewController.swift in Sources */,
 				BB218FD72C177E1100F2B332 /* FoodEatingView.swift in Sources */,
 				BB6C088D2BFD294C006932A2 /* OnboardingNetwork.swift in Sources */,
+				BB3F7B4F2C938C9F00BE2556 /* Double+Rounded.swift in Sources */,
 				BBF478AD2C2C5AC600F705CD /* AddProductRecordingProvider.swift in Sources */,
 				FFC228752BEBB80C006D1F0B /* NVActivityIndicatorViewable.swift in Sources */,
 				BBFCBE822C245C91004E66CD /* ProductNutritionalValueDetailsView.swift in Sources */,
+				BB3F7B532C942E5800BE2556 /* LineChartView.swift in Sources */,
 				BB3ECFD62BF4B41E00AACC08 /* User.swift in Sources */,
 				FFC2272C2BEBB720006D1F0B /* ApiResponse.swift in Sources */,
 				FFC227262BEBB720006D1F0B /* MainFloatingPannel.swift in Sources */,
@@ -2076,6 +2087,7 @@
 				BBF478BF2C34A29C00F705CD /* QuickRecordDTO.swift in Sources */,
 				FFC227302BEBB720006D1F0B /* BaseNetwork.swift in Sources */,
 				BB3ECFDC2BF4BF4B00AACC08 /* UserDTO.swift in Sources */,
+				BB3F7B4B2C935AD800BE2556 /* StatisticGeneralChartsView.swift in Sources */,
 				FFC227622BEBB720006D1F0B /* Constants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2231,7 +2243,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2265,7 +2277,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

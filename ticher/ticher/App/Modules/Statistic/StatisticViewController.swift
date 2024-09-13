@@ -86,13 +86,6 @@ final class StatisticViewController: UIViewController {
         
         UINavigationBar.appearance().titleTextAttributes = attrs
         
-//        navigationController?.topViewController?.navigationItem.leftBarButtonItem =  UIBarButtonItem(
-//            image: UIImage(named: "arrowLeft")?.withTintColor(.bgGray),
-//            style: .plain,
-//            target: self,
-//            action: #selector(tapBackButton)
-//        )
-        
         navigationController?.topViewController?.navigationItem.rightBarButtonItem = UIBarButtonItem(
             image: UIImage(named: "calendar"),
             style: .plain,
@@ -190,9 +183,72 @@ final class StatisticViewController: UIViewController {
                             color: .red,
                             font: UIFont(font: FontFamily.Geologica.regular, size: 12) 
                         )                ),
-                indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel(value: 22, progressValueModel: ["15", "20", "25", "30", "35"])
+                indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel(value: 22, progressValueModel: ["15", "20", "25", "30", "35"]),
+                execitionChart: StatisticGeneralChartsView.ViewModel(
+                    title: "Статистика выполнения",
+                    firstLegendColor: UIColor("3A5AFE"),
+                    firstLegendText: "Калории",
+                    secondLegendColor: UIColor("7FE47E"),
+                    secondLegendText: "Шаги",
+                    chart: LineChartView(data: configureStatisticExecitionChart())
+                ),
+                stepsChart: StatisticGeneralChartsView.ViewModel(
+                    title: "Количество шагов",
+                    firstLegendColor: .violet,
+                    firstLegendText: "Шаги",
+                    secondLegendColor: nil,
+                    secondLegendText: nil,
+                    chart: LineChartView(data: configureStatisticStepstChart())
+                ),
+                weightChart: StatisticGeneralChartsView.ViewModel(
+                    title: "Статистика веса",
+                    firstLegendColor: UIColor("3A5AFE"),
+                    firstLegendText: "Вес",
+                    secondLegendColor: nil,
+                    secondLegendText: nil,
+                    chart: LineChartView(data: configureStatisticWeightChart())
+                )
             )
         ))
+    }
+    
+    private func configureStatisticExecitionChart() -> [LineChartData]{
+        [
+            LineChartData(date: Date(), value: 25, type: .stepsMix, stride: 20, isPercent: true),
+            LineChartData(date: Date().dateByAddingDays(1), value: 54, type: .stepsMix, stride: 20, isPercent: true),
+            LineChartData(date: Date().dateByAddingDays(2), value: 87, type: .stepsMix, stride: 20, isPercent: true),
+            LineChartData(date: Date().dateByAddingDays(3), value: 41, type: .stepsMix, stride: 20, isPercent: true),
+            LineChartData(date: Date().dateByAddingDays(4), value: 33, type: .stepsMix, stride: 20, isPercent: true),
+            LineChartData(date: Date().dateByAddingDays(5), value: 22, type: .stepsMix, stride: 20, isPercent: true),
+            LineChartData(date: Date(), value: 88, type: .caloriesMix, stride: 20, isPercent: true),
+            LineChartData(date: Date().dateByAddingDays(1), value: 10, type: .caloriesMix, stride: 20, isPercent: true),
+            LineChartData(date: Date().dateByAddingDays(2), value: 42, type: .caloriesMix, stride: 20, isPercent: true),
+            LineChartData(date: Date().dateByAddingDays(3), value: 72, type: .caloriesMix, stride: 20, isPercent: true),
+            LineChartData(date: Date().dateByAddingDays(4), value: 52, type: .caloriesMix, stride: 20, isPercent: true),
+            LineChartData(date: Date().dateByAddingDays(5), value: 34, type: .caloriesMix, stride: 20, isPercent: true)
+        ]
+    }
+    
+    private func configureStatisticStepstChart() -> [LineChartData]{
+        [
+            LineChartData(date: Date(), value: 4000, type: .steps, stride: 5000, isPercent: false),
+            LineChartData(date: Date().dateByAddingDays(1), value: 5200, type: .steps, stride: 5000, isPercent: false),
+            LineChartData(date: Date().dateByAddingDays(2), value: 7400, type: .steps, stride: 5000, isPercent: false),
+            LineChartData(date: Date().dateByAddingDays(3), value: 2000, type: .steps, stride: 5000, isPercent: false),
+            LineChartData(date: Date().dateByAddingDays(4), value: 1000, type: .steps, stride: 5000, isPercent: false),
+            LineChartData(date: Date().dateByAddingDays(5), value: 4200, type: .steps, stride: 5000, isPercent: false)
+        ]
+    }
+    
+    private func configureStatisticWeightChart() -> [LineChartData]{
+        [
+            LineChartData(date: Date(), value: 100, type: .steps, stride: 25, isPercent: false),
+            LineChartData(date: Date().dateByAddingDays(1), value: 95, type: .steps, stride: 25, isPercent: false),
+            LineChartData(date: Date().dateByAddingDays(2), value: 97, type: .steps, stride: 25, isPercent: false),
+            LineChartData(date: Date().dateByAddingDays(3), value: 94, type: .steps, stride: 25, isPercent: false),
+            LineChartData(date: Date().dateByAddingDays(4), value: 92, type: .steps, stride: 25, isPercent: false),
+            LineChartData(date: Date().dateByAddingDays(5), value: 93, type: .steps, stride: 25, isPercent: false)
+        ]
     }
     
     @objc private func tapCalendarButton() {
