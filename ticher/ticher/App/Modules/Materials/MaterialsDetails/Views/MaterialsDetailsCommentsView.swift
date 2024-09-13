@@ -67,7 +67,10 @@ final class MaterialsDetailsCommentsView: UIView {
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 12)
     }
         
-    private lazy var commentLabel = UILabel()
+    private lazy var commentLabel = UILabel().then {
+        $0.numberOfLines = .zero
+        $0.font = UIFont(font: FontFamily.Geologica.regular, size: 14)
+    }
     
     private lazy var menuView = UIView()
     
@@ -252,7 +255,7 @@ extension MaterialsDetailsCommentsView: Configurable {
         let avatar: UIImage
         let name: String
         let time: String
-        let comment: NSAttributedString
+        let comment: String
         let isMenuViewHidden: Bool
         let isPressedLike: Bool
         let countLike: Int
@@ -275,7 +278,7 @@ extension MaterialsDetailsCommentsView: Configurable {
         avatarView.image = viewModel.avatar
         nameLabel.text = viewModel.name
         timeLabel.text = viewModel.time
-        commentLabel.attributedText = viewModel.comment
+        commentLabel.text = viewModel.comment
         menuView.isHidden = viewModel.isMenuViewHidden
         likeView.backgroundColor = viewModel.isPressedLike ? .violet : .bgGray
         likeCountLabel.textColor = viewModel.isPressedLike ? .white : .black

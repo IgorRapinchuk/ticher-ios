@@ -158,6 +158,10 @@ final class MaterialsMainViewController: UIViewController {
     private func configureСurrentMaterials() {
         var rows = [TableRowRepresentable]()
         
+        rows.append(TableRow<MaterialsMainInfoCell>(
+            viewModel: MaterialsMainInfoCell.ViewModel(text: "Внимание: Доступ к материалам курса будет открыт до 18 сентября 2024 года")
+        ))
+        
         rows.append(TableRow<MaterialsMainCell>(
             viewModel: MaterialsMainCell.ViewModel(
                 image: UIImage(named: "onboardingStep1") ?? UIImage(),
@@ -233,10 +237,10 @@ final class MaterialsMainViewController: UIViewController {
         ))
         
         // TODO
-        backingView.showEmpty()
-        backingView.emptyView?.configure(with: MaterialsCompletedEmptyView.ViewModel(isInactive: true))
-        return 
-//        backingView.showContent()
+//        backingView.showEmpty()
+//        backingView.emptyView?.configure(with: MaterialsCompletedEmptyView.ViewModel(isInactive: true))
+//        return 
+        backingView.showContent()
         
         let tableSection = TableSection(rows: rows)
         tableViewDirector.update(with: [tableSection])

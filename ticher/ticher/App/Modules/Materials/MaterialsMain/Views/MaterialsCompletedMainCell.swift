@@ -95,8 +95,8 @@ final class MaterialsCompletedMainCell: UITableViewCell {
     
     private func makeConstraints() {
         containerView.snp.makeConstraints { make in
-            make.top.equalToSuperview().inset(grid.space8)
-            make.bottom.equalToSuperview().inset(grid.space8)
+            make.top.equalToSuperview().inset(grid.space4)
+            make.bottom.equalToSuperview().inset(grid.space4)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         

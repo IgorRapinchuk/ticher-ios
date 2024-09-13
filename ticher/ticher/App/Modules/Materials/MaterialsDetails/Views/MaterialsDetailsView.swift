@@ -83,6 +83,10 @@ final class MaterialsDetailsView: UIView {
         $0.numberOfLines = .zero
     }
     
+    private lazy var contentImageView = UIImageView().then {
+        $0.image = UIImage(named: "exampleDetailsMaterials")
+    }
+    
     private lazy var questionImage = UIImageView().then {
         $0.image = UIImage(named: "commonQuestions")
     }
@@ -187,6 +191,7 @@ final class MaterialsDetailsView: UIView {
                     backButton
                     contentCornerView.add {
                         contentLabel
+                        contentImageView
                         questionImage
                         questionTitle
                         questionContentStackView
@@ -249,8 +254,13 @@ final class MaterialsDetailsView: UIView {
             make.top.leading.trailing.equalToSuperview().inset(grid.space24)
         }
         
+        contentImageView.snp.makeConstraints { make in
+            make.top.equalTo(contentLabel.snp.bottom).offset(grid.space32)
+            make.leading.trailing.equalToSuperview().inset(grid.space24)
+        }
+        
         questionImage.snp.makeConstraints { make in
-            make.top.equalTo(contentLabel.snp.bottom).offset(grid.space48)
+            make.top.equalTo(contentImageView.snp.bottom).offset(grid.space48)
             make.leading.equalToSuperview().inset(grid.space16)
         }
         
@@ -362,7 +372,8 @@ extension MaterialsDetailsView: Configurable {
         versionView.backgroundColor = viewModel.versionColor
         versionLabel.text = viewModel.versionText
         headerView.image = viewModel.image
-        contentLabel.attributedText = viewModel.contentText
+        contentLabel.text = "Слово «протеин» происходит от греческого «proteios», что означает «первостепенный». Белки отвечают за большинство функций всего человеческого организма. Они являются «рабочими пчелками» вашего организма. Более 40% белка в организме содержится в скелетных мышцах, более 25% — в органах тела, а остальное содержится в основном в коже и крови. .\n\nБелки состоят из аминокислот, необходимых организму для создания собственного разнообразия белков и азотсодержащих молекул, которые делают возможной жизнь. Каждый белок организма обладает уникальными хараcontentLabelктеристиками и последовательностью аминокислот, составляющих его структуру."
+        contentLabel.font = UIFont(font: FontFamily.Geologica.regular, size: 15)
         configureQuestionsView(viewModel: viewModel.questionsModel)
         switch viewModel.commentType {
         case .disabledComment:

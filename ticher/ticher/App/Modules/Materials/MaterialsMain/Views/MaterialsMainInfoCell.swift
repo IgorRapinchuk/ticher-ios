@@ -64,7 +64,7 @@ final class MaterialsMainInfoCell: UITableViewCell {
     
     private func makeConstraints() {
         cornerInfoView.snp.makeConstraints {
-            $0.top.equalToSuperview().inset(grid.space10)
+            $0.top.equalToSuperview().inset(grid.space6)
             $0.bottom.equalToSuperview().inset(grid.space10)
             $0.leading.trailing.equalToSuperview().inset(grid.space16)
         }
