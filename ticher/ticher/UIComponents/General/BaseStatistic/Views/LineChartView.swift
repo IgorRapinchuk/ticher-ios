@@ -24,7 +24,7 @@ struct LineChartData {
     
     var type: LineChartType
     var stride: Double
-    var isPercent: Bool
+    var appendingLabel: String
 }
 
 struct LineChartView: View {
@@ -52,12 +52,12 @@ struct LineChartView: View {
         }
         .chartScrollableAxes(.horizontal)
         .chartLegend(.hidden)
-        .chartXAxis {
+        .chartXAxis() {
             AxisMarks(
                 position: .bottom,
                 values: data.map { $0.date }
             ) { value in
-                AxisValueLabel() {
+                AxisValueLabel(anchor: .top) {
                     if let dateValue = value.as(Date.self) {
                         let date = MainDateFormatter.string(from: dateValue, with: .formatddMM)
                         Text("\(date)")
@@ -67,58 +67,21 @@ struct LineChartView: View {
                 }
             }
         }
-        .chartYAxis {
-            if data.first?.isPercent == true {
-                AxisMarks(
-                    format: Decimal.FormatStyle.Percent.percent.scale(1),
-                    preset: .extended,
-                    position: .leading,
-                    values: .stride(by: data.first?.stride ?? Double()),
-                    stroke: StrokeStyle(lineWidth: 0.5)
-                )
-            } else {
-                AxisMarks(
-                    preset: .extended,
-                    position: .leading,
-                    values: .stride(by: data.first?.stride ?? Double()),
-                    stroke: StrokeStyle(lineWidth: 0.5)
-                )
+        .chartYAxis() {
+            AxisMarks(
+                preset: .extended,
+                position: .leading,
+                values: .stride(by: data.first?.stride ?? Double())
+            ) { value in
+                AxisGridLine(centered: true).foregroundStyle(Color(UIColor.lightGray))
+                AxisValueLabel(anchor: .trailing) {
+                    if let doubleValue = value.as(Double.self) {
+                        Text("\(doubleValue.rounded(toPlaces: 2).cleanUnwrapped) \(data.first?.appendingLabel ?? "")")
+                            .font(Font(UIFont(font: FontFamily.Geologica.regular, size: 12)))
+                            .foregroundStyle(Color(uiColor: .lightGray))
+                    }
+                }
             }
         }
     }
 }
-
-//var chartData : [LineChartData] = {
-//    let sampleDate = Date().dateByAddingDays(10)
-//    var temp = [LineChartData]()
-//    
-//    // Line 1
-//    for i in 0..<8 {
-//        let value = Double.random(in: 0...100)
-//        temp.append(
-//            LineChartData(
-//                date: sampleDate.dateByAddingDays(i),
-//                value: value,
-//                type: .caloriesMix,
-//                stride: 20,
-//                appendingLabel: "%"
-//            )
-//        )
-//    }
-//    
-//    // Line 2
-//    for i in 0..<8 {
-//        let value = Double.random(in: 0...100)
-//        temp.append(
-//            LineChartData(
-//                date: sampleDate.dateByAddingDays(i),
-//                value: value,
-//                type: .stepsMix,
-//                stride: 20,
-//                appendingLabel: "%"
-//            )
-//        )
-//    }
-//    
-//    return temp
-//}()

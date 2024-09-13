@@ -52,7 +52,7 @@ final class StatisticView: UIView {
     
     private lazy var nutritionView = StatisticNutritionView()
 
-    private lazy var activityView = UIView()
+    private lazy var activityView = StatisticActivityView()
 
     private lazy var measurementsView = UIView()
     
@@ -141,11 +141,13 @@ extension StatisticView: Configurable {
     struct ViewModel {
         let sectionViewModel: StatisticSectionView.ViewModel
         let generalViewModel: StatisticGeneralView.ViewModel
+        let activityViewViewModel: StatisticActivityView.ViewModel
     }
     
     func configure(with viewModel: ViewModel) {
         sectionView.configure(with: viewModel.sectionViewModel)
         generalView.configure(with: viewModel.generalViewModel)
+        activityView.configure(with: viewModel.activityViewViewModel)
     }
     
     func setContentOffset(page: Int) {

@@ -207,6 +207,7 @@ final class StatisticGeneralIndexWeightView: UIView {
     }
     
     private func configureProgressValueStackView(progressValueViewModel: [String]) {
+        progressValueStackView.removeAllArrangedViews()
         progressValueViewModel.enumerated().forEach { (index, model) in
             let label = UILabel()
             label.text = model

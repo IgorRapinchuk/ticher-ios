@@ -56,15 +56,15 @@ final class StatisticGeneralView: UIView {
         $0.layer.cornerRadius = 16
     }
     
-    private lazy var execitionChartView = StatisticGeneralChartsView().then {
+    private lazy var execitionChartView = StatisticGeneralLineChartsView().then {
         $0.layer.cornerRadius = 16
     }
     
-    private lazy var stepsChartView = StatisticGeneralChartsView().then {
+    private lazy var stepsChartView = StatisticGeneralLineChartsView().then {
         $0.layer.cornerRadius = 16
     }
     
-    private lazy var weightChartView = StatisticGeneralChartsView().then {
+    private lazy var weightChartView = StatisticGeneralLineChartsView().then {
         $0.layer.cornerRadius = 16
     }
     
@@ -157,9 +157,9 @@ extension StatisticGeneralView: Configurable {
         let stepViewModel: StatisticGeneralNutritionalView.ViewModel
         let caloriesViewModel: StatisticGeneralNutritionalView.ViewModel
         let indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel
-        let execitionChart: StatisticGeneralChartsView.ViewModel
-        let stepsChart: StatisticGeneralChartsView.ViewModel
-        let weightChart: StatisticGeneralChartsView.ViewModel
+        let execitionChart: StatisticGeneralLineChartsView.ViewModel
+        let stepsChart: StatisticGeneralLineChartsView.ViewModel
+        let weightChart: StatisticGeneralLineChartsView.ViewModel
     }
     
     func configure(with viewModel: ViewModel) {

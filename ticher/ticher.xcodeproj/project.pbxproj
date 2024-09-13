@@ -46,9 +46,12 @@
 		BB3ECFE12BF4C45100AACC08 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE02BF4C45100AACC08 /* SignInView.swift */; };
 		BB3ECFE32BF4C45600AACC08 /* SignInViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE22BF4C45600AACC08 /* SignInViewController.swift */; };
 		BB3ECFE52BF4C7CB00AACC08 /* AuthorizationInputType.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3ECFE42BF4C7CB00AACC08 /* AuthorizationInputType.swift */; };
-		BB3F7B4B2C935AD800BE2556 /* StatisticGeneralChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B4A2C935AD800BE2556 /* StatisticGeneralChartsView.swift */; };
 		BB3F7B4F2C938C9F00BE2556 /* Double+Rounded.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B4E2C938C9F00BE2556 /* Double+Rounded.swift */; };
 		BB3F7B532C942E5800BE2556 /* LineChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B522C942E5800BE2556 /* LineChartView.swift */; };
+		BB3F7B552C9463A700BE2556 /* BarChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B542C9463A600BE2556 /* BarChartView.swift */; };
+		BB3F7B592C94640D00BE2556 /* StatisticGeneralBarChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B562C94640D00BE2556 /* StatisticGeneralBarChartsView.swift */; };
+		BB3F7B5A2C94640D00BE2556 /* StatisticGeneralLineChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B572C94640D00BE2556 /* StatisticGeneralLineChartsView.swift */; };
+		BB3F7B5B2C94640D00BE2556 /* StatisticActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B582C94640D00BE2556 /* StatisticActivityView.swift */; };
 		BB4839862C00AA1A003EE628 /* OnboardingHealthStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */; };
 		BB4AB48F2BF7788C00292A40 /* OtpPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */; };
 		BB4AB4912BF7789600292A40 /* OtpPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */; };
@@ -321,9 +324,12 @@
 		BB3ECFE02BF4C45100AACC08 /* SignInView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 		BB3ECFE22BF4C45600AACC08 /* SignInViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignInViewController.swift; sourceTree = "<group>"; };
 		BB3ECFE42BF4C7CB00AACC08 /* AuthorizationInputType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AuthorizationInputType.swift; sourceTree = "<group>"; };
-		BB3F7B4A2C935AD800BE2556 /* StatisticGeneralChartsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticGeneralChartsView.swift; sourceTree = "<group>"; };
 		BB3F7B4E2C938C9F00BE2556 /* Double+Rounded.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Double+Rounded.swift"; sourceTree = "<group>"; };
 		BB3F7B522C942E5800BE2556 /* LineChartView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LineChartView.swift; sourceTree = "<group>"; };
+		BB3F7B542C9463A600BE2556 /* BarChartView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BarChartView.swift; sourceTree = "<group>"; };
+		BB3F7B562C94640D00BE2556 /* StatisticGeneralBarChartsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticGeneralBarChartsView.swift; sourceTree = "<group>"; };
+		BB3F7B572C94640D00BE2556 /* StatisticGeneralLineChartsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticGeneralLineChartsView.swift; sourceTree = "<group>"; };
+		BB3F7B582C94640D00BE2556 /* StatisticActivityView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticActivityView.swift; sourceTree = "<group>"; };
 		BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingHealthStepView.swift; sourceTree = "<group>"; };
 		BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordController.swift; sourceTree = "<group>"; };
 		BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordView.swift; sourceTree = "<group>"; };
@@ -887,6 +893,7 @@
 		BB50F0352C10CD1300CF8A78 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB3F7B542C9463A600BE2556 /* BarChartView.swift */,
 				BB3F7B522C942E5800BE2556 /* LineChartView.swift */,
 				BB6211272C123D07002319DD /* CircularProgressSubheaderView.swift */,
 				BB6211232C11EE35002319DD /* CircularProgressHeaderView.swift */,
@@ -1095,7 +1102,9 @@
 		BBE750862C90AB1B00D4A86D /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				BB3F7B4A2C935AD800BE2556 /* StatisticGeneralChartsView.swift */,
+				BB3F7B582C94640D00BE2556 /* StatisticActivityView.swift */,
+				BB3F7B562C94640D00BE2556 /* StatisticGeneralBarChartsView.swift */,
+				BB3F7B572C94640D00BE2556 /* StatisticGeneralLineChartsView.swift */,
 				BBE750A02C92FA1700D4A86D /* StatisticGeneralNutritionalView.swift */,
 				BBE7509E2C91B73A00D4A86D /* StatisticGeneralIndexWeightView.swift */,
 				BBE7509A2C91069100D4A86D /* StatisticGeneralResultView.swift */,
@@ -1929,6 +1938,7 @@
 				FFC228562BEBB80C006D1F0B /* MainNavigationBar.swift in Sources */,
 				FFC227632BEBB720006D1F0B /* KeyWindowGetter.swift in Sources */,
 				BB218FF12C17B1E600F2B332 /* UserProfileDTO.swift in Sources */,
+				BB3F7B5B2C94640D00BE2556 /* StatisticActivityView.swift in Sources */,
 				FFC2287D2BEBB80C006D1F0B /* RoundTopCornersView.swift in Sources */,
 				BB6211312C171E8C002319DD /* CalendarAlertViewController.swift in Sources */,
 				FFC2273D2BEBB720006D1F0B /* UIImageView+Color.swift in Sources */,
@@ -1988,9 +1998,11 @@
 				FFC228472BEBB80C006D1F0B /* IntrinsicButton.swift in Sources */,
 				BBF478BE2C34A29C00F705CD /* PortionDTO.swift in Sources */,
 				BBFCBE502C21B1F7004E66CD /* RecordingType.swift in Sources */,
+				BB3F7B592C94640D00BE2556 /* StatisticGeneralBarChartsView.swift in Sources */,
 				FFC2273B2BEBB720006D1F0B /* UITextView+Extensions.swift in Sources */,
 				BBF478B12C3419DE00F705CD /* MealTypeDTO.swift in Sources */,
 				FFC2273C2BEBB720006D1F0B /* Double+Time.swift in Sources */,
+				BB3F7B5A2C94640D00BE2556 /* StatisticGeneralLineChartsView.swift in Sources */,
 				BB50D1912BF8EC8A001A9F33 /* NewPasswordViewController.swift in Sources */,
 				FFC228792BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallSpinFadeLoader.swift in Sources */,
 				BBFCBE752C245790004E66CD /* ProductsSearchViewController.swift in Sources */,
@@ -2030,6 +2042,7 @@
 				BBB34B852BEFAB5800ECF9EE /* RegistrationPrivateInfoViewController.swift in Sources */,
 				BBF812752C569C5F00623CD5 /* AllMeasurmentIndicatorsDTO.swift in Sources */,
 				FFC228592BEBB80C006D1F0B /* PagingCollectionViewLayout.swift in Sources */,
+				BB3F7B552C9463A700BE2556 /* BarChartView.swift in Sources */,
 				FFC228732BEBB80C006D1F0B /* NVActivityIndicatorShape.swift in Sources */,
 				BB8BC1E02C4EA0A40032E94A /* MeasureView.swift in Sources */,
 				FFC227682BEBB720006D1F0B /* Grid.swift in Sources */,
@@ -2087,7 +2100,6 @@
 				BBF478BF2C34A29C00F705CD /* QuickRecordDTO.swift in Sources */,
 				FFC227302BEBB720006D1F0B /* BaseNetwork.swift in Sources */,
 				BB3ECFDC2BF4BF4B00AACC08 /* UserDTO.swift in Sources */,
-				BB3F7B4B2C935AD800BE2556 /* StatisticGeneralChartsView.swift in Sources */,
 				FFC227622BEBB720006D1F0B /* Constants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
