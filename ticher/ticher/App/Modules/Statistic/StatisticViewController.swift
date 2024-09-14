@@ -142,7 +142,7 @@ final class StatisticViewController: UIViewController {
                 statisticGeneralResultViewModel: StatisticGeneralResultView.ViewModel(
                     percent: 14
                 ),
-                weightViewModel: StatisticGeneralNutritionalView.ViewModel(
+                weightViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "weightStatistic") ?? UIImage(),
                     titleIndicator: "Вес",
                     value: "103 кг",
@@ -153,7 +153,7 @@ final class StatisticViewController: UIViewController {
                             font: UIFont(font: FontFamily.Geologica.regular, size: 12)
                         )
                 ),
-                activityViewModel: StatisticGeneralNutritionalView.ViewModel(
+                activityViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "activityStatistic") ?? UIImage(),
                     titleIndicator: "Активность",
                     value: "180 мин",
@@ -163,7 +163,7 @@ final class StatisticViewController: UIViewController {
                             color: .red,
                             font: UIFont(font: FontFamily.Geologica.regular, size: 12)
                         )                ),
-                stepViewModel: StatisticGeneralNutritionalView.ViewModel(
+                stepViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "stepStatistic") ?? UIImage(),
                     titleIndicator: "Шаги",
                     value: "10000 шагов",
@@ -173,7 +173,7 @@ final class StatisticViewController: UIViewController {
                             color: .red,
                             font: UIFont(font: FontFamily.Geologica.regular, size: 12)
                         )                ),
-                caloriesViewModel: StatisticGeneralNutritionalView.ViewModel(
+                caloriesViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "greenApple") ?? UIImage(),
                     titleIndicator: "Каллории",
                     value: "27000",
