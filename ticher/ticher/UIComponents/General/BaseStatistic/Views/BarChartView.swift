@@ -7,15 +7,27 @@ enum BarChartType: String, CaseIterable, Plottable {
     case hard = "Hard"
     case cardio = "Cardio"
     
-    var color: Color {
+    var color: UIColor {
         switch self {
-        case .light: return Color(UIColor("7FE47E"))
-        case .medium: return Color(.violet)
-        case .hard: return Color(UIColor("FF8754"))
-        case .cardio: return Color(UIColor("3A5AFE"))
+        case .light: return UIColor("7FE47E")
+        case .medium: return .violet
+        case .hard: return UIColor("FF8754")
+        case .cardio: return UIColor("3A5AFE")
         }
     }
     
+    var title: String {
+        switch self {
+        case .light:
+            return "Легкая"
+        case .medium:
+            return "Средняя"
+        case .hard:
+            return "Сложная"
+        case .cardio:
+            return "Кардио"
+        }
+    }
 }
 
 struct BarChartData {
@@ -51,7 +63,7 @@ struct BarChartView: View {
                         x: .value("Date", item.date),
                         y: .value("Value", value.value)
                     )
-                    .foregroundStyle(value.type.color)
+                    .foregroundStyle(Color(value.type.color))
                     .foregroundStyle(by: .value("Plot", value.type))
                     .interpolationMethod(.catmullRom)
                     .cornerRadius(8)

@@ -74,8 +74,6 @@ extension StatisticActivityView: Configurable {
     
     func configure(with viewModel: ViewModel) {
         chartView.configure(with: viewModel.chartModel)
-        setNeedsLayout()
-        layoutIfNeeded()
     }
 }
 

@@ -6,15 +6,28 @@ enum LineChartType: String, CaseIterable, Plottable {
     case stepsMix = "StepsMix"
     case steps = "Steps"
     case weight = "Weight"
+    case neck = "Neck"
+    case waist = "Waist"
+    case hips = "Hips"
     
-    var color: Color {
+    var color: UIColor {
         switch self {
-        case .caloriesMix: return Color(UIColor("3A5AFE"))
-        case .stepsMix, .weight: return Color(UIColor("7FE47E"))
-        case .steps: return Color(.violet)
+        case .caloriesMix, .hips, .weight: return UIColor("3A5AFE")
+        case .stepsMix, .waist: return UIColor("7FE47E")
+        case .steps, .neck: return .violet
         }
     }
     
+    var title: String {
+        switch self {
+        case .caloriesMix: return "Калории"
+        case .hips: return "Бедра"
+        case .weight: return "Вес"
+        case .waist: return "Талия"
+        case .stepsMix, .steps: return "Шаги"
+        case .neck: return "Шея"
+        }
+    }
 }
 
 struct LineChartData {
@@ -44,7 +57,7 @@ struct LineChartView: View {
                     y: .value("Value", item.value)
                 )
                 
-                .foregroundStyle(item.type.color)
+                .foregroundStyle(Color(item.type.color))
                 .foregroundStyle(by: .value("Plot", item.type))
                 .interpolationMethod(.catmullRom)
                 .lineStyle(.init(lineWidth: 2))
@@ -57,7 +70,7 @@ struct LineChartView: View {
                 position: .bottom,
                 values: data.map { $0.date }
             ) { value in
-                AxisValueLabel(anchor: .top) {
+                AxisValueLabel(anchor: .topLeading) {
                     if let dateValue = value.as(Date.self) {
                         let date = MainDateFormatter.string(from: dateValue, with: .formatddMM)
                         Text("\(date)")

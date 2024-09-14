@@ -186,32 +186,74 @@ final class StatisticViewController: UIViewController {
                 indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel(value: 22, progressValueModel: ["15", "20", "25", "30", "35"]),
                 execitionChart: StatisticGeneralLineChartsView.ViewModel(
                     title: "Статистика выполнения",
-                    legendColors: [UIColor("3A5AFE"), UIColor("7FE47E")],
-                    legendTexts: ["Калории", "Шаги"],
+                    legendTypes: [.caloriesMix, .stepsMix],
                     chart: LineChartView(data: configureStatisticExecitionChart())
                 ),
                 stepsChart: StatisticGeneralLineChartsView.ViewModel(
                     title: "Количество шагов",
-                    legendColors: [.violet],
-                    legendTexts: ["Шаги"],
+                    legendTypes: [.steps],
                     chart: LineChartView(data: configureStatisticStepstChart())
                 ),
                 weightChart: StatisticGeneralLineChartsView.ViewModel(
                     title: "Статистика веса",
-                    legendColors: [UIColor("3A5AFE")],
-                    legendTexts: ["Вес"],
+                    legendTypes: [.weight],
                     chart: LineChartView(data: configureStatisticWeightChart())
                 )
             ),
-            activityViewViewModel: StatisticActivityView.ViewModel(
+            activityViewModel: StatisticActivityView.ViewModel(
                 chartModel: StatisticGeneralBarChartsView.ViewModel(
                     title: "Активность",
-                    legendColors: [UIColor("7FE47E"), .violet, UIColor("FF8754"), UIColor("3A5AFE")],
-                    legendTexts: ["Легкая", "Средняя", "Сложная", "Кардио"],
+                    legendTypes: [.light, .medium, .hard, .cardio],
                     chart: BarChartView(data: configureStatisticActivity())
                 )
-            )
+            ),
+            measurementViewModel: StatisticMeasurementView.ViewModel(
+                chartModel: StatisticGeneralLineChartsView.ViewModel(
+                    title: "Параметры",
+                    legendTypes: [.waist, .neck],
+                    chart: LineChartView(data: configureStatisticMeasurement())
+                ),
+                photoViewModel: [
+                    StatisticMeasurementPhotoView.ViewModel(
+                        title: "10 cентября 2024",
+                        frontPhoto: nil,
+                        sidePhoto: nil,
+                        backPhoto: nil
+                    ),
+                    StatisticMeasurementPhotoView.ViewModel(
+                        title: "17 cентября 2024",
+                        frontPhoto: nil,
+                        sidePhoto: nil,
+                        backPhoto: nil
+                    ),
+                    StatisticMeasurementPhotoView.ViewModel(
+                        title: "24 cентября 2024",
+                        frontPhoto: nil,
+                        sidePhoto: nil,
+                        backPhoto: nil
+                    )
+                ],
+                statisticMeasurementEmptyViewModel: nil
+            ),
+            section: section
         ))
+    }
+    
+    private func configureStatisticMeasurement() -> [LineChartData] {
+        [
+            LineChartData(date: Date(), value: 25, type: .neck, stride: 30, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(1), value: 54, type: .neck, stride: 30, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(2), value: 87, type: .neck, stride: 30, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(3), value: 41, type: .neck, stride: 30, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(4), value: 33, type: .neck, stride: 30, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(5), value: 22, type: .neck, stride: 30, appendingLabel: ""),
+            LineChartData(date: Date(), value: 88, type: .waist, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(1), value: 10, type: .waist, stride: 30, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(2), value: 42, type: .waist, stride: 30, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(3), value: 72, type: .waist, stride: 30, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(4), value: 52, type: .waist, stride: 30, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(5), value: 34, type: .waist, stride: 30, appendingLabel: "")
+        ]
     }
     
     private func configureStatisticActivity() -> [BarChartData] {
@@ -368,12 +410,12 @@ final class StatisticViewController: UIViewController {
     
     private func configureStatisticWeightChart() -> [LineChartData]{
         [
-            LineChartData(date: Date(), value: 101, type: .steps, stride: 25, appendingLabel: "кг"),
-            LineChartData(date: Date().dateByAddingDays(1), value: 95, type: .steps, stride: 25, appendingLabel: "кг"),
-            LineChartData(date: Date().dateByAddingDays(2), value: 97, type: .steps, stride: 25, appendingLabel: "кг"),
-            LineChartData(date: Date().dateByAddingDays(3), value: 94, type: .steps, stride: 25, appendingLabel: "кг"),
-            LineChartData(date: Date().dateByAddingDays(4), value: 92, type: .steps, stride: 25, appendingLabel: "кг"),
-            LineChartData(date: Date().dateByAddingDays(5), value: 93, type: .steps, stride: 25, appendingLabel: "кг")
+            LineChartData(date: Date(), value: 101, type: .weight, stride: 25, appendingLabel: "кг"),
+            LineChartData(date: Date().dateByAddingDays(1), value: 95, type: .weight, stride: 25, appendingLabel: "кг"),
+            LineChartData(date: Date().dateByAddingDays(2), value: 97, type: .weight, stride: 25, appendingLabel: "кг"),
+            LineChartData(date: Date().dateByAddingDays(3), value: 94, type: .weight, stride: 25, appendingLabel: "кг"),
+            LineChartData(date: Date().dateByAddingDays(4), value: 92, type: .weight, stride: 25, appendingLabel: "кг"),
+            LineChartData(date: Date().dateByAddingDays(5), value: 93, type: .weight, stride: 25, appendingLabel: "кг")
         ]
     }
     

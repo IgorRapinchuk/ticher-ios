@@ -52,6 +52,9 @@
 		BB3F7B592C94640D00BE2556 /* StatisticGeneralBarChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B562C94640D00BE2556 /* StatisticGeneralBarChartsView.swift */; };
 		BB3F7B5A2C94640D00BE2556 /* StatisticGeneralLineChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B572C94640D00BE2556 /* StatisticGeneralLineChartsView.swift */; };
 		BB3F7B5B2C94640D00BE2556 /* StatisticActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B582C94640D00BE2556 /* StatisticActivityView.swift */; };
+		BB3F7B5E2C94DB7E00BE2556 /* StatisticMeasurementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B5C2C94DB7E00BE2556 /* StatisticMeasurementView.swift */; };
+		BB3F7B5F2C94DB7E00BE2556 /* StatisticMeasurementPhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B5D2C94DB7E00BE2556 /* StatisticMeasurementPhotoView.swift */; };
+		BB3F7B632C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B622C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift */; };
 		BB4839862C00AA1A003EE628 /* OnboardingHealthStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */; };
 		BB4AB48F2BF7788C00292A40 /* OtpPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */; };
 		BB4AB4912BF7789600292A40 /* OtpPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */; };
@@ -330,6 +333,9 @@
 		BB3F7B562C94640D00BE2556 /* StatisticGeneralBarChartsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticGeneralBarChartsView.swift; sourceTree = "<group>"; };
 		BB3F7B572C94640D00BE2556 /* StatisticGeneralLineChartsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticGeneralLineChartsView.swift; sourceTree = "<group>"; };
 		BB3F7B582C94640D00BE2556 /* StatisticActivityView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticActivityView.swift; sourceTree = "<group>"; };
+		BB3F7B5C2C94DB7E00BE2556 /* StatisticMeasurementView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticMeasurementView.swift; sourceTree = "<group>"; };
+		BB3F7B5D2C94DB7E00BE2556 /* StatisticMeasurementPhotoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticMeasurementPhotoView.swift; sourceTree = "<group>"; };
+		BB3F7B622C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticMeasurementEmptyView.swift; sourceTree = "<group>"; };
 		BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingHealthStepView.swift; sourceTree = "<group>"; };
 		BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordController.swift; sourceTree = "<group>"; };
 		BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordView.swift; sourceTree = "<group>"; };
@@ -1102,6 +1108,9 @@
 		BBE750862C90AB1B00D4A86D /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB3F7B622C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift */,
+				BB3F7B5D2C94DB7E00BE2556 /* StatisticMeasurementPhotoView.swift */,
+				BB3F7B5C2C94DB7E00BE2556 /* StatisticMeasurementView.swift */,
 				BB3F7B582C94640D00BE2556 /* StatisticActivityView.swift */,
 				BB3F7B562C94640D00BE2556 /* StatisticGeneralBarChartsView.swift */,
 				BB3F7B572C94640D00BE2556 /* StatisticGeneralLineChartsView.swift */,
@@ -1907,6 +1916,7 @@
 				BBF478BB2C34615000F705CD /* CreateProduct.swift in Sources */,
 				FFC2272A2BEBB720006D1F0B /* Blocks.swift in Sources */,
 				FFC228452BEBB80C006D1F0B /* CollectionViewDirector.swift in Sources */,
+				BB3F7B5F2C94DB7E00BE2556 /* StatisticMeasurementPhotoView.swift in Sources */,
 				BBFB95CE2C46F58B00D235B3 /* TrainingTypeModalView.swift in Sources */,
 				FFC227272BEBB720006D1F0B /* Validator.swift in Sources */,
 				BBF478B32C34322800F705CD /* CreateQuickFoodEventRecord.swift in Sources */,
@@ -1945,6 +1955,7 @@
 				BB8BC1D92C4EA0980032E94A /* MeasureViewController.swift in Sources */,
 				FFC227562BEBB720006D1F0B /* UIView+Mask.swift in Sources */,
 				FFC2285A2BEBB80C006D1F0B /* IntrinsicTableView.swift in Sources */,
+				BB3F7B632C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift in Sources */,
 				BB228E2E2C3D2FFA00AECEDF /* ScannerViewController.swift in Sources */,
 				BB6C08922BFD2A0D006932A2 /* UserOnboardingDTO.swift in Sources */,
 				BBE7508F2C90ABA200D4A86D /* StatisticAPIService.swift in Sources */,
@@ -1962,6 +1973,7 @@
 				BB3739352BEE29E70097B92D /* StartView.swift in Sources */,
 				BB218FFE2C18674F00F2B332 /* SelectableView.swift in Sources */,
 				BB218FF92C18525000F2B332 /* FoodSections.swift in Sources */,
+				BB3F7B5E2C94DB7E00BE2556 /* StatisticMeasurementView.swift in Sources */,
 				BBFB95BC2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift in Sources */,
 				BB8BC1DF2C4EA0A40032E94A /* MeasureAdditionalTaskCell.swift in Sources */,
 				BB218FD92C177E1100F2B332 /* FoodTypeView.swift in Sources */,

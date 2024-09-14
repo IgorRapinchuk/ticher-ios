@@ -86,17 +86,17 @@ final class StatisticGeneralLineChartsView: UIView {
         }
     }
     
-    private func configureStackView(colors: [UIColor], titles: [String]) {
+    private func configureStackView(legendTypes: [LineChartType]) {
         stackView.removeAllArrangedViews()
-        titles.enumerated().forEach { (index, title) in
+        legendTypes.forEach { type in
             let contentview = UIView()
             let legendView = UIView().then {
                 $0.layer.cornerRadius = 4
-                $0.backgroundColor = colors[index]
+                $0.backgroundColor = type.color
             }
             let legendTitle = UILabel().then {
                 $0.font = UIFont(font: FontFamily.Geologica.regular, size: 13)
-                $0.text = title
+                $0.text = type.title
             }
             contentview.add {
                 legendView
@@ -127,14 +127,13 @@ final class StatisticGeneralLineChartsView: UIView {
 extension StatisticGeneralLineChartsView: Configurable {
     struct ViewModel {
         let title: String
-        let legendColors: [UIColor]
-        let legendTexts: [String]
+        let legendTypes: [LineChartType]
         let chart: LineChartView
     }
     
     func configure(with viewModel: ViewModel) {
         titleLabel.text = viewModel.title
-        configureStackView(colors: viewModel.legendColors, titles: viewModel.legendTexts)
+        configureStackView(legendTypes: viewModel.legendTypes)
         
         chartView.removeFromSuperview()
         let hostingViewController = UIHostingController(rootView: viewModel.chart)

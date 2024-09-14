@@ -30,6 +30,7 @@ final class StatisticView: UIView {
     private lazy var scrollView = UIScrollView().then {
         $0.showsVerticalScrollIndicator = false
         $0.isScrollEnabled = true
+        $0.delegate = self
     }
     
     private lazy var containerView = UIView()
@@ -54,11 +55,12 @@ final class StatisticView: UIView {
 
     private lazy var activityView = StatisticActivityView()
 
-    private lazy var measurementsView = UIView()
+    private lazy var measurementsView = StatisticMeasurementView()
     
     // MARK: - Private Properties
         
     private lazy var responder = Weak(firstResponder(of: StatisticViewEventsRespondable.self))
+    private var section: StatisticViewController.SectionType?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -66,6 +68,33 @@ final class StatisticView: UIView {
     }
     
     required init?(coder: NSCoder) { nil }
+    
+    override func layoutSubviews() {
+        var height: CGFloat = 0
+        switch section {
+        case .general:
+            generalView.subviews.forEach { view in
+                height += view.frame.height
+            }
+        case .nutrition:
+            nutritionView.subviews.forEach { view in
+                height += view.frame.height
+            }
+        case .activity:
+            activityView.subviews.forEach { view in
+                height += view.frame.height
+            }
+        case .measurements:
+            measurementsView.subviews.forEach { view in
+                height += view.frame.height
+            }
+        case nil:
+            break
+        }
+        
+        height += sectionView.frame.height
+        scrollView.isScrollEnabled = height >= UIScreen.main.bounds.height
+    }
         
     // MARK: - Private Methods
     
@@ -76,7 +105,7 @@ final class StatisticView: UIView {
     }
     
     private func addSubviews() {
-        add(insets: .zero) {
+        add {
             scrollView.add {
                 containerView.add {
                     sectionView
@@ -94,6 +123,10 @@ final class StatisticView: UIView {
     }
     
     private func makeConstraints() {
+        scrollView.snp.makeConstraints { make in
+            make.top.equalTo(safeAreaLayoutGuide)
+            make.bottom.leading.trailing.equalToSuperview()
+        }
         
         containerView.snp.makeConstraints { make in
             make.top.bottom.leading.trailing.equalToSuperview()
@@ -141,13 +174,17 @@ extension StatisticView: Configurable {
     struct ViewModel {
         let sectionViewModel: StatisticSectionView.ViewModel
         let generalViewModel: StatisticGeneralView.ViewModel
-        let activityViewViewModel: StatisticActivityView.ViewModel
+        let activityViewModel: StatisticActivityView.ViewModel
+        let measurementViewModel: StatisticMeasurementView.ViewModel
+        let section: StatisticViewController.SectionType
     }
     
     func configure(with viewModel: ViewModel) {
+        section = viewModel.section
         sectionView.configure(with: viewModel.sectionViewModel)
         generalView.configure(with: viewModel.generalViewModel)
-        activityView.configure(with: viewModel.activityViewViewModel)
+        activityView.configure(with: viewModel.activityViewModel)
+        measurementsView.configure(with: viewModel.measurementViewModel)
     }
     
     func setContentOffset(page: Int) {
@@ -156,6 +193,14 @@ extension StatisticView: Configurable {
             y: .zero
         )
         contentScrollView.setContentOffset(point, animated: false)
+    }
+}
+
+// MARK: - UIScrollViewDelegate
+
+extension StatisticView: UIScrollViewDelegate {
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        scrollView.isScrollEnabled = self.scrollView.contentOffset.y >= .zero
     }
 }
 
