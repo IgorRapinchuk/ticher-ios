@@ -63,6 +63,11 @@ final class StatisticMeasurementView: UIView {
         $0.spacing = grid.space16
     }
     
+    private lazy var statisticMeasurementEmptyPhotoView = StatisticMeasurementEmptyPhotoView().then {
+        $0.layer.cornerRadius = grid.space16
+        $0.backgroundColor = .white
+    }
+    
     private lazy var statisticMeasurementEmptyView = StatisticMeasurementEmptyView()
     
     // MARK: - Private Properties
@@ -91,6 +96,7 @@ final class StatisticMeasurementView: UIView {
                 segmentControl
                 photoStackView
             }
+            statisticMeasurementEmptyPhotoView
             statisticMeasurementEmptyView
         }
     }
@@ -100,6 +106,11 @@ final class StatisticMeasurementView: UIView {
             make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
             make.height.equalTo(350)
+        }
+        
+        statisticMeasurementEmptyPhotoView.snp.makeConstraints { make in
+            make.top.equalTo(chartView.snp.bottom).offset(grid.space32)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
         photoContentView.snp.makeConstraints { make in
@@ -141,6 +152,7 @@ extension StatisticMeasurementView: Configurable {
         let chartModel: StatisticGeneralLineChartsView.ViewModel
         let photoViewModel: [StatisticMeasurementPhotoView.ViewModel]
         let statisticMeasurementEmptyViewModel: StatisticMeasurementEmptyView.ViewModel?
+        let isEmptyPhotoView: Bool
     }
     
     func configure(with viewModel: ViewModel) {
@@ -153,7 +165,8 @@ extension StatisticMeasurementView: Configurable {
         }
         
         chartView.isHidden = viewModel.statisticMeasurementEmptyViewModel != nil
-        photoContentView.isHidden = viewModel.statisticMeasurementEmptyViewModel != nil
+        photoContentView.isHidden = viewModel.statisticMeasurementEmptyViewModel != nil || viewModel.isEmptyPhotoView
+        statisticMeasurementEmptyPhotoView.isHidden = viewModel.statisticMeasurementEmptyViewModel != nil || !viewModel.isEmptyPhotoView
         statisticMeasurementEmptyView.isHidden = viewModel.statisticMeasurementEmptyViewModel == nil
         guard let statisticMeasurementEmptyViewModel = viewModel.statisticMeasurementEmptyViewModel else { return }
         statisticMeasurementEmptyView.configure(with: statisticMeasurementEmptyViewModel)

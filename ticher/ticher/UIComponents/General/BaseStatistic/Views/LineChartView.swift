@@ -9,12 +9,16 @@ enum LineChartType: String, CaseIterable, Plottable {
     case neck = "Neck"
     case waist = "Waist"
     case hips = "Hips"
+    case proteins = "Proteins"
+    case fats = "Жиры"
+    case carbohydrates = "Углеводы"
     
     var color: UIColor {
         switch self {
         case .caloriesMix, .hips, .weight: return UIColor("3A5AFE")
-        case .stepsMix, .waist: return UIColor("7FE47E")
-        case .steps, .neck: return .violet
+        case .stepsMix, .waist, .carbohydrates: return UIColor("7FE47E")
+        case .steps, .neck, .fats: return .violet
+        case .proteins: return UIColor("FF8754")
         }
     }
     
@@ -26,6 +30,9 @@ enum LineChartType: String, CaseIterable, Plottable {
         case .waist: return "Талия"
         case .stepsMix, .steps: return "Шаги"
         case .neck: return "Шея"
+        case .proteins: return "Белки"
+        case .fats: return "Жиры"
+        case .carbohydrates: return "Углеводы"
         }
     }
 }

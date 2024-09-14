@@ -55,6 +55,21 @@
 		BB3F7B5E2C94DB7E00BE2556 /* StatisticMeasurementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B5C2C94DB7E00BE2556 /* StatisticMeasurementView.swift */; };
 		BB3F7B5F2C94DB7E00BE2556 /* StatisticMeasurementPhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B5D2C94DB7E00BE2556 /* StatisticMeasurementPhotoView.swift */; };
 		BB3F7B632C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B622C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift */; };
+		BB3F7B652C960ABA00BE2556 /* DayStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B642C960ABA00BE2556 /* DayStatisticsDTO.swift */; };
+		BB3F7B6C2C960BB900BE2556 /* WeightDayStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B662C960BB800BE2556 /* WeightDayStatisticsDTO.swift */; };
+		BB3F7B6D2C960BB900BE2556 /* BodyMassIndexDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B672C960BB800BE2556 /* BodyMassIndexDTO.swift */; };
+		BB3F7B6E2C960BB900BE2556 /* CaloriesDayStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B682C960BB800BE2556 /* CaloriesDayStatisticsDTO.swift */; };
+		BB3F7B6F2C960BB900BE2556 /* DayResultStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B692C960BB800BE2556 /* DayResultStatisticsDTO.swift */; };
+		BB3F7B702C960BB900BE2556 /* StepsDayStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B6A2C960BB800BE2556 /* StepsDayStatisticsDTO.swift */; };
+		BB3F7B712C960BB900BE2556 /* ActivityDayStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B6B2C960BB800BE2556 /* ActivityDayStatisticsDTO.swift */; };
+		BB3F7B732C96151400BE2556 /* AdditionalMeasurmentTaskStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B722C96151400BE2556 /* AdditionalMeasurmentTaskStatisticsDTO.swift */; };
+		BB3F7B752C96164500BE2556 /* AdditionalMeasurmentTaskMediaStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B742C96164500BE2556 /* AdditionalMeasurmentTaskMediaStatisticsDTO.swift */; };
+		BB3F7B772C96167300BE2556 /* BodyMassType.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B762C96167300BE2556 /* BodyMassType.swift */; };
+		BB3F7B792C9618CB00BE2556 /* ActivityStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B782C9618CB00BE2556 /* ActivityStatisticsDTO.swift */; };
+		BB3F7B7D2C961D1C00BE2556 /* StepsExecutionStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B7A2C961D1B00BE2556 /* StepsExecutionStatisticsDTO.swift */; };
+		BB3F7B7E2C961D1C00BE2556 /* StepsStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B7B2C961D1C00BE2556 /* StepsStatisticsDTO.swift */; };
+		BB3F7B7F2C961D1C00BE2556 /* WeightStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B7C2C961D1C00BE2556 /* WeightStatisticsDTO.swift */; };
+		BB3F7B812C961EF700BE2556 /* StatisticMeasurementEmptyPhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B802C961EF700BE2556 /* StatisticMeasurementEmptyPhotoView.swift */; };
 		BB4839862C00AA1A003EE628 /* OnboardingHealthStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */; };
 		BB4AB48F2BF7788C00292A40 /* OtpPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */; };
 		BB4AB4912BF7789600292A40 /* OtpPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */; };
@@ -336,6 +351,21 @@
 		BB3F7B5C2C94DB7E00BE2556 /* StatisticMeasurementView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticMeasurementView.swift; sourceTree = "<group>"; };
 		BB3F7B5D2C94DB7E00BE2556 /* StatisticMeasurementPhotoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticMeasurementPhotoView.swift; sourceTree = "<group>"; };
 		BB3F7B622C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticMeasurementEmptyView.swift; sourceTree = "<group>"; };
+		BB3F7B642C960ABA00BE2556 /* DayStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DayStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B662C960BB800BE2556 /* WeightDayStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WeightDayStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B672C960BB800BE2556 /* BodyMassIndexDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BodyMassIndexDTO.swift; sourceTree = "<group>"; };
+		BB3F7B682C960BB800BE2556 /* CaloriesDayStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CaloriesDayStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B692C960BB800BE2556 /* DayResultStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DayResultStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B6A2C960BB800BE2556 /* StepsDayStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StepsDayStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B6B2C960BB800BE2556 /* ActivityDayStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ActivityDayStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B722C96151400BE2556 /* AdditionalMeasurmentTaskStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AdditionalMeasurmentTaskStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B742C96164500BE2556 /* AdditionalMeasurmentTaskMediaStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AdditionalMeasurmentTaskMediaStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B762C96167300BE2556 /* BodyMassType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BodyMassType.swift; sourceTree = "<group>"; };
+		BB3F7B782C9618CB00BE2556 /* ActivityStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ActivityStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B7A2C961D1B00BE2556 /* StepsExecutionStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StepsExecutionStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B7B2C961D1C00BE2556 /* StepsStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StepsStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B7C2C961D1C00BE2556 /* WeightStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WeightStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B802C961EF700BE2556 /* StatisticMeasurementEmptyPhotoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticMeasurementEmptyPhotoView.swift; sourceTree = "<group>"; };
 		BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingHealthStepView.swift; sourceTree = "<group>"; };
 		BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordController.swift; sourceTree = "<group>"; };
 		BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordView.swift; sourceTree = "<group>"; };
@@ -1108,6 +1138,7 @@
 		BBE750862C90AB1B00D4A86D /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB3F7B802C961EF700BE2556 /* StatisticMeasurementEmptyPhotoView.swift */,
 				BB3F7B622C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift */,
 				BB3F7B5D2C94DB7E00BE2556 /* StatisticMeasurementPhotoView.swift */,
 				BB3F7B5C2C94DB7E00BE2556 /* StatisticMeasurementView.swift */,
@@ -1138,6 +1169,7 @@
 		BBE750882C90AB2A00D4A86D /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				BB3F7B762C96167300BE2556 /* BodyMassType.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1145,6 +1177,19 @@
 		BBE750892C90AB2F00D4A86D /* DTO */ = {
 			isa = PBXGroup;
 			children = (
+				BB3F7B7A2C961D1B00BE2556 /* StepsExecutionStatisticsDTO.swift */,
+				BB3F7B7B2C961D1C00BE2556 /* StepsStatisticsDTO.swift */,
+				BB3F7B7C2C961D1C00BE2556 /* WeightStatisticsDTO.swift */,
+				BB3F7B782C9618CB00BE2556 /* ActivityStatisticsDTO.swift */,
+				BB3F7B742C96164500BE2556 /* AdditionalMeasurmentTaskMediaStatisticsDTO.swift */,
+				BB3F7B722C96151400BE2556 /* AdditionalMeasurmentTaskStatisticsDTO.swift */,
+				BB3F7B6B2C960BB800BE2556 /* ActivityDayStatisticsDTO.swift */,
+				BB3F7B672C960BB800BE2556 /* BodyMassIndexDTO.swift */,
+				BB3F7B682C960BB800BE2556 /* CaloriesDayStatisticsDTO.swift */,
+				BB3F7B692C960BB800BE2556 /* DayResultStatisticsDTO.swift */,
+				BB3F7B6A2C960BB800BE2556 /* StepsDayStatisticsDTO.swift */,
+				BB3F7B662C960BB800BE2556 /* WeightDayStatisticsDTO.swift */,
+				BB3F7B642C960ABA00BE2556 /* DayStatisticsDTO.swift */,
 			);
 			path = DTO;
 			sourceTree = "<group>";
@@ -1902,6 +1947,7 @@
 				FFC227472BEBB720006D1F0B /* NSMutableAttributedString.swift in Sources */,
 				BB3739292BEE1D4B0097B92D /* UIFont+Extension.swift in Sources */,
 				FFC227502BEBB720006D1F0B /* UISegmentControl+Extensions.swift in Sources */,
+				BB3F7B6C2C960BB900BE2556 /* WeightDayStatisticsDTO.swift in Sources */,
 				BBF812862C57EF0D00623CD5 /* UserStorage.swift in Sources */,
 				BB855AE32BFE7C1800DDDC79 /* OnboardingNavigationBarView.swift in Sources */,
 				BBFCBE762C245790004E66CD /* ProductsViewController.swift in Sources */,
@@ -1915,6 +1961,7 @@
 				BB228E1C2C3C0D2100AECEDF /* BrandAndCountrySearchViewController.swift in Sources */,
 				BBF478BB2C34615000F705CD /* CreateProduct.swift in Sources */,
 				FFC2272A2BEBB720006D1F0B /* Blocks.swift in Sources */,
+				BB3F7B702C960BB900BE2556 /* StepsDayStatisticsDTO.swift in Sources */,
 				FFC228452BEBB80C006D1F0B /* CollectionViewDirector.swift in Sources */,
 				BB3F7B5F2C94DB7E00BE2556 /* StatisticMeasurementPhotoView.swift in Sources */,
 				BBFB95CE2C46F58B00D235B3 /* TrainingTypeModalView.swift in Sources */,
@@ -1926,6 +1973,7 @@
 				FFC2274F2BEBB720006D1F0B /* UIButton+Font.swift in Sources */,
 				FFC227252BEBB720006D1F0B /* CodableExplicitNull.swift in Sources */,
 				FFC227242BEBB720006D1F0B /* Throttler.swift in Sources */,
+				BB3F7B6F2C960BB900BE2556 /* DayResultStatisticsDTO.swift in Sources */,
 				BBFCBE4E2C21B147004E66CD /* RecordingView.swift in Sources */,
 				BBF478B92C345F3200F705CD /* ProductDTO.swift in Sources */,
 				FFC2274B2BEBB720006D1F0B /* UIViewController+Waiting.swift in Sources */,
@@ -1935,6 +1983,7 @@
 				BB2190032C187B7500F2B332 /* MainAlertViewController.swift in Sources */,
 				BBE7509B2C91069100D4A86D /* StatisticGeneralResultView.swift in Sources */,
 				FFC2287E2BEBB80C006D1F0B /* ViewStyle.swift in Sources */,
+				BB3F7B752C96164500BE2556 /* AdditionalMeasurmentTaskMediaStatisticsDTO.swift in Sources */,
 				BB4AB4932BF77CD000292A40 /* CodeTextField.swift in Sources */,
 				FFC228682BEBB80C006D1F0B /* ImageFillerView.swift in Sources */,
 				BBF478B72C345CD000F705CD /* ProductsAPIService.swift in Sources */,
@@ -1958,6 +2007,7 @@
 				BB3F7B632C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift in Sources */,
 				BB228E2E2C3D2FFA00AECEDF /* ScannerViewController.swift in Sources */,
 				BB6C08922BFD2A0D006932A2 /* UserOnboardingDTO.swift in Sources */,
+				BB3F7B652C960ABA00BE2556 /* DayStatisticsDTO.swift in Sources */,
 				BBE7508F2C90ABA200D4A86D /* StatisticAPIService.swift in Sources */,
 				FFC228762BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallClipRotate.swift in Sources */,
 				FFC228642BEBB80C006D1F0B /* DashedView.swift in Sources */,
@@ -1982,6 +2032,7 @@
 				BB3ECFE12BF4C45100AACC08 /* SignInView.swift in Sources */,
 				BB218FD62C177E1100F2B332 /* EatedFoodView.swift in Sources */,
 				FFC2271D2BEBB720006D1F0B /* TokenKeychainStorage.swift in Sources */,
+				BB3F7B6E2C960BB900BE2556 /* CaloriesDayStatisticsDTO.swift in Sources */,
 				BB6C088E2BFD294C006932A2 /* OnboardingAPIService.swift in Sources */,
 				BBF812762C569C5F00623CD5 /* MeasurmentDTO.swift in Sources */,
 				BB855ADF2BFE698200DDDC79 /* OnboardingSelectableViewController.swift in Sources */,
@@ -1995,12 +2046,14 @@
 				FFC227692BEBB720006D1F0B /* Appearance.swift in Sources */,
 				FFC227482BEBB720006D1F0B /* String+Morth.swift in Sources */,
 				BB18A6332BFF71E200B2758A /* OnboardingSelectableStepView.swift in Sources */,
+				BB3F7B7E2C961D1C00BE2556 /* StepsStatisticsDTO.swift in Sources */,
 				FFC2284B2BEBB80C006D1F0B /* HitButton.swift in Sources */,
 				BB50F0372C10CD3C00CF8A78 /* CircularProgressView.swift in Sources */,
 				BB218FF52C17C0B100F2B332 /* FoodDiaryInfoViewController.swift in Sources */,
 				FFC227382BEBB720006D1F0B /* UIView+Animations.swift in Sources */,
 				BBFCBE7C2C245797004E66CD /* SearchedProductCell.swift in Sources */,
 				FFC228782BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallRotateChase.swift in Sources */,
+				BB3F7B732C96151400BE2556 /* AdditionalMeasurmentTaskStatisticsDTO.swift in Sources */,
 				BBF812772C569C5F00623CD5 /* MeasurmentAdditionalTaskDTO.swift in Sources */,
 				BB8C1E142C109FF100F95789 /* FoodDiaryAPIService.swift in Sources */,
 				FFC227612BEBB720006D1F0B /* IsProd.swift in Sources */,
@@ -2025,6 +2078,7 @@
 				BBFB95CC2C46F58500D235B3 /* TrainingTypeModalViewController.swift in Sources */,
 				BB8BC1E52C4EA4820032E94A /* ScreenInfoStorage.swift in Sources */,
 				BB8C1E152C109FF100F95789 /* FoodDiaryNetwork.swift in Sources */,
+				BB3F7B772C96167300BE2556 /* BodyMassType.swift in Sources */,
 				FFC2273E2BEBB720006D1F0B /* String+Numbers.swift in Sources */,
 				BB3ECFD22BF4B06F00AACC08 /* InputView.swift in Sources */,
 				FFC2272B2BEBB720006D1F0B /* ApplicationKeyWindowGetter.swift in Sources */,
@@ -2038,6 +2092,7 @@
 				BB50D1952BF8F28F001A9F33 /* NewPasswordInputType.swift in Sources */,
 				FFC2274D2BEBB720006D1F0B /* String+Phone.swift in Sources */,
 				BB218FC02C172AA400F2B332 /* NutritionalIndicatorsDTO.swift in Sources */,
+				BB3F7B792C9618CB00BE2556 /* ActivityStatisticsDTO.swift in Sources */,
 				FFC227462BEBB720006D1F0B /* UIResponder+KeyboardCache.swift in Sources */,
 				BBF478B02C3419DE00F705CD /* FoodEventDTO.swift in Sources */,
 				FFC227422BEBB720006D1F0B /* UIApplication+Extensions.swift in Sources */,
@@ -2057,6 +2112,8 @@
 				BB3F7B552C9463A700BE2556 /* BarChartView.swift in Sources */,
 				FFC228732BEBB80C006D1F0B /* NVActivityIndicatorShape.swift in Sources */,
 				BB8BC1E02C4EA0A40032E94A /* MeasureView.swift in Sources */,
+				BB3F7B7F2C961D1C00BE2556 /* WeightStatisticsDTO.swift in Sources */,
+				BB3F7B6D2C960BB900BE2556 /* BodyMassIndexDTO.swift in Sources */,
 				FFC227682BEBB720006D1F0B /* Grid.swift in Sources */,
 				BBE7508E2C90ABA200D4A86D /* StatisticNetwork.swift in Sources */,
 				FFC2284E2BEBB80C006D1F0B /* BaseButton.swift in Sources */,
@@ -2064,6 +2121,7 @@
 				FFC2273F2BEBB720006D1F0B /* UIDevice+Extensions.swift in Sources */,
 				BB8BC1EB2C4EB8230032E94A /* MeasureProgress.swift in Sources */,
 				BBFCBE612C22F414004E66CD /* ProductsType.swift in Sources */,
+				BB3F7B812C961EF700BE2556 /* StatisticMeasurementEmptyPhotoView.swift in Sources */,
 				BBF478C32C35F78C00F705CD /* BrandDTO.swift in Sources */,
 				BB37393B2BEE3DDD0097B92D /* SplashScreenViewController.swift in Sources */,
 				BB8BC1E72C4EAB650032E94A /* MeasureProgressView.swift in Sources */,
@@ -2099,8 +2157,10 @@
 				BB3ECFE32BF4C45600AACC08 /* SignInViewController.swift in Sources */,
 				BBE750912C90ABA800D4A86D /* StatisticView.swift in Sources */,
 				FFC2272F2BEBB720006D1F0B /* TapticImpactGenerator.swift in Sources */,
+				BB3F7B712C960BB900BE2556 /* ActivityDayStatisticsDTO.swift in Sources */,
 				FFC227452BEBB720006D1F0B /* String+Time.swift in Sources */,
 				BBF812832C56A32300623CD5 /* MeasurmentEventDTO.swift in Sources */,
+				BB3F7B7D2C961D1C00BE2556 /* StepsExecutionStatisticsDTO.swift in Sources */,
 				FFC2287C2BEBB80C006D1F0B /* ShadowAppearance.swift in Sources */,
 				FFC226972BEBB2AB006D1F0B /* AppDelegate.swift in Sources */,
 				BBFCBE4A2C21B142004E66CD /* QickRecordingProvider.swift in Sources */,

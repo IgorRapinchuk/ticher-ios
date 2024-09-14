@@ -27,9 +27,12 @@ final class StatisticNutritionView: UIView {
     
     // MARK: - Subview Properties
         
-    private lazy var nutritionalLabel = UILabel().then {
-        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 18)
-        $0.text = "Пищевой дневник"
+    private lazy var caloriesChartView = StatisticGeneralLineChartsView().then {
+        $0.layer.cornerRadius = 16
+    }
+    
+    private lazy var nutritionalValueChartView = StatisticGeneralLineChartsView().then {
+        $0.layer.cornerRadius = 16
     }
     
     // MARK: - Private Properties
@@ -53,14 +56,22 @@ final class StatisticNutritionView: UIView {
     
     private func addSubviews() {
         add {
-            nutritionalLabel
+            caloriesChartView
+            nutritionalValueChartView
         }
     }
     
     private func makeConstraints() {
-        nutritionalLabel.snp.makeConstraints { make in
-            make.top.leading.equalTo(safeAreaLayoutGuide)
-            make.leading.equalToSuperview().inset(grid.space16)
+        caloriesChartView.snp.makeConstraints { make in
+            make.top.equalToSuperview().inset(grid.space32)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.height.equalTo(350)
+        }
+        
+        nutritionalValueChartView.snp.makeConstraints { make in
+            make.top.equalTo(caloriesChartView.snp.bottom).offset(grid.space12)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.height.equalTo(350)
         }
     }
 }
@@ -69,9 +80,13 @@ final class StatisticNutritionView: UIView {
 
 extension StatisticNutritionView: Configurable {
     struct ViewModel {
+        let caloriesChartViewModel: StatisticGeneralLineChartsView.ViewModel
+        let nutritionalValueChartViewModel: StatisticGeneralLineChartsView.ViewModel
     }
     
     func configure(with viewModel: ViewModel) {
+        caloriesChartView.configure(with: viewModel.caloriesChartViewModel)
+        nutritionalValueChartView.configure(with: viewModel.nutritionalValueChartViewModel)
     }
 }
 

@@ -64,18 +64,15 @@ final class StatisticGeneralIndexWeightView: UIView {
     }
     
     private lazy var pointView = UIView().then {
-        $0.backgroundColor = .white
+        $0.backgroundColor = UIColor("F2B083")
         $0.layer.cornerRadius = 12
         $0.layer.shadowColor = UIColor.gray.cgColor
         $0.layer.shadowOpacity = 0.3
         $0.layer.shadowOffset = CGSize.zero
         $0.layer.shadowRadius = 6
-    }
-    
-    private lazy var coloredPointView = UIView().then {
-        $0.clipsToBounds = true
-        $0.layer.cornerRadius = 8
-        $0.backgroundColor = UIColor("F2B083")
+        
+        $0.layer.borderWidth = 4
+        $0.layer.borderColor = UIColor.white.cgColor
     }
     
     private lazy var progressValueStackView = UIStackView().then {
@@ -126,9 +123,7 @@ final class StatisticGeneralIndexWeightView: UIView {
             contentProgressView.add(insets: .zero) {
                 progressView
             }
-            pointView.add {
-                coloredPointView
-            }
+            pointView
             progressValueStackView
         }
     }
@@ -177,10 +172,6 @@ final class StatisticGeneralIndexWeightView: UIView {
             make.centerY.equalTo(progressView)
             make.size.equalTo(grid.space24)
             make.leading.equalToSuperview().inset(grid.space16)
-        }
-        
-        coloredPointView.snp.makeConstraints { make in
-            make.top.bottom.leading.trailing.equalToSuperview().inset(grid.space4)
         }
         
         progressValueStackView.snp.makeConstraints { make in

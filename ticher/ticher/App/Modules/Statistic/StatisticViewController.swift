@@ -200,6 +200,18 @@ final class StatisticViewController: UIViewController {
                     chart: LineChartView(data: configureStatisticWeightChart())
                 )
             ),
+            nutritionViewModel: StatisticNutritionView.ViewModel(
+                caloriesChartViewModel: StatisticGeneralLineChartsView.ViewModel(
+                    title: "Количество калорий",
+                    legendTypes: [.caloriesMix],
+                    chart: LineChartView(data: configureStatisticCaloriesChart())
+                ),
+                nutritionalValueChartViewModel: StatisticGeneralLineChartsView.ViewModel(
+                    title: "Норма БЖУ",
+                    legendTypes: [.proteins, .fats, .carbohydrates],
+                    chart: LineChartView(data: configureStatisticNutritionalChart())
+                )
+            ),
             activityViewModel: StatisticActivityView.ViewModel(
                 chartModel: StatisticGeneralBarChartsView.ViewModel(
                     title: "Активность",
@@ -233,10 +245,34 @@ final class StatisticViewController: UIViewController {
                         backPhoto: nil
                     )
                 ],
-                statisticMeasurementEmptyViewModel: nil
+                statisticMeasurementEmptyViewModel: nil,
+                isEmptyPhotoView: false
             ),
             section: section
         ))
+    }
+    
+    private func configureStatisticNutritionalChart() -> [LineChartData] {
+        [
+            LineChartData(date: Date(), value: 25, type: .proteins, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(1), value: 54, type: .proteins, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(2), value: 87, type: .proteins, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(3), value: 41, type: .proteins, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(4), value: 33, type: .proteins, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(5), value: 22, type: .proteins, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date(), value: 88, type: .fats, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(1), value: 10, type: .fats, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(2), value: 42, type: .fats, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(3), value: 72, type: .fats, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(4), value: 52, type: .fats, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(5), value: 34, type: .fats, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date(), value: 12, type: .carbohydrates, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(1), value: 52, type: .carbohydrates, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(2), value: 70, type: .carbohydrates, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(3), value: 30, type: .carbohydrates, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(4), value: 42, type: .carbohydrates, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date().dateByAddingDays(5), value: 62, type: .carbohydrates, stride: 20, appendingLabel: "%")
+        ]
     }
     
     private func configureStatisticMeasurement() -> [LineChartData] {
@@ -247,7 +283,7 @@ final class StatisticViewController: UIViewController {
             LineChartData(date: Date().dateByAddingDays(3), value: 41, type: .neck, stride: 30, appendingLabel: ""),
             LineChartData(date: Date().dateByAddingDays(4), value: 33, type: .neck, stride: 30, appendingLabel: ""),
             LineChartData(date: Date().dateByAddingDays(5), value: 22, type: .neck, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date(), value: 88, type: .waist, stride: 20, appendingLabel: "%"),
+            LineChartData(date: Date(), value: 88, type: .waist, stride: 30, appendingLabel: ""),
             LineChartData(date: Date().dateByAddingDays(1), value: 10, type: .waist, stride: 30, appendingLabel: ""),
             LineChartData(date: Date().dateByAddingDays(2), value: 42, type: .waist, stride: 30, appendingLabel: ""),
             LineChartData(date: Date().dateByAddingDays(3), value: 72, type: .waist, stride: 30, appendingLabel: ""),
@@ -385,6 +421,26 @@ final class StatisticViewController: UIViewController {
             LineChartData(date: Date().dateByAddingDays(3), value: 72, type: .caloriesMix, stride: 20, appendingLabel: "%"),
             LineChartData(date: Date().dateByAddingDays(4), value: 52, type: .caloriesMix, stride: 20, appendingLabel: "%"),
             LineChartData(date: Date().dateByAddingDays(5), value: 34, type: .caloriesMix, stride: 20, appendingLabel: "%")
+        ]
+    }
+    
+    private func configureStatisticCaloriesChart() -> [LineChartData]{
+        [
+            LineChartData(date: Date(), value: 4000, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(1), value: 5200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(2), value: 7400, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(3), value: 2000, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(4), value: 1000, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(5), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(6), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(7), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(8), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(9), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(10), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(11), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(12), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+            LineChartData(date: Date().dateByAddingDays(13), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
+
         ]
     }
     

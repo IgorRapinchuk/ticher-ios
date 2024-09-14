@@ -34,7 +34,6 @@ final class MainSegmentControl: UISegmentedControl {
             NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.medium, size: 13)
         ]
         setTitleTextAttributes(selectedTextAttributes1, for:.selected)
-        fixWhiteBackground()
     }
     
     required init?(coder: NSCoder) { nil }
@@ -55,17 +54,5 @@ final class MainSegmentControl: UISegmentedControl {
             width: selectedSegment.bounds.width,
             height: bounds.height - layer.borderWidth * 2
         ))
-        
-        let normalTextAttributes = [
-            NSAttributedString.Key.foregroundColor: UIColor.white.withAlphaComponent(0.6),
-            NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.medium, size: 13)
-        ]
-        setTitleTextAttributes(normalTextAttributes, for:.normal)
-        
-        let selectedTextAttributes1 = [
-            NSAttributedString.Key.foregroundColor: UIColor.black,
-            NSAttributedString.Key.font: UIFont(font: FontFamily.Geologica.medium, size: 13)
-        ]
-        setTitleTextAttributes(selectedTextAttributes1, for:.selected)
     }
 }

@@ -93,7 +93,7 @@ final class StatisticView: UIView {
         }
         
         height += sectionView.frame.height
-        scrollView.isScrollEnabled = height >= UIScreen.main.bounds.height
+        scrollView.isScrollEnabled = height + 300 >= UIScreen.main.bounds.height
     }
         
     // MARK: - Private Methods
@@ -174,6 +174,7 @@ extension StatisticView: Configurable {
     struct ViewModel {
         let sectionViewModel: StatisticSectionView.ViewModel
         let generalViewModel: StatisticGeneralView.ViewModel
+        let nutritionViewModel: StatisticNutritionView.ViewModel
         let activityViewModel: StatisticActivityView.ViewModel
         let measurementViewModel: StatisticMeasurementView.ViewModel
         let section: StatisticViewController.SectionType
@@ -183,6 +184,7 @@ extension StatisticView: Configurable {
         section = viewModel.section
         sectionView.configure(with: viewModel.sectionViewModel)
         generalView.configure(with: viewModel.generalViewModel)
+        nutritionView.configure(with: viewModel.nutritionViewModel)
         activityView.configure(with: viewModel.activityViewModel)
         measurementsView.configure(with: viewModel.measurementViewModel)
     }
