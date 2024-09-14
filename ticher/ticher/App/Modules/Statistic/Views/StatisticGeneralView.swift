@@ -44,13 +44,13 @@ final class StatisticGeneralView: UIView {
         $0.distribution = .fillEqually
     }
     
-    private lazy var weightView = StatisticGeneralNutritionalView()
+    private lazy var weightView = StatisticGeneralValueView()
     
-    private lazy var activityView = StatisticGeneralNutritionalView()
+    private lazy var activityView = StatisticGeneralValueView()
     
-    private lazy var stepView = StatisticGeneralNutritionalView()
+    private lazy var stepView = StatisticGeneralValueView()
 
-    private lazy var caloriesView = StatisticGeneralNutritionalView()
+    private lazy var caloriesView = StatisticGeneralValueView()
     
     private lazy var indexWeightView = StatisticGeneralIndexWeightView().then {
         $0.layer.cornerRadius = 16
@@ -152,10 +152,10 @@ final class StatisticGeneralView: UIView {
 extension StatisticGeneralView: Configurable {
     struct ViewModel {
         let statisticGeneralResultViewModel: StatisticGeneralResultView.ViewModel
-        let weightViewModel: StatisticGeneralNutritionalView.ViewModel
-        let activityViewModel: StatisticGeneralNutritionalView.ViewModel
-        let stepViewModel: StatisticGeneralNutritionalView.ViewModel
-        let caloriesViewModel: StatisticGeneralNutritionalView.ViewModel
+        let weightViewModel: StatisticGeneralValueView.ViewModel
+        let activityViewModel: StatisticGeneralValueView.ViewModel
+        let stepViewModel: StatisticGeneralValueView.ViewModel
+        let caloriesViewModel: StatisticGeneralValueView.ViewModel
         let indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel
         let execitionChart: StatisticGeneralLineChartsView.ViewModel
         let stepsChart: StatisticGeneralLineChartsView.ViewModel

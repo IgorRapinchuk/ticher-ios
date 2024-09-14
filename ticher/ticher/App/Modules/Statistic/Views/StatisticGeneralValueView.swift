@@ -18,10 +18,10 @@ private extension Appearance {
 private extension Constants {
 }
 
-protocol StatisticGeneralNutritionalViewEventsRespondable {
+protocol StatisticGeneralValueViewEventsRespondable {
 }
 
-final class StatisticGeneralNutritionalView: UIView {
+final class StatisticGeneralValueView: UIView {
     
     // MARK: - Subview Properties
     
@@ -57,7 +57,7 @@ final class StatisticGeneralNutritionalView: UIView {
     
     // MARK: - Private Properties
         
-    private lazy var responder = Weak(firstResponder(of: StatisticGeneralNutritionalViewEventsRespondable.self))
+    private lazy var responder = Weak(firstResponder(of: StatisticGeneralValueViewEventsRespondable.self))
     private var keyboardHelper: KeyboardHelper?
     
     override init(frame: CGRect) {
@@ -118,7 +118,7 @@ final class StatisticGeneralNutritionalView: UIView {
 
 // MARK: - Configurable
 
-extension StatisticGeneralNutritionalView: Configurable {
+extension StatisticGeneralValueView: Configurable {
     struct ViewModel {
         let imageIndicatorView: UIImage
         let titleIndicator: String

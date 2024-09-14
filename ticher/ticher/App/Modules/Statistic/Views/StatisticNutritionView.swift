@@ -63,7 +63,7 @@ final class StatisticNutritionView: UIView {
     
     private func makeConstraints() {
         caloriesChartView.snp.makeConstraints { make in
-            make.top.equalToSuperview().inset(grid.space32)
+            make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
             make.height.equalTo(350)
         }
