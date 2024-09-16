@@ -9,4 +9,5 @@ struct FoodEventDTO: Codable {
     let amount: Int
     let portion: PortionDTO?
     let quickRecord: QuickRecordDTO?
+    var isOpen: Bool = false
 }

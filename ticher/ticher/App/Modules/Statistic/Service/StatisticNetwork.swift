@@ -16,6 +16,12 @@ final class StatisticNetwork: BaseNetwork {
         }
     }
     
+    func getFoodDiaryStatisticsClientsEvents(userId: String, completion: @escaping (Result<[FoodEventDTO], Error>) -> Void) {
+        provider.request(.getFoodDiaryStatisticsClientsEvents(userId: userId)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
     func getMeasurmentStatisticClientsAdditionTask(userId: String, completion: @escaping (Result<[AdditionalMeasurmentTaskStatisticsDTO], Error>) -> Void) {
         provider.request(.getMeasurmentStatisticClientsAdditionTask(userId: userId)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)

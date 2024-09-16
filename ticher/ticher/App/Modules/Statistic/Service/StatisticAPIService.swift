@@ -13,6 +13,7 @@ enum StatisticAPIService {
     case getStatisticsClientsCalories(userId: String, interval: Int)
     case getStatisticsClientsSteps(userId: String, interval: Int)
     case getStatisticsClientsWeight(userId: String, interval: Int)
+    case getFoodDiaryStatisticsClientsEvents(userId: String)
 }
 
 extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
@@ -38,6 +39,8 @@ extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
             return "measurments/statistics/clients/\(userId)/steps/\(interval)"
         case let .getStatisticsClientsWeight(userId, interval):
             return "measurments/statistics/clients/\(userId)/weight/\(interval)"
+        case let .getFoodDiaryStatisticsClientsEvents(userId):
+            return "foorDiary/statistics/clients/\(userId)/events"
         }
     }
     
@@ -61,7 +64,8 @@ extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
             .getStatisticsClientsPfcExecution,
             .getStatisticsClientsCalories,
             .getStatisticsClientsSteps,
-            .getStatisticsClientsWeight:
+            .getStatisticsClientsWeight,
+            .getFoodDiaryStatisticsClientsEvents:
             return .requestPlain
         }
     }

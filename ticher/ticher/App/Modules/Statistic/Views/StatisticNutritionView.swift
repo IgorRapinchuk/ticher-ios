@@ -35,6 +35,21 @@ final class StatisticNutritionView: UIView {
         $0.layer.cornerRadius = 16
     }
     
+    private lazy var nutritionLabel = UILabel().then {
+        $0.font = UIFont(font: FontFamily.Geologica.medium, size: 18)
+        $0.text = "Пищевой дневник"
+    }
+    
+    private lazy var nutritionView = UIView().then {
+        $0.layer.cornerRadius = 16
+        $0.backgroundColor = .white
+    }
+    
+    private lazy var nutritionStackView = UIStackView().then {
+        $0.axis = .vertical
+        $0.spacing = grid.space16
+    }
+    
     // MARK: - Private Properties
         
     private lazy var responder = Weak(firstResponder(of: StatisticNutritionViewEventsRespondable.self))
@@ -58,6 +73,10 @@ final class StatisticNutritionView: UIView {
         add {
             caloriesChartView
             nutritionalValueChartView
+            nutritionView.add {
+                nutritionLabel
+                nutritionStackView
+            }
         }
     }
     
@@ -73,6 +92,11 @@ final class StatisticNutritionView: UIView {
             make.leading.trailing.equalToSuperview().inset(grid.space16)
             make.height.equalTo(350)
         }
+        
+        nutritionView.snp.makeConstraints { make in
+            make.top.equalTo(nutritionalValueChartView.snp.bottom).offset(grid.space32)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
     }
 }
 
@@ -82,11 +106,20 @@ extension StatisticNutritionView: Configurable {
     struct ViewModel {
         let caloriesChartViewModel: StatisticGeneralLineChartsView.ViewModel
         let nutritionalValueChartViewModel: StatisticGeneralLineChartsView.ViewModel
+        let nutritionLabel: String
+        let nutritionDateViewModel: [StatisticNutritionDateView.ViewModel]
     }
     
     func configure(with viewModel: ViewModel) {
         caloriesChartView.configure(with: viewModel.caloriesChartViewModel)
         nutritionalValueChartView.configure(with: viewModel.nutritionalValueChartViewModel)
+        nutritionLabel.text = viewModel.nutritionLabel
+        nutritionStackView.removeAllArrangedViews()
+        viewModel.nutritionDateViewModel.forEach { model in
+            let view = StatisticNutritionDateView()
+            view.configure(with: model)
+            nutritionStackView.add { view }
+        }
     }
 }
 

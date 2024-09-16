@@ -55,6 +55,7 @@ final class StatisticViewController: UIViewController {
     private var executionStatisticsPfc: [PfcExecutionStatisticsDTO]?
     private var activityStatistics: [ActivityStatisticsDTO]?
     private var additionalTaskStatistics: [AdditionalMeasurmentTaskStatisticsDTO]?
+    private var foodEvent: [FoodEventDTO]?
     
     override func loadView() {
         super.loadView()
@@ -106,6 +107,7 @@ final class StatisticViewController: UIViewController {
     private func configureNutritional() {
         getStatisticsCalories()
         getStatisticsPfcExecution()
+        getFoodDiaryStatisticsEvents()
         dispatchGroup.notify(queue: .main) {
             self.configureStatistic()
         }
@@ -238,6 +240,23 @@ final class StatisticViewController: UIViewController {
             switch result {
             case let .success(executionStatisticsPfc):
                 self?.executionStatisticsPfc = executionStatisticsPfc
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func getFoodDiaryStatisticsEvents() {
+        dispatchGroup.enter()
+        showSpinner()
+        statisticNetwork.getFoodDiaryStatisticsClientsEvents(
+            userId: TokenKeychainStorage.userID ?? ""
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(foodEvent):
+                self?.foodEvent = foodEvent
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -415,7 +434,62 @@ final class StatisticViewController: UIViewController {
                     title: "Норма БЖУ",
                     legendTypes: [.proteins, .fats, .carbohydrates],
                     chart: LineChartView(data: configureStatisticNutritionalChart())
-                )
+                ),
+                nutritionLabel: "Пищевой дневник",
+                nutritionDateViewModel: [
+                    StatisticNutritionDateView.ViewModel(
+                        id: .zero,
+                        title: "Cегодня, 7 апреля 2024",
+                        caloriesViewModel: StatisticNutritionPfcView.ViewModel(
+                            image: UIImage(named: "calories") ?? UIImage(),
+                            title: "Калории",
+                            description: NSAttributedString(string: "2800/3000 ккал")
+                                .addDifferentColor(stringToColor: "/3000 ккал", color: .lightGray),
+                            progressValue: 2800 * 100 / 3000,
+                            progressColor: .violet
+                        ),
+                        proteinsViewModel:  StatisticNutritionPfcView.ViewModel(
+                            image: UIImage(named: "proteins") ?? UIImage(),
+                            title: "Белки",
+                            description: NSAttributedString(string: "120/240 г")
+                                .addDifferentColor(stringToColor: "/240 г", color: .lightGray),
+                            progressValue: 120 * 100 / 240,
+                            progressColor: .green
+                        ),
+                        carbohydratesViewModel:  StatisticNutritionPfcView.ViewModel(
+                            image: UIImage(named: "carbohydrates") ?? UIImage(),
+                            title: "Углеводы",
+                            description: NSAttributedString(string: "120/240 г")
+                                .addDifferentColor(stringToColor: "/240 г", color: .lightGray),
+                            progressValue: 120 * 100 / 240,
+                            progressColor: .green
+                        ),
+                        fatsViewModel:  StatisticNutritionPfcView.ViewModel(
+                            image: UIImage(named: "fats") ?? UIImage(),
+                            title: "Жиры",
+                            description: NSAttributedString(string: "120/240 г")
+                                .addDifferentColor(stringToColor: "/240 г", color: .lightGray),
+                            progressValue: 120 * 100 / 240,
+                            progressColor: .green
+                        ),
+                        nutritionEatedViewModel: [
+                            StatisticNutritionTypeView.ViewModel(
+                                id: .zero,
+                                image: UIImage(named: "breakfast") ?? UIImage(),
+                                title: "Завтрак",
+                                caloriesTitle: "870 ккал",
+                                foodViewModels: [
+                                    StatisticNutritionEatedView.ViewModel(
+                                        id: .zero,
+                                        title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
+                                        caloriesTitle: "200г · 87 ккал · Б120г · Ж80 · У60г"
+                                    )
+                                ]
+                            )
+                        ],
+                        isOpen: false
+                    )
+                ]
             ),
             activityViewModel: StatisticActivityView.ViewModel(
                 chartModel: StatisticGeneralBarChartsView.ViewModel(
@@ -733,6 +807,16 @@ extension StatisticViewController: CollectionViewEventsRespondable {
     func didSelect(_ cell: AnyCollectionRow, id: Int) {
         contentView.setContentOffset(page: id)
         section = SectionType(rawValue: id) ?? .general
+        obtainData()
+    }
+}
+
+// MARK: - StatisticNutritionDateViewEventsRespondable
+
+extension StatisticViewController: StatisticNutritionDateViewEventsRespondable {
+    func tapContentView(id: Int) {
+        guard var event = foodEvent?[safe: id] else { return }
+        event.isOpen.toggle()
         obtainData()
     }
 }

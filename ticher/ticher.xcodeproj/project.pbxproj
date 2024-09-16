@@ -89,6 +89,10 @@
 		BB6211312C171E8C002319DD /* CalendarAlertViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6211302C171E8C002319DD /* CalendarAlertViewController.swift */; };
 		BB6484EE2BF7638100B47078 /* RecoveryPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */; };
 		BB6484F02BF7638900B47078 /* RecoveryPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */; };
+		BB64F2FF2C98A62C004603F7 /* StatisticNutritionPfcView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB64F2FD2C98A62C004603F7 /* StatisticNutritionPfcView.swift */; };
+		BB64F3012C98A81E004603F7 /* StatisticNutritionDateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB64F3002C98A81E004603F7 /* StatisticNutritionDateView.swift */; };
+		BB64F3032C98B6DB004603F7 /* StatisticNutritionTypeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB64F3022C98B6DB004603F7 /* StatisticNutritionTypeView.swift */; };
+		BB64F3062C98BA24004603F7 /* StatisticNutritionEatedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB64F3052C98BA24004603F7 /* StatisticNutritionEatedView.swift */; };
 		BB6C08882BFD2891006932A2 /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C08872BFD2891006932A2 /* OnboardingViewController.swift */; };
 		BB6C088A2BFD289E006932A2 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C08892BFD289E006932A2 /* OnboardingView.swift */; };
 		BB6C088D2BFD294C006932A2 /* OnboardingNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6C088B2BFD294C006932A2 /* OnboardingNetwork.swift */; };
@@ -387,6 +391,10 @@
 		BB6211302C171E8C002319DD /* CalendarAlertViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CalendarAlertViewController.swift; sourceTree = "<group>"; };
 		BB6484ED2BF7638100B47078 /* RecoveryPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordController.swift; sourceTree = "<group>"; };
 		BB6484EF2BF7638900B47078 /* RecoveryPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecoveryPasswordView.swift; sourceTree = "<group>"; };
+		BB64F2FD2C98A62C004603F7 /* StatisticNutritionPfcView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticNutritionPfcView.swift; sourceTree = "<group>"; };
+		BB64F3002C98A81E004603F7 /* StatisticNutritionDateView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticNutritionDateView.swift; sourceTree = "<group>"; };
+		BB64F3022C98B6DB004603F7 /* StatisticNutritionTypeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticNutritionTypeView.swift; sourceTree = "<group>"; };
+		BB64F3052C98BA24004603F7 /* StatisticNutritionEatedView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticNutritionEatedView.swift; sourceTree = "<group>"; };
 		BB6C08872BFD2891006932A2 /* OnboardingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
 		BB6C08892BFD289E006932A2 /* OnboardingView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		BB6C088B2BFD294C006932A2 /* OnboardingNetwork.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingNetwork.swift; sourceTree = "<group>"; };
@@ -1142,6 +1150,10 @@
 		BBE750862C90AB1B00D4A86D /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				BB64F3052C98BA24004603F7 /* StatisticNutritionEatedView.swift */,
+				BB64F3022C98B6DB004603F7 /* StatisticNutritionTypeView.swift */,
+				BB64F3002C98A81E004603F7 /* StatisticNutritionDateView.swift */,
+				BB64F2FD2C98A62C004603F7 /* StatisticNutritionPfcView.swift */,
 				BB3F7B822C962F1D00BE2556 /* StatisticGeneralValueView.swift */,
 				BB3F7B802C961EF700BE2556 /* StatisticMeasurementEmptyPhotoView.swift */,
 				BB3F7B622C94EBE100BE2556 /* StatisticMeasurementEmptyView.swift */,
@@ -1984,6 +1996,7 @@
 				BBF478B92C345F3200F705CD /* ProductDTO.swift in Sources */,
 				FFC2274B2BEBB720006D1F0B /* UIViewController+Waiting.swift in Sources */,
 				BBE7509D2C912D8800D4A86D /* DifferentColorView.swift in Sources */,
+				BB64F3062C98BA24004603F7 /* StatisticNutritionEatedView.swift in Sources */,
 				BBFCBE7B2C245797004E66CD /* SearchEmptyView.swift in Sources */,
 				FFC228722BEBB80C006D1F0B /* NVActivityIndicatorPresenter.swift in Sources */,
 				BB2190032C187B7500F2B332 /* MainAlertViewController.swift in Sources */,
@@ -1997,6 +2010,7 @@
 				FFC227522BEBB720006D1F0B /* UIView+Add.swift in Sources */,
 				BB3ECFD42BF4B3D300AACC08 /* RegistrationInputType.swift in Sources */,
 				BB855AE52BFE8A9000DDDC79 /* OnboardingFirstStepView.swift in Sources */,
+				BB64F2FF2C98A62C004603F7 /* StatisticNutritionPfcView.swift in Sources */,
 				FFC228552BEBB80C006D1F0B /* MainNavigationController.swift in Sources */,
 				FFC2285B2BEBB80C006D1F0B /* UIColor+HEX.swift in Sources */,
 				FFC2284D2BEBB80C006D1F0B /* ButtonStyle.swift in Sources */,
@@ -2015,6 +2029,7 @@
 				BB6C08922BFD2A0D006932A2 /* UserOnboardingDTO.swift in Sources */,
 				BB3F7B652C960ABA00BE2556 /* DayStatisticsDTO.swift in Sources */,
 				BB3F7B852C96D34100BE2556 /* ExecutionStatisticsDTO.swift in Sources */,
+				BB64F3032C98B6DB004603F7 /* StatisticNutritionTypeView.swift in Sources */,
 				BBE7508F2C90ABA200D4A86D /* StatisticAPIService.swift in Sources */,
 				FFC228762BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallClipRotate.swift in Sources */,
 				FFC228642BEBB80C006D1F0B /* DashedView.swift in Sources */,
@@ -2031,6 +2046,7 @@
 				BB218FFE2C18674F00F2B332 /* SelectableView.swift in Sources */,
 				BB218FF92C18525000F2B332 /* FoodSections.swift in Sources */,
 				BB3F7B5E2C94DB7E00BE2556 /* StatisticMeasurementView.swift in Sources */,
+				BB64F3012C98A81E004603F7 /* StatisticNutritionDateView.swift in Sources */,
 				BBFB95BC2C46DD0C00D235B3 /* KeyboardFloatingPanelController.swift in Sources */,
 				BB8BC1DF2C4EA0A40032E94A /* MeasureAdditionalTaskCell.swift in Sources */,
 				BB218FD92C177E1100F2B332 /* FoodTypeView.swift in Sources */,
