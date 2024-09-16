@@ -1,5 +1,5 @@
 //
-//  StepsExecutionStatisticsDTO.swift
+//  CaloriesStatisticsDTO.swift
 //  FKN
 //
 //  Created by likosoft on 28.04.2022.
@@ -8,7 +8,7 @@
 import Foundation
 import UIKit
 
-struct StepsExecutionStatisticsDTO: Codable {
+struct CaloriesStatisticsDTO: Codable {
     let date: String
-    let execution: Float
+    let calories: Float
 }

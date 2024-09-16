@@ -46,6 +46,16 @@ final class StatisticViewController: UIViewController {
     private let statisticNetwork = StatisticNetwork()
     private var section: SectionType = .general
     
+    private var dayStatistics: [DayStatisticsDTO]?
+    private var stepsStatistics: [StepsStatisticsDTO]?
+    private var weightStatistics: [WeightStatisticsDTO]?
+    private var executionStatisticsSteps: [ExecutionStatisticsDTO]?
+    private var executionStatisticsCalories: [ExecutionStatisticsDTO]?
+    private var caloriesStatistics: [CaloriesStatisticsDTO]?
+    private var executionStatisticsPfc: [PfcExecutionStatisticsDTO]?
+    private var activityStatistics: [ActivityStatisticsDTO]?
+    private var additionalTaskStatistics: [AdditionalMeasurmentTaskStatisticsDTO]?
+    
     override func loadView() {
         super.loadView()
         view = contentView
@@ -70,7 +80,202 @@ final class StatisticViewController: UIViewController {
     // MARK: - Private func
     
     private func obtainData() {
-        configureStatistic()
+        switch section {
+        case .general:
+            configureGeneral()
+        case .nutrition:
+            configureNutritional()
+        case .activity:
+            getStatisticsActivity()
+        case .measurements:
+            configureMeasurment()
+        }
+    }
+    
+    private func configureGeneral() {
+        getStatisticsClients()
+        getStatisticsSteps()
+        getStatisticsWeight()
+        getStatisticsStepsExecution()
+        getStatisticsWeightExecution()
+        dispatchGroup.notify(queue: .main) {
+            self.configureStatistic()
+        }
+    }
+    
+    private func configureNutritional() {
+        getStatisticsCalories()
+        getStatisticsPfcExecution()
+        dispatchGroup.notify(queue: .main) {
+            self.configureStatistic()
+        }
+    }
+    
+    private func configureMeasurment() {
+        getStatisticAdditionTask()
+        dispatchGroup.notify(queue: .main) {
+            self.configureStatistic()
+        }
+    }
+    
+    private func getStatisticsClients() {
+        dispatchGroup.enter()
+        showSpinner()
+        statisticNetwork.getStatisticsClients(
+            userId: TokenKeychainStorage.userID ?? "",
+            date: MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(dayStatistics):
+                self?.dayStatistics = dayStatistics
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func getStatisticsSteps() {
+        dispatchGroup.enter()
+        showSpinner()
+        statisticNetwork.getStatisticsClientsSteps(
+            userId: TokenKeychainStorage.userID ?? "",
+            interval: 7
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(stepsStatistics):
+                self?.stepsStatistics = stepsStatistics
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func getStatisticsWeight() {
+        dispatchGroup.enter()
+        showSpinner()
+        statisticNetwork.getStatisticsClientsWeight(
+            userId: TokenKeychainStorage.userID ?? "",
+            interval: 7
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(weightStatistics):
+                self?.weightStatistics = weightStatistics
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func getStatisticsStepsExecution() {
+        dispatchGroup.enter()
+        showSpinner()
+        statisticNetwork.getStatisticsClientsStepsExecution(
+            userId: TokenKeychainStorage.userID ?? "",
+            interval: 7
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(executionStatisticsSteps):
+                self?.executionStatisticsSteps = executionStatisticsSteps
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func getStatisticsWeightExecution() {
+        dispatchGroup.enter()
+        showSpinner()
+        statisticNetwork.getStatisticsClientsCaloriesExecution(
+            userId: TokenKeychainStorage.userID ?? "",
+            interval: 7
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(executionStatisticsCalories):
+                self?.executionStatisticsCalories = executionStatisticsCalories
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func getStatisticsCalories() {
+        dispatchGroup.enter()
+        showSpinner()
+        statisticNetwork.getStatisticsClientsCalories(
+            userId: TokenKeychainStorage.userID ?? "",
+            interval: 7
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(caloriesStatistics):
+                self?.caloriesStatistics = caloriesStatistics
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func getStatisticsPfcExecution() {
+        dispatchGroup.enter()
+        showSpinner()
+        statisticNetwork.getStatisticsClientsPfcExecution(
+            userId: TokenKeychainStorage.userID ?? "",
+            interval: 7
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(executionStatisticsPfc):
+                self?.executionStatisticsPfc = executionStatisticsPfc
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func getStatisticsActivity() {
+        showSpinner()
+        statisticNetwork.getStatisticsClientsActivity(
+            userId: TokenKeychainStorage.userID ?? "",
+            interval: 7
+        ) { [weak self] result in
+            self?.hideSpinner()
+            switch result {
+            case let .success(activityStatistics):
+                self?.activityStatistics = activityStatistics
+                self?.configureStatistic()
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
+    private func getStatisticAdditionTask() {
+        dispatchGroup.enter()
+        showSpinner()
+        statisticNetwork.getMeasurmentStatisticClientsAdditionTask(
+            userId: TokenKeychainStorage.userID ?? ""
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(additionalTaskStatistics):
+                self?.additionalTaskStatistics = additionalTaskStatistics
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
     }
     
     private func configureNavigation() {
@@ -140,7 +345,7 @@ final class StatisticViewController: UIViewController {
             ), 
             generalViewModel: StatisticGeneralView.ViewModel(
                 statisticGeneralResultViewModel: StatisticGeneralResultView.ViewModel(
-                    percent: 14
+                    percent: 52
                 ),
                 weightViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "weightStatistic") ?? UIImage(),
@@ -526,9 +731,9 @@ extension StatisticViewController: CalendarAlertViewControllerDelegate {
 
 extension StatisticViewController: CollectionViewEventsRespondable {
     func didSelect(_ cell: AnyCollectionRow, id: Int) {
-        section = SectionType(rawValue: id) ?? .general
-        configureStatistic()
         contentView.setContentOffset(page: id)
+        section = SectionType(rawValue: id) ?? .general
+        obtainData()
     }
 }
 

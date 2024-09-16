@@ -28,26 +28,44 @@ final class StatisticNetwork: BaseNetwork {
         }
     }
     
-    func getStatisticsClientsActivity(userId: String, completion: @escaping (Result<[ActivityStatisticsDTO], Error>) -> Void) {
-        provider.request(.getStatisticsClientsActivity(userId: userId)) { [weak self] result in
+    func getStatisticsClientsActivity(userId: String, interval: Int, completion: @escaping (Result<[ActivityStatisticsDTO], Error>) -> Void) {
+        provider.request(.getStatisticsClientsActivity(userId: userId, interval: interval)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
     
-    func getStatisticsClientsStepsExecution(userId: String, completion: @escaping (Result<[StepsExecutionStatisticsDTO], Error>) -> Void) {
-        provider.request(.getStatisticsClientsStepsExecution(userId: userId)) { [weak self] result in
+    func getStatisticsClientsStepsExecution(userId: String, interval: Int, completion: @escaping (Result<[ExecutionStatisticsDTO], Error>) -> Void) {
+        provider.request(.getStatisticsClientsStepsExecution(userId: userId, interval: interval)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
     
-    func getStatisticsClientsSteps(userId: String, completion: @escaping (Result<[StepsStatisticsDTO], Error>) -> Void) {
-        provider.request(.getStatisticsClientsSteps(userId: userId)) { [weak self] result in
+    func getStatisticsClientsCaloriesExecution(userId: String, interval: Int, completion: @escaping (Result<[ExecutionStatisticsDTO], Error>) -> Void) {
+        provider.request(.getStatisticsClientsCaloriesExecution(userId: userId, interval: interval)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }
     
-    func getStatisticsClientsWeight(userId: String, completion: @escaping (Result<[WeightStatisticsDTO], Error>) -> Void) {
-        provider.request(.getStatisticsClientsWeight(userId: userId)) { [weak self] result in
+    func getStatisticsClientsPfcExecution(userId: String, interval: Int, completion: @escaping (Result<[PfcExecutionStatisticsDTO], Error>) -> Void) {
+        provider.request(.getStatisticsClientsPfcExecution(userId: userId, interval: interval)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
+    func getStatisticsClientsCalories(userId: String, interval: Int, completion: @escaping (Result<[CaloriesStatisticsDTO], Error>) -> Void) {
+        provider.request(.getStatisticsClientsCalories(userId: userId, interval: interval)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
+    func getStatisticsClientsSteps(userId: String, interval: Int, completion: @escaping (Result<[StepsStatisticsDTO], Error>) -> Void) {
+        provider.request(.getStatisticsClientsSteps(userId: userId, interval: interval)) { [weak self] result in
+            self?.processResponse(isValidNeeded: false, result: result, completion: completion)
+        }
+    }
+    
+    func getStatisticsClientsWeight(userId: String, interval: Int, completion: @escaping (Result<[WeightStatisticsDTO], Error>) -> Void) {
+        provider.request(.getStatisticsClientsWeight(userId: userId, interval: interval)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }

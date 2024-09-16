@@ -57,25 +57,32 @@ final class StatisticGeneralResultView: UIView {
         $0.spacing = grid.space4
     }
     
-    private lazy var badProgressView = DifferentColorView().then {
+    private lazy var badProgressView = UIView().then {
         $0.clipsToBounds = true
         $0.layer.cornerRadius = grid.space6
         $0.backgroundColor = .bgGray
     }
     
-    private lazy var mediumProgressView = DifferentColorView().then {
+    private lazy var badProgressLayer = CALayer()
+    
+    private lazy var mediumProgressView = UIView().then {
         $0.clipsToBounds = true
         $0.layer.cornerRadius = grid.space6
         $0.backgroundColor = .bgGray
     }
     
-    private lazy var goodProgressView = DifferentColorView().then {
+    private lazy var mediumProgressLayer = CALayer()
+    
+    private lazy var goodProgressView = UIView().then {
         $0.clipsToBounds = true
         $0.layer.cornerRadius = grid.space6
         $0.backgroundColor = .bgGray
     }
+    
+    private lazy var goodProgressLayer = CALayer()
     
     private lazy var pointView = UIView().then {
+        $0.isHidden = true
         $0.backgroundColor = .white
         $0.layer.cornerRadius = 15
         $0.layer.shadowColor = UIColor.gray.cgColor
@@ -97,39 +104,55 @@ final class StatisticGeneralResultView: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         commonInit()
+        badProgressView.layer.addSublayer(badProgressLayer)
+        mediumProgressView.layer.addSublayer(mediumProgressLayer)
+        goodProgressView.layer.addSublayer(goodProgressLayer)
     }
     
     required init?(coder: NSCoder) { nil }
     
     override func layoutSubviews() {
-        let inset = ((CGFloat(percent) * badProgressView.bounds.width * 3 + grid.space8) / 100) - grid.space15 + grid.space16
+        let inset = (CGFloat(percent) * (progressStackView.bounds.width) / 100)
+        
         pointView.snp.updateConstraints { make in
             make.leading.equalToSuperview().inset(inset)
         }
         
         if percent < 100 / 3 {
             badProgressView.backgroundColor = .bgGray
-            badProgressView.width = inset - grid.space16
-            badProgressView.color = UIColor("F77F80")
-            badProgressView.draw(badProgressView.bounds)
+            badProgressLayer.frame = CGRect(
+                x: .zero,
+                y: .zero,
+                width: inset,
+                height: badProgressView.frame.size.height
+            )
+            badProgressLayer.backgroundColor = UIColor("F77F80").cgColor
             coloredPointView.backgroundColor = UIColor("F77F80")
             mediumProgressView.backgroundColor = .bgGray
             goodProgressView.backgroundColor = .bgGray
         } else if percent >= 100 / 3 && percent < 100 * 2 / 3 {
             badProgressView.backgroundColor = UIColor("F77F80")
             mediumProgressView.backgroundColor = .bgGray
-            mediumProgressView.width = inset - grid.space16 - badProgressView.bounds.width - grid.space4
-            mediumProgressView.color = UIColor("FFE073")
-            mediumProgressView.draw(badProgressView.bounds)
+            mediumProgressLayer.frame = CGRect(
+                x: .zero,
+                y: .zero,
+                width: inset - badProgressView.bounds.width - grid.space4,
+                height: mediumProgressView.frame.size.height
+            )
+            mediumProgressLayer.backgroundColor = UIColor("FFE073").cgColor
             coloredPointView.backgroundColor = UIColor("FFE073")
             goodProgressView.backgroundColor = .bgGray
         } else if percent >= 100 * 2 / 3 {
             badProgressView.backgroundColor = UIColor("F77F80")
             mediumProgressView.backgroundColor = UIColor("FFE073")
             goodProgressView.backgroundColor = .bgGray
-            goodProgressView.width = inset - grid.space16 - badProgressView.bounds.width * 2 - grid.space8
-            goodProgressView.color = UIColor("9CE76E")
-            goodProgressView.draw(badProgressView.bounds)
+            goodProgressLayer.frame = CGRect(
+                x: .zero,
+                y: .zero,
+                width: inset - goodProgressView.bounds.width * 2 - grid.space8,
+                height: goodProgressView.frame.size.height
+            )
+            goodProgressLayer.backgroundColor = UIColor("9CE76E").cgColor
             coloredPointView.backgroundColor = UIColor("9CE76E")
         }
     }
@@ -203,7 +226,7 @@ final class StatisticGeneralResultView: UIView {
         pointView.snp.makeConstraints { make in
             make.centerY.equalTo(contentProgressStackView)
             make.size.equalTo(grid.space30)
-            make.leading.equalToSuperview().inset(grid.space1)
+            make.leading.equalToSuperview()
         }
         
         coloredPointView.snp.makeConstraints { make in

@@ -93,7 +93,7 @@ final class StatisticView: UIView {
         }
         
         height += sectionView.frame.height
-        scrollView.isScrollEnabled = height + 300 >= UIScreen.main.bounds.height
+        scrollView.isScrollEnabled = height + sectionView.frame.height + 100 >= UIScreen.main.bounds.height
     }
         
     // MARK: - Private Methods

@@ -66,11 +66,13 @@
 		BB3F7B752C96164500BE2556 /* AdditionalMeasurmentTaskMediaStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B742C96164500BE2556 /* AdditionalMeasurmentTaskMediaStatisticsDTO.swift */; };
 		BB3F7B772C96167300BE2556 /* BodyMassType.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B762C96167300BE2556 /* BodyMassType.swift */; };
 		BB3F7B792C9618CB00BE2556 /* ActivityStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B782C9618CB00BE2556 /* ActivityStatisticsDTO.swift */; };
-		BB3F7B7D2C961D1C00BE2556 /* StepsExecutionStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B7A2C961D1B00BE2556 /* StepsExecutionStatisticsDTO.swift */; };
 		BB3F7B7E2C961D1C00BE2556 /* StepsStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B7B2C961D1C00BE2556 /* StepsStatisticsDTO.swift */; };
 		BB3F7B7F2C961D1C00BE2556 /* WeightStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B7C2C961D1C00BE2556 /* WeightStatisticsDTO.swift */; };
 		BB3F7B812C961EF700BE2556 /* StatisticMeasurementEmptyPhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B802C961EF700BE2556 /* StatisticMeasurementEmptyPhotoView.swift */; };
 		BB3F7B832C962F1D00BE2556 /* StatisticGeneralValueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B822C962F1D00BE2556 /* StatisticGeneralValueView.swift */; };
+		BB3F7B852C96D34100BE2556 /* ExecutionStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B842C96D34100BE2556 /* ExecutionStatisticsDTO.swift */; };
+		BB3F7B882C96D49B00BE2556 /* CaloriesStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B862C96D49B00BE2556 /* CaloriesStatisticsDTO.swift */; };
+		BB3F7B892C96D49B00BE2556 /* PfcExecutionStatisticsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3F7B872C96D49B00BE2556 /* PfcExecutionStatisticsDTO.swift */; };
 		BB4839862C00AA1A003EE628 /* OnboardingHealthStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */; };
 		BB4AB48F2BF7788C00292A40 /* OtpPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */; };
 		BB4AB4912BF7789600292A40 /* OtpPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */; };
@@ -362,11 +364,13 @@
 		BB3F7B742C96164500BE2556 /* AdditionalMeasurmentTaskMediaStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AdditionalMeasurmentTaskMediaStatisticsDTO.swift; sourceTree = "<group>"; };
 		BB3F7B762C96167300BE2556 /* BodyMassType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BodyMassType.swift; sourceTree = "<group>"; };
 		BB3F7B782C9618CB00BE2556 /* ActivityStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ActivityStatisticsDTO.swift; sourceTree = "<group>"; };
-		BB3F7B7A2C961D1B00BE2556 /* StepsExecutionStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StepsExecutionStatisticsDTO.swift; sourceTree = "<group>"; };
 		BB3F7B7B2C961D1C00BE2556 /* StepsStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StepsStatisticsDTO.swift; sourceTree = "<group>"; };
 		BB3F7B7C2C961D1C00BE2556 /* WeightStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WeightStatisticsDTO.swift; sourceTree = "<group>"; };
 		BB3F7B802C961EF700BE2556 /* StatisticMeasurementEmptyPhotoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticMeasurementEmptyPhotoView.swift; sourceTree = "<group>"; };
 		BB3F7B822C962F1D00BE2556 /* StatisticGeneralValueView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticGeneralValueView.swift; sourceTree = "<group>"; };
+		BB3F7B842C96D34100BE2556 /* ExecutionStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ExecutionStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B862C96D49B00BE2556 /* CaloriesStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CaloriesStatisticsDTO.swift; sourceTree = "<group>"; };
+		BB3F7B872C96D49B00BE2556 /* PfcExecutionStatisticsDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PfcExecutionStatisticsDTO.swift; sourceTree = "<group>"; };
 		BB4839852C00AA1A003EE628 /* OnboardingHealthStepView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingHealthStepView.swift; sourceTree = "<group>"; };
 		BB4AB48E2BF7788C00292A40 /* OtpPasswordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordController.swift; sourceTree = "<group>"; };
 		BB4AB4902BF7789600292A40 /* OtpPasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OtpPasswordView.swift; sourceTree = "<group>"; };
@@ -1177,7 +1181,9 @@
 		BBE750892C90AB2F00D4A86D /* DTO */ = {
 			isa = PBXGroup;
 			children = (
-				BB3F7B7A2C961D1B00BE2556 /* StepsExecutionStatisticsDTO.swift */,
+				BB3F7B862C96D49B00BE2556 /* CaloriesStatisticsDTO.swift */,
+				BB3F7B872C96D49B00BE2556 /* PfcExecutionStatisticsDTO.swift */,
+				BB3F7B842C96D34100BE2556 /* ExecutionStatisticsDTO.swift */,
 				BB3F7B7B2C961D1C00BE2556 /* StepsStatisticsDTO.swift */,
 				BB3F7B7C2C961D1C00BE2556 /* WeightStatisticsDTO.swift */,
 				BB3F7B782C9618CB00BE2556 /* ActivityStatisticsDTO.swift */,
@@ -2008,6 +2014,7 @@
 				BB228E2E2C3D2FFA00AECEDF /* ScannerViewController.swift in Sources */,
 				BB6C08922BFD2A0D006932A2 /* UserOnboardingDTO.swift in Sources */,
 				BB3F7B652C960ABA00BE2556 /* DayStatisticsDTO.swift in Sources */,
+				BB3F7B852C96D34100BE2556 /* ExecutionStatisticsDTO.swift in Sources */,
 				BBE7508F2C90ABA200D4A86D /* StatisticAPIService.swift in Sources */,
 				FFC228762BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallClipRotate.swift in Sources */,
 				FFC228642BEBB80C006D1F0B /* DashedView.swift in Sources */,
@@ -2055,6 +2062,7 @@
 				FFC228782BEBB80C006D1F0B /* NVActivityIndicatorAnimationBallRotateChase.swift in Sources */,
 				BB3F7B732C96151400BE2556 /* AdditionalMeasurmentTaskStatisticsDTO.swift in Sources */,
 				BBF812772C569C5F00623CD5 /* MeasurmentAdditionalTaskDTO.swift in Sources */,
+				BB3F7B882C96D49B00BE2556 /* CaloriesStatisticsDTO.swift in Sources */,
 				BB8C1E142C109FF100F95789 /* FoodDiaryAPIService.swift in Sources */,
 				FFC227612BEBB720006D1F0B /* IsProd.swift in Sources */,
 				BB3ECFE52BF4C7CB00AACC08 /* AuthorizationInputType.swift in Sources */,
@@ -2076,6 +2084,7 @@
 				FFC2287B2BEBB80C006D1F0B /* ImpassableWindow.swift in Sources */,
 				FFC2274C2BEBB720006D1F0B /* Double+UserFriendly.swift in Sources */,
 				BBFB95CC2C46F58500D235B3 /* TrainingTypeModalViewController.swift in Sources */,
+				BB3F7B892C96D49B00BE2556 /* PfcExecutionStatisticsDTO.swift in Sources */,
 				BB8BC1E52C4EA4820032E94A /* ScreenInfoStorage.swift in Sources */,
 				BB8C1E152C109FF100F95789 /* FoodDiaryNetwork.swift in Sources */,
 				BB3F7B772C96167300BE2556 /* BodyMassType.swift in Sources */,
@@ -2160,7 +2169,6 @@
 				BB3F7B712C960BB900BE2556 /* ActivityDayStatisticsDTO.swift in Sources */,
 				FFC227452BEBB720006D1F0B /* String+Time.swift in Sources */,
 				BBF812832C56A32300623CD5 /* MeasurmentEventDTO.swift in Sources */,
-				BB3F7B7D2C961D1C00BE2556 /* StepsExecutionStatisticsDTO.swift in Sources */,
 				FFC2287C2BEBB80C006D1F0B /* ShadowAppearance.swift in Sources */,
 				FFC226972BEBB2AB006D1F0B /* AppDelegate.swift in Sources */,
 				BBFCBE4A2C21B142004E66CD /* QickRecordingProvider.swift in Sources */,
