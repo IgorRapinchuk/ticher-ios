@@ -27,6 +27,11 @@ final class StatisticNutritionView: UIView {
     
     // MARK: - Subview Properties
         
+    private lazy var chartsStackView = UIStackView().then {
+        $0.axis = .vertical
+        $0.spacing = 12
+    }
+    
     private lazy var caloriesChartView = StatisticGeneralLineChartsView().then {
         $0.layer.cornerRadius = 16
     }
@@ -71,8 +76,10 @@ final class StatisticNutritionView: UIView {
     
     private func addSubviews() {
         add {
-            caloriesChartView
-            nutritionalValueChartView
+            chartsStackView.add {
+                caloriesChartView
+                nutritionalValueChartView
+            }
             nutritionView.add {
                 nutritionLabel
                 nutritionStackView
@@ -81,15 +88,16 @@ final class StatisticNutritionView: UIView {
     }
     
     private func makeConstraints() {
-        caloriesChartView.snp.makeConstraints { make in
+        chartsStackView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        caloriesChartView.snp.makeConstraints { make in
             make.height.equalTo(350)
         }
         
         nutritionalValueChartView.snp.makeConstraints { make in
-            make.top.equalTo(caloriesChartView.snp.bottom).offset(grid.space12)
-            make.leading.trailing.equalToSuperview().inset(grid.space16)
             make.height.equalTo(350)
         }
         
@@ -122,6 +130,8 @@ extension StatisticNutritionView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
+        caloriesChartView.isHidden = viewModel.caloriesChartViewModel.chart.data.first { $0.value != .zero } == nil
+        nutritionalValueChartView.isHidden = viewModel.nutritionalValueChartViewModel.chart.data.first { $0.value != .zero } == nil
         caloriesChartView.configure(with: viewModel.caloriesChartViewModel)
         nutritionalValueChartView.configure(with: viewModel.nutritionalValueChartViewModel)
         nutritionLabel.text = viewModel.nutritionLabel

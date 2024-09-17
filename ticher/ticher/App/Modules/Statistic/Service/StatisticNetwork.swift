@@ -16,8 +16,8 @@ final class StatisticNetwork: BaseNetwork {
         }
     }
     
-    func getFoodDiaryStatisticsClientsEvents(userId: String, completion: @escaping (Result<[FoodEventDTO], Error>) -> Void) {
-        provider.request(.getFoodDiaryStatisticsClientsEvents(userId: userId)) { [weak self] result in
+    func getFoodDiaryStatisticsClientsEvents(userId: String, interval: Int, completion: @escaping (Result<[FoodEventDTO], Error>) -> Void) {
+        provider.request(.getFoodDiaryStatisticsClientsEvents(userId: userId, interval: interval)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }

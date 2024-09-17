@@ -13,7 +13,7 @@ enum StatisticAPIService {
     case getStatisticsClientsCalories(userId: String, interval: Int)
     case getStatisticsClientsSteps(userId: String, interval: Int)
     case getStatisticsClientsWeight(userId: String, interval: Int)
-    case getFoodDiaryStatisticsClientsEvents(userId: String)
+    case getFoodDiaryStatisticsClientsEvents(userId: String, interval: Int)
 }
 
 extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
@@ -22,11 +22,11 @@ extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
         case let .getStatisticsClient(userId, date):
             return "statistics/clients/\(userId)/\(date)"
         case let .getMeasurmentStatisticClientsAdditionTask(userId):
-            return "measurments/statistics/clients/\(userId)/additional-task"
+            return "measurments/statistics/clients/\(userId)/additional-tasks"
         case let .getMeasurmentStatisticClientsAdditionTaskMedia(userId):
-            return "measurments/statistics/clients/\(userId)/additional-task/media"
+            return "measurments/statistics/clients/\(userId)/additional-tasks/media"
         case let .getStatisticsClientsActivity(userId, interval):
-            return "measurments/statistics/clients/\(userId)/activity)"
+            return "measurments/statistics/clients/\(userId)/activity"
         case let .getStatisticsClientsStepsExecution(userId, interval):
             return "measurments/statistics/clients/\(userId)/steps/execution"
         case let .getStatisticsClientsCaloriesExecution(userId, interval):
@@ -34,12 +34,12 @@ extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
         case let .getStatisticsClientsPfcExecution(userId, interval):
             return "foodDiary/statistics/clients/\(userId)/pfc/execution"
         case let .getStatisticsClientsCalories(userId, interval):
-            return "measurments/statistics/clients/\(userId)/calories"
+            return "foodDiary/statistics/clients/\(userId)/calories"
         case let .getStatisticsClientsSteps(userId, interval):
             return "measurments/statistics/clients/\(userId)/steps"
         case let .getStatisticsClientsWeight(userId, interval):
             return "measurments/statistics/clients/\(userId)/weight"
-        case let .getFoodDiaryStatisticsClientsEvents(userId):
+        case let .getFoodDiaryStatisticsClientsEvents(userId, interval):
             return "foodDiary/statistics/clients/\(userId)/events"
         }
     }
@@ -57,16 +57,16 @@ extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
         switch self {
         case .getStatisticsClient,
             .getMeasurmentStatisticClientsAdditionTask,
-            .getMeasurmentStatisticClientsAdditionTaskMedia,
-            .getStatisticsClientsActivity,
-            .getFoodDiaryStatisticsClientsEvents:
+            .getMeasurmentStatisticClientsAdditionTaskMedia:
             return .requestPlain
-        case let .getStatisticsClientsStepsExecution(_, interval),
+        case let .getStatisticsClientsActivity(_, interval),
+            let .getStatisticsClientsStepsExecution(_, interval),
             let .getStatisticsClientsCaloriesExecution(_, interval),
             let .getStatisticsClientsPfcExecution(_, interval),
             let .getStatisticsClientsCalories(_, interval),
             let .getStatisticsClientsSteps(_, interval),
-            let .getStatisticsClientsWeight(_, interval):
+            let .getStatisticsClientsWeight(_, interval),
+            let .getFoodDiaryStatisticsClientsEvents(_, interval):
             let parameters: [String : Any] = [
                 "interval": interval
             ]

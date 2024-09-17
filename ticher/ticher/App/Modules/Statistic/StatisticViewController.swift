@@ -256,7 +256,8 @@ final class StatisticViewController: UIViewController {
         dispatchGroup.enter()
         showSpinner()
         statisticNetwork.getFoodDiaryStatisticsClientsEvents(
-            userId: TokenKeychainStorage.userID ?? ""
+            userId: TokenKeychainStorage.userID ?? "",
+            interval: 7
         ) { [weak self] result in
             self?.dispatchGroup.leave()
             self?.hideSpinner()
@@ -677,42 +678,6 @@ final class StatisticViewController: UIViewController {
                     stride: 40
                 )
             )
-            chart.append(
-                BarChartData(
-                    date: currentDate ?? Date(),
-                    value: [
-                        BarChartData.ValueData(type: .light, value: Double($0.easy)),
-                        BarChartData.ValueData(type: .medium, value: Double($0.medium)),
-                        BarChartData.ValueData(type: .hard, value: Double($0.hard)),
-                        BarChartData.ValueData(type: .cardio, value: Double($0.cardio))
-                    ],
-                    stride: 40
-                )
-            )
-            chart.append(
-                BarChartData(
-                    date: currentDate ?? Date(),
-                    value: [
-                        BarChartData.ValueData(type: .light, value: Double($0.easy)),
-                        BarChartData.ValueData(type: .medium, value: Double($0.medium)),
-                        BarChartData.ValueData(type: .hard, value: Double($0.hard)),
-                        BarChartData.ValueData(type: .cardio, value: Double($0.cardio))
-                    ],
-                    stride: 40
-                )
-            )
-            chart.append(
-                BarChartData(
-                    date: currentDate ?? Date(),
-                    value: [
-                        BarChartData.ValueData(type: .light, value: Double($0.easy)),
-                        BarChartData.ValueData(type: .medium, value: Double($0.medium)),
-                        BarChartData.ValueData(type: .hard, value: Double($0.hard)),
-                        BarChartData.ValueData(type: .cardio, value: Double($0.cardio))
-                    ],
-                    stride: 40
-                )
-            )
         }
         
         return chart
@@ -743,16 +708,16 @@ final class StatisticViewController: UIViewController {
         return firstChart
     }
     
-    private func configureStatisticStepstChart() -> [LineChartData]{
+    private func configureStatisticStepstChart() -> [LineChartData] {
         var firstChart = stepsStatistics?.map {
             let currentDate = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
             return LineChartData(date: currentDate ?? Date(), value: Double($0.steps), type: .steps, stride: 5000, appendingLabel: "")
         } ?? [LineChartData]()
-        
+           
         return firstChart
     }
     
-    private func configureStatisticWeightChart() -> [LineChartData]{
+    private func configureStatisticWeightChart() -> [LineChartData] {
         var firstChart = weightStatistics?.map {
             let currentDate = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
             return LineChartData(date: currentDate ?? Date(), value: Double($0.weight), type: .weight, stride: 25, appendingLabel: "кг")

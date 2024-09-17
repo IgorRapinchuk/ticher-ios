@@ -56,6 +56,11 @@ final class StatisticGeneralView: UIView {
         $0.layer.cornerRadius = 16
     }
     
+    private lazy var chartsStackView = UIStackView().then {
+        $0.axis = .vertical
+        $0.spacing = 12
+    }
+    
     private lazy var execitionChartView = StatisticGeneralLineChartsView().then {
         $0.layer.cornerRadius = 16
     }
@@ -99,9 +104,11 @@ final class StatisticGeneralView: UIView {
                 caloriesView
             }
             indexWeightView
-            execitionChartView
-            stepsChartView
-            weightChartView
+            chartsStackView.add {
+                execitionChartView
+                stepsChartView
+                weightChartView
+            }
         }
     }
     
@@ -126,22 +133,21 @@ final class StatisticGeneralView: UIView {
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
-        execitionChartView.snp.makeConstraints { make in
+        chartsStackView.snp.makeConstraints { make in
             make.top.equalTo(indexWeightView.snp.bottom).offset(grid.space32)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.bottom.equalToSuperview().inset(grid.space40)
+        }
+        
+        execitionChartView.snp.makeConstraints { make in
             make.height.equalTo(350)
         }
         
         stepsChartView.snp.makeConstraints { make in
-            make.top.equalTo(execitionChartView.snp.bottom).offset(grid.space12)
-            make.leading.trailing.equalToSuperview().inset(grid.space16)
             make.height.equalTo(350)
         }
         
         weightChartView.snp.makeConstraints { make in
-            make.top.equalTo(stepsChartView.snp.bottom).offset(grid.space12)
-            make.leading.trailing.equalToSuperview().inset(grid.space16)
-            make.bottom.equalToSuperview().inset(grid.space40)
             make.height.equalTo(350)
         }
     }
@@ -174,6 +180,10 @@ extension StatisticGeneralView: Configurable {
         execitionChartView.configure(with: viewModel.execitionChart)
         stepsChartView.configure(with: viewModel.stepsChart)
         weightChartView.configure(with: viewModel.weightChart)
+        
+        execitionChartView.isHidden = viewModel.execitionChart.chart.data.first { $0.value != .zero } == nil
+        stepsChartView.isHidden = viewModel.stepsChart.chart.data.first { $0.value != .zero } == nil
+        weightChartView.isHidden = viewModel.weightChart.chart.data.first { $0.value != .zero } == nil
     }
 }
 

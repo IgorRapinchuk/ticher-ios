@@ -73,6 +73,7 @@ extension StatisticActivityView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
+        chartView.isHidden = viewModel.chartModel.chart.data.first { $0.value.contains { $0.value != .zero } } == nil
         chartView.configure(with: viewModel.chartModel)
     }
 }

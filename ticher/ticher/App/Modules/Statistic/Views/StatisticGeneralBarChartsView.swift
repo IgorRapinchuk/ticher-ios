@@ -135,9 +135,11 @@ extension StatisticGeneralBarChartsView: Configurable {
         titleLabel.text = viewModel.title
         configureStackView(legendTypes: viewModel.legendTypes)
         
-        chartView.removeFromSuperview()
-        let hostingViewController = UIHostingController(rootView: viewModel.chart)
-        chartView = hostingViewController.view
+        if !viewModel.chart.data.isEmpty {
+            chartView.removeFromSuperview()
+            let hostingViewController = UIHostingController(rootView: viewModel.chart)
+            chartView = hostingViewController.view
+        }
         addSubviews()
         makeConstraints()
     }

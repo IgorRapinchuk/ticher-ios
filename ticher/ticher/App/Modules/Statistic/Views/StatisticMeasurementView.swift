@@ -28,6 +28,11 @@ final class StatisticMeasurementView: UIView {
     
     // MARK: - Subview Properties
     
+    private lazy var chartStackView = UIStackView().then {
+        $0.axis = .vertical
+        $0.spacing = 12
+    }
+    
     private lazy var chartView = StatisticGeneralLineChartsView().then {
         $0.layer.cornerRadius = 16
     }
@@ -90,7 +95,9 @@ final class StatisticMeasurementView: UIView {
     
     private func addSubviews() {
         add {
-            chartView
+            chartStackView.add {
+                chartView
+            }
             photoContentView.add {
                 titlePhotoLabel
                 segmentControl
@@ -102,9 +109,13 @@ final class StatisticMeasurementView: UIView {
     }
     
     private func makeConstraints() {
-        chartView.snp.makeConstraints { make in
+        chartStackView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.height.equalTo(350)
+        }
+        
+        chartView.snp.makeConstraints { make in
             make.height.equalTo(350)
         }
         
@@ -156,6 +167,7 @@ extension StatisticMeasurementView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
+        chartView.isHidden = viewModel.chartModel.chart.data.first { $0.value != .zero } == nil
         chartView.configure(with: viewModel.chartModel)
         photoStackView.removeAllArrangedViews()
         viewModel.photoViewModel.forEach { model in
