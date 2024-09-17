@@ -54,6 +54,7 @@ final class StatisticGeneralIndexWeightView: UIView {
     
     private lazy var resultValueLabel = UILabel().then {
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 12)
+        $0.numberOfLines = .zero
     }
     
     private lazy var contentProgressView = UIView()
@@ -78,7 +79,7 @@ final class StatisticGeneralIndexWeightView: UIView {
     private lazy var progressValueStackView = UIStackView().then {
         $0.axis = .horizontal
         $0.distribution = .fillEqually
-        $0.spacing = 40
+        $0.spacing = 20
     }
     
     // MARK: - Private Properties
@@ -95,7 +96,13 @@ final class StatisticGeneralIndexWeightView: UIView {
     required init?(coder: NSCoder) { nil }
     
     override func layoutSubviews() {
-        let inset = ((CGFloat(value) * progressView.bounds.width) / 100) + grid.space16
+        if value >= 40 {
+            value = 40
+        } else if value <= 15 {
+            value = 15
+        }
+        let percent = CGFloat(value - 15) * 100 / (40 - 15)
+        let inset = percent * progressView.bounds.width / 100
         pointView.snp.updateConstraints { make in
             make.leading.equalToSuperview().inset(inset)
         }
@@ -146,7 +153,6 @@ final class StatisticGeneralIndexWeightView: UIView {
         }
         
         valueLabel.snp.makeConstraints { make in
-            make.top.equalTo(cornerIndicatorView.snp.bottom).offset(grid.space24)
             make.leading.equalToSuperview().inset(grid.space16)
             make.centerY.equalTo(cornerResultValueLabel)
         }
@@ -155,6 +161,7 @@ final class StatisticGeneralIndexWeightView: UIView {
             make.top.equalTo(cornerIndicatorView.snp.bottom).offset(grid.space24)
             make.leading.greaterThanOrEqualTo(valueLabel.snp.trailing)
             make.trailing.equalToSuperview().inset(grid.space16)
+            make.width.lessThanOrEqualTo(200)
         }
         
         resultValueLabel.snp.makeConstraints { make in
@@ -171,7 +178,7 @@ final class StatisticGeneralIndexWeightView: UIView {
         pointView.snp.makeConstraints { make in
             make.centerY.equalTo(progressView)
             make.size.equalTo(grid.space24)
-            make.leading.equalToSuperview().inset(grid.space16)
+            make.leading.equalToSuperview()
         }
         
         progressValueStackView.snp.makeConstraints { make in
@@ -204,7 +211,7 @@ final class StatisticGeneralIndexWeightView: UIView {
             label.text = model
             label.font = UIFont(font: FontFamily.Geologica.regular, size: 12)
             label.textColor = .lightGray
-                label.textAlignment = .center
+            label.textAlignment = .center
             progressValueStackView.add { label }
             label.snp.makeConstraints { make in
                 make.width.equalTo(40)
@@ -219,13 +226,14 @@ extension StatisticGeneralIndexWeightView: Configurable {
     struct ViewModel {
         let value: Float
         let progressValueModel: [String]
+        var resultValueLabel: String
     }
     
     func configure(with viewModel: ViewModel) {
         value = viewModel.value
         
         valueLabel.text = "\(viewModel.value.clean ?? "")"
-        resultValueLabel.text = "Нормальный вес"
+        resultValueLabel.text = viewModel.resultValueLabel
         resultValueLabel.textColor = UIColor("FF8754")
         cornerResultValueLabel.backgroundColor = UIColor("EACC84").withAlphaComponent(0.3)
         

@@ -26,21 +26,21 @@ extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
         case let .getMeasurmentStatisticClientsAdditionTaskMedia(userId):
             return "measurments/statistics/clients/\(userId)/additional-task/media"
         case let .getStatisticsClientsActivity(userId, interval):
-            return "measurments/statistics/clients/\(userId)/activity/\(interval)"
+            return "measurments/statistics/clients/\(userId)/activity)"
         case let .getStatisticsClientsStepsExecution(userId, interval):
-            return "measurments/statistics/clients/\(userId)/steps/execution/\(interval)"
+            return "measurments/statistics/clients/\(userId)/steps/execution"
         case let .getStatisticsClientsCaloriesExecution(userId, interval):
-            return "foorDiary/statistics/clients/\(userId)/calories/execution/\(interval)"
+            return "foodDiary/statistics/clients/\(userId)/calories/execution"
         case let .getStatisticsClientsPfcExecution(userId, interval):
-            return "foorDiary/statistics/clients/\(userId)/pfc/execution/\(interval)"
+            return "foodDiary/statistics/clients/\(userId)/pfc/execution"
         case let .getStatisticsClientsCalories(userId, interval):
-            return "measurments/statistics/clients/\(userId)/calories/\(interval)"
+            return "measurments/statistics/clients/\(userId)/calories"
         case let .getStatisticsClientsSteps(userId, interval):
-            return "measurments/statistics/clients/\(userId)/steps/\(interval)"
+            return "measurments/statistics/clients/\(userId)/steps"
         case let .getStatisticsClientsWeight(userId, interval):
-            return "measurments/statistics/clients/\(userId)/weight/\(interval)"
+            return "measurments/statistics/clients/\(userId)/weight"
         case let .getFoodDiaryStatisticsClientsEvents(userId):
-            return "foorDiary/statistics/clients/\(userId)/events"
+            return "foodDiary/statistics/clients/\(userId)/events"
         }
     }
     
@@ -55,18 +55,23 @@ extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
     var task: Task {
         let deviceName = "\(UIDevice.current.name) \(UIDevice.current.model)"
         switch self {
-        case .getStatisticsClient, 
+        case .getStatisticsClient,
             .getMeasurmentStatisticClientsAdditionTask,
             .getMeasurmentStatisticClientsAdditionTaskMedia,
             .getStatisticsClientsActivity,
-            .getStatisticsClientsStepsExecution,
-            .getStatisticsClientsCaloriesExecution,
-            .getStatisticsClientsPfcExecution,
-            .getStatisticsClientsCalories,
-            .getStatisticsClientsSteps,
-            .getStatisticsClientsWeight,
             .getFoodDiaryStatisticsClientsEvents:
             return .requestPlain
+        case let .getStatisticsClientsStepsExecution(_, interval),
+            let .getStatisticsClientsCaloriesExecution(_, interval),
+            let .getStatisticsClientsPfcExecution(_, interval),
+            let .getStatisticsClientsCalories(_, interval),
+            let .getStatisticsClientsSteps(_, interval),
+            let .getStatisticsClientsWeight(_, interval):
+            let parameters: [String : Any] = [
+                "interval": interval
+            ]
+            return .requestParameters(parameters: parameters, encoding: URLEncoding.queryString)
+            
         }
     }
     

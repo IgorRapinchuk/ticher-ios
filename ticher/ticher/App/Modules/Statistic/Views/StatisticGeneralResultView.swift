@@ -240,13 +240,14 @@ final class StatisticGeneralResultView: UIView {
 extension StatisticGeneralResultView: Configurable {
     struct ViewModel {
         let percent: Float
+        let descrptionPercent: String
     }
     
     func configure(with viewModel: ViewModel) {
         pointView.isHidden = viewModel.percent == .zero
         percent = viewModel.percent
         percentLabel.text = "\(viewModel.percent.clean ?? "")%"
-        descrptionPercentLabel.text = "Неплохой результат!"
+        descrptionPercentLabel.text = viewModel.descrptionPercent
     }
 }
 

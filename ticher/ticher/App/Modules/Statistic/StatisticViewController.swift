@@ -29,7 +29,12 @@ final class StatisticViewController: UIViewController {
     
     // MARK: - Subview Properties
     
-    private let contentView = StatisticView()
+    private lazy var backingView = BackingView(
+        contentView: StatisticView(),
+        errorView: nil,
+        emptyView: nil,
+        loadingView: UIView()
+    )
     
     // MARK: - Init
     
@@ -46,7 +51,7 @@ final class StatisticViewController: UIViewController {
     private let statisticNetwork = StatisticNetwork()
     private var section: SectionType = .general
     
-    private var dayStatistics: [DayStatisticsDTO]?
+    private var dayStatistics: DayStatisticsDTO?
     private var stepsStatistics: [StepsStatisticsDTO]?
     private var weightStatistics: [WeightStatisticsDTO]?
     private var executionStatisticsSteps: [ExecutionStatisticsDTO]?
@@ -59,13 +64,13 @@ final class StatisticViewController: UIViewController {
     
     override func loadView() {
         super.loadView()
-        view = contentView
+        view = backingView
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .minGray
-        contentView.backgroundColor = .minGray
+        backingView.startLoading()
         obtainData()
     }
     
@@ -100,6 +105,7 @@ final class StatisticViewController: UIViewController {
         getStatisticsStepsExecution()
         getStatisticsWeightExecution()
         dispatchGroup.notify(queue: .main) {
+            self.backingView.showContent()
             self.configureStatistic()
         }
     }
@@ -362,61 +368,67 @@ final class StatisticViewController: UIViewController {
     }
     
     private func configureStatistic() {
-
-        let weightResultValue: String = "37%"
         
-        contentView.configure(with: StatisticView.ViewModel(
+//        let currentDayStatistic = dayStatistics?.first {
+//            var date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+//            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd)
+//            == MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
+//        }
+                
+        
+        let attr: [NSAttributedString.Key: Any] = [
+            .font: UIFont(font: FontFamily.Geologica.regular, size: 12),
+        ]
+        
+        backingView.contentView.configure(with: StatisticView.ViewModel(
             sectionViewModel: getSections(),
             generalViewModel: StatisticGeneralView.ViewModel(
                 statisticGeneralResultViewModel: StatisticGeneralResultView.ViewModel(
-                    percent: 52
+                    percent: dayStatistics?.dayResult.value ?? .zero,
+                    descrptionPercent: "Неплохой результат!"
                 ),
                 weightViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "weightStatistic") ?? UIImage(),
                     titleIndicator: "Вес",
-                    value: "103 кг",
-                    result: NSAttributedString(string: "\(weightResultValue) цель выполнена")
-                        .addDifferentColor(
-                            stringToColor: weightResultValue,
-                            color: .red,
-                            font: UIFont(font: FontFamily.Geologica.regular, size: 12)
-                        )
+                    value: "\(dayStatistics?.weight.value.clean ?? "") кг",
+                    result: NSAttributedString(string: "\(dayStatistics?.weight.initialValue.clean ?? "") кг от начальн. веса", attributes: attr)
                 ),
                 activityViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "activityStatistic") ?? UIImage(),
                     titleIndicator: "Активность",
-                    value: "180 мин",
-                    result: NSAttributedString(string: "\(weightResultValue) цель выполнена")
-                        .addDifferentColor(
-                            stringToColor: weightResultValue,
-                            color: .red,
-                            font: UIFont(font: FontFamily.Geologica.regular, size: 12)
-                        )                ),
+                    value: "\(dayStatistics?.activity.duration.clean ?? "") мин",
+                    result: NSAttributedString(string: "Отличная активность!", attributes: attr)
+                ),
                 stepViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "stepStatistic") ?? UIImage(),
                     titleIndicator: "Шаги",
-                    value: "10000 шагов",
-                    result: NSAttributedString(string: "\(weightResultValue) цель выполнена")
+                    value: "\(dayStatistics?.steps.value.clean ?? "") шагов",
+                    result: NSAttributedString(string: "\(dayStatistics?.steps.percentage ?? .zero)% цель выполнена")
                         .addDifferentColor(
-                            stringToColor: weightResultValue,
+                            stringToColor: "\(dayStatistics?.steps.percentage ?? .zero)%",
                             color: .red,
                             font: UIFont(font: FontFamily.Geologica.regular, size: 12)
                         )                ),
                 caloriesViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "greenApple") ?? UIImage(),
                     titleIndicator: "Каллории",
-                    value: "27000",
-                    result: NSAttributedString(string: "\(weightResultValue) цель выполнена")
+                    value: "\(dayStatistics?.calories.value.clean ?? "") ккал",
+                    result: NSAttributedString(string: "\(dayStatistics?.calories.percentage ?? .zero)% цель выполнена")
                         .addDifferentColor(
-                            stringToColor: weightResultValue,
+                            stringToColor: "\(dayStatistics?.calories.percentage ?? .zero)%",
                             color: .red,
                             font: UIFont(font: FontFamily.Geologica.regular, size: 12) 
-                        )                ),
-                indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel(value: 22, progressValueModel: ["15", "20", "25", "30", "35"]),
+                        )  
+                ),
+                indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel(
+                    value: dayStatistics?.bodyMassIndex.index ?? .zero,
+                    progressValueModel: ["15", "20", "25", "30", "35", "40"],
+                    resultValueLabel: BodyMassType(rawValue: dayStatistics?.bodyMassIndex.label ?? "")?.getTitle() ?? ""
+                ),
                 execitionChart: StatisticGeneralLineChartsView.ViewModel(
                     title: "Статистика выполнения",
                     legendTypes: [.caloriesMix, .stepsMix],
-                    chart: LineChartView(data: configureStatisticExecitionChart())
+                    chart: LineChartView(data: configureStatisticExecitionGeneralChart())
                 ),
                 stepsChart: StatisticGeneralLineChartsView.ViewModel(
                     title: "Количество шагов",
@@ -576,226 +588,178 @@ final class StatisticViewController: UIViewController {
     }
     
     private func configureStatisticNutritionalChart() -> [LineChartData] {
-        [
-            LineChartData(date: Date(), value: 25, type: .proteins, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(1), value: 54, type: .proteins, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(2), value: 87, type: .proteins, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(3), value: 41, type: .proteins, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(4), value: 33, type: .proteins, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(5), value: 22, type: .proteins, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date(), value: 88, type: .fats, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(1), value: 10, type: .fats, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(2), value: 42, type: .fats, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(3), value: 72, type: .fats, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(4), value: 52, type: .fats, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(5), value: 34, type: .fats, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date(), value: 12, type: .carbohydrates, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(1), value: 52, type: .carbohydrates, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(2), value: 70, type: .carbohydrates, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(3), value: 30, type: .carbohydrates, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(4), value: 42, type: .carbohydrates, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(5), value: 62, type: .carbohydrates, stride: 20, appendingLabel: "%")
-        ]
+        var chart = [LineChartData]()
+        executionStatisticsPfc?.forEach {
+            let currentDate = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            chart.append(
+                LineChartData(
+                    date: currentDate ?? Date(),
+                    value: Double($0.proteinsExecution),
+                    type: .proteins,
+                    stride: 20,
+                    appendingLabel: "%"
+                )
+            )
+            chart.append(
+                LineChartData(
+                    date: currentDate ?? Date(),
+                    value: Double($0.fatsExecution),
+                    type: .fats,
+                    stride: 20,
+                    appendingLabel: "%"
+                )
+            )
+            chart.append(
+                LineChartData(
+                    date: currentDate ?? Date(),
+                    value: Double($0.carbohydratesExecution),
+                    type: .carbohydrates,
+                    stride: 20,
+                    appendingLabel: "%"
+                )
+            )
+        }
+        
+        return chart
     }
     
     private func configureStatisticMeasurement() -> [LineChartData] {
-        [
-            LineChartData(date: Date(), value: 25, type: .neck, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(1), value: 54, type: .neck, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(2), value: 87, type: .neck, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(3), value: 41, type: .neck, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(4), value: 33, type: .neck, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(5), value: 22, type: .neck, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date(), value: 88, type: .waist, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(1), value: 10, type: .waist, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(2), value: 42, type: .waist, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(3), value: 72, type: .waist, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(4), value: 52, type: .waist, stride: 30, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(5), value: 34, type: .waist, stride: 30, appendingLabel: "")
-        ]
+        var chart = [LineChartData]()
+        additionalTaskStatistics?.forEach {
+            let currentDate = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            chart.append(
+                LineChartData(
+                    date: currentDate ?? Date(),
+                    value: Double($0.neck),
+                    type: .neck,
+                    stride: 30, 
+                    appendingLabel: ""
+                )
+            )
+            chart.append(
+                LineChartData(
+                    date: currentDate ?? Date(),
+                    value: Double($0.waist),
+                    type: .waist,
+                    stride: 30,
+                    appendingLabel: ""
+                )
+            )
+            if !UserStorage.isMale {
+                chart.append(
+                    LineChartData(
+                        date: currentDate ?? Date(),
+                        value: Double($0.hips),
+                        type: .hips,
+                        stride: 30, 
+                        appendingLabel: ""
+                    )
+                )
+            }
+        }
+        
+        return chart
     }
     
     private func configureStatisticActivity() -> [BarChartData] {
-        [
-            BarChartData(
-                date: Date(),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 52),
-                    BarChartData.ValueData(type: .medium, value: 40),
-                    BarChartData.ValueData(type: .hard, value: 20),
-                    BarChartData.ValueData(type: .cardio, value: 10)
-                ],
-                stride: 40
-            ),
-            BarChartData(
-                date: Date().dateByAddingDays(1),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 80),
-                    BarChartData.ValueData(type: .medium, value: 20),
-                    BarChartData.ValueData(type: .hard, value: 32),
-                    BarChartData.ValueData(type: .cardio, value: 70)
-                ],
-                stride: 40
-            ),
-            BarChartData(
-                date: Date().dateByAddingDays(2),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 10),
-                    BarChartData.ValueData(type: .medium, value: 20),
-                    BarChartData.ValueData(type: .hard, value: 55),
-                    BarChartData.ValueData(type: .cardio, value: 15)
-                ],
-                stride: 40
-            ),
-            BarChartData(
-                date: Date().dateByAddingDays(3),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 45),
-                    BarChartData.ValueData(type: .medium, value: 71),
-                    BarChartData.ValueData(type: .hard, value: 63),
-                    BarChartData.ValueData(type: .cardio, value: 88)
-                ],
-                stride: 40
-            ),
-            BarChartData(
-                date: Date().dateByAddingDays(4),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 45),
-                    BarChartData.ValueData(type: .medium, value: 71),
-                    BarChartData.ValueData(type: .hard, value: 63),
-                    BarChartData.ValueData(type: .cardio, value: 88)
-                ],
-                stride: 40
-            ),
-            BarChartData(
-                date: Date().dateByAddingDays(5),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 45),
-                    BarChartData.ValueData(type: .medium, value: 71),
-                    BarChartData.ValueData(type: .hard, value: 63),
-                    BarChartData.ValueData(type: .cardio, value: 88)
-                ],
-                stride: 40
-            ),
-            BarChartData(
-                date: Date().dateByAddingDays(6),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 45),
-                    BarChartData.ValueData(type: .medium, value: 71),
-                    BarChartData.ValueData(type: .hard, value: 63),
-                    BarChartData.ValueData(type: .cardio, value: 88)
-                ],
-                stride: 40
-            ),
-            BarChartData(
-                date: Date().dateByAddingDays(7),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 45),
-                    BarChartData.ValueData(type: .medium, value: 71),
-                    BarChartData.ValueData(type: .hard, value: 63),
-                    BarChartData.ValueData(type: .cardio, value: 88)
-                ],
-                stride: 40
-            ),
-            BarChartData(
-                date: Date().dateByAddingDays(8),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 45),
-                    BarChartData.ValueData(type: .medium, value: 71),
-                    BarChartData.ValueData(type: .hard, value: 63),
-                    BarChartData.ValueData(type: .cardio, value: 88)
-                ],
-                stride: 40
-            ),
-            BarChartData(
-                date: Date().dateByAddingDays(9),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 45),
-                    BarChartData.ValueData(type: .medium, value: 71),
-                    BarChartData.ValueData(type: .hard, value: 63),
-                    BarChartData.ValueData(type: .cardio, value: 88)
-                ],
-                stride: 40
-            ),
-            BarChartData(
-                date: Date().dateByAddingDays(10),
-                value: [
-                    BarChartData.ValueData(type: .light, value: 45),
-                    BarChartData.ValueData(type: .medium, value: 71),
-                    BarChartData.ValueData(type: .hard, value: 63),
-                    BarChartData.ValueData(type: .cardio, value: 88)
-                ],
-                stride: 40
+        var chart = [BarChartData]()
+        activityStatistics?.forEach {
+            let currentDate = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            chart.append(
+                BarChartData(
+                    date: currentDate ?? Date(),
+                    value: [
+                        BarChartData.ValueData(type: .light, value: Double($0.easy)),
+                        BarChartData.ValueData(type: .medium, value: Double($0.medium)),
+                        BarChartData.ValueData(type: .hard, value: Double($0.hard)),
+                        BarChartData.ValueData(type: .cardio, value: Double($0.cardio))
+                    ],
+                    stride: 40
+                )
             )
-        ]
+            chart.append(
+                BarChartData(
+                    date: currentDate ?? Date(),
+                    value: [
+                        BarChartData.ValueData(type: .light, value: Double($0.easy)),
+                        BarChartData.ValueData(type: .medium, value: Double($0.medium)),
+                        BarChartData.ValueData(type: .hard, value: Double($0.hard)),
+                        BarChartData.ValueData(type: .cardio, value: Double($0.cardio))
+                    ],
+                    stride: 40
+                )
+            )
+            chart.append(
+                BarChartData(
+                    date: currentDate ?? Date(),
+                    value: [
+                        BarChartData.ValueData(type: .light, value: Double($0.easy)),
+                        BarChartData.ValueData(type: .medium, value: Double($0.medium)),
+                        BarChartData.ValueData(type: .hard, value: Double($0.hard)),
+                        BarChartData.ValueData(type: .cardio, value: Double($0.cardio))
+                    ],
+                    stride: 40
+                )
+            )
+            chart.append(
+                BarChartData(
+                    date: currentDate ?? Date(),
+                    value: [
+                        BarChartData.ValueData(type: .light, value: Double($0.easy)),
+                        BarChartData.ValueData(type: .medium, value: Double($0.medium)),
+                        BarChartData.ValueData(type: .hard, value: Double($0.hard)),
+                        BarChartData.ValueData(type: .cardio, value: Double($0.cardio))
+                    ],
+                    stride: 40
+                )
+            )
+        }
+        
+        return chart
     }
     
-    private func configureStatisticExecitionChart() -> [LineChartData]{
-        [
-            LineChartData(date: Date(), value: 25, type: .stepsMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(1), value: 54, type: .stepsMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(2), value: 87, type: .stepsMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(3), value: 41, type: .stepsMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(4), value: 33, type: .stepsMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(5), value: 22, type: .stepsMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date(), value: 88, type: .caloriesMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(1), value: 10, type: .caloriesMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(2), value: 42, type: .caloriesMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(3), value: 72, type: .caloriesMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(4), value: 52, type: .caloriesMix, stride: 20, appendingLabel: "%"),
-            LineChartData(date: Date().dateByAddingDays(5), value: 34, type: .caloriesMix, stride: 20, appendingLabel: "%")
-        ]
+    private func configureStatisticExecitionGeneralChart() -> [LineChartData] {
+        var firstChart = executionStatisticsSteps?.reversed().map {
+            let currentDate = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return LineChartData(date: currentDate ?? Date(), value: Double($0.execution), type: .stepsMix, stride: 20, appendingLabel: "%")
+        } ?? [LineChartData]()
+        
+        let secondChart = executionStatisticsCalories?.reversed().map {
+            let currentDate = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return LineChartData(date: currentDate ?? Date(), value: Double($0.execution), type: .caloriesMix, stride: 20, appendingLabel: "%")
+        } ?? [LineChartData]()
+        
+        firstChart.append(contentsOf: secondChart)
+        
+        return firstChart
     }
     
-    private func configureStatisticCaloriesChart() -> [LineChartData]{
-        [
-            LineChartData(date: Date(), value: 4000, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(1), value: 5200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(2), value: 7400, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(3), value: 2000, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(4), value: 1000, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(5), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(6), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(7), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(8), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(9), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(10), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(11), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(12), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(13), value: 4200, type: .caloriesMix, stride: 1500, appendingLabel: ""),
-
-        ]
+    private func configureStatisticCaloriesChart() -> [LineChartData] {
+        var firstChart = caloriesStatistics?.map {
+            let currentDate = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return LineChartData(date: currentDate ?? Date(), value: Double($0.calories), type: .caloriesMix, stride: 1500, appendingLabel: "")
+        } ?? [LineChartData]()
+        
+        return firstChart
     }
     
     private func configureStatisticStepstChart() -> [LineChartData]{
-        [
-            LineChartData(date: Date(), value: 4000, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(1), value: 5200, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(2), value: 7400, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(3), value: 2000, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(4), value: 1000, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(5), value: 4200, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(6), value: 4200, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(7), value: 4200, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(8), value: 4200, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(9), value: 4200, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(10), value: 4200, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(11), value: 4200, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(12), value: 4200, type: .steps, stride: 5000, appendingLabel: ""),
-            LineChartData(date: Date().dateByAddingDays(13), value: 4200, type: .steps, stride: 5000, appendingLabel: ""),
-
-        ]
+        var firstChart = stepsStatistics?.map {
+            let currentDate = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return LineChartData(date: currentDate ?? Date(), value: Double($0.steps), type: .steps, stride: 5000, appendingLabel: "")
+        } ?? [LineChartData]()
+        
+        return firstChart
     }
     
     private func configureStatisticWeightChart() -> [LineChartData]{
-        [
-            LineChartData(date: Date(), value: 101, type: .weight, stride: 25, appendingLabel: "кг"),
-            LineChartData(date: Date().dateByAddingDays(1), value: 95, type: .weight, stride: 25, appendingLabel: "кг"),
-            LineChartData(date: Date().dateByAddingDays(2), value: 97, type: .weight, stride: 25, appendingLabel: "кг"),
-            LineChartData(date: Date().dateByAddingDays(3), value: 94, type: .weight, stride: 25, appendingLabel: "кг"),
-            LineChartData(date: Date().dateByAddingDays(4), value: 92, type: .weight, stride: 25, appendingLabel: "кг"),
-            LineChartData(date: Date().dateByAddingDays(5), value: 93, type: .weight, stride: 25, appendingLabel: "кг")
-        ]
+        var firstChart = weightStatistics?.map {
+            let currentDate = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return LineChartData(date: currentDate ?? Date(), value: Double($0.weight), type: .weight, stride: 25, appendingLabel: "кг")
+        } ?? [LineChartData]()
+        
+        
+        return firstChart
     }
     
     @objc private func tapCalendarButton() {
@@ -850,8 +814,8 @@ extension StatisticViewController: CalendarAlertViewControllerDelegate {
 extension StatisticViewController: CollectionViewEventsRespondable {
     func didSelect(_ cell: AnyCollectionRow, id: Int) {
         section = SectionType(rawValue: id) ?? .general
-        contentView.setContentOffset(
-            page: id, 
+        backingView.contentView.setContentOffset(
+            page: id,
             sectionViewModel: getSections()
         )
         obtainData()

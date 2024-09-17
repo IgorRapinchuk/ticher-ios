@@ -10,7 +10,7 @@ final class StatisticNetwork: BaseNetwork {
     private let authPlugin = AccessTokenPlugin { _ in TokenKeychainStorage.accessToken ?? "" }
     private lazy var provider = MoyaProvider<StatisticAPIService>(plugins: [authPlugin])
     
-    func getStatisticsClients(userId: String, date: String, completion: @escaping (Result<[DayStatisticsDTO], Error>) -> Void) {
+    func getStatisticsClients(userId: String, date: String, completion: @escaping (Result<DayStatisticsDTO, Error>) -> Void) {
         provider.request(.getStatisticsClient(userId: userId, date: date)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
