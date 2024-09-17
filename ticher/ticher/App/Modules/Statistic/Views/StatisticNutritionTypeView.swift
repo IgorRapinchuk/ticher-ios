@@ -18,7 +18,7 @@ protocol StatisticNutritionTypeViewEventsRespondable: AnyObject {
 final class StatisticNutritionTypeView: UIView {
     
     private lazy var dividerView = UIView().then {
-        $0.backgroundColor = .bgGray
+        $0.backgroundColor = .lightGray
     }
     
     private lazy var iconImageView = UIImageView().then {
@@ -51,7 +51,7 @@ final class StatisticNutritionTypeView: UIView {
     private lazy var responder = Weak(firstResponder(of: StatisticNutritionTypeViewEventsRespondable.self))
     
     private func commonInit() {
-        backgroundColor = .bgGray.withAlphaComponent(0.6)
+        backgroundColor = .clear
         layer.cornerRadius = grid.space16
         addSubviews()
         makeConstraints()
@@ -70,12 +70,13 @@ final class StatisticNutritionTypeView: UIView {
     private func makeConstraints() {
         dividerView.snp.makeConstraints { make in
             make.top.equalToSuperview()
-            make.leading.trailing.equalToSuperview().inset(grid.space14)
+            make.height.equalTo(grid.space05)
+            make.leading.trailing.equalToSuperview()
         }
         
         iconImageView.snp.makeConstraints { make in
             make.top.equalTo(dividerView.snp.bottom).offset(grid.space24)
-            make.leading.equalToSuperview().inset(grid.space14)
+            make.leading.equalToSuperview()
             make.size.equalTo(grid.space42)
         }
         
@@ -83,18 +84,24 @@ final class StatisticNutritionTypeView: UIView {
             make.centerY.equalTo(iconImageView)
             make.leading.equalTo(iconImageView.snp.trailing).offset(grid.space12)
         }
-
+        
+        titleLabel.setContentHuggingPriority(.defaultHigh, for: .horizontal)
+        titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+                
         caloriesLabel.snp.makeConstraints { make in
-            make.top.equalToSuperview().inset(grid.space12)
+            make.centerY.equalTo(iconImageView)
             make.leading.equalTo(titleLabel.snp.trailing).offset(grid.space12)
-            make.trailing.equalToSuperview().inset(grid.space14)
+            make.trailing.equalToSuperview()
         }
+        
+        caloriesLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        caloriesLabel.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
         
         stackView.snp.makeConstraints { make in
             make.top.equalTo(titleLabel.snp.bottom).offset(grid.space20)
             make.bottom.equalToSuperview().inset(grid.space12)
             make.height.greaterThanOrEqualTo(grid.zero)
-            make.leading.trailing.equalToSuperview().inset(grid.space14)
+            make.leading.trailing.equalToSuperview()
         }
     }
     

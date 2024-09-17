@@ -36,8 +36,11 @@ final class StatisticNutritionPfcView: UIView {
         $0.font = UIFont(font: FontFamily.Geologica.regular, size: 15)
     }
         
+    private lazy var contentProgressView = UIView()
+    
     private lazy var progressView = UIView().then {
         $0.layer.cornerRadius = grid.space6
+        $0.backgroundColor = .white
     }
     
     private lazy var progressLayer = CALayer()
@@ -53,6 +56,7 @@ final class StatisticNutritionPfcView: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         commonInit()
+        progressView.layer.addSublayer(progressLayer)
     }
     
     required init?(coder: NSCoder) { nil }
@@ -63,7 +67,7 @@ final class StatisticNutritionPfcView: UIView {
         progressLayer.frame = CGRect(
             x: .zero,
             y: .zero,
-            width: (progressValue ?? .zero) * progressView.frame.size.width / 100,
+            width: (progressValue ?? .zero) * progressView.frame.size.width,
             height: progressView.frame.size.height
         )
     }
@@ -72,7 +76,7 @@ final class StatisticNutritionPfcView: UIView {
     
     
     private func commonInit() {
-        backgroundColor = .white
+        backgroundColor = .clear
         addSubviews()
         makeConstraints()
     }
@@ -81,7 +85,9 @@ final class StatisticNutritionPfcView: UIView {
         add {
             imageView
             titleLabel
-            progressView
+            contentProgressView.add(insets: .zero) {
+                progressView
+            }
             descriptionLabel
         }
     }
@@ -98,14 +104,16 @@ final class StatisticNutritionPfcView: UIView {
             make.trailing.equalToSuperview()
         }
         
-        progressView.snp.makeConstraints { make in
-            make.top.equalTo(imageView.snp.bottom).offset(grid.space8)
+        contentProgressView.snp.makeConstraints { make in
+            make.top.equalTo(imageView.snp.bottom).offset(grid.space12)
+            make.height.equalTo(grid.space8)
             make.leading.trailing.equalToSuperview()
         }
         
         descriptionLabel.snp.makeConstraints { make in
             make.top.equalTo(progressView.snp.bottom).offset(grid.space8)
             make.leading.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
         }
     }
 }

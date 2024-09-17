@@ -189,7 +189,8 @@ extension StatisticView: Configurable {
         measurementsView.configure(with: viewModel.measurementViewModel)
     }
     
-    func setContentOffset(page: Int) {
+    func setContentOffset(page: Int, sectionViewModel: StatisticSectionView.ViewModel) {
+        sectionView.configure(with: sectionViewModel)
         let point = CGPoint(
             x: bounds.width * CGFloat(page),
             y: .zero

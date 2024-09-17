@@ -28,12 +28,12 @@ final class StatisticNutritionDateView: UIView {
     private lazy var contentView = UIView().then {
         $0.clipsToBounds = true
         $0.layer.cornerRadius = 24
-        $0.backgroundColor = .bgGray
+        $0.backgroundColor = .bgGray.withAlphaComponent(0.6)
     }
     
     private lazy var stackView = UIStackView().then {
         $0.axis = .vertical
-        $0.spacing = grid.space16
+        $0.spacing = grid.space48
     }
     
     private lazy var titleStackView = UIStackView().then {
@@ -51,13 +51,13 @@ final class StatisticNutritionDateView: UIView {
     
     private lazy var firtsStackView = UIStackView().then {
         $0.axis = .horizontal
-        $0.spacing = grid.space6
+        $0.spacing = grid.space12
         $0.distribution = .fillEqually
     }
     
     private lazy var secondStackView = UIStackView().then {
         $0.axis = .horizontal
-        $0.spacing = grid.space6
+        $0.spacing = grid.space12
         $0.distribution = .fillEqually
     }
     
@@ -89,7 +89,6 @@ final class StatisticNutritionDateView: UIView {
     // MARK: - Private Methods
     
     private func commonInit() {
-        backgroundColor = .white
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(tapContentView))
         stackView.addGestureRecognizer(tapGesture)
         addSubviews()
@@ -118,6 +117,8 @@ final class StatisticNutritionDateView: UIView {
                 }
             }
         }
+        
+        stackView.setCustomSpacing(grid.space24, after: firtsStackView)
     }
     
     private func makeConstraints() {
@@ -169,10 +170,8 @@ extension StatisticNutritionDateView: Configurable {
             nutritionEatedStackView.add { view }
         }
         imageView.image = UIImage(named: viewModel.isOpen ? "minusGreen" : "plusCorner")
-        caloriesView.isHidden = !viewModel.isOpen
-        proteinsView.isHidden = !viewModel.isOpen
-        carbohyratesView.isHidden = !viewModel.isOpen
-        fatsView.isHidden = !viewModel.isOpen
+        firtsStackView.isHidden = !viewModel.isOpen
+        secondStackView.isHidden = !viewModel.isOpen
         nutritionEatedStackView.isHidden = !viewModel.isOpen
     }
 }

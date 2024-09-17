@@ -66,12 +66,12 @@ final class StatisticViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .minGray
         contentView.backgroundColor = .minGray
+        obtainData()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         configureNavigation()
-        obtainData()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -319,7 +319,7 @@ final class StatisticViewController: UIViewController {
         setNavigationBarTint(with: appearance.navigationBarConfiguration, coordinatedTransition: false)
     }
     
-    private func configureStatistic() {
+    private func getSections() -> StatisticSectionView.ViewModel {
         var rows = [CollectionRowRepresentable]()
         
         rows.append(CollectionRow<StatisticSectionCollectionViewCell>(
@@ -354,14 +354,19 @@ final class StatisticViewController: UIViewController {
                 id: 3
             )
         ))
-              
+        
+        return StatisticSectionView.ViewModel(
+            sections: [CollectionSection(rows: rows)],
+            selectType: section
+        )
+    }
+    
+    private func configureStatistic() {
+
         let weightResultValue: String = "37%"
         
         contentView.configure(with: StatisticView.ViewModel(
-            sectionViewModel: StatisticSectionView.ViewModel(
-                sections: [CollectionSection(rows: rows)],
-                selectType: section
-            ), 
+            sectionViewModel: getSections(),
             generalViewModel: StatisticGeneralView.ViewModel(
                 statisticGeneralResultViewModel: StatisticGeneralResultView.ViewModel(
                     percent: 52
@@ -444,33 +449,49 @@ final class StatisticViewController: UIViewController {
                             image: UIImage(named: "calories") ?? UIImage(),
                             title: "Калории",
                             description: NSAttributedString(string: "2800/3000 ккал")
-                                .addDifferentColor(stringToColor: "/3000 ккал", color: .lightGray),
-                            progressValue: 2800 * 100 / 3000,
+                                .addDifferentColor(
+                                    stringToColor: "/3000 ккал",
+                                    color: .lightGray,
+                                    font: UIFont(font: FontFamily.Geologica.regular, size: 13)
+                                ),
+                            progressValue: 2800 * 100 / 3000 / 100,
                             progressColor: .violet
                         ),
                         proteinsViewModel:  StatisticNutritionPfcView.ViewModel(
                             image: UIImage(named: "proteins") ?? UIImage(),
                             title: "Белки",
                             description: NSAttributedString(string: "120/240 г")
-                                .addDifferentColor(stringToColor: "/240 г", color: .lightGray),
-                            progressValue: 120 * 100 / 240,
-                            progressColor: .green
+                                .addDifferentColor(
+                                    stringToColor: "/240 г",
+                                    color: .lightGray,
+                                    font: UIFont(font: FontFamily.Geologica.regular, size: 13)
+                                ),
+                            progressValue: 120 * 100 / 240 / 100,
+                            progressColor: .customGreen
                         ),
                         carbohydratesViewModel:  StatisticNutritionPfcView.ViewModel(
                             image: UIImage(named: "carbohydrates") ?? UIImage(),
                             title: "Углеводы",
                             description: NSAttributedString(string: "120/240 г")
-                                .addDifferentColor(stringToColor: "/240 г", color: .lightGray),
-                            progressValue: 120 * 100 / 240,
-                            progressColor: .green
+                                .addDifferentColor(
+                                    stringToColor: "/240 г",
+                                    color: .lightGray,
+                                    font: UIFont(font: FontFamily.Geologica.regular, size: 13)
+                                ),
+                            progressValue: 120 * 100 / 240 / 100,
+                            progressColor: .customGreen
                         ),
                         fatsViewModel:  StatisticNutritionPfcView.ViewModel(
                             image: UIImage(named: "fats") ?? UIImage(),
                             title: "Жиры",
                             description: NSAttributedString(string: "120/240 г")
-                                .addDifferentColor(stringToColor: "/240 г", color: .lightGray),
-                            progressValue: 120 * 100 / 240,
-                            progressColor: .green
+                                .addDifferentColor(
+                                    stringToColor: "/240 г",
+                                    color: .lightGray,
+                                    font: UIFont(font: FontFamily.Geologica.regular, size: 13)
+                                ),
+                            progressValue: 120 * 100 / 240 / 100,
+                            progressColor: .customGreen
                         ),
                         nutritionEatedViewModel: [
                             StatisticNutritionTypeView.ViewModel(
@@ -483,11 +504,34 @@ final class StatisticViewController: UIViewController {
                                         id: .zero,
                                         title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
                                         caloriesTitle: "200г · 87 ккал · Б120г · Ж80 · У60г"
+                                    ),
+                                    StatisticNutritionEatedView.ViewModel(
+                                        id: .zero,
+                                        title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
+                                        caloriesTitle: "200г · 87 ккал · Б120г · Ж80 · У60г"
+                                    )
+                                ]
+                            ),
+                            StatisticNutritionTypeView.ViewModel(
+                                id: .zero,
+                                image: UIImage(named: "lunch") ?? UIImage(),
+                                title: "Обед",
+                                caloriesTitle: "870 ккал",
+                                foodViewModels: [
+                                    StatisticNutritionEatedView.ViewModel(
+                                        id: .zero,
+                                        title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
+                                        caloriesTitle: "200г · 87 ккал · Б120г · Ж80 · У60г"
+                                    ),
+                                    StatisticNutritionEatedView.ViewModel(
+                                        id: .zero,
+                                        title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
+                                        caloriesTitle: "200г · 87 ккал · Б120г · Ж80 · У60г"
                                     )
                                 ]
                             )
                         ],
-                        isOpen: false
+                        isOpen: true
                     )
                 ]
             ),
@@ -805,8 +849,11 @@ extension StatisticViewController: CalendarAlertViewControllerDelegate {
 
 extension StatisticViewController: CollectionViewEventsRespondable {
     func didSelect(_ cell: AnyCollectionRow, id: Int) {
-        contentView.setContentOffset(page: id)
         section = SectionType(rawValue: id) ?? .general
+        contentView.setContentOffset(
+            page: id, 
+            sectionViewModel: getSections()
+        )
         obtainData()
     }
 }
@@ -816,7 +863,7 @@ extension StatisticViewController: CollectionViewEventsRespondable {
 extension StatisticViewController: StatisticNutritionDateViewEventsRespondable {
     func tapContentView(id: Int) {
         guard var event = foodEvent?[safe: id] else { return }
-        event.isOpen.toggle()
+        event.isOpen?.toggle()
         obtainData()
     }
 }

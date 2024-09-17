@@ -97,6 +97,17 @@ final class StatisticNutritionView: UIView {
             make.top.equalTo(nutritionalValueChartView.snp.bottom).offset(grid.space32)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
+        
+        nutritionLabel.snp.makeConstraints { make in
+            make.top.equalToSuperview().inset(grid.space24)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+        }
+        
+        nutritionStackView.snp.makeConstraints { make in
+            make.top.equalTo(nutritionLabel.snp.bottom).offset(grid.space32)
+            make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.bottom.equalToSuperview().inset(grid.space24)
+        }
     }
 }
 

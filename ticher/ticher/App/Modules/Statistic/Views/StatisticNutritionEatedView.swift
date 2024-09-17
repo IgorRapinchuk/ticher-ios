@@ -59,15 +59,13 @@ final class StatisticNutritionEatedView: UIView {
     private func makeConstraints() {
         textLabel.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space8)
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview().inset(grid.space16)
+            make.leading.trailing.equalToSuperview()
         }
         
         caloriesLabel.snp.makeConstraints { make in
             make.top.equalTo(textLabel.snp.bottom).offset(grid.space12)
             make.bottom.equalToSuperview()
-            make.leading.equalToSuperview()
-            make.leading.equalToSuperview().inset(grid.space16)
+            make.leading.trailing.equalToSuperview()
         }
     }
 }
