@@ -130,6 +130,7 @@ final class StatisticGeneralResultView: UIView {
             coloredPointView.backgroundColor = UIColor("F77F80")
             mediumProgressView.backgroundColor = .bgGray
             goodProgressView.backgroundColor = .bgGray
+            descrptionPercentLabel.text = "У вас все получится!"
         } else if percent >= 100 / 3 && percent < 100 * 2 / 3 {
             badProgressView.backgroundColor = UIColor("F77F80")
             mediumProgressView.backgroundColor = .bgGray
@@ -142,6 +143,7 @@ final class StatisticGeneralResultView: UIView {
             mediumProgressLayer.backgroundColor = UIColor("FFE073").cgColor
             coloredPointView.backgroundColor = UIColor("FFE073")
             goodProgressView.backgroundColor = .bgGray
+            descrptionPercentLabel.text = "Неплохой результат!"
         } else if percent >= 100 * 2 / 3 {
             badProgressView.backgroundColor = UIColor("F77F80")
             mediumProgressView.backgroundColor = UIColor("FFE073")
@@ -154,7 +156,10 @@ final class StatisticGeneralResultView: UIView {
             )
             goodProgressLayer.backgroundColor = UIColor("9CE76E").cgColor
             coloredPointView.backgroundColor = UIColor("9CE76E")
+            descrptionPercentLabel.text = "Отличный результат"
         }
+        guard percent == .zero else { return }
+        descrptionPercentLabel.text = "Заполните свои данные"
     }
         
     // MARK: - Private Methods
@@ -240,14 +245,12 @@ final class StatisticGeneralResultView: UIView {
 extension StatisticGeneralResultView: Configurable {
     struct ViewModel {
         let percent: Float
-        let descrptionPercent: String
     }
     
     func configure(with viewModel: ViewModel) {
         pointView.isHidden = viewModel.percent == .zero
         percent = viewModel.percent
         percentLabel.text = "\(viewModel.percent.clean ?? "")%"
-        descrptionPercentLabel.text = viewModel.descrptionPercent
     }
 }
 

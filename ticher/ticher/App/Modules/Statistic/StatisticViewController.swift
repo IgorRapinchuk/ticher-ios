@@ -60,7 +60,7 @@ final class StatisticViewController: UIViewController {
     private var executionStatisticsPfc: [PfcExecutionStatisticsDTO]?
     private var activityStatistics: [ActivityStatisticsDTO]?
     private var additionalTaskStatistics: [AdditionalMeasurmentTaskStatisticsDTO]?
-    private var foodEvent: [FoodEventDTO]?
+    private var foodEvents: [FoodEventDTO]?
     
     override func loadView() {
         super.loadView()
@@ -106,6 +106,10 @@ final class StatisticViewController: UIViewController {
         getStatisticsWeightExecution()
         dispatchGroup.notify(queue: .main) {
             self.backingView.showContent()
+            self.backingView.contentView.setContentOffset(
+                section: self.section,
+                sectionViewModel: self.getSections()
+            )
             self.configureStatistic()
         }
     }
@@ -115,6 +119,10 @@ final class StatisticViewController: UIViewController {
         getStatisticsPfcExecution()
         getFoodDiaryStatisticsEvents()
         dispatchGroup.notify(queue: .main) {
+            self.backingView.contentView.setContentOffset(
+                section: self.section,
+                sectionViewModel: self.getSections()
+            )
             self.configureStatistic()
         }
     }
@@ -122,6 +130,10 @@ final class StatisticViewController: UIViewController {
     private func configureMeasurment() {
         getStatisticAdditionTask()
         dispatchGroup.notify(queue: .main) {
+            self.backingView.contentView.setContentOffset(
+                section: self.section,
+                sectionViewModel: self.getSections()
+            )
             self.configureStatistic()
         }
     }
@@ -263,7 +275,7 @@ final class StatisticViewController: UIViewController {
             self?.hideSpinner()
             switch result {
             case let .success(foodEvent):
-                self?.foodEvent = foodEvent
+                self?.foodEvents = foodEvent
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -276,13 +288,18 @@ final class StatisticViewController: UIViewController {
             userId: TokenKeychainStorage.userID ?? "",
             interval: 7
         ) { [weak self] result in
-            self?.hideSpinner()
+            guard let self = self else { return }
+            self.hideSpinner()
             switch result {
             case let .success(activityStatistics):
-                self?.activityStatistics = activityStatistics
-                self?.configureStatistic()
+                self.activityStatistics = activityStatistics
+                self.backingView.contentView.setContentOffset(
+                    section: self.section,
+                    sectionViewModel: self.getSections()
+                )
+                self.configureStatistic()
             case .failure(let error):
-                self?.alert(error: error)
+                self.alert(error: error)
             }
         }
     }
@@ -368,6 +385,73 @@ final class StatisticViewController: UIViewController {
         )
     }
     
+//    private func calculateNutritional(amount: Int, portion: Int, nutritionalValue: Float) -> Float {
+//        let currentValue = Float(amount) * Float(portion) * nutritionalValue / Float(100)
+//        let roundedValue = round(currentValue * 100)/100
+//        return roundedValue
+//    }
+//    
+//    private func configureProgress() {
+//        var summCalories: Float = .zero
+//        var summProteins: Float = .zero
+//        var summFats: Float = .zero
+//        var summCarbohydrates: Float = .zero
+//        
+//        foodEvents?.forEach {
+//            if let portion = $0.portion {
+//                guard let product = portion.product else { return }
+//                summCalories += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: Float(product.calories))
+//                summProteins += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue:product.proteins)
+//                summFats += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: product.fats)
+//                summCarbohydrates += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: product.carbohydrates)
+//            } else {
+//                summCalories += Float($0.quickRecord?.calories ?? .zero)
+//                summProteins += Float($0.quickRecord?.proteins ?? .zero)
+//                summFats += Float($0.quickRecord?.fats ?? .zero)
+//                summCarbohydrates += Float($0.quickRecord?.carbohydrates ?? .zero)
+//            }
+//        }
+//            
+//        contentView.configureCalories(with: CircularProgressHeaderView.ViewModel(
+//            progressColor: .violet,
+//            trackColor: .bgGray,
+//            icon: UIImage(named: "calories") ?? UIImage(),
+//            title: "\(Int(summCalories))",
+//            subtitle: "калорий из \(nutritionalIndicators?.calories ?? .zero)",
+//            progress: summCalories / Float(nutritionalIndicators?.calories ?? .zero)
+//        ))
+//        
+//        contentView.configureProteins(with: CircularProgressSubheaderView.ViewModel(
+//            progressColor: .violet,
+//            trackColor: .bgGray,
+//            icon: UIImage(named: "proteins") ?? UIImage(),
+//            title: "Белки",
+//            subtitle: NSAttributedString(string: "\(summProteins.clean ?? "")/\(nutritionalIndicators?.proteins ?? .zero) г")
+//                .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.proteins ?? .zero) г", color: .lightGray),
+//            progress: summProteins / Float(nutritionalIndicators?.proteins ?? .zero)
+//        ))
+//        
+//        contentView.configureFats(with: CircularProgressSubheaderView.ViewModel(
+//            progressColor: .violet,
+//            trackColor: .bgGray,
+//            icon: UIImage(named: "fats") ?? UIImage(),
+//            title: "Жиры",
+//            subtitle: NSAttributedString(string: "\(summFats.clean ?? "")/\(nutritionalIndicators?.fats ?? .zero) г")
+//                .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.fats ?? .zero) г", color: .lightGray),
+//            progress: summFats / Float(nutritionalIndicators?.fats ?? .zero)
+//        ))
+//        
+//        contentView.configureCarbohydrates(with: CircularProgressSubheaderView.ViewModel(
+//            progressColor: .violet,
+//            trackColor: .bgGray,
+//            icon: UIImage(named: "carbohydrates") ?? UIImage(),
+//            title: "Углеводы",
+//            subtitle: NSAttributedString(string: "\(summCarbohydrates.clean ?? "")/\(nutritionalIndicators?.carbohydrates ?? .zero) г")
+//                .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.carbohydrates ?? .zero) г", color: .lightGray),
+//            progress: summCarbohydrates / Float(nutritionalIndicators?.carbohydrates ?? .zero)
+//        ))
+//    }
+    
     private func configureStatistic() {
         
 //        let currentDayStatistic = dayStatistics?.first {
@@ -382,11 +466,9 @@ final class StatisticViewController: UIViewController {
         ]
         
         backingView.contentView.configure(with: StatisticView.ViewModel(
-            sectionViewModel: getSections(),
             generalViewModel: StatisticGeneralView.ViewModel(
                 statisticGeneralResultViewModel: StatisticGeneralResultView.ViewModel(
-                    percent: dayStatistics?.dayResult.value ?? .zero,
-                    descrptionPercent: "Неплохой результат!"
+                    percent: dayStatistics?.dayResult.value ?? .zero
                 ),
                 weightViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "weightStatistic") ?? UIImage(),
@@ -583,8 +665,7 @@ final class StatisticViewController: UIViewController {
                 ],
                 statisticMeasurementEmptyViewModel: nil,
                 isEmptyPhotoView: false
-            ),
-            section: section
+            )
         ))
     }
     
@@ -779,10 +860,6 @@ extension StatisticViewController: CalendarAlertViewControllerDelegate {
 extension StatisticViewController: CollectionViewEventsRespondable {
     func didSelect(_ cell: AnyCollectionRow, id: Int) {
         section = SectionType(rawValue: id) ?? .general
-        backingView.contentView.setContentOffset(
-            page: id,
-            sectionViewModel: getSections()
-        )
         obtainData()
     }
 }
@@ -791,7 +868,7 @@ extension StatisticViewController: CollectionViewEventsRespondable {
 
 extension StatisticViewController: StatisticNutritionDateViewEventsRespondable {
     func tapContentView(id: Int) {
-        guard var event = foodEvent?[safe: id] else { return }
+        guard var event = foodEvents?[safe: id] else { return }
         event.isOpen?.toggle()
         obtainData()
     }

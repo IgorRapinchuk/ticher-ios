@@ -172,30 +172,27 @@ final class StatisticView: UIView {
 
 extension StatisticView: Configurable {
     struct ViewModel {
-        let sectionViewModel: StatisticSectionView.ViewModel
         let generalViewModel: StatisticGeneralView.ViewModel
         let nutritionViewModel: StatisticNutritionView.ViewModel
         let activityViewModel: StatisticActivityView.ViewModel
         let measurementViewModel: StatisticMeasurementView.ViewModel
-        let section: StatisticViewController.SectionType
     }
     
     func configure(with viewModel: ViewModel) {
-        section = viewModel.section
-        sectionView.configure(with: viewModel.sectionViewModel)
         generalView.configure(with: viewModel.generalViewModel)
         nutritionView.configure(with: viewModel.nutritionViewModel)
         activityView.configure(with: viewModel.activityViewModel)
         measurementsView.configure(with: viewModel.measurementViewModel)
     }
     
-    func setContentOffset(page: Int, sectionViewModel: StatisticSectionView.ViewModel) {
+    func setContentOffset(section: StatisticViewController.SectionType, sectionViewModel: StatisticSectionView.ViewModel) {
+        self.section = section
         sectionView.configure(with: sectionViewModel)
         let point = CGPoint(
-            x: bounds.width * CGFloat(page),
+            x: bounds.width * CGFloat(section.rawValue),
             y: .zero
         )
-        contentScrollView.setContentOffset(point, animated: false)
+        contentScrollView.setContentOffset(point, animated: true)
     }
 }
 
