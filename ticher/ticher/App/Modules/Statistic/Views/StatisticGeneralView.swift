@@ -26,22 +26,32 @@ protocol StatisticGeneralViewEventsRespondable {
 final class StatisticGeneralView: UIView {
     
     // MARK: - Subview Properties
+    
+    private lazy var scrollView = UIScrollView().then {
+        $0.showsVerticalScrollIndicator = false
+        $0.isScrollEnabled = true
+    }
+    
+    private lazy var containerView = UIView()
         
     private lazy var statisticGeneralResultView = StatisticGeneralResultView().then {
         $0.clipsToBounds = true
         $0.layer.cornerRadius = 16
+        $0.isHidden = true
     }
     
     private lazy var nutritionFirtsStackView = UIStackView().then {
         $0.axis = .horizontal
         $0.spacing = grid.space12
         $0.distribution = .fillEqually
+        $0.isHidden = true
     }
     
     private lazy var nutritionSecondStackView = UIStackView().then {
         $0.axis = .horizontal
         $0.spacing = grid.space12
         $0.distribution = .fillEqually
+        $0.isHidden = true
     }
     
     private lazy var weightView = StatisticGeneralValueView()
@@ -54,11 +64,13 @@ final class StatisticGeneralView: UIView {
     
     private lazy var indexWeightView = StatisticGeneralIndexWeightView().then {
         $0.layer.cornerRadius = 16
+        $0.isHidden = true
     }
     
     private lazy var chartsStackView = UIStackView().then {
         $0.axis = .vertical
         $0.spacing = 12
+        $0.isHidden = true
     }
     
     private lazy var execitionChartView = StatisticGeneralLineChartsView().then {
@@ -94,25 +106,40 @@ final class StatisticGeneralView: UIView {
     
     private func addSubviews() {
         add {
-            statisticGeneralResultView
-            nutritionFirtsStackView.add {
-                weightView
-                activityView
-            }
-            nutritionSecondStackView.add {
-                stepView
-                caloriesView
-            }
-            indexWeightView
-            chartsStackView.add {
-                execitionChartView
-                stepsChartView
-                weightChartView
+            scrollView.add {
+                containerView.add {
+                    statisticGeneralResultView
+                    nutritionFirtsStackView.add {
+                        weightView
+                        activityView
+                    }
+                    nutritionSecondStackView.add {
+                        stepView
+                        caloriesView
+                    }
+                    indexWeightView
+                    chartsStackView.add {
+                        execitionChartView
+                        stepsChartView
+                        weightChartView
+                    }
+                }
             }
         }
     }
     
     private func makeConstraints() {
+        scrollView.snp.makeConstraints { make in
+            make.top.equalToSuperview()
+            make.bottom.leading.trailing.equalToSuperview()
+        }
+        
+        containerView.snp.makeConstraints { make in
+            make.top.bottom.leading.trailing.equalToSuperview()
+            make.width.equalTo(self)
+            make.height.greaterThanOrEqualToSuperview()
+        }
+        
         statisticGeneralResultView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
@@ -140,15 +167,15 @@ final class StatisticGeneralView: UIView {
         }
         
         execitionChartView.snp.makeConstraints { make in
-            make.height.equalTo(350)
+            make.height.greaterThanOrEqualTo(350)
         }
         
         stepsChartView.snp.makeConstraints { make in
-            make.height.equalTo(350)
+            make.height.greaterThanOrEqualTo(350)
         }
         
         weightChartView.snp.makeConstraints { make in
-            make.height.equalTo(350)
+            make.height.greaterThanOrEqualTo(350)
         }
     }
 }
@@ -180,6 +207,12 @@ extension StatisticGeneralView: Configurable {
         execitionChartView.configure(with: viewModel.execitionChart)
         stepsChartView.configure(with: viewModel.stepsChart)
         weightChartView.configure(with: viewModel.weightChart)
+        
+        statisticGeneralResultView.isHidden = false
+        nutritionFirtsStackView.isHidden = false
+        nutritionSecondStackView.isHidden = false
+        indexWeightView.isHidden = false
+        chartsStackView.isHidden = false
         
         execitionChartView.isHidden = viewModel.execitionChart.chart.data.first { $0.value != .zero } == nil
         stepsChartView.isHidden = viewModel.stepsChart.chart.data.first { $0.value != .zero } == nil

@@ -60,7 +60,7 @@ final class StatisticActivityView: UIView {
         chartView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
-            make.height.equalTo(350)
+            make.height.greaterThanOrEqualTo(350)
         }
     }
 }

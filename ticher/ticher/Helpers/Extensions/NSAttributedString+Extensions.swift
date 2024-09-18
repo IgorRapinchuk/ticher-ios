@@ -41,6 +41,7 @@ public extension NSAttributedString {
 
         let mutableAttributedString = NSMutableAttributedString.init(string: self.string)
         mutableAttributedString.addAttribute(NSAttributedString.Key.foregroundColor, value: color, range: range)
+        mutableAttributedString.addAttribute(NSAttributedString.Key.foregroundColor, value: color, range: range)
         if let font = font {
             mutableAttributedString.addAttribute(NSAttributedString.Key.font, value: font, range: (self.string as NSString).range(of: self.string))
         }

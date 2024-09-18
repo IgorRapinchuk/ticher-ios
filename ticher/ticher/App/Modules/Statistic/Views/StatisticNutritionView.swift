@@ -26,6 +26,13 @@ protocol StatisticNutritionViewEventsRespondable {
 final class StatisticNutritionView: UIView {
     
     // MARK: - Subview Properties
+    
+    private lazy var scrollView = UIScrollView().then {
+        $0.showsVerticalScrollIndicator = false
+        $0.isScrollEnabled = true
+    }
+    
+    private lazy var containerView = UIView()
         
     private lazy var chartsStackView = UIStackView().then {
         $0.axis = .vertical
@@ -76,34 +83,50 @@ final class StatisticNutritionView: UIView {
     
     private func addSubviews() {
         add {
-            chartsStackView.add {
-                caloriesChartView
-                nutritionalValueChartView
-            }
-            nutritionView.add {
-                nutritionLabel
-                nutritionStackView
+            scrollView.add {
+                containerView.add {
+                    chartsStackView.add {
+                        caloriesChartView
+                        nutritionalValueChartView
+                    }
+                    nutritionView.add {
+                        nutritionLabel
+                        nutritionStackView
+                    }
+                }
             }
         }
     }
     
     private func makeConstraints() {
+        scrollView.snp.makeConstraints { make in
+            make.top.equalToSuperview()
+            make.bottom.leading.trailing.equalToSuperview()
+        }
+        
+        containerView.snp.makeConstraints { make in
+            make.top.bottom.leading.trailing.equalToSuperview()
+            make.width.equalTo(self)
+            make.height.greaterThanOrEqualToSuperview()
+        }
+        
         chartsStackView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
         }
         
         caloriesChartView.snp.makeConstraints { make in
-            make.height.equalTo(350)
+            make.height.greaterThanOrEqualTo(350)
         }
         
         nutritionalValueChartView.snp.makeConstraints { make in
-            make.height.equalTo(350)
+            make.height.greaterThanOrEqualTo(350)
         }
         
         nutritionView.snp.makeConstraints { make in
             make.top.equalTo(nutritionalValueChartView.snp.bottom).offset(grid.space32)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.bottom.equalToSuperview().inset(grid.space40)
         }
         
         nutritionLabel.snp.makeConstraints { make in

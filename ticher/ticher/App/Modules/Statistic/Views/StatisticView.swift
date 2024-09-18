@@ -26,15 +26,7 @@ protocol StatisticViewEventsRespondable {
 final class StatisticView: UIView {
     
     // MARK: - Subview Properties
-    
-    private lazy var scrollView = UIScrollView().then {
-        $0.showsVerticalScrollIndicator = false
-        $0.isScrollEnabled = true
-        $0.delegate = self
-    }
-    
-    private lazy var containerView = UIView()
-    
+        
     private lazy var sectionView = StatisticSectionView()
     
     private lazy var contentScrollView = UIScrollView().then {
@@ -68,33 +60,6 @@ final class StatisticView: UIView {
     }
     
     required init?(coder: NSCoder) { nil }
-    
-    override func layoutSubviews() {
-        var height: CGFloat = 0
-        switch section {
-        case .general:
-            generalView.subviews.forEach { view in
-                height += view.frame.height
-            }
-        case .nutrition:
-            nutritionView.subviews.forEach { view in
-                height += view.frame.height
-            }
-        case .activity:
-            activityView.subviews.forEach { view in
-                height += view.frame.height
-            }
-        case .measurements:
-            measurementsView.subviews.forEach { view in
-                height += view.frame.height
-            }
-        case nil:
-            break
-        }
-        
-        height += sectionView.frame.height
-        scrollView.isScrollEnabled = height + sectionView.frame.height + 100 >= UIScreen.main.bounds.height
-    }
         
     // MARK: - Private Methods
     
@@ -106,36 +71,21 @@ final class StatisticView: UIView {
     
     private func addSubviews() {
         add {
-            scrollView.add {
-                containerView.add {
-                    sectionView
-                    contentScrollView.add {
-                        contentStackView.add {
-                            generalView
-                            nutritionView
-                            activityView
-                            measurementsView
-                        }
-                    }
+            sectionView
+            contentScrollView.add {
+                contentStackView.add {
+                    generalView
+                    nutritionView
+                    activityView
+                    measurementsView
                 }
             }
         }
     }
     
     private func makeConstraints() {
-        scrollView.snp.makeConstraints { make in
-            make.top.equalTo(safeAreaLayoutGuide)
-            make.bottom.leading.trailing.equalToSuperview()
-        }
-        
-        containerView.snp.makeConstraints { make in
-            make.top.bottom.leading.trailing.equalToSuperview()
-            make.width.equalTo(self)
-            make.height.greaterThanOrEqualToSuperview()
-        }
-        
         sectionView.snp.makeConstraints { make in
-            make.top.equalToSuperview()
+            make.top.equalTo(safeAreaLayoutGuide)
             make.leading.trailing.equalToSuperview()
         }
         
@@ -192,15 +142,7 @@ extension StatisticView: Configurable {
             x: bounds.width * CGFloat(section.rawValue),
             y: .zero
         )
-        contentScrollView.setContentOffset(point, animated: true)
-    }
-}
-
-// MARK: - UIScrollViewDelegate
-
-extension StatisticView: UIScrollViewDelegate {
-    func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        scrollView.isScrollEnabled = self.scrollView.contentOffset.y >= .zero
+        contentScrollView.setContentOffset(point, animated: false)
     }
 }
 

@@ -18,7 +18,7 @@ protocol StatisticNutritionTypeViewEventsRespondable: AnyObject {
 final class StatisticNutritionTypeView: UIView {
     
     private lazy var dividerView = UIView().then {
-        $0.backgroundColor = .lightGray
+        $0.backgroundColor = .strokeGray
     }
     
     private lazy var iconImageView = UIImageView().then {

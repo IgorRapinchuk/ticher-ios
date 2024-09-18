@@ -28,6 +28,13 @@ final class StatisticMeasurementView: UIView {
     
     // MARK: - Subview Properties
     
+    private lazy var scrollView = UIScrollView().then {
+        $0.showsVerticalScrollIndicator = false
+        $0.isScrollEnabled = true
+    }
+    
+    private lazy var containerView = UIView()
+    
     private lazy var chartStackView = UIStackView().then {
         $0.axis = .vertical
         $0.spacing = 12
@@ -95,38 +102,55 @@ final class StatisticMeasurementView: UIView {
     
     private func addSubviews() {
         add {
-            chartStackView.add {
-                chartView
+            scrollView.add {
+                containerView.add {
+                    chartStackView.add {
+                        chartView
+                    }
+                    photoContentView.add {
+                        titlePhotoLabel
+                        segmentControl
+                        photoStackView
+                    }
+                    statisticMeasurementEmptyPhotoView
+                    statisticMeasurementEmptyView
+                }
             }
-            photoContentView.add {
-                titlePhotoLabel
-                segmentControl
-                photoStackView
-            }
-            statisticMeasurementEmptyPhotoView
-            statisticMeasurementEmptyView
         }
     }
     
     private func makeConstraints() {
+        scrollView.snp.makeConstraints { make in
+            make.top.equalToSuperview()
+            make.bottom.leading.trailing.equalToSuperview()
+        }
+        
+        containerView.snp.makeConstraints { make in
+            make.top.bottom.leading.trailing.equalToSuperview()
+            make.width.equalTo(self)
+            make.height.greaterThanOrEqualToSuperview()
+        }
+        
         chartStackView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
-            make.height.equalTo(350)
+            make.height.greaterThanOrEqualTo(350)
         }
         
         chartView.snp.makeConstraints { make in
-            make.height.equalTo(350)
+            make.height.greaterThanOrEqualTo(350)
         }
         
         statisticMeasurementEmptyPhotoView.snp.makeConstraints { make in
             make.top.equalTo(chartView.snp.bottom).offset(grid.space32)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.bottom.equalToSuperview().inset(grid.space40)
         }
         
         photoContentView.snp.makeConstraints { make in
             make.top.equalTo(chartView.snp.bottom).offset(grid.space32)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.bottom.equalToSuperview().inset(grid.space40)
         }
         
         titlePhotoLabel.snp.makeConstraints { make in
@@ -148,6 +172,7 @@ final class StatisticMeasurementView: UIView {
         statisticMeasurementEmptyView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(grid.space24)
             make.leading.trailing.equalToSuperview().inset(grid.space16)
+            make.bottom.equalToSuperview().inset(grid.space40)
         }
     }
     

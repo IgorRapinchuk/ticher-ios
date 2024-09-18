@@ -29,12 +29,7 @@ final class StatisticViewController: UIViewController {
     
     // MARK: - Subview Properties
     
-    private lazy var backingView = BackingView(
-        contentView: StatisticView(),
-        errorView: nil,
-        emptyView: nil,
-        loadingView: UIView()
-    )
+    private lazy var contentView = StatisticView()
     
     // MARK: - Init
     
@@ -61,16 +56,20 @@ final class StatisticViewController: UIViewController {
     private var activityStatistics: [ActivityStatisticsDTO]?
     private var additionalTaskStatistics: [AdditionalMeasurmentTaskStatisticsDTO]?
     private var foodEvents: [FoodEventDTO]?
+    private var isOpenFoodDiary: [String: Bool] = [:]
     
     override func loadView() {
         super.loadView()
-        view = backingView
+        view = contentView
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .minGray
-        backingView.startLoading()
+        self.contentView.setContentOffset(
+            section: self.section,
+            sectionViewModel: self.getSections()
+        )
         obtainData()
     }
     
@@ -105,8 +104,7 @@ final class StatisticViewController: UIViewController {
         getStatisticsStepsExecution()
         getStatisticsWeightExecution()
         dispatchGroup.notify(queue: .main) {
-            self.backingView.showContent()
-            self.backingView.contentView.setContentOffset(
+            self.contentView.setContentOffset(
                 section: self.section,
                 sectionViewModel: self.getSections()
             )
@@ -119,7 +117,7 @@ final class StatisticViewController: UIViewController {
         getStatisticsPfcExecution()
         getFoodDiaryStatisticsEvents()
         dispatchGroup.notify(queue: .main) {
-            self.backingView.contentView.setContentOffset(
+            self.contentView.setContentOffset(
                 section: self.section,
                 sectionViewModel: self.getSections()
             )
@@ -130,7 +128,7 @@ final class StatisticViewController: UIViewController {
     private func configureMeasurment() {
         getStatisticAdditionTask()
         dispatchGroup.notify(queue: .main) {
-            self.backingView.contentView.setContentOffset(
+            self.contentView.setContentOffset(
                 section: self.section,
                 sectionViewModel: self.getSections()
             )
@@ -276,6 +274,20 @@ final class StatisticViewController: UIViewController {
             switch result {
             case let .success(foodEvent):
                 self?.foodEvents = foodEvent
+                // Сделано для того чтоб айдишник фуд ивентов начинался с нуля
+                self?.foodEvents?.enumerated().forEach { (index, model) in
+                    let id = model.mealType.id - 1
+                    self?.foodEvents?[index].mealType.id = id
+                }
+                
+                let resultArray = Dictionary(grouping: self?.foodEvents ?? [], by: {
+                    let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+                    return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd)
+                })
+                
+                resultArray.forEach { model in
+                    self?.isOpenFoodDiary[model.key] = false
+                }
             case .failure(let error):
                 self?.alert(error: error)
             }
@@ -293,7 +305,7 @@ final class StatisticViewController: UIViewController {
             switch result {
             case let .success(activityStatistics):
                 self.activityStatistics = activityStatistics
-                self.backingView.contentView.setContentOffset(
+                self.contentView.setContentOffset(
                     section: self.section,
                     sectionViewModel: self.getSections()
                 )
@@ -385,87 +397,146 @@ final class StatisticViewController: UIViewController {
         )
     }
     
-//    private func calculateNutritional(amount: Int, portion: Int, nutritionalValue: Float) -> Float {
-//        let currentValue = Float(amount) * Float(portion) * nutritionalValue / Float(100)
-//        let roundedValue = round(currentValue * 100)/100
-//        return roundedValue
-//    }
-//    
-//    private func configureProgress() {
-//        var summCalories: Float = .zero
-//        var summProteins: Float = .zero
-//        var summFats: Float = .zero
-//        var summCarbohydrates: Float = .zero
-//        
-//        foodEvents?.forEach {
-//            if let portion = $0.portion {
-//                guard let product = portion.product else { return }
-//                summCalories += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: Float(product.calories))
-//                summProteins += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue:product.proteins)
-//                summFats += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: product.fats)
-//                summCarbohydrates += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: product.carbohydrates)
-//            } else {
-//                summCalories += Float($0.quickRecord?.calories ?? .zero)
-//                summProteins += Float($0.quickRecord?.proteins ?? .zero)
-//                summFats += Float($0.quickRecord?.fats ?? .zero)
-//                summCarbohydrates += Float($0.quickRecord?.carbohydrates ?? .zero)
-//            }
-//        }
-//            
-//        contentView.configureCalories(with: CircularProgressHeaderView.ViewModel(
-//            progressColor: .violet,
-//            trackColor: .bgGray,
-//            icon: UIImage(named: "calories") ?? UIImage(),
-//            title: "\(Int(summCalories))",
-//            subtitle: "калорий из \(nutritionalIndicators?.calories ?? .zero)",
-//            progress: summCalories / Float(nutritionalIndicators?.calories ?? .zero)
-//        ))
-//        
-//        contentView.configureProteins(with: CircularProgressSubheaderView.ViewModel(
-//            progressColor: .violet,
-//            trackColor: .bgGray,
-//            icon: UIImage(named: "proteins") ?? UIImage(),
-//            title: "Белки",
-//            subtitle: NSAttributedString(string: "\(summProteins.clean ?? "")/\(nutritionalIndicators?.proteins ?? .zero) г")
-//                .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.proteins ?? .zero) г", color: .lightGray),
-//            progress: summProteins / Float(nutritionalIndicators?.proteins ?? .zero)
-//        ))
-//        
-//        contentView.configureFats(with: CircularProgressSubheaderView.ViewModel(
-//            progressColor: .violet,
-//            trackColor: .bgGray,
-//            icon: UIImage(named: "fats") ?? UIImage(),
-//            title: "Жиры",
-//            subtitle: NSAttributedString(string: "\(summFats.clean ?? "")/\(nutritionalIndicators?.fats ?? .zero) г")
-//                .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.fats ?? .zero) г", color: .lightGray),
-//            progress: summFats / Float(nutritionalIndicators?.fats ?? .zero)
-//        ))
-//        
-//        contentView.configureCarbohydrates(with: CircularProgressSubheaderView.ViewModel(
-//            progressColor: .violet,
-//            trackColor: .bgGray,
-//            icon: UIImage(named: "carbohydrates") ?? UIImage(),
-//            title: "Углеводы",
-//            subtitle: NSAttributedString(string: "\(summCarbohydrates.clean ?? "")/\(nutritionalIndicators?.carbohydrates ?? .zero) г")
-//                .addDifferentColor(stringToColor: "/\(nutritionalIndicators?.carbohydrates ?? .zero) г", color: .lightGray),
-//            progress: summCarbohydrates / Float(nutritionalIndicators?.carbohydrates ?? .zero)
-//        ))
-//    }
+    private func calculateNutritional(amount: Int, portion: Int, nutritionalValue: Float) -> Float {
+        let currentValue = Float(amount) * Float(portion) * nutritionalValue / Float(100)
+        let roundedValue = round(currentValue * 100)/100
+        return roundedValue
+    }
+    
+    private func getStatisticNutritionTypeView(model: [FoodEventDTO]) -> [StatisticNutritionTypeView.ViewModel] {
+        let resultArray = Dictionary(grouping: model, by: { $0.mealType.name})
+        var statisticNutritionTypeViewModel = [StatisticNutritionTypeView.ViewModel]()
+        resultArray.forEach { (key, value) in
+            var summCalories = Int()
+            
+            let eatedFoodViewModels = value.enumerated().map { (index, model) in
+                var calories = Int()
+                
+                if let protion = model.portion {
+                    calories = Int(calculateNutritional(amount: model.amount, portion: 1, nutritionalValue: Float(model.portion?.product?.calories ?? .zero)))
+                } else {
+                    calories = model.quickRecord?.calories ?? .zero
+                }
+                
+                summCalories += calories
+                return StatisticNutritionEatedView.ViewModel(
+                    id: index,
+                    title: model.portion?.product?.name ?? model.quickRecord?.name ?? "",
+                    caloriesTitle: model.quickRecord == nil
+                    ? "\(model.amount) \(model.portion?.unitType.name ?? "гр") · \(calories) ккал"
+                    : "\(calories) ккал"
+                )
+            }
+            
+            let id = value.first { $0.mealType.name == key }?.mealType.id ?? .zero
+            statisticNutritionTypeViewModel.append(StatisticNutritionTypeView.ViewModel(
+                id: id,
+                image: UIImage(named: FoodSections(rawValue: id)?.getImage() ?? ""),
+                title: FoodSections(rawValue: id)?.getName() ?? "",
+                caloriesTitle: eatedFoodViewModels.isEmpty ? "Съедено 0 ккал" : "\(summCalories) ккал",
+                foodViewModels: eatedFoodViewModels
+            ))
+        }
+        
+        return statisticNutritionTypeViewModel
+    }
     
     private func configureStatistic() {
-        
-//        let currentDayStatistic = dayStatistics?.first {
-//            var date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
-//            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd)
-//            == MainDateFormatter.string(from: ScreenInfoStorage.currentDate ?? Date(), with: .formatyyyyMMdd)
-//        }
                 
-        
         let attr: [NSAttributedString.Key: Any] = [
-            .font: UIFont(font: FontFamily.Geologica.regular, size: 12),
+            .font: UIFont(font: FontFamily.Geologica.regular, size: 12)
         ]
         
-        backingView.contentView.configure(with: StatisticView.ViewModel(
+        let resultArray = Dictionary(grouping: foodEvents ?? [], by: {
+            let date = MainDateFormatter.date(from: $0.date, with: .formatyyyyMMddTHHmmssSSSZ)
+            return MainDateFormatter.string(from: date ?? Date(), with: .formatyyyyMMdd)
+        })
+
+        var statisticNutritionDateViewModel = [StatisticNutritionDateView.ViewModel]()
+        resultArray.enumerated().forEach { (index, model) in
+            var summCalories: Float = .zero
+            var summProteins: Float = .zero
+            var summFats: Float = .zero
+            var summCarbohydrates: Float = .zero
+            
+            model.value.forEach {
+                if let portion = $0.portion {
+                    guard let product = portion.product else { return }
+                    summCalories += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: Float(product.calories))
+                    summProteins += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue:product.proteins)
+                    summFats += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: product.fats)
+                    summCarbohydrates += calculateNutritional(amount: $0.amount, portion: 1, nutritionalValue: product.carbohydrates)
+                } else {
+                    summCalories += Float($0.quickRecord?.calories ?? .zero)
+                    summProteins += Float($0.quickRecord?.proteins ?? .zero)
+                    summFats += Float($0.quickRecord?.fats ?? .zero)
+                    summCarbohydrates += Float($0.quickRecord?.carbohydrates ?? .zero)
+                }
+            }
+            
+            let currentDate = MainDateFormatter.date(from: model.key, with: .formatyyyyMMdd)
+            statisticNutritionDateViewModel.append(StatisticNutritionDateView.ViewModel(
+                date: model.key,
+                title: MainDateFormatter.string(from: currentDate ?? Date(), with: .formatEEEEdMMMM),
+                caloriesViewModel: StatisticNutritionPfcView.ViewModel(
+                    image: UIImage(named: "calories") ?? UIImage(),
+                    title: "Калории",
+                    description: NSAttributedString(string: "\(summCalories.clean ?? "")/3000 ккал")
+                        .addDifferentColor(
+                            stringToColor: "/3000 ккал",
+                            color: .lightGray,
+                            font: UIFont(font: FontFamily.Geologica.regular, size: 13)
+                        ),
+                    progressValue: CGFloat(summCalories) / 3000,
+                    progressColor: .violet
+                ),
+                proteinsViewModel:  StatisticNutritionPfcView.ViewModel(
+                    image: UIImage(named: "proteins") ?? UIImage(),
+                    title: "Белки",
+                    description: NSAttributedString(string: "\(summProteins.clean ?? "")/240 г")
+                        .addDifferentColor(
+                            stringToColor: "/240 г",
+                            color: .lightGray,
+                            font: UIFont(font: FontFamily.Geologica.regular, size: 13)
+                        ),
+                    progressValue: CGFloat(summProteins) / 240,
+                    progressColor: .customGreen
+                ),
+                carbohydratesViewModel:  StatisticNutritionPfcView.ViewModel(
+                    image: UIImage(named: "carbohydrates") ?? UIImage(),
+                    title: "Углеводы",
+                    description: NSAttributedString(string: "\(summCarbohydrates.clean ?? "")/240 г")
+                        .addDifferentColor(
+                            stringToColor: "/240 г",
+                            color: .lightGray,
+                            font: UIFont(font: FontFamily.Geologica.regular, size: 13)
+                        ),
+                    progressValue: CGFloat(summCarbohydrates) / 240,
+                    progressColor: .customGreen
+                ),
+                fatsViewModel:  StatisticNutritionPfcView.ViewModel(
+                    image: UIImage(named: "fats") ?? UIImage(),
+                    title: "Жиры",
+                    description: NSAttributedString(string: "\(summFats.clean ?? "")/240 г")
+                        .addDifferentColor(
+                            stringToColor: "/240 г",
+                            color: .lightGray,
+                            font: UIFont(font: FontFamily.Geologica.regular, size: 13)
+                        ),
+                    progressValue: CGFloat(summFats) / 240,
+                    progressColor: .customGreen
+                ),
+                nutritionEatedViewModel: getStatisticNutritionTypeView(model: model.value).sorted { $0.id < $1.id },
+                isOpen: isOpenFoodDiary[model.key] ?? false
+            ))
+        }
+        
+        let weightResult = (dayStatistics?.weight.value ?? .zero) - (dayStatistics?.weight.initialValue ?? .zero)
+        let weightResultString = weightResult > 0
+        ? "+\(weightResult.clean ?? "") кг от начальн. веса"
+        : "\(weightResult.clean ?? "") кг от начальн. веса"
+        
+        contentView.configure(with: StatisticView.ViewModel(
             generalViewModel: StatisticGeneralView.ViewModel(
                 statisticGeneralResultViewModel: StatisticGeneralResultView.ViewModel(
                     percent: dayStatistics?.dayResult.value ?? .zero
@@ -474,7 +545,10 @@ final class StatisticViewController: UIViewController {
                     imageIndicatorView: UIImage(named: "weightStatistic") ?? UIImage(),
                     titleIndicator: "Вес",
                     value: "\(dayStatistics?.weight.value.clean ?? "") кг",
-                    result: NSAttributedString(string: "\(dayStatistics?.weight.initialValue.clean ?? "") кг от начальн. веса", attributes: attr)
+                    result: NSAttributedString(
+                        string: weightResultString,
+                        attributes: attr
+                    )
                 ),
                 activityViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "activityStatistic") ?? UIImage(),
@@ -486,19 +560,20 @@ final class StatisticViewController: UIViewController {
                     imageIndicatorView: UIImage(named: "stepStatistic") ?? UIImage(),
                     titleIndicator: "Шаги",
                     value: "\(dayStatistics?.steps.value.clean ?? "") шагов",
-                    result: NSAttributedString(string: "\(dayStatistics?.steps.percentage ?? .zero)% цель выполнена")
+                    result: NSAttributedString(string: "\(dayStatistics?.steps.percentage.clean ?? "")% цель выполнена", attributes: attr)
                         .addDifferentColor(
-                            stringToColor: "\(dayStatistics?.steps.percentage ?? .zero)%",
+                            stringToColor: "\(dayStatistics?.steps.percentage.clean ?? "")%",
                             color: .red,
                             font: UIFont(font: FontFamily.Geologica.regular, size: 12)
-                        )                ),
+                        )                
+                ),
                 caloriesViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "greenApple") ?? UIImage(),
                     titleIndicator: "Каллории",
                     value: "\(dayStatistics?.calories.value.clean ?? "") ккал",
-                    result: NSAttributedString(string: "\(dayStatistics?.calories.percentage ?? .zero)% цель выполнена")
+                    result: NSAttributedString(string: "\(dayStatistics?.calories.percentage.clean ?? "")% цель выполнена", attributes: attr)
                         .addDifferentColor(
-                            stringToColor: "\(dayStatistics?.calories.percentage ?? .zero)%",
+                            stringToColor: "\(dayStatistics?.calories.percentage.clean ?? "")%",
                             color: .red,
                             font: UIFont(font: FontFamily.Geologica.regular, size: 12) 
                         )  
@@ -536,99 +611,10 @@ final class StatisticViewController: UIViewController {
                     chart: LineChartView(data: configureStatisticNutritionalChart())
                 ),
                 nutritionLabel: "Пищевой дневник",
-                nutritionDateViewModel: [
-                    StatisticNutritionDateView.ViewModel(
-                        id: .zero,
-                        title: "Cегодня, 7 апреля 2024",
-                        caloriesViewModel: StatisticNutritionPfcView.ViewModel(
-                            image: UIImage(named: "calories") ?? UIImage(),
-                            title: "Калории",
-                            description: NSAttributedString(string: "2800/3000 ккал")
-                                .addDifferentColor(
-                                    stringToColor: "/3000 ккал",
-                                    color: .lightGray,
-                                    font: UIFont(font: FontFamily.Geologica.regular, size: 13)
-                                ),
-                            progressValue: 2800 * 100 / 3000 / 100,
-                            progressColor: .violet
-                        ),
-                        proteinsViewModel:  StatisticNutritionPfcView.ViewModel(
-                            image: UIImage(named: "proteins") ?? UIImage(),
-                            title: "Белки",
-                            description: NSAttributedString(string: "120/240 г")
-                                .addDifferentColor(
-                                    stringToColor: "/240 г",
-                                    color: .lightGray,
-                                    font: UIFont(font: FontFamily.Geologica.regular, size: 13)
-                                ),
-                            progressValue: 120 * 100 / 240 / 100,
-                            progressColor: .customGreen
-                        ),
-                        carbohydratesViewModel:  StatisticNutritionPfcView.ViewModel(
-                            image: UIImage(named: "carbohydrates") ?? UIImage(),
-                            title: "Углеводы",
-                            description: NSAttributedString(string: "120/240 г")
-                                .addDifferentColor(
-                                    stringToColor: "/240 г",
-                                    color: .lightGray,
-                                    font: UIFont(font: FontFamily.Geologica.regular, size: 13)
-                                ),
-                            progressValue: 120 * 100 / 240 / 100,
-                            progressColor: .customGreen
-                        ),
-                        fatsViewModel:  StatisticNutritionPfcView.ViewModel(
-                            image: UIImage(named: "fats") ?? UIImage(),
-                            title: "Жиры",
-                            description: NSAttributedString(string: "120/240 г")
-                                .addDifferentColor(
-                                    stringToColor: "/240 г",
-                                    color: .lightGray,
-                                    font: UIFont(font: FontFamily.Geologica.regular, size: 13)
-                                ),
-                            progressValue: 120 * 100 / 240 / 100,
-                            progressColor: .customGreen
-                        ),
-                        nutritionEatedViewModel: [
-                            StatisticNutritionTypeView.ViewModel(
-                                id: .zero,
-                                image: UIImage(named: "breakfast") ?? UIImage(),
-                                title: "Завтрак",
-                                caloriesTitle: "870 ккал",
-                                foodViewModels: [
-                                    StatisticNutritionEatedView.ViewModel(
-                                        id: .zero,
-                                        title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
-                                        caloriesTitle: "200г · 87 ккал · Б120г · Ж80 · У60г"
-                                    ),
-                                    StatisticNutritionEatedView.ViewModel(
-                                        id: .zero,
-                                        title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
-                                        caloriesTitle: "200г · 87 ккал · Б120г · Ж80 · У60г"
-                                    )
-                                ]
-                            ),
-                            StatisticNutritionTypeView.ViewModel(
-                                id: .zero,
-                                image: UIImage(named: "lunch") ?? UIImage(),
-                                title: "Обед",
-                                caloriesTitle: "870 ккал",
-                                foodViewModels: [
-                                    StatisticNutritionEatedView.ViewModel(
-                                        id: .zero,
-                                        title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
-                                        caloriesTitle: "200г · 87 ккал · Б120г · Ж80 · У60г"
-                                    ),
-                                    StatisticNutritionEatedView.ViewModel(
-                                        id: .zero,
-                                        title: "Десерт Панна-котта йогуртовая с клубничным вареньем",
-                                        caloriesTitle: "200г · 87 ккал · Б120г · Ж80 · У60г"
-                                    )
-                                ]
-                            )
-                        ],
-                        isOpen: true
-                    )
-                ]
+                nutritionDateViewModel: statisticNutritionDateViewModel.sorted {
+                    MainDateFormatter.date(from: $0.title, with: .formatEEEEdMMMM) ?? Date() >
+                    MainDateFormatter.date(from: $1.title, with: .formatEEEEdMMMM) ?? Date()
+                }
             ),
             activityViewModel: StatisticActivityView.ViewModel(
                 chartModel: StatisticGeneralBarChartsView.ViewModel(
@@ -867,10 +853,9 @@ extension StatisticViewController: CollectionViewEventsRespondable {
 // MARK: - StatisticNutritionDateViewEventsRespondable
 
 extension StatisticViewController: StatisticNutritionDateViewEventsRespondable {
-    func tapContentView(id: Int) {
-        guard var event = foodEvents?[safe: id] else { return }
-        event.isOpen?.toggle()
-        obtainData()
+    func tapContentView(date: String) {
+        isOpenFoodDiary[date]?.toggle()
+        configureStatistic()
     }
 }
 

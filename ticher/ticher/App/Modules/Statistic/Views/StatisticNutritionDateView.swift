@@ -18,7 +18,7 @@ private extension Constants {
 }
 
 protocol StatisticNutritionDateViewEventsRespondable {
-    func tapContentView(id: Int)
+    func tapContentView(date: String)
 }
 
 final class StatisticNutritionDateView: UIView {
@@ -77,7 +77,7 @@ final class StatisticNutritionDateView: UIView {
     // MARK: - Private Properties
         
     private lazy var responder = Weak(firstResponder(of: StatisticNutritionDateViewEventsRespondable.self))
-    private var id: Int?
+    private var date: String?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -137,7 +137,7 @@ final class StatisticNutritionDateView: UIView {
     }
     
     @objc private func tapContentView() {
-        responder.object?.tapContentView(id: id ?? .zero)
+        responder.object?.tapContentView(date: date ?? "")
     }
 }
 
@@ -145,7 +145,7 @@ final class StatisticNutritionDateView: UIView {
 
 extension StatisticNutritionDateView: Configurable {
     struct ViewModel {
-        let id: Int
+        let date: String
         let title: String
         let caloriesViewModel: StatisticNutritionPfcView.ViewModel
         let proteinsViewModel: StatisticNutritionPfcView.ViewModel
@@ -156,7 +156,7 @@ extension StatisticNutritionDateView: Configurable {
     }
     
     func configure(with viewModel: ViewModel) {
-        id = viewModel.id
+        date = viewModel.date
         title.text = viewModel.title
         title.font = viewModel.isOpen ? UIFont(font: FontFamily.Geologica.semibold, size: 16) : UIFont(font: FontFamily.Geologica.regular, size: 15)
         caloriesView.configure(with: viewModel.caloriesViewModel)
