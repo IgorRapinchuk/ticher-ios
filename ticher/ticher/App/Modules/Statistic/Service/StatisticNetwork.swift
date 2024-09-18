@@ -28,8 +28,8 @@ final class StatisticNetwork: BaseNetwork {
         }
     }
     
-    func getMeasurmentStatisticClientsAdditionTaskMedia(userId: String, completion: @escaping (Result<[AdditionalMeasurmentTaskStatisticsDTO], Error>) -> Void) {
-        provider.request(.getMeasurmentStatisticClientsAdditionTaskMedia(userId: userId)) { [weak self] result in
+    func getMeasurmentStatisticClientsAdditionTaskMedia(userId: String, sortDate: String, completion: @escaping (Result<[AdditionalMeasurmentTaskMediaStatisticsDTO], Error>) -> Void) {
+        provider.request(.getMeasurmentStatisticClientsAdditionTaskMedia(userId: userId, sortDate: sortDate)) { [weak self] result in
             self?.processResponse(isValidNeeded: false, result: result, completion: completion)
         }
     }

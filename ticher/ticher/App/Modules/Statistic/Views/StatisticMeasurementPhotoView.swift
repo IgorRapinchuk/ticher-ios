@@ -3,6 +3,7 @@ import UIKit
 import SnapKit
 import Charts
 import SwiftUI
+import Nuke
 
 private extension Grid {
     var space22: CGFloat { 22 }
@@ -111,16 +112,58 @@ final class StatisticMeasurementPhotoView: UIView {
 extension StatisticMeasurementPhotoView: Configurable {
     struct ViewModel {
         let title: String
-        let frontPhoto: UIImage?
-        let sidePhoto: UIImage?
-        let backPhoto: UIImage?
+        let frontPhoto: String?
+        let sidePhoto: String?
+        let backPhoto: String?
     }
     
     func configure(with viewModel: ViewModel) {
         titleLabel.text = viewModel.title
-        frontPhoto.image = viewModel.frontPhoto ?? UIImage(named: "emptyPhoto")
-        sidePhoto.image = viewModel.sidePhoto ?? UIImage(named: "emptyPhoto")
-        backPhoto.image = viewModel.backPhoto ?? UIImage(named: "emptyPhoto")
+        
+        if
+            let frontPhoto = viewModel.frontPhoto,
+            let url = URL(string: frontPhoto) {
+            ImagePipeline.shared.loadImage(with: url) { [weak self] result in
+                switch result {
+                case .success(let success):
+                    self?.frontPhoto.image = success.image
+                case .failure(_):
+                    self?.frontPhoto.image = UIImage(named: "emptyPhoto")
+                }
+            }
+        } else {
+            frontPhoto.image = UIImage(named: "emptyPhoto")
+        }
+        
+        if
+            let sidePhoto = viewModel.sidePhoto,
+            let url = URL(string: sidePhoto) {
+            ImagePipeline.shared.loadImage(with: url) { [weak self] result in
+                switch result {
+                case .success(let success):
+                    self?.sidePhoto.image = success.image
+                case .failure(_):
+                    self?.sidePhoto.image = UIImage(named: "emptyPhoto")
+                }
+            }
+        } else {
+            sidePhoto.image = UIImage(named: "emptyPhoto")
+        }
+        
+        if
+            let backPhoto = viewModel.backPhoto,
+            let url = URL(string: backPhoto) {
+            ImagePipeline.shared.loadImage(with: url) { [weak self] result in
+                switch result {
+                case .success(let success):
+                    self?.backPhoto.image = success.image
+                case .failure(_):
+                    self?.backPhoto.image = UIImage(named: "emptyPhoto")
+                }
+            }
+        } else {
+            backPhoto.image = UIImage(named: "emptyPhoto")
+        }
     }
 }
 

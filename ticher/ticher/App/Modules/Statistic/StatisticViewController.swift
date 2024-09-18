@@ -55,6 +55,7 @@ final class StatisticViewController: UIViewController {
     private var executionStatisticsPfc: [PfcExecutionStatisticsDTO]?
     private var activityStatistics: [ActivityStatisticsDTO]?
     private var additionalTaskStatistics: [AdditionalMeasurmentTaskStatisticsDTO]?
+    private var additionalTaskStatisticsMedia: [AdditionalMeasurmentTaskMediaStatisticsDTO]?
     private var foodEvents: [FoodEventDTO]?
     private var isOpenFoodDiary: [String: Bool] = [:]
     
@@ -127,6 +128,7 @@ final class StatisticViewController: UIViewController {
     
     private func configureMeasurment() {
         getStatisticAdditionTask()
+        getStatisticAdditionTaskMedia()
         dispatchGroup.notify(queue: .main) {
             self.contentView.setContentOffset(
                 section: self.section,
@@ -333,6 +335,24 @@ final class StatisticViewController: UIViewController {
         }
     }
     
+    private func getStatisticAdditionTaskMedia() {
+        dispatchGroup.enter()
+        showSpinner()
+        statisticNetwork.getMeasurmentStatisticClientsAdditionTaskMedia(
+            userId: TokenKeychainStorage.userID ?? "",
+            sortDate: "asc"
+        ) { [weak self] result in
+            self?.dispatchGroup.leave()
+            self?.hideSpinner()
+            switch result {
+            case let .success(additionalTaskStatisticsMedia):
+                self?.additionalTaskStatisticsMedia = additionalTaskStatisticsMedia
+            case .failure(let error):
+                self?.alert(error: error)
+            }
+        }
+    }
+    
     private func configureNavigation() {
         navigationController?.setNavigationBarHidden(false, animated: true)
         navigationController?.topViewController?.navigationItem.title = MainDateFormatter.userFriendlyString(
@@ -439,6 +459,21 @@ final class StatisticViewController: UIViewController {
         }
         
         return statisticNutritionTypeViewModel
+    }
+    
+    private func getStatisticMeasurementPhotoViewModel() -> [StatisticMeasurementPhotoView.ViewModel] {
+        var statisticMeasurementPhotoViewModel = [StatisticMeasurementPhotoView.ViewModel]()
+        additionalTaskStatisticsMedia?.forEach { model in
+            let date = MainDateFormatter.date(from: model.date, with: .formatyyyyMMddTHHmmssSSSZ)
+
+            statisticMeasurementPhotoViewModel.append(StatisticMeasurementPhotoView.ViewModel(
+                title: MainDateFormatter.string(from: date ?? Date(), with: .formatddMMMyyyy),
+                frontPhoto: model.neckMedia.url,
+                sidePhoto: model.waistMedia.url,
+                backPhoto: model.hipsMedia.url
+            ))
+        }
+        return statisticMeasurementPhotoViewModel
     }
     
     private func configureStatistic() {
@@ -554,29 +589,39 @@ final class StatisticViewController: UIViewController {
                     imageIndicatorView: UIImage(named: "activityStatistic") ?? UIImage(),
                     titleIndicator: "Активность",
                     value: "\(dayStatistics?.activity.duration.clean ?? "") мин",
-                    result: NSAttributedString(string: "Отличная активность!", attributes: attr)
+                    result: dayStatistics?.activity.duration ?? .zero > 29
+                    ? NSAttributedString(string: "Отличная активность!", attributes: attr)
+                    : NSAttributedString(string: "Пора тренироваться", attributes: attr)
                 ),
                 stepViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "stepStatistic") ?? UIImage(),
                     titleIndicator: "Шаги",
                     value: "\(dayStatistics?.steps.value.clean ?? "") шагов",
-                    result: NSAttributedString(string: "\(dayStatistics?.steps.percentage.clean ?? "")% цель выполнена", attributes: attr)
-                        .addDifferentColor(
-                            stringToColor: "\(dayStatistics?.steps.percentage.clean ?? "")%",
-                            color: .red,
-                            font: UIFont(font: FontFamily.Geologica.regular, size: 12)
-                        )                
+                    result: NSAttributedString(
+                        string: dayStatistics?.steps.percentage ?? .zero >= 50
+                        ? "\(dayStatistics?.steps.percentage.clean ?? "")% цель выполнена"
+                        : "\(dayStatistics?.steps.percentage.clean ?? "")% цель не выполнена",
+                        attributes: attr
+                    ).addDifferentColor(
+                        stringToColor: "\(dayStatistics?.steps.percentage.clean ?? "")%",
+                        color: dayStatistics?.steps.percentage ?? .zero >= 50 ? .customGreen : .red,
+                        font: UIFont(font: FontFamily.Geologica.regular, size: 12)
+                    )
                 ),
                 caloriesViewModel: StatisticGeneralValueView.ViewModel(
                     imageIndicatorView: UIImage(named: "greenApple") ?? UIImage(),
                     titleIndicator: "Каллории",
                     value: "\(dayStatistics?.calories.value.clean ?? "") ккал",
-                    result: NSAttributedString(string: "\(dayStatistics?.calories.percentage.clean ?? "")% цель выполнена", attributes: attr)
-                        .addDifferentColor(
-                            stringToColor: "\(dayStatistics?.calories.percentage.clean ?? "")%",
-                            color: .red,
-                            font: UIFont(font: FontFamily.Geologica.regular, size: 12) 
-                        )  
+                    result: NSAttributedString(
+                        string: dayStatistics?.calories.percentage ?? .zero >= 50
+                        ? "\(dayStatistics?.calories.percentage.clean ?? "")% цель выполнена"
+                        : "\(dayStatistics?.calories.percentage.clean ?? "")% цель не выполнена",
+                        attributes: attr
+                    ).addDifferentColor(
+                        stringToColor: "\(dayStatistics?.calories.percentage.clean ?? "")%",
+                        color: dayStatistics?.calories.percentage ?? .zero >= 50 ? .customGreen : .red,
+                        font: UIFont(font: FontFamily.Geologica.regular, size: 12)
+                    )
                 ),
                 indexWeightViewModel: StatisticGeneralIndexWeightView.ViewModel(
                     value: dayStatistics?.bodyMassIndex.index ?? .zero,
@@ -629,26 +674,7 @@ final class StatisticViewController: UIViewController {
                     legendTypes: [.waist, .neck],
                     chart: LineChartView(data: configureStatisticMeasurement())
                 ),
-                photoViewModel: [
-                    StatisticMeasurementPhotoView.ViewModel(
-                        title: "10 cентября 2024",
-                        frontPhoto: nil,
-                        sidePhoto: nil,
-                        backPhoto: nil
-                    ),
-                    StatisticMeasurementPhotoView.ViewModel(
-                        title: "17 cентября 2024",
-                        frontPhoto: nil,
-                        sidePhoto: nil,
-                        backPhoto: nil
-                    ),
-                    StatisticMeasurementPhotoView.ViewModel(
-                        title: "24 cентября 2024",
-                        frontPhoto: nil,
-                        sidePhoto: nil,
-                        backPhoto: nil
-                    )
-                ],
+                photoViewModel: getStatisticMeasurementPhotoViewModel(),
                 statisticMeasurementEmptyViewModel: nil,
                 isEmptyPhotoView: false
             )

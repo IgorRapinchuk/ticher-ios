@@ -5,7 +5,7 @@ import Moya
 enum StatisticAPIService {
     case getStatisticsClient(userId: String, date: String)
     case getMeasurmentStatisticClientsAdditionTask(userId: String)
-    case getMeasurmentStatisticClientsAdditionTaskMedia(userId: String)
+    case getMeasurmentStatisticClientsAdditionTaskMedia(userId: String, sortDate: String)
     case getStatisticsClientsActivity(userId: String, interval: Int)
     case getStatisticsClientsStepsExecution(userId: String, interval: Int)
     case getStatisticsClientsCaloriesExecution(userId: String, interval: Int)
@@ -23,7 +23,7 @@ extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
             return "statistics/clients/\(userId)/\(date)"
         case let .getMeasurmentStatisticClientsAdditionTask(userId):
             return "measurments/statistics/clients/\(userId)/additional-tasks"
-        case let .getMeasurmentStatisticClientsAdditionTaskMedia(userId):
+        case let .getMeasurmentStatisticClientsAdditionTaskMedia(userId, sortDate):
             return "measurments/statistics/clients/\(userId)/additional-tasks/media"
         case let .getStatisticsClientsActivity(userId, interval):
             return "measurments/statistics/clients/\(userId)/activity"
@@ -56,8 +56,7 @@ extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
         let deviceName = "\(UIDevice.current.name) \(UIDevice.current.model)"
         switch self {
         case .getStatisticsClient,
-            .getMeasurmentStatisticClientsAdditionTask,
-            .getMeasurmentStatisticClientsAdditionTaskMedia:
+                .getMeasurmentStatisticClientsAdditionTask:
             return .requestPlain
         case let .getStatisticsClientsActivity(_, interval),
             let .getStatisticsClientsStepsExecution(_, interval),
@@ -71,7 +70,11 @@ extension StatisticAPIService: BaseAPIService, AccessTokenAuthorizable {
                 "interval": interval
             ]
             return .requestParameters(parameters: parameters, encoding: URLEncoding.queryString)
-            
+        case let .getMeasurmentStatisticClientsAdditionTaskMedia(userId, sortDate):
+            let parameters: [String : Any] = [
+                "sortDate": sortDate
+            ]
+            return .requestParameters(parameters: parameters, encoding: URLEncoding.queryString)
         }
     }
     
